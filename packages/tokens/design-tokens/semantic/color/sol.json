@@ -1,66 +1,66 @@
 {
   "background-default": {
     "$type": "color",
-    "$value": "{color.brand.background-default}"
+    "$value": "{color.sol.background-default}"
   },
   "background-tinted": {
     "$type": "color",
-    "$value": "{color.brand.background-tinted}"
+    "$value": "{color.sol.background-tinted}"
   },
   "surface-default": {
     "$type": "color",
-    "$value": "{color.brand.surface-default}"
+    "$value": "{color.sol.surface-default}"
   },
   "surface-tinted": {
     "$type": "color",
-    "$value": "{color.brand.surface-tinted}"
+    "$value": "{color.sol.surface-tinted}"
   },
   "surface-hover": {
     "$type": "color",
-    "$value": "{color.brand.surface-hover}"
+    "$value": "{color.sol.surface-hover}"
   },
   "surface-active": {
     "$type": "color",
-    "$value": "{color.brand.surface-active}"
+    "$value": "{color.sol.surface-active}"
   },
   "border-subtle": {
     "$type": "color",
-    "$value": "{color.brand.border-subtle}"
+    "$value": "{color.sol.border-subtle}"
   },
   "border-default": {
     "$type": "color",
-    "$value": "{color.brand.border-default}"
+    "$value": "{color.sol.border-default}"
   },
   "border-strong": {
     "$type": "color",
-    "$value": "{color.brand.border-strong}"
+    "$value": "{color.sol.border-strong}"
   },
   "text-subtle": {
     "$type": "color",
-    "$value": "{color.brand.text-subtle}"
+    "$value": "{color.sol.text-subtle}"
   },
   "text-default": {
     "$type": "color",
-    "$value": "{color.brand.text-default}"
+    "$value": "{color.sol.text-default}"
   },
   "base-default": {
     "$type": "color",
-    "$value": "{color.brand.base-default}"
+    "$value": "{color.sol.base-default}"
   },
   "base-hover": {
     "$type": "color",
-    "$value": "{color.brand.base-hover}"
+    "$value": "{color.sol.base-hover}"
   },
   "base-active": {
     "$type": "color",
-    "$value": "{color.brand.base-active}"
+    "$value": "{color.sol.base-active}"
   },
   "base-contrast-subtle": {
     "$type": "color",
-    "$value": "{color.brand.base-contrast-subtle}"
+    "$value": "{color.sol.base-contrast-subtle}"
   },
   "base-contrast-default": {
     "$type": "color",
-    "$value": "{color.brand.base-contrast-default}"
+    "$value": "{color.sol.base-contrast-default}"
   }
 }

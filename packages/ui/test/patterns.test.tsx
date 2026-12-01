@@ -1,14 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import {
-  ActorCard,
-  OfficialBar,
-  PostcodeField,
-  QuestionStep,
-  StepIndicator,
-  TaskGrid,
-} from "../src";
+import { ActorCard, OfficialBar, PostcodeField, QuestionStep, SignalSteps, TaskGrid } from "../src";
 import { expectNoAxeViolations } from "./a11y";
 
 describe("ActorCard", () => {
@@ -24,6 +17,8 @@ describe("ActorCard", () => {
     },
     contact: { phone: "51 00 00 00", hours: "hverdager 08–15.30" },
     wrongCompanyHref: "/kontakt",
+    endorsement: <img src="/autopass.svg" alt="AutoPASS" />,
+    reviewed: "Sist kontrollert 1. desember 2026 av Ferde",
   };
 
   it("names the company, explains why, and links onward with a handoff notice", async () => {
@@ -46,6 +41,8 @@ describe("ActorCard", () => {
     expect(within(card).getByRole("link", { name: "Feil selskap?" }).getAttribute("href")).toBe(
       "/kontakt",
     );
+    expect(within(card).getByRole("img", { name: "AutoPASS" })).toBeTruthy();
+    expect(within(card).getByText(props.reviewed)).toBeTruthy();
     await expectNoAxeViolations(container);
   });
 
@@ -170,9 +167,17 @@ describe("PostcodeField", () => {
 });
 
 describe("small patterns", () => {
-  it("StepIndicator says where you are in words", () => {
-    render(<StepIndicator current={2} total={3} />);
+  it("SignalSteps says where you are in words and hides the arcs", () => {
+    const { container } = render(<SignalSteps current={2} total={3} />);
     expect(screen.getByText("Steg 2 av 3")).toBeTruthy();
+    expect(container.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
+    expect(container.querySelectorAll("path[data-lit]")).toHaveLength(2);
+  });
+
+  it("SignalSteps shows full signal when done", () => {
+    const { container } = render(<SignalSteps current={2} total={2} done />);
+    expect(screen.getByText("Full signal")).toBeTruthy();
+    expect(container.querySelectorAll("path[data-lit]")).toHaveLength(3);
   });
 
   it("OfficialBar links to the fraud guide", () => {

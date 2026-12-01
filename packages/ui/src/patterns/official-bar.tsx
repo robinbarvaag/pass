@@ -10,7 +10,7 @@ export function OfficialBar({
   link = { href: "/svindel", label: "Slik kjenner du igjen svindel" },
 }: OfficialBarProps) {
   return (
-    <div className="pass-official-bar" data-color="brand">
+    <div className="pass-official-bar" data-color="accent">
       <p>
         {text}
         {" · "}

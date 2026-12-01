@@ -39,32 +39,12 @@
     "group": "Size"
   },
   {
-    "id": "dc5c168b4ff4e18d14bd3d31e8a35454c8cd8fc2",
+    "id": "36ab4aaa56c8fea2a7afdfa5b5fcd28c9e178754",
     "$figmaCollectionId": "VariableCollectionId:36528:61712",
     "$figmaModeId": "40960:6",
-    "name": "vegskilt",
+    "name": "signal",
     "selectedTokenSets": {
-      "themes/vegskilt": "enabled"
-    },
-    "group": "Theme"
-  },
-  {
-    "id": "0c17a8963d8508e1ac4602753a64240083c78294",
-    "$figmaCollectionId": "VariableCollectionId:36528:61712",
-    "$figmaModeId": "40960:7",
-    "name": "landskap",
-    "selectedTokenSets": {
-      "themes/landskap": "enabled"
-    },
-    "group": "Theme"
-  },
-  {
-    "id": "a84714ca1820199adcae503ecbe53b4974c6aff4",
-    "$figmaCollectionId": "VariableCollectionId:36528:61712",
-    "$figmaModeId": "40960:8",
-    "name": "kvittering",
-    "selectedTokenSets": {
-      "themes/kvittering": "enabled"
+      "themes/signal": "enabled"
     },
     "group": "Theme"
   },
@@ -74,9 +54,7 @@
     "$figmaModeId": "36248:2",
     "name": "Primary",
     "selectedTokenSets": {
-      "primitives/modes/typography/primary/vegskilt": "enabled",
-      "primitives/modes/typography/primary/landskap": "enabled",
-      "primitives/modes/typography/primary/kvittering": "enabled"
+      "primitives/modes/typography/primary/signal": "enabled"
     },
     "group": "Typography"
   },
@@ -86,18 +64,14 @@
     "$figmaModeId": "36248:3",
     "name": "Secondary",
     "selectedTokenSets": {
-      "primitives/modes/typography/secondary/vegskilt": "enabled",
-      "primitives/modes/typography/secondary/landskap": "enabled",
-      "primitives/modes/typography/secondary/kvittering": "enabled"
+      "primitives/modes/typography/secondary/signal": "enabled"
     },
     "group": "Typography"
   },
   {
     "name": "Dark",
     "selectedTokenSets": {
-      "primitives/modes/color-scheme/dark/vegskilt": "enabled",
-      "primitives/modes/color-scheme/dark/landskap": "enabled",
-      "primitives/modes/color-scheme/dark/kvittering": "enabled"
+      "primitives/modes/color-scheme/dark/signal": "enabled"
     },
     "id": "9ebd8aed52afbffc17e2666e8b4653a53498b257",
     "$figmaCollectionId": "VariableCollectionId:34811:5472",
@@ -107,9 +81,7 @@
   {
     "name": "Light",
     "selectedTokenSets": {
-      "primitives/modes/color-scheme/light/vegskilt": "enabled",
-      "primitives/modes/color-scheme/light/landskap": "enabled",
-      "primitives/modes/color-scheme/light/kvittering": "enabled"
+      "primitives/modes/color-scheme/light/signal": "enabled"
     },
     "id": "0daa3ca0b427b9349da7e7dc00101b5668972926",
     "$figmaCollectionId": "VariableCollectionId:34811:5472",
@@ -136,14 +108,6 @@
     "group": "Color"
   },
   {
-    "id": "63acf68c4f951d6412a84db636f812a21082d07b",
-    "name": "brand",
-    "selectedTokenSets": {
-      "semantic/color/brand": "enabled"
-    },
-    "group": "Color"
-  },
-  {
     "id": "e7fb41a6a0544d8a8aa178232034311f9d725555",
     "name": "neutral",
     "selectedTokenSets": {
@@ -152,10 +116,18 @@
     "group": "Color"
   },
   {
-    "id": "c9addaa49db28bc1dcfc429ba1b55c8c530cfca8",
-    "name": "highlight",
+    "id": "36ab4aaa56c8fea2a7afdfa5b5fcd28c9e178754",
+    "name": "signal",
     "selectedTokenSets": {
-      "semantic/color/highlight": "enabled"
+      "semantic/color/signal": "enabled"
+    },
+    "group": "Color"
+  },
+  {
+    "id": "fbb93bb966c801b3a72230e8f3b752b62ef22929",
+    "name": "sol",
+    "selectedTokenSets": {
+      "semantic/color/sol": "enabled"
     },
     "group": "Color"
   },

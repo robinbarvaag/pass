@@ -1,66 +1,66 @@
 {
   "background-default": {
     "$type": "color",
-    "$value": "{color.highlight.background-default}"
+    "$value": "{color.signal.background-default}"
   },
   "background-tinted": {
     "$type": "color",
-    "$value": "{color.highlight.background-tinted}"
+    "$value": "{color.signal.background-tinted}"
   },
   "surface-default": {
     "$type": "color",
-    "$value": "{color.highlight.surface-default}"
+    "$value": "{color.signal.surface-default}"
   },
   "surface-tinted": {
     "$type": "color",
-    "$value": "{color.highlight.surface-tinted}"
+    "$value": "{color.signal.surface-tinted}"
   },
   "surface-hover": {
     "$type": "color",
-    "$value": "{color.highlight.surface-hover}"
+    "$value": "{color.signal.surface-hover}"
   },
   "surface-active": {
     "$type": "color",
-    "$value": "{color.highlight.surface-active}"
+    "$value": "{color.signal.surface-active}"
   },
   "border-subtle": {
     "$type": "color",
-    "$value": "{color.highlight.border-subtle}"
+    "$value": "{color.signal.border-subtle}"
   },
   "border-default": {
     "$type": "color",
-    "$value": "{color.highlight.border-default}"
+    "$value": "{color.signal.border-default}"
   },
   "border-strong": {
     "$type": "color",
-    "$value": "{color.highlight.border-strong}"
+    "$value": "{color.signal.border-strong}"
   },
   "text-subtle": {
     "$type": "color",
-    "$value": "{color.highlight.text-subtle}"
+    "$value": "{color.signal.text-subtle}"
   },
   "text-default": {
     "$type": "color",
-    "$value": "{color.highlight.text-default}"
+    "$value": "{color.signal.text-default}"
   },
   "base-default": {
     "$type": "color",
-    "$value": "{color.highlight.base-default}"
+    "$value": "{color.signal.base-default}"
   },
   "base-hover": {
     "$type": "color",
-    "$value": "{color.highlight.base-hover}"
+    "$value": "{color.signal.base-hover}"
   },
   "base-active": {
     "$type": "color",
-    "$value": "{color.highlight.base-active}"
+    "$value": "{color.signal.base-active}"
   },
   "base-contrast-subtle": {
     "$type": "color",
-    "$value": "{color.highlight.base-contrast-subtle}"
+    "$value": "{color.signal.base-contrast-subtle}"
   },
   "base-contrast-default": {
     "$type": "color",
-    "$value": "{color.highlight.base-contrast-default}"
+    "$value": "{color.signal.base-contrast-default}"
   }
 }

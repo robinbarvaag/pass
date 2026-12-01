@@ -1,8 +1,8 @@
 {
-  "kvittering": {
+  "signal": {
     "font-family": {
       "$type": "fontFamilies",
-      "$value": "IBM Plex Sans"
+      "$value": "Figtree"
     },
     "font-weight": {
       "medium": {

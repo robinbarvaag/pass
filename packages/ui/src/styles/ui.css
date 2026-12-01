@@ -30,9 +30,8 @@
   }
 
   .pass-actor-card {
-    display: grid;
-    gap: var(--ds-size-5);
-    border-inline-start: var(--ds-size-2) solid var(--ds-color-base-default);
+    overflow: hidden;
+    box-shadow: var(--ds-shadow-sm);
 
     & h2,
     & h3,
@@ -42,22 +41,49 @@
     }
   }
 
-  .pass-actor-card__header {
+  .pass-actor-card__band {
     display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
     gap: var(--ds-size-4);
-    align-items: center;
+    background: var(--ds-color-surface-tinted);
   }
 
-  .pass-actor-card__logo {
-    flex: none;
-    inline-size: var(--ds-size-14);
+  .pass-actor-card__band-main {
     display: grid;
-    place-items: center;
+    gap: var(--ds-size-2);
+  }
+
+  .pass-actor-card__endorsement {
+    flex: none;
+    inline-size: var(--ds-size-6);
 
     & img,
     & svg {
-      max-inline-size: 100%;
+      inline-size: 100%;
       block-size: auto;
+      display: block;
+    }
+  }
+
+  .pass-actor-card__body {
+    display: grid;
+    gap: var(--ds-size-5);
+  }
+
+  .pass-actor-card__reviewed {
+    color: var(--ds-color-neutral-text-subtle);
+  }
+
+  .pass-actor-card__logo {
+    block-size: var(--ds-size-8);
+    display: flex;
+    align-items: center;
+
+    & img,
+    & svg {
+      block-size: 100%;
+      inline-size: auto;
     }
   }
 
@@ -172,30 +198,63 @@
     }
   }
 
-  .pass-step {
-    display: grid;
-    gap: var(--ds-size-2);
-  }
-
-  .pass-step__label {
-    margin: 0;
-    color: var(--ds-color-neutral-text-subtle);
-    font-size: var(--ds-body-sm-font-size);
-  }
-
-  .pass-step__bar {
+  /* Signal: the logo's dot and three arcs. */
+  .pass-signal-steps {
     display: flex;
-    gap: var(--ds-size-1);
+    align-items: center;
+    gap: var(--ds-size-3);
+  }
 
-    & > span {
-      flex: 1;
-      block-size: var(--ds-size-1);
-      border-radius: var(--ds-border-radius-full);
-      background: var(--ds-color-neutral-border-subtle);
+  .pass-signal-steps__arcs {
+    flex: none;
+    inline-size: var(--ds-size-12);
+    block-size: var(--ds-size-12);
+
+    & circle {
+      fill: var(--ds-color-accent-base-default);
     }
 
-    & > span[data-done] {
-      background: var(--ds-color-accent-base-default);
+    & path {
+      stroke: var(--ds-color-accent-border-subtle);
+      stroke-width: 10;
+      transition: stroke 300ms;
+    }
+
+    & path[data-lit] {
+      stroke: var(--ds-color-accent-base-default);
+    }
+  }
+
+  .pass-signal-steps__label {
+    margin: 0;
+    color: var(--ds-color-accent-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+    font-weight: var(--ds-font-weight-regular);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .pass-signal-steps__title {
+    margin: 0;
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  /* Signal fan: images masked as the logo's outer arc (a quarter disc anchored top-right). */
+  .pass-signal-mask {
+    aspect-ratio: 1;
+    border-radius: 0 0 0 100%;
+    overflow: hidden;
+
+    & img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pass-signal-steps__arcs path {
+      transition: none;
     }
   }
 

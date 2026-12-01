@@ -6,50 +6,20 @@
     { "type": "types", "dir": "dist", "cleanDir": true }
   ],
   "themes": {
-    "vegskilt": {
+    "signal": {
       "colors": {
-        "accent": "#0B5394",
-        "brand": "#253672",
-        "neutral": "#5B6573",
-        "highlight": "#FFCC00",
-        "fjellinjen": "#062F19",
-        "vegfinans": "#1C2336",
-        "ferde": "#3F8F8A",
-        "vegamot": "#1D2B4F",
-        "bpsnord": "#0B5560"
-      },
-      "typography": { "fontFamily": "Barlow" },
-      "borderRadius": 4
-    },
-    "landskap": {
-      "colors": {
-        "accent": "#1F6F6B",
-        "brand": "#253672",
-        "neutral": "#6B6459",
-        "highlight": "#A9CCE3",
-        "fjellinjen": "#062F19",
-        "vegfinans": "#1C2336",
-        "ferde": "#3F8F8A",
-        "vegamot": "#1D2B4F",
-        "bpsnord": "#0B5560"
-      },
-      "typography": { "fontFamily": "Source Sans 3" },
-      "borderRadius": 12
-    },
-    "kvittering": {
-      "colors": {
-        "accent": "#1B2A5E",
-        "brand": "#253672",
+        "accent": "#253672",
         "neutral": "#5F6670",
-        "highlight": "#2E7D4F",
+        "signal": "#59C3E8",
+        "sol": "#F2B84B",
         "fjellinjen": "#062F19",
         "vegfinans": "#1C2336",
         "ferde": "#3F8F8A",
         "vegamot": "#1D2B4F",
         "bpsnord": "#0B5560"
       },
-      "typography": { "fontFamily": "IBM Plex Sans" },
-      "borderRadius": 2
+      "typography": { "fontFamily": "Figtree" },
+      "borderRadius": 12
     }
   }
 }

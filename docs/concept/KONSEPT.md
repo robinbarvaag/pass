@@ -102,6 +102,20 @@ Profilen bygges ut fra **dagens AutoPASS-logo** (K03, `docs/concept/brand/autopa
 
 **Innhold:** `content/autopass-no/` har 10 sider fra autopass.no, hentet 2026-12-01, klare til seed i Sanity. Se README der for mapping og mangler.
 
+**Egenart: seks grep, alle fra logoen** (lerretets tavle «Egenart», og «S1 Hjem desktop v2»):
+1. **Signalvifta:** bilder maskeres som en kvartsirkel (logoens ytterste bue) med prikken i hjørnet. Det er svaret vårt på Ferdes pille. Klassen er `.pass-signal-mask`.
+2. **Prikken:** et eget ikonsett med 2 px navy strek og signalprikken øverst til høyre. Prikken lyser cyan når ikonet er aktivt.
+3. **Offset-strek:** frontale illustrasjoner med navy strek og fargeflaten forskjøvet litt, som et trykk. Fire farger: navy, signal-is, kveldssol og sand. Signalet er alltid med i bildet. Det er svaret vårt på Fjellinjens illustrasjoner.
+4. **Rett vei-linjen:** en stiplet veilinje går gjennom forsiden og flytene, og ender i prikken (Ditt kort).
+5. **Signal i bevegelse:** buene ruller ut når du peker på et kort eller gir det fokus. De pulserer under lasting og fylles ved «Treff». Ved redusert bevegelse vises bare tilstanden.
+6. **Flater:** navy, signal-is (`#dff2fa`), sand (`#f6f1e7`) og kveldssol (`#f2b84b`, bare som pynt). Navy tekst på alle lyse flater.
+
+**Gjort i kode (2026-12-01):**
+- Temaet `signal` erstatter de tre utforskningstemaene i `packages/tokens`.
+- `SignalSteps` erstatter `StepIndicator`.
+- `ActorCard` har fått et toppfelt med logo og AutoPASS-merke (`endorsement`) og en linje for «sist kontrollert».
+- `.pass-signal-mask` er lagt til.
+
 **Neste i kode:**
 1. Tema `signal` i `packages/tokens`: accent/brand `#253672`, radius 12, Figtree.
 2. `ActorCard` får toppfelt med logo og AutoPASS-hjørnemerke.

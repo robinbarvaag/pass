@@ -1,72 +1,6 @@
 {
-  "kvittering": {
+  "signal": {
     "accent": {
-      "1": {
-        "$type": "color",
-        "$value": "#ffffff"
-      },
-      "2": {
-        "$type": "color",
-        "$value": "#f3f3f6"
-      },
-      "3": {
-        "$type": "color",
-        "$value": "#ffffff"
-      },
-      "4": {
-        "$type": "color",
-        "$value": "#e7e8ee"
-      },
-      "5": {
-        "$type": "color",
-        "$value": "#d7dae3"
-      },
-      "6": {
-        "$type": "color",
-        "$value": "#c6cad7"
-      },
-      "7": {
-        "$type": "color",
-        "$value": "#b6bbcc"
-      },
-      "8": {
-        "$type": "color",
-        "$value": "#6e7899"
-      },
-      "9": {
-        "$type": "color",
-        "$value": "#505c84"
-      },
-      "10": {
-        "$type": "color",
-        "$value": "#505c84"
-      },
-      "11": {
-        "$type": "color",
-        "$value": "#1a2859"
-      },
-      "12": {
-        "$type": "color",
-        "$value": "#1B2A5E"
-      },
-      "13": {
-        "$type": "color",
-        "$value": "#2f3d6c"
-      },
-      "14": {
-        "$type": "color",
-        "$value": "#44507b"
-      },
-      "15": {
-        "$type": "color",
-        "$value": "#bfc3d1"
-      },
-      "16": {
-        "$type": "color",
-        "$value": "#ffffff"
-      }
-    },
-    "brand": {
       "1": {
         "$type": "color",
         "$value": "#ffffff"
@@ -198,14 +132,14 @@
         "$value": "#ffffff"
       }
     },
-    "highlight": {
+    "signal": {
       "1": {
         "$type": "color",
         "$value": "#ffffff"
       },
       "2": {
         "$type": "color",
-        "$value": "#eff5f1"
+        "$value": "#e7f6fc"
       },
       "3": {
         "$type": "color",
@@ -213,55 +147,121 @@
       },
       "4": {
         "$type": "color",
-        "$value": "#dfebe4"
+        "$value": "#cfeef8"
       },
       "5": {
         "$type": "color",
-        "$value": "#cbdfd3"
+        "$value": "#afe2f4"
       },
       "6": {
         "$type": "color",
-        "$value": "#b4d1c0"
+        "$value": "#8ad5ef"
       },
       "7": {
         "$type": "color",
-        "$value": "#a0c4af"
+        "$value": "#66c8ea"
       },
       "8": {
         "$type": "color",
-        "$value": "#3d875c"
+        "$value": "#3b819a"
       },
       "9": {
         "$type": "color",
-        "$value": "#276943"
+        "$value": "#2e6477"
       },
       "10": {
         "$type": "color",
-        "$value": "#276943"
+        "$value": "#2e6477"
       },
       "11": {
         "$type": "color",
-        "$value": "#12311f"
+        "$value": "#152f38"
       },
       "12": {
         "$type": "color",
-        "$value": "#2E7D4F"
+        "$value": "#59C3E8"
       },
       "13": {
         "$type": "color",
-        "$value": "#266741"
+        "$value": "#4faccd"
       },
       "14": {
         "$type": "color",
-        "$value": "#1e5234"
+        "$value": "#4496b2"
       },
       "15": {
         "$type": "color",
-        "$value": "#f2f7f4"
+        "$value": "#12272e"
       },
       "16": {
         "$type": "color",
+        "$value": "#000000"
+      }
+    },
+    "sol": {
+      "1": {
+        "$type": "color",
         "$value": "#ffffff"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#fdf3df"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#ffffff"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#fae6c0"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#f7d696"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#f4c366"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "#eab249"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "#97732f"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "#755924"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#755924"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "#362911"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "#F2B84B"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "#d7a443"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "#bc8f3a"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "#392b12"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "#000000"
       }
     },
     "fjellinjen": {

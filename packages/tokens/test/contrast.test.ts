@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const THEMES = ["vegskilt", "landskap", "kvittering"] as const;
+const THEMES = ["signal"] as const;
 const SCHEMES = {
   light: ':root, [data-color-scheme="light"] {',
   dark: '[data-color-scheme="dark"] {',

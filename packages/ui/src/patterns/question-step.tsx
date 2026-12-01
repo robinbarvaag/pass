@@ -9,7 +9,7 @@ import {
 } from "@digdir/designsystemet-react";
 import { ArrowLeftIcon } from "@navikt/aksel-icons";
 import { type ReactNode, useId } from "react";
-import { StepIndicator } from "./step-indicator";
+import { SignalSteps } from "./signal-steps";
 
 export type QuestionOption = { value: string; label: string; description?: string };
 
@@ -48,7 +48,7 @@ export function QuestionStep({
       {Object.entries(carry).map(([key, value]) => (
         <input key={key} type="hidden" name={key} value={value} />
       ))}
-      {step ? <StepIndicator current={step.current} total={step.total} /> : null}
+      {step ? <SignalSteps current={step.current} total={step.total} /> : null}
       <Fieldset
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
