@@ -1,0 +1,136 @@
+import { ColorItem, ColorPalette, Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import { DoDont, RoleRow, Surfaces } from "../components/handbook-blocks";
+import "../handbook.css";
+
+export const roles = (name) => ({
+  "background-tinted": `var(--ds-color-${name}-background-tinted)`,
+  "surface-tinted": `var(--ds-color-${name}-surface-tinted)`,
+  "surface-hover": `var(--ds-color-${name}-surface-hover)`,
+  "border-subtle": `var(--ds-color-${name}-border-subtle)`,
+  "border-strong": `var(--ds-color-${name}-border-strong)`,
+  "text-subtle": `var(--ds-color-${name}-text-subtle)`,
+  "text-default": `var(--ds-color-${name}-text-default)`,
+  "base-default": `var(--ds-color-${name}-base-default)`,
+  "base-hover": `var(--ds-color-${name}-base-hover)`,
+  "base-contrast-default": `var(--ds-color-${name}-base-contrast-default)`,
+});
+
+<Meta title="Grunnmur/Farger" />
+
+# Farger
+
+Alle farger kommer fra temaet **`signal`** i `packages/tokens`, generert av Designsystemet ut fra én grunnfarge per palett. I kode bruker vi bare variablene `--ds-color-<palett>-<rolle>`, eller de generiske `--ds-color-<rolle>` sammen med `data-color="<palett>"`. Rå hex-verdier hører ikke hjemme i komponent-CSS.
+
+## Regler
+
+1. **Navy er kjernen.** Logo-navy `#253672` (`accent`) bærer knapper, lenker, overskrifter og fokus. Kontrast 11,4:1 mot hvitt.
+2. **Farge markerer avsender, aldri alene.** En BPS-farge vises bare på kort som overleverer til selskapet, og alltid sammen med logo og navn (WCAG 1.4.1, P8).
+3. **Signalcyan og kveldssol er pynt.** De brukes på navy eller i illustrasjoner, aldri som tekst på hvitt.
+4. **«Treff» er Designsystemets `success`**, ikke en egen grønnfarge.
+5. **Bytt palett med `data-color`**, ikke ved å skrive nye variabler. Da følger hover, aktiv og kontrast med automatisk.
+
+## Slik brukes rollene
+
+Hver palett har de samme rollene. Eksempelet viser `accent` og `ferde`. Navnet på hver flate står i teksten, så fargen er aldri eneste kilde.
+
+<Unstyled>
+  <RoleRow color="accent" name="Navy" />
+  <RoleRow color="ferde" name="Ferde" />
+</Unstyled>
+
+<table>
+  <thead>
+    <tr><th scope="col">Rolle</th><th scope="col">Bruk</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>{"background-*"}</code></td><td>Sidebakgrunn og store rolige felt.</td></tr>
+    <tr><td><code>{"surface-*"}</code></td><td>Kort, fliser og felt. <code>hover</code> og <code>active</code> for tilstander.</td></tr>
+    <tr><td><code>{"border-*"}</code></td><td>Kanter. <code>border-strong</code> har minst 3:1 mot siden og brukes for skjemafelt og grafiske elementer som må synes.</td></tr>
+    <tr><td><code>{"text-*"}</code></td><td>Tekst. <code>text-default</code> og <code>text-subtle</code> har begge minst 4,5:1.</td></tr>
+    <tr><td><code>{"base-*"}</code></td><td>Fylte flater som knapper og toppfelt, med <code>base-contrast-default</code> som tekst oppå.</td></tr>
+  </tbody>
+</table>
+
+## Kjernen
+
+<ColorPalette>
+  <ColorItem
+    title="Accent: logo-navy"
+    subtitle="--ds-color-accent-* · grunnfarge #253672. Knapper, lenker, overskrifter, svar."
+    colors={roles("accent")}
+  />
+  <ColorItem
+    title="Neutral"
+    subtitle="--ds-color-neutral-* · grunnfarge #5F6670. Brødtekst, kanter, bakgrunner."
+    colors={roles("neutral")}
+  />
+  <ColorItem
+    title="Success: «Treff»"
+    subtitle="--ds-color-success-* · fra Designsystemet. Full signal og bekreftelser."
+    colors={roles("success")}
+  />
+</ColorPalette>
+
+## Støttefarger: bare pynt
+
+<ColorPalette>
+  <ColorItem
+    title="Signal: signalcyan"
+    subtitle="--ds-color-signal-* · grunnfarge #59C3E8. Prikken som lyser, buer på navy, signal-is-flaten."
+    colors={roles("signal")}
+  />
+  <ColorItem
+    title="Sol: kveldssol"
+    subtitle="--ds-color-sol-* · grunnfarge #F2B84B. Illustrasjoner og «Spar med avtale». Aldri tekst."
+    colors={roles("sol")}
+  />
+</ColorPalette>
+
+`signal-base-default` og `sol-base-default` har for lav kontrast mot hvitt til å bære tekst eller viktige grafiske elementer alene. Trenger du tekst i disse palettene, bruk `text-default` eller `text-subtle`, som består kontrastkravet.
+
+## Flatene fra egenarten
+
+<Unstyled>
+  <Surfaces />
+</Unstyled>
+
+Signal-is og sand er ikke egne tokens. De blandes fra temaets paletter med `color-mix()`, slik at de følger temaet og eventuell mørk modus. Skissenes hex-verdier (`#dff2fa` og `#f6f1e7`) er bare referanse.
+
+## Bompengeselskapene
+
+De fem regionale bompengeselskapene har hver sin palett, slik at et Aktørkort kan settes med `data-color="ferde"` og få riktige roller for flate, kant og tekst. Fargene brukes bare som stripe, toppfelt eller kant på Aktørkort, postnummerresultat, kontaktblokker og kartregioner.
+
+<ColorPalette>
+  <ColorItem title="Fjellinjen" subtitle="--ds-color-fjellinjen-* · #062F19" colors={roles("fjellinjen")} />
+  <ColorItem title="Vegfinans" subtitle="--ds-color-vegfinans-* · #1C2336" colors={roles("vegfinans")} />
+  <ColorItem title="Ferde" subtitle="--ds-color-ferde-* · #3F8F8A" colors={roles("ferde")} />
+  <ColorItem title="Vegamot" subtitle="--ds-color-vegamot-* · #1D2B4F" colors={roles("vegamot")} />
+  <ColorItem title="BPS Nord" subtitle="--ds-color-bpsnord-* · #0B5560" colors={roles("bpsnord")} />
+</ColorPalette>
+
+Fjellinjen, Vegfinans og Vegamot er alle mørke og nær navy. Ferde og BPS Nord er begge teal. Fargen kan derfor aldri skille selskapene alene. **Logo og navn er den primære identifikatoren.** Merk også at `ferde-base-contrast-default` er svart, ikke hvit: bruk alltid kontrastrollen, ikke en antatt tekstfarge.
+
+<Unstyled>
+  <DoDont
+    dos={[
+      <span>Sett <code>data-color</code> på kortet som overleverer, og la DS-rollene gjøre resten.</span>,
+      "Vis selskapets logo og navn i samme felt som fargen.",
+      "Bruk navy for alt felles innhold, også når brukeren er på vei til et selskap.",
+    ]}
+    donts={[
+      "Ikke farg knapper, menyer eller overskrifter i BPS-farger.",
+      "Ikke bruk farge som eneste tegn på status, steg eller selskap.",
+      "Ikke skriv hex-verdier i CSS. Bruk tokens, eller color-mix() av tokens.",
+    ]}
+  />
+</Unstyled>
+
+## Kontrast er testet
+
+`packages/tokens/test/contrast.test.ts` leser den genererte CSS-en og sjekker hver palett i både lys og mørk modus:
+
+- `base-contrast-default` mot `base-default`: minst 4,5:1
+- `text-default` og `text-subtle` mot `background-default`: minst 4,5:1
+- `border-strong` mot sidebakgrunnen: minst 3:1
+
+Testen kjører i `bun run check`. Legger vi til en palett eller endrer en grunnfarge, feiler bygget hvis kravet brytes.

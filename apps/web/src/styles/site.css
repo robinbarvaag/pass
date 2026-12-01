@@ -24,7 +24,8 @@
   }
 
   .site-container {
-    inline-size: min(100% - 2 * var(--ds-size-4), 72rem);
+    /* Same column as the canvas (1240 px) and the ui patterns (Surface, SiteFooter). */
+    inline-size: min(100% - 2 * var(--ds-size-4), 77.5rem);
     margin-inline: auto;
   }
 
@@ -48,6 +49,8 @@
 
     & .site-container {
       display: flex;
+      /* With larger text spacing at 320 px the menu drops below the logo instead of overflowing. */
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: var(--ds-size-4);
@@ -82,17 +85,22 @@
     }
   }
 
-  .site-hero {
-    padding-block: var(--ds-size-12) var(--ds-size-8);
-    background: var(--ds-color-accent-surface-tinted);
-
-    & h1 {
-      margin: 0 0 var(--ds-size-3);
-    }
+  /* S1 Hjem: generous rhythm between the blocks (canvas: 72 px desktop, 28 px mobile). */
+  .site-home {
+    padding-block-end: var(--ds-size-12);
   }
 
-  .site-section {
-    padding-block: var(--ds-size-10);
+  .site-home__sections {
+    display: grid;
+    /* minmax(0, 1fr): long compound words in a tile must not widen the column on phones. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(var(--ds-size-7), 5vw, var(--ds-size-18));
+  }
+
+  .site-home__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--ds-size-6);
   }
 
   .site-article {
@@ -137,24 +145,9 @@
     list-style: none;
   }
 
-  .site-footer {
+  /* The footer is the SiteFooter pattern (@autopass/ui); only its distance from the page here. */
+  .pass-footer {
     margin-block-start: var(--ds-size-12);
-    padding-block: var(--ds-size-10);
-    background: var(--ds-color-accent-base-default);
-    color: var(--ds-color-accent-base-contrast-default);
-
-    & a,
-    & a:visited {
-      color: inherit;
-    }
-
-    & ul {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: var(--ds-size-2);
-    }
   }
 
   .site-draft-bar {

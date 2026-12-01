@@ -75,21 +75,31 @@ export function ActorCard({
           {endorsement ? <div className="pass-actor-card__endorsement">{endorsement}</div> : null}
         </CardBlock>
 
-        <CardBlock className="pass-actor-card__body">
+        {/* Profil «Signal»: the company colour marks the band and the edge only (KONSEPT §4).
+            The body stays navy, so the next step looks the same for every company. */}
+        <CardBlock className="pass-actor-card__body" data-color="accent">
           <Heading level={headingLevel} data-size="md" id={headingId}>
             {name}
           </Heading>
 
           <div className="pass-actor-card__why">
-            <Heading level={(headingLevel + 1) as 3 | 4} data-size="2xs">
+            <Heading
+              level={(headingLevel + 1) as 3 | 4}
+              data-size="2xs"
+              className="pass-actor-card__label"
+            >
               {t.why}
             </Heading>
             <Paragraph>{reason}</Paragraph>
           </div>
 
           {prepare?.length ? (
-            <div>
-              <Heading level={(headingLevel + 1) as 3 | 4} data-size="2xs">
+            <div className="pass-actor-card__prepare">
+              <Heading
+                level={(headingLevel + 1) as 3 | 4}
+                data-size="2xs"
+                className="pass-actor-card__label"
+              >
                 {t.prepare}
               </Heading>
               <ListUnordered>
@@ -115,7 +125,12 @@ export function ActorCard({
               {contact?.phone ? (
                 <Paragraph data-size="sm">
                   <PhoneIcon aria-hidden />{" "}
-                  <Link href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</Link>
+                  <Link
+                    href={`tel:${contact.phone.replace(/\s/g, "")}`}
+                    className="pass-actor-card__phone"
+                  >
+                    {contact.phone}
+                  </Link>
                   {contact.hours ? <> · {contact.hours}</> : null}
                 </Paragraph>
               ) : null}

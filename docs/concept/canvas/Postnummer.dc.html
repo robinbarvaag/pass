@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>S2 Postnummer – Hvor er du folkeregistrert?</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.9}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px; box-sizing: border-box; background: {{t.bg}}; color: {{t.text}}; font-family: {{t.font}}; display: flex; flex-direction: column">
+  <div style="background: {{t.brand}}; color: #ffffff; padding: 8px 16px; font-size: 12px; line-height: 1.4">Offisiell informasjon om bompenger · <a href="#" style="color: #ffffff">Slik kjenner du igjen svindel</a></div>
+  <header style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid {{t.borderSubtle}}">
+    <div style="display: flex; flex-direction: column">
+      <span style="font-size: 22px; font-weight: 700; color: {{t.brandText}}">AutoPASS</span>
+      <span style="font-size: 10px; color: {{t.textSubtle}}">Drevet av de regionale bompengeselskapene</span>
+    </div>
+    <button type="button" style="display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 500; color: {{t.text}}">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 6h17M3.5 12h17M3.5 18h17"></path></svg>
+      Meny
+    </button>
+  </header>
+
+  <main style="display: flex; flex-direction: column; gap: 22px; padding: 20px 16px 40px">
+    <a href="{{home}}" style="display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 500; color: {{t.accentLink}}; text-decoration: none; min-height: 44px">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"></path></svg>
+      Tilbake
+    </a>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <p style="margin: 0; font-size: 14px; color: {{t.textSubtle}}">Steg 1 av 2 · Finn ditt bompengeselskap</p>
+      <div aria-hidden="true" style="display: flex; gap: 4px">
+        <span style="flex: 1; height: 4px; border-radius: 2px; background: {{t.accent}}"></span>
+        <span style="flex: 1; height: 4px; border-radius: 2px; background: {{t.borderSubtle}}"></span>
+      </div>
+    </div>
+
+    <h1 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: {{t.headWeight}}; color: {{t.brandText}}">Hvor er du folkeregistrert?</h1>
+    <p style="margin: 0; font-size: 16px; line-height: 1.5">Fritak for forflytningshemmede søkes hos bompengeselskapet der du bor. Vi finner det for deg.</p>
+
+    <form style="display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="postnr" style="font-size: 16px; font-weight: 600">Postnummer</label>
+        <p id="postnr-hint" style="margin: 0; font-size: 14px; color: {{t.textSubtle}}">Fire siffer, for eksempel 5003.</p>
+        <input id="postnr" name="postnr" inputmode="numeric" autocomplete="postal-code" maxlength="4" value="{{postnr}}" onChange="{{onInput}}" aria-describedby="postnr-hint postnr-status" style="width: 140px; box-sizing: border-box; min-height: 52px; padding: 0 14px; border: 1px solid {{statusBorder}}; border-radius: {{t.radius}}; font: inherit; font-size: 22px; letter-spacing: 0.2em; font-variant-numeric: tabular-nums; color: {{t.text}}; background: {{t.bg}}">
+        <p id="postnr-status" aria-live="polite" style="margin: 0; padding: 10px 12px; border-radius: {{t.radius}}; font-size: 15px; font-weight: 500; background: {{statusBg}}; color: {{statusText}}">{{status}}</p>
+      </div>
+      <a href="{{next}}" style="display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 52px; border-radius: {{t.radius}}; background: {{t.accent}}; color: #ffffff; font-size: 17px; font-weight: 600; text-decoration: none">
+        Finn selskap
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+    </form>
+
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <a href="#" style="font-size: 16px; font-weight: 500; color: {{t.accentLink}}; min-height: 44px; display: flex; align-items: center">Bruk min posisjon</a>
+      <a href="#" style="font-size: 16px; font-weight: 500; color: {{t.accentLink}}; min-height: 44px; display: flex; align-items: center">Velg i kart eller liste</a>
+    </div>
+
+    <p style="margin: 0; padding: 12px; border-radius: {{t.radius}}; background: {{t.neutralTint}}; font-size: 13px; line-height: 1.5; color: {{t.textSubtle}}">Vi lagrer ikke postnummeret ditt. Det brukes bare til å finne riktig selskap.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"retning":{"editor":"enum","options":["vegskilt","landskap","kvittering"],"default":"vegskilt"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { postnr: "5003" };
+  }
+  renderVals() {
+    const THEMES = {
+      vegskilt: { suffix: "", font: "Barlow, sans-serif", headWeight: 700, radius: "4px", bg: "#ffffff", text: "#272c32", textSubtle: "#555e6b", borderSubtle: "#b8bcc2", borderDefault: "#717986", neutralTint: "#e7e9eb", accent: "#0b5394", accentLink: "#1d609c", brand: "#253672", brandText: "#1c2855" },
+      landskap: { suffix: "-Landskap", font: "'Source Sans 3', sans-serif", headWeight: 700, radius: "12px", bg: "#ffffff", text: "#2e2b26", textSubtle: "#635c52", borderSubtle: "#bebbb6", borderDefault: "#7e786e", neutralTint: "#e9e8e7", accent: "#1f6f6b", accentLink: "#1d6864", brand: "#253672", brandText: "#1c2855" },
+      kvittering: { suffix: "-Kvittering", font: "'IBM Plex Sans', sans-serif", headWeight: 600, radius: "2px", bg: "#ffffff", text: "#292c30", textSubtle: "#575e67", borderSubtle: "#b9bcc0", borderDefault: "#737982", neutralTint: "#e7e8ea", accent: "#1b2a5e", accentLink: "#505c84", brand: "#253672", brandText: "#1c2855" },
+    };
+    const t = THEMES[this.props.retning ?? "vegskilt"] ?? THEMES.vegskilt;
+    const DEMO = {
+      "5003": "5003 Bergen – Bergen kommune",
+      "0150": "0150 Oslo – Oslo kommune",
+      "2317": "2317 Hamar – Hamar kommune",
+      "7010": "7010 Trondheim – Trondheim kommune",
+      "8006": "8006 Bodø – Bodø kommune",
+    };
+    const p = (this.state.postnr ?? "").replace(/\D/g, "");
+    let status = "Skriv fire siffer.";
+    let kind = "idle";
+    if (p.length === 4) {
+      if (DEMO[p]) { status = DEMO[p]; kind = "ok"; }
+      else if (p.startsWith("01") || p === "0001") { status = p + " er et postboksnummer. Skriv postnummeret der du bor."; kind = "error"; }
+      else if (Number(p) >= 9170 && Number(p) <= 9179) { status = "Svalbard har ikke bompenger. Du trenger ikke søke fritak."; kind = "info"; }
+      else { status = "Postnummeret " + p + " finnes ikke i eksempeldataene."; kind = "error"; }
+    }
+    const S = {
+      idle: { bg: t.neutralTint, text: t.textSubtle, border: t.borderDefault },
+      ok: { bg: "#daeddd", text: "#023409", border: t.borderDefault },
+      info: { bg: "#dcebf6", text: "#042d4d", border: t.borderDefault },
+      error: { bg: "#f8e4e4", text: "#590d0d", border: "#c01b1b" },
+    }[kind];
+    return {
+      t,
+      postnr: this.state.postnr,
+      onInput: (e) => this.setState({ postnr: e.target.value.slice(0, 4) }),
+      status,
+      statusBg: S.bg,
+      statusText: S.text,
+      statusBorder: S.border,
+      home: "Forside" + t.suffix + ".dc.html",
+      next: "Aktorkort" + t.suffix + ".dc.html",
+    };
+  }
+}
+</script>
+</body>
+</html>

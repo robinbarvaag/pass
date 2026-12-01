@@ -1,0 +1,142 @@
+/* «Offset-strek» illustrations (Egenart, move 3). Only --ds-* tokens.
+   Palette: navy (accent), signal-is (signal tints), kveldssol (sol) and sand.
+   Sand has no token: it is mixed from sol and neutral tints with color-mix() (see Grunnmur/Illustrasjoner). */
+@layer pass-ext {
+  .pass-illu {
+    --pass-illu-ink: var(--ds-color-accent-base-default);
+    --pass-illu-paper: var(--ds-color-neutral-background-default);
+    --pass-illu-signal: var(--ds-color-signal-base-default);
+    --pass-illu-ice: var(--ds-color-signal-surface-tinted);
+    --pass-illu-sun: var(--ds-color-sol-base-default);
+    --pass-illu-sand: color-mix(
+      in srgb,
+      var(--ds-color-sol-background-tinted) 60%,
+      var(--ds-color-neutral-surface-tinted)
+    );
+    --pass-illu-road: var(--ds-color-accent-surface-tinted);
+
+    display: block;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: auto;
+    color: var(--pass-illu-ink);
+
+    & [data-fill="paper"] {
+      fill: var(--pass-illu-paper);
+    }
+
+    & [data-fill="ink"] {
+      fill: var(--pass-illu-ink);
+    }
+
+    & [data-fill="signal"] {
+      fill: var(--pass-illu-signal);
+    }
+
+    & [data-fill="ice"] {
+      fill: var(--pass-illu-ice);
+    }
+
+    & [data-fill="sun"] {
+      fill: var(--pass-illu-sun);
+    }
+
+    & [data-fill="sand"] {
+      fill: var(--pass-illu-sand);
+    }
+
+    & [data-fill="road"] {
+      fill: var(--pass-illu-road);
+    }
+  }
+
+  /* Flater (move 6): the motif on its own surface. Navy always carries the line. */
+  .pass-illu[data-surface] {
+    padding: var(--ds-size-4);
+    border-radius: var(--ds-border-radius-lg);
+    background: var(--pass-illu-paper);
+  }
+
+  .pass-illu[data-surface="sand"] {
+    --pass-illu-paper: color-mix(
+      in srgb,
+      var(--ds-color-sol-background-tinted) 60%,
+      var(--ds-color-neutral-surface-tinted)
+    );
+    --pass-illu-sand: color-mix(
+      in srgb,
+      var(--ds-color-sol-surface-tinted) 70%,
+      var(--ds-color-neutral-surface-tinted)
+    );
+  }
+
+  .pass-illu[data-surface="ice"] {
+    --pass-illu-paper: var(--ds-color-signal-background-tinted);
+  }
+
+  .pass-illu[data-surface="navy"] {
+    --pass-illu-ink: var(--ds-color-accent-base-contrast-default);
+    --pass-illu-paper: var(--ds-color-accent-base-default);
+    --pass-illu-road: color-mix(
+      in srgb,
+      var(--ds-color-accent-base-contrast-default) 20%,
+      var(--ds-color-accent-base-default)
+    );
+  }
+
+  /* Signal (move 5): the arcs fade outwards at rest and roll out in signal colour when the
+     surrounding link or button is hovered, focused or active. */
+  .pass-illu__arc {
+    transition:
+      stroke 300ms,
+      opacity 300ms;
+  }
+
+  .pass-illu__arc[data-arc="2"] {
+    opacity: 0.65;
+    transition-delay: 60ms;
+  }
+
+  .pass-illu__arc[data-arc="3"] {
+    opacity: 0.35;
+    transition-delay: 120ms;
+  }
+
+  .pass-illu__dot {
+    transition: fill 200ms;
+  }
+
+  :is(a, button, [data-active]):is(:hover, :focus-visible, [data-active]) .pass-illu {
+    & .pass-illu__arc {
+      stroke: var(--pass-illu-signal);
+      opacity: 1;
+    }
+
+    & .pass-illu__dot {
+      fill: var(--pass-illu-signal);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pass-illu__arc,
+    .pass-illu__dot {
+      transition: none;
+    }
+  }
+
+  /* Forced colours: keep the line, drop the decorative colour layer. */
+  @media (forced-colors: active) {
+    .pass-illu {
+      color: CanvasText;
+      background: Canvas;
+
+      & .pass-illu__offset {
+        display: none;
+      }
+
+      & [data-fill] {
+        fill: Canvas;
+      }
+    }
+  }
+}

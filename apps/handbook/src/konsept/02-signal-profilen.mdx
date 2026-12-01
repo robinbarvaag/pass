@@ -1,0 +1,97 @@
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import { SignalSteps } from "@autopass/ui";
+import { BrandArchitecture, DoDont, LogoUsage, Wordmark } from "../components/handbook-blocks";
+import "../handbook.css";
+
+<Meta title="Konsept/Signal-profilen" />
+
+# Signal-profilen
+
+> En brikke sender et signal, og bomstasjonen vet med en gang hvem du er. Nye autopass.no gjør det samme for folk: noen få spørsmål, og du er hos riktig selskap.
+
+Vi tegner ikke en ny profil ved siden av logoen. Vi pakker ut de tre tingene **dagens AutoPASS-logo** består av, og lar hver av dem gjøre en jobb på nettsiden.
+
+<table>
+  <thead>
+    <tr><th scope="col">I logoen</th><th scope="col">Blir til</th><th scope="col">Brukes i</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Kortet:</strong> stående, avrundet navy brikke</td><td><strong>Ditt kort:</strong> Aktørkortet som svar</td><td>Aktørkort, oppgavekort og kontaktkort. Kan skrives ut og deles med egen URL.</td></tr>
+    <tr><td><strong>Signalet:</strong> prikk og tre buer</td><td><strong>Stegindikatoren:</strong> prikken er deg, buene er stegene</td><td>Steg, søk og lasting, «Treff» og supergrafikk.</td></tr>
+    <tr><td><strong>Ordbildet:</strong> fet «auto» og tynn «PASS»</td><td><strong>Typografiregelen</strong></td><td>Fete overskrifter i brukerens ord, tynne sperrede versaler for etiketter og tall.</td></tr>
+  </tbody>
+</table>
+
+## Logoen
+
+AutoPASS-logoen er hovedmerket. Logo-navy `#253672` er kjernen i hele profilen og har kontrast 11,4:1 mot hvitt.
+
+<Unstyled>
+  <LogoUsage />
+</Unstyled>
+
+<Unstyled>
+  <DoDont
+    dos={[
+      "Bruk logoen uendret og stående.",
+      "Hold frisone lik bredden av «a» i logoen på alle sider.",
+      "Gi logoen en tynn lys kant når den står på navy.",
+      "Bruk minst 24 px bredde. Det er størrelsen på hjørnemerket på kort.",
+      "I toppfeltet: logo, «autopass.no» og «Drevet av de regionale bompengeselskapene».",
+    ]}
+    donts={[
+      "Ikke legg logoen ned, roter den eller strekk den.",
+      "Ikke endre fargene, legg på skygge eller gradient.",
+      "Ikke sett logoen på bilder eller urolige flater.",
+      "Ikke lag nye ordbilder eller varianter av merket.",
+      "Ikke bruk buene fra logoen som erstatning for selve logoen.",
+    ]}
+  />
+</Unstyled>
+
+## Signalet: prikken og tre buer
+
+Prikken og buene står alltid i samme vinkel som i logoen, med prikken øverst til høyre. De har tre bruksformer:
+
+- **Steg:** én bue lyser per besvart spørsmål. Tre steg eller færre er et løfte.
+- **Søker:** buene pulserer én gang mens vi slår opp.
+- **Full signal:** alle tre buer er fylt når riktig selskap er funnet.
+
+<Unstyled>
+  <div className="hb-block hb-stage">
+    <div className="hb-grid" style={{ "--hb-min": "14rem" }}>
+      <SignalSteps current={1} total={3} title="Hva gjelder det?" />
+      <SignalSteps current={2} total={3} title="Hvor bor du?" />
+      <SignalSteps current={3} total={3} done title="Ferde kan hjelpe deg" />
+    </div>
+  </div>
+</Unstyled>
+
+Teksten bærer alltid betydningen («Steg 2 av 3»). Buene er pynt for seende og er skjult for skjermlesere. Ved redusert bevegelse fylles buene uten animasjon. Se historiene under [Signal/SignalSteps](?path=/story/signal-signalsteps--steg-1).
+
+## Ordbildet blir typografiregelen
+
+Fet «auto» over tynn «PASS» gir to stemmer: **fet for det brukeren skal gjøre**, og **tynn og sperret for etiketter, tall og koder**. Detaljene står i [Typografi](?path=/docs/grunnmur-typografi--docs).
+
+<Unstyled>
+  <Wordmark />
+</Unstyled>
+
+## AutoPASS i hjørnet
+
+AutoPASS sine egne logoregler sier at bompengeselskapene skal bruke både AutoPASS-logoen og sin egen, med AutoPASS **øverst i høyre hjørne**. Vi gjør regelen til et designprinsipp: hvert kort viser hvem som har ansvaret, og at det skjer innenfor AutoPASS-ordningen.
+
+<Unstyled>
+  <BrandArchitecture />
+</Unstyled>
+
+- **Felles innhold:** navy autopass.no-kort. Ingen selskapsfarge.
+- **Bompengeselskap (BPS):** selskapets logo og farge i toppfeltet, og et lite AutoPASS-merke i høyre hjørne. Se `endorsement` på Aktørkortet.
+- **Utsteder:** nøytrale kort med «Godkjent AutoPASS-utsteder».
+- **Endossering:** «Drevet av de regionale bompengeselskapene». Bunnteksten viser alle fem BPS-logoer med lik vekt.
+
+Flere BPS-farger ligner hverandre (navy, teal, grønn). Logo og navn er derfor den primære identifikatoren, og fargen er bare en markør (WCAG 1.4.1).
+
+## Varemerke
+
+AutoPASS er et registrert varemerke for bompengeordningen i Norge. Logoen er hentet fra autopass.no 1. desember 2026, og bruksreglene ligger på [autopass.no](https://www.autopass.no/no/bompengebransjen/bruk-av-autopass-logo/). I dette konseptet brukes logoen og selskapenes logoer bare som skisse. Ved levering gjelder oppdragsgivers originalfiler og regler.

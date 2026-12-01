@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>S4 Jeg har fått en faktura</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1c2855}a:hover{color:#253672}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1100px; box-sizing: border-box; background: #ffffff; color: #292c30; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px">
+    <a href="Hjem.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #1c2855">
+      <img src="/_blob/9847b90f26e049ba676d1a6a47efbec5" alt="AutoPASS – til forsiden" style="width: 28px; height: 45px">
+      <span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 17px; font-weight: 700">autopass.no</span><span style="font-size: 11px; color: #575e67">Drevet av de regionale bompengeselskapene</span></span>
+    </a>
+    <button type="button" style="display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 2px solid #253672; border-radius: 999px; background: #ffffff; font: inherit; font-size: 15px; font-weight: 600; color: #253672">Meny</button>
+  </header>
+
+  <main style="display: flex; flex-direction: column; gap: 22px; padding: 12px 16px 40px">
+    <a href="Hjem.dc.html" style="display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-size: 15px; font-weight: 600; color: #253672; text-decoration: none">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"></path></svg>
+      Tilbake
+    </a>
+
+    <div style="display: flex; align-items: center; gap: 14px">
+      <svg aria-hidden="true" width="56" height="56" viewBox="0 0 100 100" fill="none" stroke-width="10"><circle cx="88" cy="12" r="8" fill="#253672"></circle><path d="M64 12 A24 24 0 0 0 88 36" stroke="#253672"></path><path d="M46 12 A42 42 0 0 0 88 54" stroke="{{arc2}}"></path><path d="M28 12 A60 60 0 0 0 88 72" stroke="{{arc3}}"></path></svg>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <p style="margin: 0; font-size: 13px; font-weight: 300; letter-spacing: 0.22em; text-transform: uppercase; color: #4d5b8c">{{stepLabel}}</p>
+        <p style="margin: 0; font-size: 15px; font-weight: 600; color: #1c2855">Jeg har fått en faktura</p>
+      </div>
+    </div>
+
+    <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 14px">
+      <legend style="padding: 0; margin-bottom: 6px; font-size: 30px; line-height: 1.1; font-weight: 800; color: #1c2855">Hvem står øverst på fakturaen?</legend>
+      <p style="margin: 0; font-size: 15px; color: #575e67">Se etter logoen eller navnet i brevhodet.</p>
+
+      <p style="margin: 6px 0 0; font-size: 12px; font-weight: 300; letter-spacing: 0.22em; text-transform: uppercase; color: #4d5b8c">Bompengeselskap</p>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{bps}}" as="o" hint-placeholder-count="5">
+          <button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="height: 64px; display: grid; place-items: center; padding: 8px; border: 2px solid {{o.border}}; border-radius: 14px; background: #ffffff; cursor: pointer">
+            <img src="{{o.logo}}" alt="{{o.name}}" style="max-width: 100%; max-height: 32px">
+          </button>
+        </sc-for>
+      </div>
+
+      <p style="margin: 6px 0 0; font-size: 12px; font-weight: 300; letter-spacing: 0.22em; text-transform: uppercase; color: #4d5b8c">Utsteder (du har brikkeavtale)</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{issuers}}" as="o" hint-placeholder-count="7">
+          <button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="min-height: 44px; padding: 0 16px; border: 2px solid {{o.border}}; border-radius: 999px; background: {{o.bg}}; color: {{o.color}}; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{o.name}}</button>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">
+        <sc-for list="{{other}}" as="o" hint-placeholder-count="2">
+          <button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="min-height: 44px; padding: 0 16px; border: 2px solid {{o.border}}; border-radius: 999px; background: {{o.bg}}; color: {{o.color}}; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{o.name}}</button>
+        </sc-for>
+      </div>
+    </fieldset>
+
+    <section aria-live="polite" style="display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 16px; background: {{answerBg}}; color: {{answerText}}">
+      <p style="margin: 0; font-size: 12px; font-weight: 300; letter-spacing: 0.22em; text-transform: uppercase">{{answerLabel}}</p>
+      <h2 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 800">{{answerTitle}}</h2>
+      <p style="margin: 0; font-size: 16px; line-height: 1.5">{{answerBody}}</p>
+      <sc-if value="{{showCta}}" hint-placeholder-val="{{ false }}">
+        <a href="#" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 999px; background: #ffffff; color: #253672; font-weight: 700; text-decoration: none">{{cta}}</a>
+      </sc-if>
+    </section>
+
+    <sc-if value="{{showSave}}" hint-placeholder-val="{{ false }}">
+      <section style="display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: 14px; border: 2px dashed #b5bbcf">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 700; color: #1c2855">Spar opptil 20 % med avtale</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5">Med brikke og avtale får personbiler (takstgruppe 1) 20 % rabatt. Nullutslippskjøretøy får 30–100 %, avhengig av bompengeprosjekt.</p>
+        <a href="#" style="font-size: 15px; font-weight: 700; color: #253672">Skaff brikke og avtale</a>
+      </section>
+    </sc-if>
+
+    <a href="#" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: #f8e4e4; color: #590d0d; text-decoration: none">
+      <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700">Ser fakturaen rar ut?</span><span style="font-size: 14px">Slik kjenner du igjen svindel</span></span>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+    </a>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { picked: "vegfinans" };
+  }
+  renderVals() {
+    const picked = this.state.picked;
+    const mk = (o, kind) => {
+      const on = o.id === picked;
+      return { ...o, kind, pressed: on ? "true" : "false", border: on ? "#253672" : "#b5bbcf", bg: on ? "#253672" : "#ffffff", color: on ? "#ffffff" : "#1c2855", pick: () => this.setState({ picked: o.id }) };
+    };
+    const bps = [
+      { id: "fjellinjen", name: "Fjellinjen", logo: "/_blob/cf7827412dbef32266a889536af0033d" },
+      { id: "vegfinans", name: "Vegfinans", logo: "/_blob/12d748dd39715646a86951007115e4ca" },
+      { id: "ferde", name: "Ferde", logo: "/_blob/d49cbf620cd1b71ab93993febad4febf" },
+      { id: "vegamot", name: "Vegamot", logo: "/_blob/2b65c3b6341212ef1526d83b12988ef2" },
+      { id: "bpsnord", name: "Bompengeselskap Nord", logo: "/_blob/a711ed0bcbc128d546e8c9f4b57a2e74" },
+    ].map((o) => mk(o, "bps"));
+    const issuers = ["Flyt", "AutoSync", "SkyttelPASS", "Tolltickets", "ØresundPay", "BroBizz", "Ayvens"].map((n) => mk({ id: n, name: n }, "issuer"));
+    const other = [mk({ id: "epass24", name: "Epass24" }, "epass24"), mk({ id: "unknown", name: "Vet ikke" }, "unknown")];
+    const sel = [...bps, ...issuers, ...other].find((o) => o.id === picked);
+    let a;
+    if (sel.kind === "bps") {
+      a = { label: "Svar · uten avtale", title: sel.name + " sendte fakturaen", body: "Du har ikke brikkeavtale. Da får du fakturaen i posten fra bompengeselskapet som eier bomstasjonen du passerte – med vanlig takst og uten gebyr. Spørsmål og betaling går til " + sel.name + ".", cta: "Betal eller spør " + sel.name, bg: "#253672", text: "#ffffff", cta2: true, save: true, full: true };
+    } else if (sel.kind === "issuer") {
+      a = { label: "Svar · med avtale", title: sel.name + " er din utsteder", body: "Du har avtale med " + sel.name + ". Spørsmål om fakturaen, betaling, brikken og avtalen går til dem – ikke til bompengeselskapet.", cta: "Kontakt " + sel.name, bg: "#253672", text: "#ffffff", cta2: true, save: false, full: true };
+    } else if (sel.kind === "epass24") {
+      a = { label: "Svar · utenlandsk kjøretøy", title: "Epass24 sendte fakturaen", body: "Epass24 håndterer passeringer for utenlandske kjøretøy som er registrert hos dem. Kontakt Epass24 på +46 8 44 68 00 00 eller en@epass24.com.", cta: "Gå til Epass24", bg: "#253672", text: "#ffffff", cta2: true, save: false, full: true };
+    } else {
+      a = { label: "Ett spørsmål til", title: "Har du brikke i bilen?", body: "Med brikke og avtale kommer fakturaen fra utstederen din. Uten avtale kommer den i posten fra bompengeselskapet. Står det noe helt annet øverst, kan det være svindel.", cta: "", bg: "#f2f3f7", text: "#1c2855", cta2: false, save: false, full: false };
+    }
+    return {
+      bps, issuers, other,
+      answerLabel: a.label, answerTitle: a.title, answerBody: a.body, cta: a.cta,
+      answerBg: a.bg, answerText: a.text, showCta: a.cta2, showSave: a.save,
+      arc2: "#253672", arc3: a.full ? "#253672" : "#b5bbcf",
+      stepLabel: a.full ? "Full signal" : "Steg 1 av 2",
+    };
+  }
+}
+</script>
+</body>
+</html>

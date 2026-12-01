@@ -1,0 +1,937 @@
+/* Frame, trust and home patterns (src/frame) and the egenart TaskTile.
+   Only --ds-* tokens. Concept surfaces without a token are derived with color-mix() and noted. */
+@layer pass-ext {
+  /* ---------- Ordbilde: thin spaced capitals («PASS») over bold words («auto») ---------- */
+
+  .pass-hero__eyebrow,
+  .pass-fact__eyebrow,
+  .pass-bps-strip__heading {
+    margin: 0;
+    font-size: var(--ds-body-sm-font-size);
+    font-weight: 300;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ds-color-accent-text-subtle);
+  }
+
+  /* ---------- Signal arcs (CornerArcs) ---------- */
+
+  .pass-corner-arcs {
+    stroke: currentColor;
+    stroke-width: 5;
+
+    & circle {
+      fill: currentColor;
+      stroke: none;
+    }
+
+    /* stroke-opacity fades the outer arcs; opacity stays free for show/hide motion. */
+    & path:nth-of-type(2) {
+      stroke-opacity: 0.55;
+    }
+
+    & path:nth-of-type(3) {
+      stroke-opacity: 0.25;
+    }
+  }
+
+  /* ---------- TaskTile (egenart: Prikken in a square, arcs roll out on hover/focus) ---------- */
+
+  .pass-task-grid {
+    /* Canvas HjemDesktop2: 300 px tiles, so three across in the 1240 px column. */
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  }
+
+  .pass-task-tile.ds-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ds-size-4);
+    padding: var(--ds-size-6);
+    border: 0;
+    border-radius: var(--ds-border-radius-xl);
+    background: var(--ds-color-accent-background-tinted);
+    color: var(--ds-color-accent-text-default);
+    text-decoration: none;
+
+    /* Our layer wins over DS's hover rule, so hover and active are restated here. */
+    &:hover {
+      background: var(--ds-color-accent-surface-tinted);
+    }
+
+    &:active {
+      background: var(--ds-color-accent-surface-hover);
+    }
+
+    &:focus-visible {
+      outline-offset: var(--ds-border-width-focus);
+    }
+
+    & > * {
+      margin: 0;
+    }
+
+    & h2,
+    & h3 {
+      color: var(--ds-color-accent-text-default);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    & p {
+      color: var(--ds-color-neutral-text-subtle);
+    }
+
+    &:hover :is(h2, h3),
+    &:focus-visible :is(h2, h3) {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  .pass-task-tile__text {
+    position: relative;
+    display: grid;
+    /* Shrink and break long compound words instead of being clipped by the tile (WCAG 1.4.12). */
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    gap: var(--ds-size-1);
+
+    & > * {
+      margin: 0;
+    }
+  }
+
+  .pass-task-tile__icon {
+    flex: none;
+    inline-size: var(--ds-size-14);
+    block-size: var(--ds-size-14);
+    border-radius: var(--ds-border-radius-lg);
+    background: var(--ds-color-neutral-background-default);
+    color: var(--ds-color-accent-base-default);
+    font-size: var(--ds-size-8);
+  }
+
+  .pass-task-tile__arcs {
+    position: absolute;
+    inset-block-start: calc(var(--ds-size-2) * -1);
+    inset-inline-end: calc(var(--ds-size-2) * -1);
+    inline-size: var(--ds-size-26);
+    block-size: var(--ds-size-26);
+    color: var(--ds-color-accent-base-default);
+    pointer-events: none;
+
+    & path {
+      opacity: 0;
+      translate: 6px -6px;
+      transition:
+        opacity 250ms,
+        translate 250ms;
+    }
+
+    & path:nth-of-type(2) {
+      transition-delay: 60ms;
+    }
+
+    & path:nth-of-type(3) {
+      transition-delay: 120ms;
+    }
+  }
+
+  .pass-task-tile:is(:hover, :focus-visible) .pass-task-tile__arcs path {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* ---------- Hero (S1) ---------- */
+
+  .pass-hero {
+    display: grid;
+    /* minmax(0, 1fr): a long field or word may not widen the column past the viewport. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-size-10);
+    align-items: center;
+    padding-block: var(--ds-size-10) var(--ds-size-15);
+  }
+
+  .pass-hero__text {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-size-5);
+    min-inline-size: 0;
+  }
+
+  .pass-hero__heading {
+    margin: 0;
+    color: var(--ds-color-accent-text-default);
+    font-size: clamp(
+      var(--ds-heading-xl-font-size),
+      7vw,
+      calc(var(--ds-heading-2xl-font-size) * 1.6)
+    );
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    /* Long Norwegian compounds («bompengeselskap») must not push the page sideways at 320 px. */
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  .pass-hero__intro {
+    margin: 0;
+    max-inline-size: 34rem;
+  }
+
+  .pass-hero__slot {
+    max-inline-size: 36rem;
+  }
+
+  .pass-hero__visual {
+    position: relative;
+    inline-size: min(100%, 18rem);
+    aspect-ratio: 1;
+    margin-inline-start: auto;
+
+    /* Two thin arcs outside the mask «send» further (Signalvifta). */
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-end: 0;
+      border-radius: 0 0 0 100%;
+      border-inline-start: var(--ds-border-width-default) solid;
+      border-block-end: var(--ds-border-width-default) solid;
+      pointer-events: none;
+    }
+
+    &::before {
+      inline-size: 108%;
+      block-size: 108%;
+      border-color: var(--ds-color-accent-border-subtle);
+    }
+
+    &::after {
+      inline-size: 116%;
+      block-size: 116%;
+      border-color: var(--ds-color-signal-base-default);
+    }
+  }
+
+  .pass-hero__fan {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 0 0 0 100%;
+    background: var(--ds-color-signal-background-tinted);
+
+    & > img,
+    & > svg,
+    & > picture img {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .pass-hero__dot {
+    position: absolute;
+    inset-block-start: 6%;
+    inset-inline-end: 6%;
+    inline-size: var(--ds-size-5);
+    block-size: var(--ds-size-5);
+    border-radius: var(--ds-border-radius-full);
+    background: var(--ds-color-neutral-background-default);
+    box-shadow: 0 0 0 var(--ds-size-2)
+      color-mix(in srgb, var(--ds-color-neutral-background-default) 40%, transparent);
+  }
+
+  .pass-hero__sky {
+    fill: var(--ds-color-signal-background-tinted);
+  }
+
+  .pass-hero__sun {
+    fill: var(--ds-color-sol-base-default);
+  }
+
+  .pass-hero__far {
+    fill: var(--ds-color-accent-text-subtle);
+  }
+
+  .pass-hero__near {
+    fill: var(--ds-color-accent-base-default);
+  }
+
+  .pass-hero__road {
+    fill: none;
+    stroke: var(--ds-color-accent-surface-tinted);
+    stroke-width: 26;
+  }
+
+  .pass-hero__road-line {
+    fill: none;
+    stroke: var(--ds-color-accent-base-default);
+    stroke-width: 2;
+    stroke-dasharray: 10 10;
+  }
+
+  @media (min-width: 56rem) {
+    .pass-hero {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--ds-size-12);
+    }
+
+    .pass-hero__visual {
+      inline-size: min(100%, 30rem);
+    }
+  }
+
+  /* ---------- AudienceDoors ---------- */
+
+  .pass-doors {
+    display: grid;
+    gap: var(--ds-size-4);
+
+    & > h2,
+    & > h3 {
+      margin: 0;
+      color: var(--ds-color-accent-text-default);
+    }
+  }
+
+  .pass-doors__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--ds-size-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & > li {
+      display: grid;
+    }
+  }
+
+  .pass-door.ds-card {
+    --dsc-card-background--hover: var(--ds-color-accent-background-tinted);
+
+    display: flex;
+    align-items: center;
+    gap: var(--ds-size-3);
+    padding: var(--ds-size-4);
+    border-color: var(--ds-color-accent-border-subtle);
+    border-width: var(--ds-border-width-default);
+    border-radius: var(--ds-border-radius-xl);
+    color: var(--ds-color-accent-text-default);
+
+    & > * {
+      margin: 0;
+    }
+
+    &:hover .pass-door__label {
+      text-decoration: underline;
+    }
+  }
+
+  .pass-door__icon {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    font-size: var(--ds-size-7);
+    color: var(--ds-color-accent-base-default);
+  }
+
+  .pass-door__text {
+    display: grid;
+    gap: var(--ds-size-1);
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .pass-door__label {
+    font-weight: 700;
+  }
+
+  .pass-door__hint {
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+  }
+
+  .pass-door__arrow {
+    flex: none;
+    font-size: var(--ds-size-6);
+    transition: translate 200ms;
+  }
+
+  .pass-door:is(:hover, :focus-visible) .pass-door__arrow {
+    translate: var(--ds-size-1) 0;
+  }
+
+  /* ---------- SearchAskField ---------- */
+
+  .pass-search-ask {
+    max-inline-size: 36rem;
+
+    & label {
+      color: var(--ds-color-accent-text-default);
+      font-weight: var(--ds-font-weight-semibold);
+    }
+  }
+
+  .pass-search-ask__row {
+    display: flex;
+    gap: var(--ds-size-2);
+    align-items: stretch;
+
+    & > input {
+      flex: 1;
+      min-inline-size: 0;
+    }
+
+    & > button {
+      flex: none;
+    }
+  }
+
+  /* ---------- NoticeBanner ---------- */
+
+  .pass-notice {
+    & h2,
+    & h3,
+    & p {
+      margin-block: 0;
+    }
+
+    & > * + * {
+      margin-block-start: var(--ds-size-2);
+    }
+  }
+
+  .pass-notice__body {
+    display: grid;
+    gap: var(--ds-size-2);
+  }
+
+  /* ---------- FraudCheck ---------- */
+
+  .pass-fraud {
+    display: flex;
+    gap: var(--ds-size-3);
+    align-items: flex-start;
+    max-inline-size: 40rem;
+    padding: var(--ds-size-4);
+    border-radius: var(--ds-border-radius-lg);
+    border-inline-start: var(--ds-size-1) solid var(--ds-color-accent-base-default);
+    background: var(--ds-color-accent-background-tinted);
+    color: var(--ds-color-accent-text-default);
+  }
+
+  .pass-fraud__icon {
+    flex: none;
+    font-size: var(--ds-size-7);
+  }
+
+  .pass-fraud__body {
+    display: grid;
+    gap: var(--ds-size-1);
+
+    & > * {
+      margin: 0;
+    }
+
+    & p {
+      color: var(--ds-color-neutral-text-default);
+    }
+  }
+
+  /* ---------- LastReviewed, PrivacyNote ---------- */
+
+  .pass-last-reviewed {
+    margin: 0;
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+  }
+
+  .pass-privacy-note {
+    display: flex;
+    gap: var(--ds-size-2);
+    align-items: flex-start;
+    margin: 0;
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+  }
+
+  .pass-privacy-note__icon {
+    flex: none;
+    font-size: 1.4em;
+    color: var(--ds-color-accent-base-default);
+  }
+
+  /* ---------- FeedbackPrompt ---------- */
+
+  .pass-feedback {
+    display: grid;
+    gap: var(--ds-size-3);
+    padding-block: var(--ds-size-5);
+    border-block-start: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
+
+    & legend {
+      font-weight: var(--ds-font-weight-semibold);
+    }
+
+    & p {
+      margin: 0;
+    }
+  }
+
+  .pass-feedback__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-size-2);
+
+    & > button {
+      min-inline-size: var(--ds-size-18);
+    }
+  }
+
+  .pass-feedback__privacy {
+    color: var(--ds-color-neutral-text-subtle);
+  }
+
+  /* ---------- LanguageSwitcher ---------- */
+
+  .pass-lang__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-size-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pass-lang[data-variant="stacked"] .pass-lang__list {
+    flex-direction: column;
+  }
+
+  .pass-lang__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ds-size-1);
+    min-block-size: var(--ds-size-11);
+    padding-inline: var(--ds-size-3);
+    border-radius: var(--ds-border-radius-full);
+    color: var(--ds-color-accent-text-default);
+    font-weight: var(--ds-font-weight-medium);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      background: var(--ds-color-accent-surface-hover);
+      text-decoration-thickness: 2px;
+    }
+
+    &:focus-visible {
+      outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
+      box-shadow: inset 0 0 0 var(--ds-border-width-focus) var(--ds-color-focus-inner);
+    }
+
+    &[aria-current] {
+      background: var(--ds-color-accent-surface-tinted);
+      font-weight: 700;
+      text-decoration: none;
+    }
+  }
+
+  /* ---------- EndorsementBar («AutoPASS i hjørnet») ---------- */
+
+  .pass-endorsement {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--ds-size-4);
+    padding: var(--ds-size-4);
+    border-block-start: var(--ds-size-1) solid var(--ds-color-base-default);
+    border-radius: var(--ds-border-radius-md);
+    background: var(--ds-color-neutral-background-default);
+  }
+
+  .pass-endorsement__sender {
+    display: grid;
+    gap: var(--ds-size-2);
+  }
+
+  .pass-endorsement__logo {
+    display: block;
+    block-size: var(--ds-size-8);
+    inline-size: auto;
+    max-inline-size: 12rem;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .pass-endorsement__text {
+    margin: 0;
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+  }
+
+  .pass-endorsement__mark {
+    flex: none;
+    display: block;
+    inline-size: var(--ds-size-6);
+    block-size: auto;
+  }
+
+  /* ---------- BpsFooterStrip ---------- */
+
+  .pass-bps-strip {
+    display: grid;
+    gap: var(--ds-size-4);
+  }
+
+  .pass-bps-strip__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: var(--ds-size-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pass-bps-strip__link {
+    display: grid;
+    place-items: center;
+    block-size: var(--ds-size-18);
+    padding: var(--ds-size-3);
+    border-radius: var(--ds-border-radius-lg);
+    background: var(--ds-color-neutral-background-default);
+    box-shadow: inset 0 0 0 var(--ds-border-width-default) var(--ds-color-neutral-border-subtle);
+
+    & img {
+      display: block;
+      max-inline-size: 100%;
+      max-block-size: var(--ds-size-10);
+      object-fit: contain;
+    }
+
+    &:hover {
+      box-shadow: inset 0 0 0 2px var(--ds-color-accent-border-default);
+    }
+
+    &:focus-visible {
+      outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
+      box-shadow: inset 0 0 0 var(--ds-border-width-focus) var(--ds-color-focus-inner);
+    }
+  }
+
+  /* ---------- ContactBlock ---------- */
+
+  .pass-contact.ds-card {
+    display: grid;
+    gap: var(--ds-size-4);
+    max-inline-size: 36rem;
+    border-radius: var(--ds-border-radius-xl);
+
+    & > *,
+    & h2,
+    & h3,
+    & h4,
+    & p {
+      margin: 0;
+    }
+  }
+
+  .pass-contact.ds-card[data-color] {
+    border-inline-start: var(--ds-size-2) solid var(--ds-color-base-default);
+  }
+
+  .pass-contact__head {
+    display: grid;
+    gap: var(--ds-size-1);
+
+    & h2,
+    & h3,
+    & h4 {
+      color: var(--ds-color-neutral-text-default);
+      font-weight: 700;
+    }
+
+    & p {
+      color: var(--ds-color-neutral-text-subtle);
+    }
+  }
+
+  .pass-contact__logo {
+    block-size: var(--ds-size-8);
+    margin-block-end: var(--ds-size-2);
+
+    & img,
+    & svg {
+      block-size: 100%;
+      inline-size: auto;
+    }
+  }
+
+  .pass-contact__list {
+    display: grid;
+    gap: var(--ds-size-3);
+    margin: 0;
+
+    & > div {
+      display: grid;
+      gap: var(--ds-size-1);
+    }
+
+    & dt {
+      display: flex;
+      gap: var(--ds-size-1);
+      align-items: center;
+      color: var(--ds-color-neutral-text-subtle);
+      font-size: var(--ds-body-sm-font-size);
+    }
+
+    & dd {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ds-size-2);
+      align-items: baseline;
+      margin: 0;
+    }
+  }
+
+  /* Numbers are set thin and spaced, like «PASS» (Profil: typografi). */
+  .pass-contact__number {
+    font-size: var(--ds-body-lg-font-size);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pass-contact__hours {
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+  }
+
+  /* ---------- FactCard (Flater) ---------- */
+
+  .pass-fact {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ds-size-3);
+    padding: var(--ds-size-8);
+    border-radius: var(--ds-border-radius-xl);
+    color: var(--ds-color-neutral-text-default);
+
+    & > :not(.pass-fact__arcs) {
+      position: relative;
+      margin: 0;
+    }
+  }
+
+  .pass-fact[data-tone="navy"] {
+    background: var(--ds-color-accent-base-default);
+    color: var(--ds-color-accent-base-contrast-default);
+
+    & .pass-fact__eyebrow {
+      color: var(--ds-color-accent-base-contrast-subtle);
+    }
+
+    & .pass-fact__fact {
+      color: var(--ds-color-accent-base-contrast-default);
+    }
+
+    & .pass-fact__text {
+      color: var(--ds-color-accent-base-contrast-subtle);
+    }
+
+    & .pass-fact__action {
+      background: var(--ds-color-accent-base-contrast-default);
+      color: var(--ds-color-accent-base-default);
+
+      &:hover {
+        background: var(--ds-color-accent-surface-tinted);
+      }
+
+      &:focus-visible {
+        outline-color: var(--ds-color-accent-base-contrast-default);
+      }
+    }
+  }
+
+  .pass-fact[data-tone="ice"] {
+    background: var(--ds-color-signal-background-tinted);
+  }
+
+  /* Sand has no token: derived from sol and neutral tints (≈ concept #f6f1e7). */
+  .pass-fact[data-tone="sand"] {
+    background: color-mix(
+      in srgb,
+      var(--ds-color-sol-background-tinted) 55%,
+      var(--ds-color-neutral-background-tinted)
+    );
+  }
+
+  .pass-fact__fact {
+    color: var(--ds-color-accent-text-default);
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .pass-fact__text {
+    max-inline-size: 36rem;
+  }
+
+  .pass-fact__action {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--ds-size-12);
+    padding-inline: var(--ds-size-5);
+    margin-block-start: var(--ds-size-2);
+    border-radius: var(--ds-border-radius-full);
+    background: var(--ds-color-accent-base-default);
+    color: var(--ds-color-accent-base-contrast-default);
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+      background: var(--ds-color-accent-base-hover);
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
+      outline-offset: var(--ds-border-width-focus);
+    }
+  }
+
+  .pass-fact__arcs {
+    position: absolute;
+    inset-inline-end: -5rem;
+    inset-block-end: -7rem;
+    inline-size: 22rem;
+    block-size: 22rem;
+    color: var(--ds-color-accent-base-contrast-default);
+    opacity: 0.14;
+    stroke-width: 6;
+    pointer-events: none;
+  }
+
+  .pass-fact__illustration {
+    & svg,
+    & img {
+      display: block;
+      max-inline-size: 100%;
+      block-size: auto;
+    }
+  }
+
+  /* ---------- SiteFooter ---------- */
+
+  .pass-footer {
+    background: var(--ds-color-accent-background-tinted);
+    color: var(--ds-color-neutral-text-default);
+  }
+
+  .pass-footer__inner {
+    display: grid;
+    gap: var(--ds-size-8);
+    max-inline-size: 77.5rem;
+    margin-inline: auto;
+    padding: var(--ds-size-10) var(--ds-size-6);
+  }
+
+  .pass-footer__main {
+    display: grid;
+    gap: var(--ds-size-8);
+  }
+
+  .pass-footer__about {
+    margin: 0;
+    max-inline-size: 30rem;
+  }
+
+  .pass-footer__nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--ds-size-6);
+  }
+
+  .pass-footer__group {
+    display: grid;
+    align-content: start;
+    gap: var(--ds-size-2);
+
+    & ul {
+      display: grid;
+      gap: var(--ds-size-1);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    & a {
+      display: inline-block;
+      padding-block: var(--ds-size-1);
+      color: var(--ds-color-accent-text-default);
+      text-underline-offset: 0.2em;
+    }
+
+    & a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    & a:focus-visible {
+      outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
+      box-shadow: 0 0 0 calc(var(--ds-border-width-focus) * 2) var(--ds-color-focus-inner);
+    }
+  }
+
+  .pass-footer__group-heading {
+    margin: 0;
+    color: var(--ds-color-accent-text-default);
+    font-size: var(--ds-body-md-font-size);
+    font-weight: 700;
+  }
+
+  .pass-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--ds-size-4);
+    padding-block-start: var(--ds-size-6);
+    border-block-start: var(--ds-border-width-default) solid var(--ds-color-accent-border-subtle);
+  }
+
+  .pass-footer__privacy {
+    margin: 0;
+    color: var(--ds-color-neutral-text-subtle);
+  }
+
+  @media (min-width: 56rem) {
+    .pass-footer__main {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+  }
+
+  /* ---------- Reduced motion: only the state, no movement ---------- */
+
+  @media (prefers-reduced-motion: reduce) {
+    .pass-task-tile__arcs path,
+    .pass-door__arrow {
+      transition: none;
+    }
+
+    .pass-task-tile__arcs path {
+      translate: 0 0;
+    }
+  }
+}

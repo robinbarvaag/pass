@@ -1,9 +1,18 @@
+import { isLocale, LOCALES } from "@autopass/cms/languages";
 import { cachedSanity, type DynamicFetchOptions, getDynamicFetchOptions } from "@autopass/cms/live";
 import { NAVIGATION_QUERY, SETTINGS_QUERY } from "@autopass/cms/queries";
-import { type NavGroup, OfficialBar, SiteNavigation } from "@autopass/ui";
+import {
+  bpsCompanies,
+  type FooterLinkGroup,
+  SiteFooter as FooterPattern,
+  type NavGroup,
+  OfficialBar,
+  type SiteLanguage,
+  SiteNavigation,
+} from "@autopass/ui";
 import NextLink from "next/link";
 import { stegaClean } from "next-sanity";
-import { localePath, t } from "@/lib/i18n";
+import { fallbackLang, localePath, t } from "@/lib/i18n";
 import { type ResolvedLink, resolveLink } from "@/lib/links";
 import { Notices } from "./notices";
 
@@ -30,15 +39,19 @@ export async function SiteHeader({ locale, ...opts }: { locale: string } & Dynam
   }));
   const toolbar = links(nav?.toolbar);
 
+  const fraudHref = stegaClean(settings?.fraudLinkHref);
+
+  // One banner landmark holds the official bar, the header and site-wide notices, so no content
+  // sits outside a landmark (axe «region»).
   return (
-    <>
+    <header className="site-banner" lang={fallbackLang(locale)}>
       <OfficialBar
         {...(settings?.officialLine ? { text: settings.officialLine } : {})}
-        {...(settings?.fraudLinkHref && settings.fraudLinkLabel
-          ? { link: { href: settings.fraudLinkHref, label: settings.fraudLinkLabel } }
+        {...(fraudHref && settings?.fraudLinkLabel
+          ? { link: { href: fraudHref, label: settings.fraudLinkLabel } }
           : {})}
       />
-      <header className="site-header">
+      <div className="site-header">
         <div className="site-container">
           <NextLink href={localePath(locale)} className="site-logo" aria-label={s.home}>
             <b>auto</b>
@@ -55,9 +68,9 @@ export async function SiteHeader({ locale, ...opts }: { locale: string } & Dynam
             ))}
           />
         </div>
-      </header>
+      </div>
       <Notices locale={locale} where={{ placement: "global" }} {...opts} />
-    </>
+    </header>
   );
 }
 
@@ -72,25 +85,27 @@ export async function SiteFooter({ locale, ...opts }: { locale: string } & Dynam
     cachedSanity({ query: NAVIGATION_QUERY, params: { lang: locale }, ...opts }),
     cachedSanity({ query: SETTINGS_QUERY, params: { lang: locale }, ...opts }),
   ]);
-  return (
-    <footer className="site-footer">
-      <div className="site-container">
-        <p>{s.footerAbout}</p>
-        {(nav?.footer ?? []).map((group) => (
-          <nav key={group._key} aria-label={group.label ?? undefined}>
-            <ul>
-              {links(group.links).map((link) => (
-                <li key={link.key}>
-                  <NextLink href={link.href}>{link.label}</NextLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))}
-        {settings?.privacyLine ? <p>{settings.privacyLine}</p> : null}
-      </div>
-    </footer>
+  const groups: FooterLinkGroup[] = (nav?.footer ?? []).flatMap((group) => {
+    const groupLinks = links(group.links).map(({ href, label }) => ({ href, label }));
+    if (!groupLinks.length) return [];
+    return [{ id: group._key, heading: group.label ?? "", links: groupLinks }];
+  });
+  const current: SiteLanguage = isLocale(locale) ? locale : "nb";
+  // Every locale has a home page; deeper pages pick their own hrefs later (only translated ones).
+  const hrefs = Object.fromEntries(LOCALES.map((code) => [code, localePath(code)]));
+
+  const footer = (
+    <FooterPattern
+      about={s.footerAbout}
+      groups={groups}
+      privacy={settings?.privacyLine ?? s.footerPrivacy}
+      language={{ current, hrefs, label: s.languages }}
+      companies={bpsCompanies("/brand/bps")}
+      labels={{ navigation: s.footerNav, companies: s.companiesHeading }}
+    />
   );
+  const lang = fallbackLang(locale);
+  return lang ? <div lang={lang}>{footer}</div> : footer;
 }
 
 export async function DynamicSiteFooter({ locale }: { locale: string }) {

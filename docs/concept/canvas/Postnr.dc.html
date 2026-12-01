@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>S2 Finn ditt bompengeselskap</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1c2855}a:hover{color:#253672}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1100px; box-sizing: border-box; background: #ffffff; color: #292c30; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px">
+    <a href="Hjem.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #1c2855">
+      <img src="/_blob/9847b90f26e049ba676d1a6a47efbec5" alt="AutoPASS – til forsiden" style="width: 28px; height: 45px">
+      <span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 17px; font-weight: 700">autopass.no</span><span style="font-size: 11px; color: #575e67">Drevet av de regionale bompengeselskapene</span></span>
+    </a>
+    <button type="button" style="display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 2px solid #253672; border-radius: 999px; background: #ffffff; font: inherit; font-size: 15px; font-weight: 600; color: #253672">Meny</button>
+  </header>
+
+  <main style="display: flex; flex-direction: column; gap: 24px; padding: 12px 16px 40px">
+    <a href="Hjem.dc.html" style="display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-size: 15px; font-weight: 600; color: #253672; text-decoration: none">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"></path></svg>
+      Tilbake
+    </a>
+
+    <div style="display: flex; align-items: center; gap: 14px">
+      <svg aria-hidden="true" width="56" height="56" viewBox="0 0 100 100" fill="none" stroke-width="10"><circle cx="88" cy="12" r="8" fill="#253672"></circle><path d="M64 12 A24 24 0 0 0 88 36" stroke="#253672"></path><path d="M46 12 A42 42 0 0 0 88 54" stroke="{{arc2}}"></path><path d="M28 12 A60 60 0 0 0 88 72" stroke="#b5bbcf"></path></svg>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <p style="margin: 0; font-size: 13px; font-weight: 300; letter-spacing: 0.22em; text-transform: uppercase; color: #4d5b8c">Steg 1 av 2</p>
+        <p style="margin: 0; font-size: 15px; font-weight: 600; color: #1c2855">Finn ditt bompengeselskap</p>
+      </div>
+    </div>
+
+    <h1 style="margin: 0; font-size: 34px; line-height: 1.08; font-weight: 800; color: #1c2855">Hvor er du folkeregistrert?</h1>
+    <p style="margin: 0; font-size: 17px; line-height: 1.5">Fritak for forflytningshemmede søkes hos bompengeselskapet der du bor. Skriv postnummeret ditt, så finner vi det.</p>
+
+    <form style="display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="postnr" style="font-size: 17px; font-weight: 700; color: #1c2855">Postnummer</label>
+        <p id="postnr-hint" style="margin: 0; font-size: 15px; color: #575e67">Fire siffer, for eksempel 5003.</p>
+        <input id="postnr" name="postnr" inputmode="numeric" autocomplete="postal-code" maxlength="4" value="{{postnr}}" onChange="{{onInput}}" aria-describedby="postnr-hint postnr-status" style="width: 170px; box-sizing: border-box; min-height: 60px; padding: 0 18px; border: 2px solid {{inputBorder}}; border-radius: 12px; font: inherit; font-size: 30px; font-weight: 300; letter-spacing: 0.22em; color: #1c2855; background: #ffffff">
+      </div>
+      <div id="postnr-status" aria-live="polite" style="display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 12px; background: {{statusBg}}; color: {{statusText}}">
+        <span style="font-size: 12px; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase">{{statusLabel}}</span>
+        <span style="font-size: 16px; font-weight: 600">{{status}}</span>
+      </div>
+      <a href="Kort.dc.html" style="display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 54px; border-radius: 999px; background: #253672; color: #ffffff; font-size: 17px; font-weight: 700; text-decoration: none">
+        Vis hvem som hjelper deg
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+    </form>
+
+    <div style="display: flex; flex-direction: column">
+      <a href="#" style="min-height: 48px; display: flex; align-items: center; font-size: 16px; font-weight: 600; color: #253672; border-bottom: 1px solid #e6e8ef">Bruk min posisjon</a>
+      <a href="#" style="min-height: 48px; display: flex; align-items: center; font-size: 16px; font-weight: 600; color: #253672">Velg i kart eller liste</a>
+    </div>
+
+    <p style="margin: 0; padding: 14px 16px; border-radius: 12px; background: #f2f3f7; font-size: 14px; line-height: 1.5; color: #575e67">Vi lagrer ikke postnummeret ditt. Det brukes bare til å finne riktig selskap.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { postnr: "5003" };
+  }
+  renderVals() {
+    const DEMO = {
+      "5003": ["Bergen kommune", "Ferde"],
+      "0150": ["Oslo kommune", "Fjellinjen"],
+      "2317": ["Hamar kommune", "Vegfinans"],
+      "7010": ["Trondheim kommune", "Vegamot"],
+      "8006": ["Bodø kommune", "Bompengeselskap Nord"],
+    };
+    const p = (this.state.postnr ?? "").replace(/\D/g, "");
+    let kind = "idle", label = "Venter", status = "Skriv fire siffer.";
+    if (p.length === 4) {
+      const hit = DEMO[p];
+      if (hit) { kind = "ok"; label = "Treff"; status = p + " · " + hit[0] + " → " + hit[1]; }
+      else if (p === "0101" || p === "0001") { kind = "error"; label = "Postboks"; status = p + " er et postboksnummer. Skriv postnummeret der du bor."; }
+      else if (Number(p) >= 9170 && Number(p) <= 9179) { kind = "info"; label = "Svalbard"; status = "Svalbard har ikke bompenger – du trenger ikke fritak."; }
+      else { kind = "error"; label = "Ukjent"; status = "Fant ikke " + p + " i eksempeldataene. Prøv 5003, 0150, 2317, 7010 eller 8006."; }
+    }
+    const S = {
+      idle: ["#f2f3f7", "#4d5b8c", "#6c77a0"],
+      ok: ["#daeddd", "#023409", "#253672"],
+      info: ["#dcebf6", "#042d4d", "#253672"],
+      error: ["#f8e4e4", "#590d0d", "#c01b1b"],
+    }[kind];
+    return {
+      postnr: this.state.postnr,
+      onInput: (e) => this.setState({ postnr: e.target.value.slice(0, 4) }),
+      status, statusLabel: label,
+      statusBg: S[0], statusText: S[1], inputBorder: S[2],
+      arc2: kind === "ok" ? "#253672" : "#b5bbcf",
+    };
+  }
+}
+</script>
+</body>
+</html>

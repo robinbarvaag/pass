@@ -1,0 +1,98 @@
+import { Meta, Source, Unstyled } from "@storybook/addon-docs/blocks";
+import { PostcodeField } from "@autopass/ui";
+import "../handbook.css";
+
+<Meta title="Grunnmur/Tilgjengelighet" />
+
+# Tilgjengelighet
+
+Kravet er **WCAG 2.1 nivå AA** for både nettstedet og Studio. Det gjelder hver komponent, hver historie i denne håndboken og hvert språk (nb, en, es, de, pl). Tilgjengelighet er ikke et eget steg til slutt. Det er en del av definisjonen på «ferdig».
+
+## Sjekkliste for komponenter
+
+### Struktur og navn
+
+- Ett `h1` per side, og overskriftsnivåene hopper ikke over noe. Komponenter tar `headingLevel` som prop.
+- Landemerker (`header`, `nav`, `main`, `footer`). Flere `nav` får hvert sitt `aria-label`.
+- Alle skjemafelt har synlig `label`. Hjelpetekst og feilmelding er koblet med `aria-describedby`.
+- Lenker og knapper har navn som gir mening alene. Ikke «Les mer» uten kontekst.
+- `lang` er satt på `html`, og på avsnitt i et annet språk enn siden.
+
+### Fokus og tastatur
+
+- Alt kan nås og brukes med tastatur, i en logisk rekkefølge.
+- Synlig fokusring på alt interaktivt, med DS-tokenene `--ds-color-focus-outer` og `--ds-color-focus-inner` (3 px).
+- Bevegelse, hover-effekter og signalbuer erstatter aldri fokusringen.
+- Menyer og dialoger: Escape lukker, og fokus går tilbake dit det kom fra.
+- Klikkflater er minst 44 × 44 px (`size-11`).
+
+### Farge og kontrast
+
+- Tekst har minst 4,5:1, store overskrifter minst 3:1. Bruk DS-rollene, så er det sikret.
+- Kanter på felt og grafiske elementer som må synes, har minst 3:1 (`border-strong`).
+- Farge er aldri eneste informasjon. BPS-farge står med logo og navn, steg står som tekst, og feil har ikon og tekst (WCAG 1.4.1).
+- Signalcyan og kveldssol brukes aldri som tekst på hvitt.
+
+### Uten JavaScript
+
+- Kjernefunksjonene virker før og uten JavaScript (P5). Skjemaer er vanlige `GET`-skjemaer mot en URL.
+- Etiketter og `aria-describedby` settes i server-HTML, ikke først når et skript har lastet.
+- Alle utfall har en egen URL som kan deles og skrives ut (P4).
+
+### Bevegelse
+
+- Alt som animeres, respekterer `prefers-reduced-motion`. Da vises bare sluttilstanden.
+- Ingen animasjon varer over 5 sekunder eller blinker mer enn 3 ganger i sekundet.
+- Buene i SignalSteps og prikken i Prikken-ikonene er dekor (`aria-hidden`). Teksten bærer meningen.
+
+### Tekst og zoom
+
+- Siden tåler 200 % tekstzoom og 400 % zoom ved 320 px bredde uten vannrett rulling.
+- Tekstavstand etter WCAG 1.4.12 klipper ingenting.
+- Bilder med innhold har alt-tekst. Pyntebilder har tom `alt` eller `aria-hidden`.
+
+## Eksempel: et skjema som virker uten JavaScript
+
+Postnummerfeltet er et vanlig `GET`-skjema. Etikett, beskrivelse og feilmelding er koblet med id-er som settes på serveren, så feltet er riktig navngitt også før skript har lastet.
+
+<Unstyled>
+  <div className="hb-block hb-stage">
+    <PostcodeField action="#postnummer" defaultValue="50" error="Postnummeret må ha fire siffer." />
+  </div>
+</Unstyled>
+
+## Slik tester vi
+
+### 1. Automatisk i Vitest
+
+Hver komponent har tester i `packages/ui/test`. De rendrer komponenten og kjører **axe-core** med reglene for WCAG 2.0 og 2.1, nivå A og AA. Funn er feil, og `bun run check` stopper.
+
+<Source
+  language="tsx"
+  dark
+  code={`import { render } from "@testing-library/react";
+import { expectNoAxeViolations } from "./a11y";
+
+it("has no axe violations", async () => {
+  const { container } = render(<PostcodeField action="/postnummer" />);
+  await expectNoAxeViolations(container);
+});`}
+/>
+
+jsdom kan ikke regne ut farger, så kontrast testes for seg i `packages/tokens/test/contrast.test.ts`, mot alle paletter i lys og mørk modus. Testene sjekker også atferd: `aria-expanded`, `aria-current`, fokusretur og at komponenten kan rendres på serveren med `renderToString`.
+
+### 2. I Storybook
+
+Panelet **Accessibility** under hver historie kjører axe mot historien slik den faktisk vises i nettleseren, med ekte farger. Håndboken er satt opp med `a11y: { test: "error" }`, så brudd vises som feil. Sjekk panelet i alle tre visningsstørrelsene.
+
+### 3. Manuelt
+
+Automatiske verktøy finner bare en del av problemene. Før en skjerm regnes som ferdig:
+
+- Gå gjennom hele flyten med bare tastatur.
+- Test med skjermleser: NVDA med Firefox, VoiceOver med Safari på iOS.
+- Zoom til 200 % og 400 %, og test med `forced-colors` (Windows høykontrast).
+- Slå på redusert bevegelse i operativsystemet og se at ingenting viktig forsvinner.
+- Les teksten høyt. Er det brukerens ord?
+
+Avvik fra Designsystemet har en egen UU-analyse i [avviksregisteret](?path=/docs/avvik-register--docs).

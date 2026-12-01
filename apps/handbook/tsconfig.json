@@ -1,0 +1,9 @@
+{
+  "extends": "@autopass/config/tsconfig-base.json",
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": ["node", "vite/client"]
+  },
+  "include": [".storybook", "src", "../../packages/tokens/dist/types.d.ts"]
+}

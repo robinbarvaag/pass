@@ -46,6 +46,13 @@ describe("ActorCard", () => {
     await expectNoAxeViolations(container);
   });
 
+  it("keeps the company colour on the card edge and the way onward navy (KONSEPT §4)", () => {
+    render(<ActorCard {...props} />);
+    const action = screen.getByRole("link", { name: "Søk fritak hos Ferde" });
+    expect(action.closest("[data-color]")?.getAttribute("data-color")).toBe("accent");
+    expect(screen.getByRole("region", { name: "Ferde" }).dataset.color).toBe("ferde");
+  });
+
   it("uses the heading level it is given", () => {
     render(<ActorCard {...props} headingLevel={3} />);
     expect(screen.getByRole("heading", { level: 3, name: "Ferde" })).toBeTruthy();

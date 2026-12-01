@@ -1,0 +1,18 @@
+/* Profil «Signal»: ordbildet (KONSEPT §5).
+   The logo sets a bold «auto» over a light «PASS», so headings are bold (700–800) and labels are
+   thin spaced capitals. The designsystemet CLI has no setting for heading weight and always writes
+   500, so this file overrides the generated heading tokens. It uses the same cascade layer as
+   dist/signal.css; import it right after that file so these values win.
+   Avvik: docs/concept/KONSEPT.md §5 (typografiregel). */
+@layer ds.theme.typography.primary {
+  :root,
+  [data-typography="primary"] {
+    --ds-heading-2xl-font-weight: 800;
+    --ds-heading-xl-font-weight: 800;
+    --ds-heading-lg-font-weight: 800;
+    --ds-heading-md-font-weight: 700;
+    --ds-heading-sm-font-weight: 700;
+    --ds-heading-xs-font-weight: 700;
+    --ds-heading-2xs-font-weight: 700;
+  }
+}

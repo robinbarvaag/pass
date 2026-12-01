@@ -1,0 +1,78 @@
+import { Meta, Typeset, Unstyled } from "@storybook/addon-docs/blocks";
+import { TypeScale, Wordmark } from "../components/handbook-blocks";
+import "../handbook.css";
+
+<Meta title="Grunnmur/Typografi" />
+
+# Typografi
+
+## Figtree
+
+Profilen bruker **Figtree**, en åpen geometrisk grotesk (SIL Open Font License). Den har æøå og hele tegnsettet vi trenger for polsk, spansk og tysk, og den har vekter fra 300 til 900. Fonten er satt i temaet (`--ds-font-family`) og lastes lokalt som variabel font. Vi bruker ingen eksterne fonttjenester, så ingen tredjepart får vite hvem som besøker siden.
+
+<Typeset fontFamily="Figtree Variable, system-ui, sans-serif" fontWeight={800} fontSizes={[60, 48, 36]} sampleText="Hva skal du gjøre?" />
+
+<Typeset fontFamily="Figtree Variable, system-ui, sans-serif" fontWeight={400} fontSizes={[21, 18, 16]} sampleText="Du betaler til selskapet der du er folkeregistrert." />
+
+<Typeset fontFamily="Figtree Variable, system-ui, sans-serif" fontWeight={300} fontSizes={[30, 16]} sampleText="5003 · STEG 2 AV 3" />
+
+## Ordbilde-regelen
+
+Logoen har fet «auto» over tynn «PASS». Det blir to stemmer i all tekst:
+
+- **Fet stemme** for det brukeren skal gjøre: overskrifter, spørsmål, oppgaver og knapper. Skrevet med brukerens egne ord.
+- **Tynn, sperret stemme** for etiketter, steg, postnummer, telefonnummer og andre koder. Versaler med ekstra sperring, slik som «PASS».
+
+<Unstyled>
+  <Wordmark />
+</Unstyled>
+
+Versaler brukes bare på korte etiketter på ett til fire ord. Lengre tekst i versaler er tung å lese. Skjermlesere leser teksten som skrevet, så skriv etiketten med vanlig skrift i koden og sett versaler med `text-transform: uppercase`.
+
+## Skala fra Designsystemet
+
+Størrelsene kommer fra DS-tokenene `--ds-heading-*` og `--ds-body-*`, og skaleres med størrelsesmodus (`data-size`). Bruk `Heading` og `Paragraph` med `data-size` i stedet for egne `font-size`-verdier. Overskriftsnivået (`level`) velges etter dokumentstrukturen, ikke etter størrelsen.
+
+<Unstyled>
+  <TypeScale />
+</Unstyled>
+
+<table>
+  <thead>
+    <tr><th scope="col">Bruk</th><th scope="col">Størrelse</th><th scope="col">Vekt</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Hero, «Hva skal du gjøre?»</td><td><code>heading-2xl</code> desktop, <code>heading-xl</code> mobil</td><td>Fet (800)</td></tr>
+    <tr><td>Sidetittel og spørsmål</td><td><code>heading-lg</code> eller <code>heading-md</code></td><td>Fet (700)</td></tr>
+    <tr><td>Kort- og seksjonstitler</td><td><code>heading-sm</code> til <code>heading-2xs</code></td><td>Halvfet (600)</td></tr>
+    <tr><td>Brødtekst</td><td><code>body-md</code> (18 px)</td><td>Normal (400)</td></tr>
+    <tr><td>Hjelpetekst og metadata</td><td><code>body-sm</code></td><td>Normal (400)</td></tr>
+    <tr><td>Etiketter og tall</td><td><code>body-sm</code>, sperret 0,12–0,24 em</td><td>Tynn (300) eller normal (400)</td></tr>
+  </tbody>
+</table>
+
+Temaets overskriftsvekt (`--ds-heading-*-font-weight`) er i dag 500. Profilen vil ha fetere overskrifter, som i skissene. Det løses i temaet, ikke komponent for komponent.
+
+## Linjelengde og linjeavstand
+
+- **45–75 tegn per linje** i brødtekst. Tekstblokker får `max-inline-size: 65ch`.
+- **Linjeavstand 1,5** i brødtekst (`body-*`) og **1,7** i lange tekster (`body-long-*`). Overskrifter har 1,3.
+- **Venstrestilt tekst**, aldri blokkjustert. Det gir jevne ordmellomrom og er lettere å lese med dysleksi.
+- Teksten må tåle **200 % zoom** og tekstavstand etter WCAG 1.4.12 uten at noe klippes.
+
+<Unstyled>
+  <p className="hb-block hb-measure">
+    Du betaler bompenger til selskapet som eier bomstasjonen, eller til utstederen du har avtale med. Har du ikke avtale, får du faktura fra bompengeselskapet i området der du er folkeregistrert. Med avtale og brikke får du rabatt, og alle passeringer kommer på én faktura.
+  </p>
+</Unstyled>
+
+## Tall
+
+- **Tabellsifre** (`font-variant-numeric: tabular-nums`) for postnummer, beløp, datoer og fakturanummer, så tallene står rett under hverandre og ikke hopper mens du skriver. Postnummerfeltet bruker dette allerede.
+- **Sperring 0,12–0,2 em** på postnummer og telefonnummer, slik som «PASS».
+- **Norsk tallformat:** mellomrom som tusenskille og komma som desimaltegn, for eksempel `1 250,50 kr`. Telefonnummer skrives i par: `51 00 00 00`.
+- Datoer skrives ut med månedsnavn i løpende tekst: «1. desember 2026».
+
+<Unstyled>
+  <p className="hb-block hb-figures">5003 · 0150 · 9008</p>
+</Unstyled>

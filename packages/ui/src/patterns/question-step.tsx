@@ -4,11 +4,11 @@ import {
   FieldsetDescription,
   FieldsetLegend,
   Link,
-  Radio,
   ValidationMessage,
 } from "@digdir/designsystemet-react";
 import { ArrowLeftIcon } from "@navikt/aksel-icons";
 import { type ReactNode, useId } from "react";
+import { ChoiceRadio } from "../flow/choice-radio";
 import { SignalSteps } from "./signal-steps";
 
 export type QuestionOption = { value: string; label: string; description?: string };
@@ -41,7 +41,10 @@ export function QuestionStep({
   backHref,
   labels,
 }: QuestionStepProps) {
-  const errorId = useId();
+  const id = useId();
+  const errorId = `${id}-error`;
+  const hintId = `${id}-hint`;
+  const describedBy = [hint ? hintId : null, error ? errorId : null].filter(Boolean).join(" ");
 
   return (
     <form method="get" action={action} className="pass-question" noValidate>
@@ -49,16 +52,14 @@ export function QuestionStep({
         <input key={key} type="hidden" name={key} value={value} />
       ))}
       {step ? <SignalSteps current={step.current} total={step.total} /> : null}
-      <Fieldset
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? errorId : undefined}
-      >
+      <Fieldset aria-invalid={error ? true : undefined} aria-describedby={describedBy || undefined}>
         <FieldsetLegend className="pass-question__legend">{question}</FieldsetLegend>
-        {hint ? <FieldsetDescription>{hint}</FieldsetDescription> : null}
+        {hint ? <FieldsetDescription id={hintId}>{hint}</FieldsetDescription> : null}
         {error ? <ValidationMessage id={errorId}>{error}</ValidationMessage> : null}
         {options.map((o) => (
-          <Radio
+          <ChoiceRadio
             key={o.value}
+            id={`${id}-${o.value}`}
             name={name}
             value={o.value}
             label={o.label}

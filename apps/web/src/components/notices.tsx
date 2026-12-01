@@ -1,14 +1,16 @@
 import { type DynamicFetchOptions, getNotices } from "@autopass/cms/live";
-import { Alert } from "@autopass/ui";
+import { NoticeBanner, type NoticeTone } from "@autopass/ui";
 import { stegaClean } from "next-sanity";
+import { t } from "@/lib/i18n";
 import { RichText } from "./portable-text";
 
-const TONE_COLOR = {
+// NoticeBanner speaks the tone in text (WCAG 1.4.1); it has no success tone, so that reads as info.
+const TONE: Record<string, NoticeTone> = {
   info: "info",
   warning: "warning",
   danger: "danger",
-  success: "success",
-} as const;
+  success: "info",
+};
 
 type Placement =
   | { placement: "global" }
@@ -33,11 +35,12 @@ export async function Notices({
   return notices.map((notice) => (
     <div key={notice._id} className="site-notice">
       <div className="site-container">
-        <Alert
-          data-color={TONE_COLOR[stegaClean(notice.tone) as keyof typeof TONE_COLOR] ?? "info"}
+        <NoticeBanner
+          tone={TONE[stegaClean(notice.tone) ?? "info"] ?? "info"}
+          labels={t(locale).noticeTone}
         >
           <RichText value={notice.body} locale={locale} />
-        </Alert>
+        </NoticeBanner>
       </div>
     </div>
   ));
