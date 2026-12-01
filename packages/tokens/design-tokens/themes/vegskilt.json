@@ -1,0 +1,930 @@
+{
+  "color": {
+    "accent": {
+      "1": {
+        "$type": "color",
+        "$value": "{vegskilt.accent.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{vegskilt.accent.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{vegskilt.accent.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{vegskilt.accent.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{vegskilt.accent.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{vegskilt.accent.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{vegskilt.accent.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{vegskilt.accent.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{vegskilt.accent.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{vegskilt.accent.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{vegskilt.accent.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{vegskilt.accent.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{vegskilt.accent.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{vegskilt.accent.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{vegskilt.accent.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{vegskilt.accent.16}"
+      }
+    },
+    "brand": {
+      "1": {
+        "$type": "color",
+        "$value": "{vegskilt.brand.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{vegskilt.brand.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{vegskilt.brand.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{vegskilt.brand.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{vegskilt.brand.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{vegskilt.brand.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{vegskilt.brand.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{vegskilt.brand.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{vegskilt.brand.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{vegskilt.brand.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{vegskilt.brand.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{vegskilt.brand.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{vegskilt.brand.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{vegskilt.brand.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{vegskilt.brand.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{vegskilt.brand.16}"
+      }
+    },
+    "neutral": {
+      "1": {
+        "$type": "color",
+        "$value": "{vegskilt.neutral.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{vegskilt.neutral.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{vegskilt.neutral.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{vegskilt.neutral.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{vegskilt.neutral.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{vegskilt.neutral.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{vegskilt.neutral.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{vegskilt.neutral.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{vegskilt.neutral.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{vegskilt.neutral.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{vegskilt.neutral.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{vegskilt.neutral.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{vegskilt.neutral.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{vegskilt.neutral.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{vegskilt.neutral.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{vegskilt.neutral.16}"
+      }
+    },
+    "highlight": {
+      "1": {
+        "$type": "color",
+        "$value": "{vegskilt.highlight.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{vegskilt.highlight.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{vegskilt.highlight.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{vegskilt.highlight.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{vegskilt.highlight.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{vegskilt.highlight.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{vegskilt.highlight.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{vegskilt.highlight.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{vegskilt.highlight.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{vegskilt.highlight.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{vegskilt.highlight.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{vegskilt.highlight.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{vegskilt.highlight.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{vegskilt.highlight.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{vegskilt.highlight.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{vegskilt.highlight.16}"
+      }
+    },
+    "fjellinjen": {
+      "1": {
+        "$type": "color",
+        "$value": "{vegskilt.fjellinjen.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{vegskilt.fjellinjen.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{vegskilt.fjellinjen.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{vegskilt.fjellinjen.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{vegskilt.fjellinjen.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{vegskilt.fjellinjen.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{vegskilt.fjellinjen.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{vegskilt.fjellinjen.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{vegskilt.fjellinjen.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{vegskilt.fjellinjen.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{vegskilt.fjellinjen.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{vegskilt.fjellinjen.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{vegskilt.fjellinjen.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{vegskilt.fjellinjen.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{vegskilt.fjellinjen.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{vegskilt.fjellinjen.16}"
+      }
+    },
+    "vegfinans": {
+      "1": {
+        "$type": "color",
+        "$value": "{vegskilt.vegfinans.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{vegskilt.vegfinans.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{vegskilt.vegfinans.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{vegskilt.vegfinans.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{vegskilt.vegfinans.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{vegskilt.vegfinans.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{vegskilt.vegfinans.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{vegskilt.vegfinans.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{vegskilt.vegfinans.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{vegskilt.vegfinans.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{vegskilt.vegfinans.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{vegskilt.vegfinans.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{vegskilt.vegfinans.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{vegskilt.vegfinans.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{vegskilt.vegfinans.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{vegskilt.vegfinans.16}"
+      }
+    },
+    "ferde": {
+      "1": {
+        "$type": "color",
+        "$value": "{vegskilt.ferde.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{vegskilt.ferde.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{vegskilt.ferde.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{vegskilt.ferde.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{vegskilt.ferde.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{vegskilt.ferde.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{vegskilt.ferde.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{vegskilt.ferde.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{vegskilt.ferde.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{vegskilt.ferde.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{vegskilt.ferde.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{vegskilt.ferde.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{vegskilt.ferde.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{vegskilt.ferde.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{vegskilt.ferde.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{vegskilt.ferde.16}"
+      }
+    },
+    "vegamot": {
+      "1": {
+        "$type": "color",
+        "$value": "{vegskilt.vegamot.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{vegskilt.vegamot.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{vegskilt.vegamot.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{vegskilt.vegamot.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{vegskilt.vegamot.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{vegskilt.vegamot.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{vegskilt.vegamot.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{vegskilt.vegamot.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{vegskilt.vegamot.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{vegskilt.vegamot.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{vegskilt.vegamot.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{vegskilt.vegamot.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{vegskilt.vegamot.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{vegskilt.vegamot.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{vegskilt.vegamot.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{vegskilt.vegamot.16}"
+      }
+    },
+    "bpsnord": {
+      "1": {
+        "$type": "color",
+        "$value": "{vegskilt.bpsnord.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{vegskilt.bpsnord.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{vegskilt.bpsnord.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{vegskilt.bpsnord.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{vegskilt.bpsnord.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{vegskilt.bpsnord.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{vegskilt.bpsnord.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{vegskilt.bpsnord.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{vegskilt.bpsnord.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{vegskilt.bpsnord.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{vegskilt.bpsnord.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{vegskilt.bpsnord.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{vegskilt.bpsnord.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{vegskilt.bpsnord.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{vegskilt.bpsnord.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{vegskilt.bpsnord.16}"
+      }
+    },
+    "info": {
+      "1": {
+        "$type": "color",
+        "$value": "{vegskilt.info.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{vegskilt.info.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{vegskilt.info.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{vegskilt.info.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{vegskilt.info.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{vegskilt.info.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{vegskilt.info.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{vegskilt.info.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{vegskilt.info.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{vegskilt.info.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{vegskilt.info.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{vegskilt.info.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{vegskilt.info.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{vegskilt.info.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{vegskilt.info.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{vegskilt.info.16}"
+      }
+    },
+    "success": {
+      "1": {
+        "$type": "color",
+        "$value": "{vegskilt.success.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{vegskilt.success.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{vegskilt.success.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{vegskilt.success.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{vegskilt.success.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{vegskilt.success.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{vegskilt.success.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{vegskilt.success.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{vegskilt.success.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{vegskilt.success.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{vegskilt.success.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{vegskilt.success.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{vegskilt.success.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{vegskilt.success.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{vegskilt.success.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{vegskilt.success.16}"
+      }
+    },
+    "warning": {
+      "1": {
+        "$type": "color",
+        "$value": "{vegskilt.warning.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{vegskilt.warning.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{vegskilt.warning.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{vegskilt.warning.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{vegskilt.warning.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{vegskilt.warning.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{vegskilt.warning.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{vegskilt.warning.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{vegskilt.warning.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{vegskilt.warning.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{vegskilt.warning.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{vegskilt.warning.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{vegskilt.warning.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{vegskilt.warning.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{vegskilt.warning.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{vegskilt.warning.16}"
+      }
+    },
+    "danger": {
+      "1": {
+        "$type": "color",
+        "$value": "{vegskilt.danger.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{vegskilt.danger.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{vegskilt.danger.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{vegskilt.danger.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{vegskilt.danger.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{vegskilt.danger.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{vegskilt.danger.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{vegskilt.danger.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{vegskilt.danger.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{vegskilt.danger.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{vegskilt.danger.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{vegskilt.danger.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{vegskilt.danger.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{vegskilt.danger.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{vegskilt.danger.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{vegskilt.danger.16}"
+      }
+    },
+    "link": {
+      "visited": {
+        "$type": "color",
+        "$value": "{vegskilt.link.visited}"
+      }
+    },
+    "focus": {
+      "inner-color": {
+        "$type": "color",
+        "$value": "{vegskilt.focus.inner}"
+      },
+      "outer-color": {
+        "$type": "color",
+        "$value": "{vegskilt.focus.outer}"
+      }
+    }
+  },
+  "font-family": {
+    "$type": "fontFamilies",
+    "$value": "{vegskilt.font-family}"
+  },
+  "font-weight": {
+    "medium": {
+      "$type": "fontWeights",
+      "$value": "{vegskilt.font-weight.medium}"
+    },
+    "semibold": {
+      "$type": "fontWeights",
+      "$value": "{vegskilt.font-weight.semibold}"
+    },
+    "regular": {
+      "$type": "fontWeights",
+      "$value": "{vegskilt.font-weight.regular}"
+    }
+  },
+  "border-radius": {
+    "1": {
+      "$type": "dimension",
+      "$value": "min({border-radius.base}*0.5,{border-radius.scale})"
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "min({border-radius.base},{border-radius.scale}*2)"
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": "min({border-radius.base}*2,{border-radius.scale}*5)"
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "min({border-radius.base}*3,{border-radius.scale}*7)"
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": "{border-radius.base}"
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "9999"
+    },
+    "base": {
+      "$type": "dimension",
+      "$value": "4"
+    },
+    "scale": {
+      "$type": "dimension",
+      "$value": "4"
+    }
+  }
+}

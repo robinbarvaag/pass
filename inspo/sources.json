@@ -1,0 +1,198 @@
+[
+  {
+    "slug": "govuk-learn-to-drive",
+    "url": "https://www.gov.uk/learn-to-drive-a-car",
+    "category": "handlingsstier",
+    "viewports": [390, 1440],
+    "notes": "Step-by-step navigation in production: numbered steps, 'and'/'or' between tasks, collapsible sections."
+  },
+  {
+    "slug": "govuk-ds-step-by-step",
+    "url": "https://design-system.service.gov.uk/patterns/step-by-step-navigation/",
+    "category": "handlingsstier",
+    "viewports": [390, 1440],
+    "notes": "Pattern documentation: when to use step-by-step, sidebar variant, research findings."
+  },
+  {
+    "slug": "govuk-dartford-crossing",
+    "url": "https://www.gov.uk/pay-dartford-crossing-charge",
+    "category": "handlingsstier",
+    "viewports": [390, 1440],
+    "notes": "Toll-adjacent: start page with prices, deadlines and one green start button. Closest UK analogue to 'pay a toll'."
+  },
+  {
+    "slug": "aksel-soknadsdialog-intro",
+    "url": "https://aksel.nav.no/monster-maler/soknadsdialog/introside-for-soknadsdialoger",
+    "category": "handlingsstier",
+    "viewports": [390, 1440],
+    "notes": "Aksel pattern for intro page of an application dialog (what you need before you start)."
+  },
+  {
+    "slug": "aksel-soknadsdialog-oppsummering",
+    "url": "https://aksel.nav.no/monster-maler/soknadsdialog/oppsummeringsside-for-soknadsdialoger",
+    "category": "handlingsstier",
+    "viewports": [390, 1440],
+    "notes": "Aksel pattern for summary page: answers grouped, edit links. Relevant to outcome page (S5)."
+  },
+  {
+    "slug": "skatteetaten-importere-bil",
+    "url": "https://www.skatteetaten.no/person/avgifter/bil/importere/",
+    "category": "handlingsstier",
+    "viewports": [390, 1440],
+    "notes": "Norwegian car-import topic: entry to a question-based guide. Closest Norwegian analogue to 'foreign driver'."
+  },
+  {
+    "slug": "nav-familie",
+    "url": "https://www.nav.no/familie",
+    "category": "situasjon",
+    "viewports": [390, 1440],
+    "notes": "Situation-based entry ('I am expecting a child', 'separated'...) instead of organisation-based menus."
+  },
+  {
+    "slug": "helsenorge",
+    "url": "https://www.helsenorge.no/",
+    "category": "situasjon",
+    "viewports": [390, 1440],
+    "notes": "Large Norwegian public front page: task shortcuts + log-in + themes."
+  },
+  {
+    "slug": "govuk-find-local-council",
+    "url": "https://www.gov.uk/find-local-council",
+    "category": "postnummer",
+    "viewports": [390, 1440],
+    "notes": "Postcode -> responsible organisation. The canonical reference for S2."
+  },
+  {
+    "slug": "nav-finn-nav-kontor",
+    "url": "https://www.nav.no/finn-nav-kontor",
+    "category": "postnummer",
+    "viewports": [390, 1440],
+    "notes": "Postnummer/adresse -> riktig NAV-kontor. (Old URL /sok-nav-kontor redirects here.)"
+  },
+  {
+    "slug": "autopass",
+    "url": "https://www.autopass.no/",
+    "category": "bom",
+    "viewports": [390, 1440],
+    "notes": "Baseline: today's autopass.no."
+  },
+  {
+    "slug": "fjellinjen",
+    "url": "https://www.fjellinjen.no/",
+    "category": "bom",
+    "viewports": [390, 1440],
+    "notes": "BPS (Oslo/Viken). Sender identity in Aktørkort."
+  },
+  {
+    "slug": "ferde",
+    "url": "https://www.ferde.no/",
+    "category": "bom",
+    "viewports": [390, 1440],
+    "notes": "BPS (Vestland/Rogaland/Agder)."
+  },
+  {
+    "slug": "vegfinans",
+    "url": "https://www.vegfinans.no/",
+    "category": "bom",
+    "viewports": [390, 1440],
+    "notes": "BPS (Innlandet/Østlandet)."
+  },
+  {
+    "slug": "vegamot",
+    "url": "https://www.vegamot.no/",
+    "category": "bom",
+    "viewports": [390, 1440],
+    "notes": "BPS (Trøndelag/Møre)."
+  },
+  {
+    "slug": "bpsnord",
+    "url": "https://www.bpsnord.no/",
+    "category": "bom",
+    "viewports": [390, 1440],
+    "notes": "BPS (Nord-Norge)."
+  },
+  {
+    "slug": "eflow",
+    "url": "https://www.eflow.ie/",
+    "category": "bom",
+    "viewports": [390, 1440],
+    "notes": "Irish barrier-free tolling (M50): pay a toll, 'do I need to pay?', account vs. no account."
+  },
+  {
+    "slug": "designsystemet",
+    "url": "https://designsystemet.no/",
+    "category": "tema",
+    "viewports": [390, 1440],
+    "notes": "Digdir Designsystemet: base for all three themes (K06)."
+  },
+  {
+    "slug": "designsystemet-theme",
+    "url": "https://theme.designsystemet.no/",
+    "category": "tema",
+    "viewports": [390, 1440],
+    "notes": "Theme builder: how accent/neutral/brand scales are generated."
+  },
+  {
+    "slug": "aksel",
+    "url": "https://aksel.nav.no/",
+    "category": "tema",
+    "viewports": [390, 1440],
+    "notes": "NAV design system front page: tone, typography, documentation structure."
+  },
+  {
+    "slug": "vegvesen",
+    "url": "https://www.vegvesen.no/",
+    "category": "tema",
+    "viewports": [390, 1440],
+    "notes": "Statens vegvesen: closest public owner, road identity, task-first front page."
+  },
+  {
+    "slug": "oresundsbron",
+    "url": "https://www.oresundsbron.com/",
+    "category": "peer",
+    "viewports": [390, 1440],
+    "notes": "Øresundsbron/BroBizz: bridge toll with agreements, prices and 'pay' front and centre."
+  },
+  {
+    "slug": "transportstyrelsen-trangselskatt",
+    "url": "https://www.transportstyrelsen.se/sv/vagtrafik/fordon/skatter-och-avgifter/trangselskatt/",
+    "category": "peer",
+    "viewports": [390, 1440],
+    "notes": "Swedish congestion tax: state-run, automatic billing, sub-pages per situation (foreign vehicle, exemptions)."
+  },
+  {
+    "slug": "sbb",
+    "url": "https://www.sbb.ch/en",
+    "category": "retning",
+    "viewports": [390, 1440],
+    "notes": "Direction A (Vegskilt): signage-grade wayfinding UI, pictograms, high-contrast red/white, travel-task first."
+  },
+  {
+    "slug": "barlow-specimen",
+    "url": "https://fonts.google.com/specimen/Barlow",
+    "category": "retning",
+    "viewports": [390, 1440],
+    "notes": "Direction A (Vegskilt): Barlow font specimen; Barlow is inspired by California road signage. (tribby.com/fonts/barlow is a placeholder page as of 2026-12-01.)"
+  },
+  {
+    "slug": "nasjonale-turistveger",
+    "url": "https://www.nasjonaleturistveger.no/",
+    "category": "retning",
+    "viewports": [390, 1440],
+    "notes": "Direction B (Landskap): Statens vegvesen's scenic routes; road through landscape, calm Nordic imagery."
+  },
+  {
+    "slug": "ibm-plex",
+    "url": "https://www.ibm.com/plex/",
+    "category": "retning",
+    "viewports": [390, 1440],
+    "notes": "Direction C (Kvittering): IBM Plex Sans + Mono specimen; tabular figures, precise grid."
+  },
+  {
+    "slug": "stripe-invoicing",
+    "url": "https://stripe.com/invoicing",
+    "category": "retning",
+    "viewports": [390, 1440],
+    "notes": "Direction C (Kvittering): invoice/receipt mockups, line items, totals, status chips. (Replaced docs.stripe.com/receipts, which is text-only.)"
+  }
+]

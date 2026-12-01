@@ -1,0 +1,930 @@
+{
+  "color": {
+    "accent": {
+      "1": {
+        "$type": "color",
+        "$value": "{kvittering.accent.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{kvittering.accent.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{kvittering.accent.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{kvittering.accent.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{kvittering.accent.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{kvittering.accent.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{kvittering.accent.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{kvittering.accent.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{kvittering.accent.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{kvittering.accent.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{kvittering.accent.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{kvittering.accent.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{kvittering.accent.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{kvittering.accent.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{kvittering.accent.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{kvittering.accent.16}"
+      }
+    },
+    "brand": {
+      "1": {
+        "$type": "color",
+        "$value": "{kvittering.brand.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{kvittering.brand.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{kvittering.brand.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{kvittering.brand.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{kvittering.brand.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{kvittering.brand.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{kvittering.brand.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{kvittering.brand.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{kvittering.brand.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{kvittering.brand.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{kvittering.brand.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{kvittering.brand.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{kvittering.brand.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{kvittering.brand.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{kvittering.brand.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{kvittering.brand.16}"
+      }
+    },
+    "neutral": {
+      "1": {
+        "$type": "color",
+        "$value": "{kvittering.neutral.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{kvittering.neutral.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{kvittering.neutral.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{kvittering.neutral.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{kvittering.neutral.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{kvittering.neutral.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{kvittering.neutral.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{kvittering.neutral.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{kvittering.neutral.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{kvittering.neutral.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{kvittering.neutral.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{kvittering.neutral.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{kvittering.neutral.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{kvittering.neutral.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{kvittering.neutral.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{kvittering.neutral.16}"
+      }
+    },
+    "highlight": {
+      "1": {
+        "$type": "color",
+        "$value": "{kvittering.highlight.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{kvittering.highlight.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{kvittering.highlight.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{kvittering.highlight.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{kvittering.highlight.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{kvittering.highlight.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{kvittering.highlight.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{kvittering.highlight.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{kvittering.highlight.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{kvittering.highlight.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{kvittering.highlight.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{kvittering.highlight.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{kvittering.highlight.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{kvittering.highlight.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{kvittering.highlight.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{kvittering.highlight.16}"
+      }
+    },
+    "fjellinjen": {
+      "1": {
+        "$type": "color",
+        "$value": "{kvittering.fjellinjen.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{kvittering.fjellinjen.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{kvittering.fjellinjen.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{kvittering.fjellinjen.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{kvittering.fjellinjen.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{kvittering.fjellinjen.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{kvittering.fjellinjen.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{kvittering.fjellinjen.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{kvittering.fjellinjen.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{kvittering.fjellinjen.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{kvittering.fjellinjen.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{kvittering.fjellinjen.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{kvittering.fjellinjen.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{kvittering.fjellinjen.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{kvittering.fjellinjen.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{kvittering.fjellinjen.16}"
+      }
+    },
+    "vegfinans": {
+      "1": {
+        "$type": "color",
+        "$value": "{kvittering.vegfinans.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{kvittering.vegfinans.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{kvittering.vegfinans.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{kvittering.vegfinans.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{kvittering.vegfinans.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{kvittering.vegfinans.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{kvittering.vegfinans.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{kvittering.vegfinans.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{kvittering.vegfinans.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{kvittering.vegfinans.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{kvittering.vegfinans.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{kvittering.vegfinans.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{kvittering.vegfinans.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{kvittering.vegfinans.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{kvittering.vegfinans.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{kvittering.vegfinans.16}"
+      }
+    },
+    "ferde": {
+      "1": {
+        "$type": "color",
+        "$value": "{kvittering.ferde.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{kvittering.ferde.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{kvittering.ferde.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{kvittering.ferde.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{kvittering.ferde.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{kvittering.ferde.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{kvittering.ferde.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{kvittering.ferde.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{kvittering.ferde.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{kvittering.ferde.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{kvittering.ferde.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{kvittering.ferde.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{kvittering.ferde.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{kvittering.ferde.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{kvittering.ferde.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{kvittering.ferde.16}"
+      }
+    },
+    "vegamot": {
+      "1": {
+        "$type": "color",
+        "$value": "{kvittering.vegamot.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{kvittering.vegamot.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{kvittering.vegamot.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{kvittering.vegamot.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{kvittering.vegamot.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{kvittering.vegamot.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{kvittering.vegamot.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{kvittering.vegamot.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{kvittering.vegamot.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{kvittering.vegamot.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{kvittering.vegamot.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{kvittering.vegamot.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{kvittering.vegamot.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{kvittering.vegamot.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{kvittering.vegamot.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{kvittering.vegamot.16}"
+      }
+    },
+    "bpsnord": {
+      "1": {
+        "$type": "color",
+        "$value": "{kvittering.bpsnord.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{kvittering.bpsnord.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{kvittering.bpsnord.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{kvittering.bpsnord.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{kvittering.bpsnord.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{kvittering.bpsnord.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{kvittering.bpsnord.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{kvittering.bpsnord.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{kvittering.bpsnord.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{kvittering.bpsnord.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{kvittering.bpsnord.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{kvittering.bpsnord.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{kvittering.bpsnord.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{kvittering.bpsnord.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{kvittering.bpsnord.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{kvittering.bpsnord.16}"
+      }
+    },
+    "info": {
+      "1": {
+        "$type": "color",
+        "$value": "{kvittering.info.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{kvittering.info.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{kvittering.info.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{kvittering.info.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{kvittering.info.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{kvittering.info.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{kvittering.info.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{kvittering.info.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{kvittering.info.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{kvittering.info.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{kvittering.info.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{kvittering.info.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{kvittering.info.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{kvittering.info.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{kvittering.info.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{kvittering.info.16}"
+      }
+    },
+    "success": {
+      "1": {
+        "$type": "color",
+        "$value": "{kvittering.success.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{kvittering.success.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{kvittering.success.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{kvittering.success.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{kvittering.success.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{kvittering.success.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{kvittering.success.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{kvittering.success.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{kvittering.success.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{kvittering.success.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{kvittering.success.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{kvittering.success.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{kvittering.success.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{kvittering.success.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{kvittering.success.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{kvittering.success.16}"
+      }
+    },
+    "warning": {
+      "1": {
+        "$type": "color",
+        "$value": "{kvittering.warning.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{kvittering.warning.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{kvittering.warning.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{kvittering.warning.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{kvittering.warning.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{kvittering.warning.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{kvittering.warning.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{kvittering.warning.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{kvittering.warning.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{kvittering.warning.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{kvittering.warning.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{kvittering.warning.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{kvittering.warning.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{kvittering.warning.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{kvittering.warning.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{kvittering.warning.16}"
+      }
+    },
+    "danger": {
+      "1": {
+        "$type": "color",
+        "$value": "{kvittering.danger.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{kvittering.danger.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{kvittering.danger.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{kvittering.danger.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{kvittering.danger.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{kvittering.danger.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{kvittering.danger.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{kvittering.danger.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{kvittering.danger.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{kvittering.danger.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{kvittering.danger.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{kvittering.danger.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{kvittering.danger.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{kvittering.danger.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{kvittering.danger.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{kvittering.danger.16}"
+      }
+    },
+    "link": {
+      "visited": {
+        "$type": "color",
+        "$value": "{kvittering.link.visited}"
+      }
+    },
+    "focus": {
+      "inner-color": {
+        "$type": "color",
+        "$value": "{kvittering.focus.inner}"
+      },
+      "outer-color": {
+        "$type": "color",
+        "$value": "{kvittering.focus.outer}"
+      }
+    }
+  },
+  "font-family": {
+    "$type": "fontFamilies",
+    "$value": "{kvittering.font-family}"
+  },
+  "font-weight": {
+    "medium": {
+      "$type": "fontWeights",
+      "$value": "{kvittering.font-weight.medium}"
+    },
+    "semibold": {
+      "$type": "fontWeights",
+      "$value": "{kvittering.font-weight.semibold}"
+    },
+    "regular": {
+      "$type": "fontWeights",
+      "$value": "{kvittering.font-weight.regular}"
+    }
+  },
+  "border-radius": {
+    "1": {
+      "$type": "dimension",
+      "$value": "min({border-radius.base}*0.5,{border-radius.scale})"
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "min({border-radius.base},{border-radius.scale}*2)"
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": "min({border-radius.base}*2,{border-radius.scale}*5)"
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "min({border-radius.base}*3,{border-radius.scale}*7)"
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": "{border-radius.base}"
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "9999"
+    },
+    "base": {
+      "$type": "dimension",
+      "$value": "2"
+    },
+    "scale": {
+      "$type": "dimension",
+      "$value": "4"
+    }
+  }
+}

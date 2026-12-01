@@ -1,0 +1,234 @@
+[
+  {
+    "id": "8b2c8cc86611a34b135cb22948666779361fd729",
+    "name": "medium",
+    "$figmaStyleReferences": {},
+    "selectedTokenSets": {
+      "primitives/modes/size/medium": "source",
+      "primitives/modes/size/global": "enabled",
+      "primitives/modes/typography/size/medium": "enabled"
+    },
+    "$figmaCollectionId": "VariableCollectionId:36248:20757",
+    "$figmaModeId": "41630:1",
+    "group": "Size"
+  },
+  {
+    "id": "d49b9eebeb48a4f165a74b7261733d0a73370f0e",
+    "name": "large",
+    "$figmaStyleReferences": {},
+    "selectedTokenSets": {
+      "primitives/modes/size/large": "source",
+      "primitives/modes/size/global": "enabled",
+      "primitives/modes/typography/size/large": "enabled"
+    },
+    "$figmaCollectionId": "VariableCollectionId:36248:20757",
+    "$figmaModeId": "41630:2",
+    "group": "Size"
+  },
+  {
+    "id": "fb11567729c298ca37c9da4e3a27716a23480824",
+    "name": "small",
+    "$figmaStyleReferences": {},
+    "selectedTokenSets": {
+      "primitives/modes/size/small": "source",
+      "primitives/modes/size/global": "enabled",
+      "primitives/modes/typography/size/small": "enabled"
+    },
+    "$figmaCollectionId": "VariableCollectionId:36248:20757",
+    "$figmaModeId": "41630:3",
+    "group": "Size"
+  },
+  {
+    "id": "dc5c168b4ff4e18d14bd3d31e8a35454c8cd8fc2",
+    "$figmaCollectionId": "VariableCollectionId:36528:61712",
+    "$figmaModeId": "40960:6",
+    "name": "vegskilt",
+    "selectedTokenSets": {
+      "themes/vegskilt": "enabled"
+    },
+    "group": "Theme"
+  },
+  {
+    "id": "0c17a8963d8508e1ac4602753a64240083c78294",
+    "$figmaCollectionId": "VariableCollectionId:36528:61712",
+    "$figmaModeId": "40960:7",
+    "name": "landskap",
+    "selectedTokenSets": {
+      "themes/landskap": "enabled"
+    },
+    "group": "Theme"
+  },
+  {
+    "id": "a84714ca1820199adcae503ecbe53b4974c6aff4",
+    "$figmaCollectionId": "VariableCollectionId:36528:61712",
+    "$figmaModeId": "40960:8",
+    "name": "kvittering",
+    "selectedTokenSets": {
+      "themes/kvittering": "enabled"
+    },
+    "group": "Theme"
+  },
+  {
+    "id": "368d753fcac4455f289500eaa42e70dc0a03522f",
+    "$figmaCollectionId": "VariableCollectionId:36248:20769",
+    "$figmaModeId": "36248:2",
+    "name": "Primary",
+    "selectedTokenSets": {
+      "primitives/modes/typography/primary/vegskilt": "enabled",
+      "primitives/modes/typography/primary/landskap": "enabled",
+      "primitives/modes/typography/primary/kvittering": "enabled"
+    },
+    "group": "Typography"
+  },
+  {
+    "id": "264b8bd1d40b364e1ea3acf09e49795ddd4c513c",
+    "$figmaCollectionId": "VariableCollectionId:36248:20769",
+    "$figmaModeId": "36248:3",
+    "name": "Secondary",
+    "selectedTokenSets": {
+      "primitives/modes/typography/secondary/vegskilt": "enabled",
+      "primitives/modes/typography/secondary/landskap": "enabled",
+      "primitives/modes/typography/secondary/kvittering": "enabled"
+    },
+    "group": "Typography"
+  },
+  {
+    "name": "Dark",
+    "selectedTokenSets": {
+      "primitives/modes/color-scheme/dark/vegskilt": "enabled",
+      "primitives/modes/color-scheme/dark/landskap": "enabled",
+      "primitives/modes/color-scheme/dark/kvittering": "enabled"
+    },
+    "id": "9ebd8aed52afbffc17e2666e8b4653a53498b257",
+    "$figmaCollectionId": "VariableCollectionId:34811:5472",
+    "$figmaModeId": "34811:1",
+    "group": "Color scheme"
+  },
+  {
+    "name": "Light",
+    "selectedTokenSets": {
+      "primitives/modes/color-scheme/light/vegskilt": "enabled",
+      "primitives/modes/color-scheme/light/landskap": "enabled",
+      "primitives/modes/color-scheme/light/kvittering": "enabled"
+    },
+    "id": "0daa3ca0b427b9349da7e7dc00101b5668972926",
+    "$figmaCollectionId": "VariableCollectionId:34811:5472",
+    "$figmaModeId": "34811:0",
+    "group": "Color scheme"
+  },
+  {
+    "id": "541629445ef90ad5363f9e88f52a1ccb617e6f84",
+    "name": "Semantic",
+    "selectedTokenSets": {
+      "semantic/style": "enabled",
+      "primitives/globals": "source"
+    },
+    "$figmaCollectionId": "VariableCollectionId:34811:5976",
+    "$figmaModeId": "34811:5",
+    "group": "Semantic"
+  },
+  {
+    "id": "50f8438e2eea35c78499ec80a31e3dc3ee65a3ea",
+    "name": "accent",
+    "selectedTokenSets": {
+      "semantic/color/accent": "enabled"
+    },
+    "group": "Color"
+  },
+  {
+    "id": "63acf68c4f951d6412a84db636f812a21082d07b",
+    "name": "brand",
+    "selectedTokenSets": {
+      "semantic/color/brand": "enabled"
+    },
+    "group": "Color"
+  },
+  {
+    "id": "e7fb41a6a0544d8a8aa178232034311f9d725555",
+    "name": "neutral",
+    "selectedTokenSets": {
+      "semantic/color/neutral": "enabled"
+    },
+    "group": "Color"
+  },
+  {
+    "id": "c9addaa49db28bc1dcfc429ba1b55c8c530cfca8",
+    "name": "highlight",
+    "selectedTokenSets": {
+      "semantic/color/highlight": "enabled"
+    },
+    "group": "Color"
+  },
+  {
+    "id": "d4df7b5b9d2068f57ab4b09c8bf80894bdb69c44",
+    "name": "fjellinjen",
+    "selectedTokenSets": {
+      "semantic/color/fjellinjen": "enabled"
+    },
+    "group": "Color"
+  },
+  {
+    "id": "b3fa2b3fb7a5bb59c2bf1dd03815921a886bd63c",
+    "name": "vegfinans",
+    "selectedTokenSets": {
+      "semantic/color/vegfinans": "enabled"
+    },
+    "group": "Color"
+  },
+  {
+    "id": "ad9aa446e97163db6a8c374407555fe9fa00b593",
+    "name": "ferde",
+    "selectedTokenSets": {
+      "semantic/color/ferde": "enabled"
+    },
+    "group": "Color"
+  },
+  {
+    "id": "d981372484a901d37058241b3e3a1b5d51bc9902",
+    "name": "vegamot",
+    "selectedTokenSets": {
+      "semantic/color/vegamot": "enabled"
+    },
+    "group": "Color"
+  },
+  {
+    "id": "959c6781e69132a8df6699836421759f3be8b484",
+    "name": "bpsnord",
+    "selectedTokenSets": {
+      "semantic/color/bpsnord": "enabled"
+    },
+    "group": "Color"
+  },
+  {
+    "id": "59bd0a3ff43b32849b319e645d4798d8a5d1e889",
+    "name": "info",
+    "selectedTokenSets": {
+      "semantic/color/info": "enabled"
+    },
+    "group": "Color"
+  },
+  {
+    "id": "53a5687cb26dc41f2ab4033e97e13adefd3740d6",
+    "name": "success",
+    "selectedTokenSets": {
+      "semantic/color/success": "enabled"
+    },
+    "group": "Color"
+  },
+  {
+    "id": "383fd7bf84aa027bdc40159c5d7c5805664a8eb2",
+    "name": "warning",
+    "selectedTokenSets": {
+      "semantic/color/warning": "enabled"
+    },
+    "group": "Color"
+  },
+  {
+    "id": "222b3e11200d82d61f1b89533e59175f71d23972",
+    "name": "danger",
+    "selectedTokenSets": {
+      "semantic/color/danger": "enabled"
+    },
+    "group": "Color"
+  }
+]

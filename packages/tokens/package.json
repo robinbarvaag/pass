@@ -1,0 +1,22 @@
+{
+  "name": "@autopass/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./dist/*": "./dist/*",
+    "./src/*": "./src/*"
+  },
+  "scripts": {
+    "tokens": "designsystemet --config designsystemet.config.json --yes",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@autopass/config": "workspace:*",
+    "@digdir/designsystemet": "1.24.1",
+    "@types/node": "26.6.11",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

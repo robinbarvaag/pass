@@ -4,9 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "postcodes": "bun bring-postcodes.ts"
+    "postcodes": "bun bring-postcodes.ts",
+    "inspo": "bun inspo.ts"
   },
   "dependencies": {
     "@autopass/core": "workspace:*"
+  },
+  "devDependencies": {
+    "puppeteer-core": "25.18.1",
+    "sharp": "0.35.5"
   }
 }

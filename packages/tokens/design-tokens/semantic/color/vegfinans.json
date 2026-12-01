@@ -1,0 +1,66 @@
+{
+  "background-default": {
+    "$type": "color",
+    "$value": "{color.vegfinans.background-default}"
+  },
+  "background-tinted": {
+    "$type": "color",
+    "$value": "{color.vegfinans.background-tinted}"
+  },
+  "surface-default": {
+    "$type": "color",
+    "$value": "{color.vegfinans.surface-default}"
+  },
+  "surface-tinted": {
+    "$type": "color",
+    "$value": "{color.vegfinans.surface-tinted}"
+  },
+  "surface-hover": {
+    "$type": "color",
+    "$value": "{color.vegfinans.surface-hover}"
+  },
+  "surface-active": {
+    "$type": "color",
+    "$value": "{color.vegfinans.surface-active}"
+  },
+  "border-subtle": {
+    "$type": "color",
+    "$value": "{color.vegfinans.border-subtle}"
+  },
+  "border-default": {
+    "$type": "color",
+    "$value": "{color.vegfinans.border-default}"
+  },
+  "border-strong": {
+    "$type": "color",
+    "$value": "{color.vegfinans.border-strong}"
+  },
+  "text-subtle": {
+    "$type": "color",
+    "$value": "{color.vegfinans.text-subtle}"
+  },
+  "text-default": {
+    "$type": "color",
+    "$value": "{color.vegfinans.text-default}"
+  },
+  "base-default": {
+    "$type": "color",
+    "$value": "{color.vegfinans.base-default}"
+  },
+  "base-hover": {
+    "$type": "color",
+    "$value": "{color.vegfinans.base-hover}"
+  },
+  "base-active": {
+    "$type": "color",
+    "$value": "{color.vegfinans.base-active}"
+  },
+  "base-contrast-subtle": {
+    "$type": "color",
+    "$value": "{color.vegfinans.base-contrast-subtle}"
+  },
+  "base-contrast-default": {
+    "$type": "color",
+    "$value": "{color.vegfinans.base-contrast-default}"
+  }
+}

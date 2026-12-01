@@ -1,0 +1,122 @@
+import {
+  Button,
+  Card,
+  Heading,
+  Link,
+  ListItem,
+  ListUnordered,
+  Paragraph,
+} from "@digdir/designsystemet-react";
+import type { Color } from "@digdir/designsystemet-react/colors";
+import { ArrowRightIcon, PhoneIcon } from "@navikt/aksel-icons";
+import { type ReactNode, useId } from "react";
+import { HandoffNotice } from "./handoff-notice";
+
+export type ActorCardLabels = {
+  eyebrow: string;
+  why: string;
+  prepare: string;
+  wrongCompany: string;
+};
+
+const nb: ActorCardLabels = {
+  eyebrow: "Dette selskapet kan hjelpe deg",
+  why: "Hvorfor",
+  prepare: "Dette trenger du",
+  wrongCompany: "Feil selskap?",
+};
+
+export type ActorCardProps = {
+  name: string;
+  color: Color;
+  logo?: ReactNode;
+  reason: ReactNode;
+  prepare?: string[];
+  action: { href: string; label: string; destination: string };
+  contact?: { phone?: string; hours?: string };
+  wrongCompanyHref?: string;
+  headingLevel?: 2 | 3;
+  labels?: Partial<ActorCardLabels>;
+};
+
+// Colour marks the sender, never alone: logo and name always carry the identity (WCAG 1.4.1).
+export function ActorCard({
+  name,
+  color,
+  logo,
+  reason,
+  prepare,
+  action,
+  contact,
+  wrongCompanyHref,
+  headingLevel = 2,
+  labels,
+}: ActorCardProps) {
+  const t = { ...nb, ...labels };
+  const headingId = useId();
+
+  return (
+    <Card data-color={color} className="pass-actor-card" asChild>
+      <section aria-labelledby={headingId}>
+        <div className="pass-actor-card__header">
+          {logo ? <div className="pass-actor-card__logo">{logo}</div> : null}
+          <div>
+            <Paragraph data-size="sm" className="pass-actor-card__eyebrow">
+              {t.eyebrow}
+            </Paragraph>
+            <Heading level={headingLevel} data-size="md" id={headingId}>
+              {name}
+            </Heading>
+          </div>
+        </div>
+
+        <div className="pass-actor-card__why">
+          <Heading level={(headingLevel + 1) as 3 | 4} data-size="2xs">
+            {t.why}
+          </Heading>
+          <Paragraph>{reason}</Paragraph>
+        </div>
+
+        {prepare?.length ? (
+          <div>
+            <Heading level={(headingLevel + 1) as 3 | 4} data-size="2xs">
+              {t.prepare}
+            </Heading>
+            <ListUnordered>
+              {prepare.map((item) => (
+                <ListItem key={item}>{item}</ListItem>
+              ))}
+            </ListUnordered>
+          </div>
+        ) : null}
+
+        <div className="pass-actor-card__action">
+          <Button asChild>
+            <a href={action.href}>
+              {action.label}
+              <ArrowRightIcon aria-hidden />
+            </a>
+          </Button>
+          <HandoffNotice destination={action.destination} />
+        </div>
+
+        {contact?.phone || wrongCompanyHref ? (
+          <div className="pass-actor-card__footer">
+            {contact?.phone ? (
+              <Paragraph data-size="sm">
+                <PhoneIcon aria-hidden />{" "}
+                <Link href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</Link>
+                {contact.hours ? <> · {contact.hours}</> : null}
+              </Paragraph>
+            ) : null}
+            {wrongCompanyHref ? (
+              <Paragraph data-size="sm">
+                <Link href={wrongCompanyHref}>{t.wrongCompany}</Link>
+              </Paragraph>
+            ) : null}
+          </div>
+        ) : null}
+      </section>
+    </Card>
+  );
+}

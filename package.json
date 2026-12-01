@@ -24,7 +24,8 @@
     "typecheck": "turbo typecheck",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "check": "biome check . && turbo typecheck test"
+    "check": "biome check . && turbo typecheck test",
+    "inspo": "bun run --cwd tooling/scripts inspo"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
