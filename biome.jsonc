@@ -43,6 +43,7 @@
       "includes": [
         "**/*.config.ts",
         "**/app/**/{page,layout,route,not-found,error,loading}.tsx",
+        "**/app/**/{robots,sitemap,manifest}.ts",
         "**/proxy.ts",
         "**/sanity.cli.ts",
         "**/*.stories.tsx",

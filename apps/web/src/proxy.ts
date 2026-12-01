@@ -1,9 +1,15 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { isAuthorized, unauthorizedResponse } from "./lib/site-gate";
 
 const PREFIXED = new Set(["en", "es", "de", "pl"]);
 
 // nb lives at the root: /faktura is served by /nb/faktura. Other languages are prefixed.
-export default function proxy(request: NextRequest) {
+export default async function proxy(request: NextRequest) {
+  const password = process.env.SITE_PASSWORD;
+  if (password && !(await isAuthorized(request.headers.get("authorization"), password))) {
+    return unauthorizedResponse();
+  }
+
   const { pathname } = request.nextUrl;
   const first = pathname.split("/")[1] ?? "";
 

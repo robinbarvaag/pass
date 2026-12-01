@@ -3,6 +3,7 @@
   "globalDependencies": ["**/.env.*local"],
   "globalEnv": ["NEXT_PUBLIC_SANITY_*", "SANITY_PROJECT_ID", "SANITY_DATASET", "DB_STRING"],
   "globalPassThroughEnv": [
+    "SITE_PASSWORD",
     "SANITY_API_READ_TOKEN",
     "SANITY_API_WRITE_TOKEN",
     "SANITY_AUTH_TOKEN",
@@ -11,7 +12,10 @@
     "TRANSLATE_MODEL"
   ],
   "tasks": {
-    "build": { "dependsOn": ["^build"], "outputs": [".next/**", "!.next/cache/**", "dist/**", "storybook-static/**"] },
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": [".next/**", "!.next/cache/**", "dist/**", "storybook-static/**"]
+    },
     "dev": { "cache": false, "persistent": true },
     "typecheck": { "dependsOn": ["^typecheck", "^build"] },
     "test": { "dependsOn": ["^build"] },
