@@ -11,11 +11,6 @@ const preview: Preview = {
     layout: "padded",
     controls: { expanded: true },
     a11y: { test: "error" },
-    options: {
-      storySort: {
-        order: ["Konsept", "Grunnmur", "Signal", "Komponenter", "Mønstre", "Skjermer", "Avvik"],
-      },
-    },
     viewport: {
       options: {
         mobil: { name: "Mobil 390", styles: { width: "390px", height: "844px" } },

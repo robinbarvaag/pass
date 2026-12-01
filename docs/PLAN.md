@@ -320,7 +320,7 @@ Kode: GitHub Enterprise Cloud med EU-dataresidens (ghe.com) – D-20
 | jsdom | 31.0.1 | |
 | @testing-library/react | 16.3.3 | |
 | @axe-core/playwright | 4.14.1 | Lokal axe, ikke Deque SaaS |
-| storybook (+ @storybook/nextjs-vite) | 10.6.10 | **Ikke 11.0.0.** Standard `react-docgen`, ikke `react-docgen-typescript` |
+| storybook (+ @storybook/react-vite) | 11.0.0 | Server-docgen (standard i 11). Sortering i `storySorts` i main. Se kommentaren i `apps/handbook/.storybook/main.ts` om stasjonsbokstav på Windows |
 | lefthook | 2.2.4 | Valgfri |
 | TF-provider vercel/vercel | `~> 5.29` | 5.29.0 finnes på både Terraform- og OpenTofu-registeret |
 | TF-provider integrations/github | siste 6.x, låses ved T-01-infra | Repo, rulesets, environments, secrets |
@@ -358,7 +358,7 @@ pass/
 │  │  ├─ e2e/                                Playwright + axe (site + Studio), kjøres med Node
 │  │  ├─ sanity.cli.ts                       typegen, deploy --external
 │  │  └─ next.config.ts                      transpilePackages, headers/CSP per sti, rewrites /_a
-│  └─ handbook/                              (leveranse u2→) Storybook 10.6 = profilhåndbok + avviksregister
+│  └─ handbook/                              (leveranse u2→) Storybook 11 = profilhåndbok + avviksregister
 ├─ packages/
 │  ├─ config/                                tsconfig-base.json, tsconfig-next.json, src/env.ts (zod)
 │  ├─ tokens/                                @autopass/tokens  (exports: "./dist/*", "./src/extensions.css")
@@ -764,7 +764,7 @@ theme.designsystemet.no ──(eksporter config)──► packages/tokens/design
 
 ### 4.6 Profilhåndbok (K04, K05)
 
-- **Uke 2–9:** Storybook 10.6 (`apps/handbook`) med MDX-sider:
+- **Uke 2–9:** Storybook 11 (`apps/handbook`) med MDX-sider:
   - prinsipper og merkearkitektur
   - farger og overleveringsregler (inkludert kollisjonsregelen)
   - **typografi (begrunnet valg)**
@@ -1675,7 +1675,7 @@ Formkrav bekreftes mot Konkurransegrunnlag og svarark så snart de er lastet ned
 | **D-09** | Mørk modus ved lansering? | Nei | u2 |
 | **D-10** | Tailwind v4? | Ja, bare layout. `@source` eksplisitt | T-06s |
 | **D-11** | Oversettelsesmotor | DeepL API Pro EU. Agent Actions og AI Assist bare etter skriftlig EU-bekreftelse | T-17 |
-| **D-12** | Håndbok: Storybook eller `/profil` | Storybook 10.6 MDX nå | u2 |
+| **D-12** | Håndbok: Storybook eller `/profil` | Storybook 11 MDX nå | u2 |
 | **D-13** | Font | **Velges i profilverksted 1/2.** Inter er kandidat | u3–u5 |
 | **D-14** | LLM (opsjon) | Mistral EU (ZDR) eller Claude via Bedrock EU | Ved bestilling |
 | **D-15** | Studio-vertsnavn | `/studio` på samme domene | u1 |
