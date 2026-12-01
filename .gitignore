@@ -14,3 +14,6 @@ inspo/_raw/
 .playwright-mcp/
 *.tsbuildinfo
 next-env.d.ts
+
+# Anbudsdokumenter (lokale, ikke i git)
+*.docx
