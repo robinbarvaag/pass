@@ -5,7 +5,8 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
-    "./routing": "./src/routing/index.ts"
+    "./routing": "./src/routing/index.ts",
+    "./fixtures/demo-routing.json": "./fixtures/demo-routing.json"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

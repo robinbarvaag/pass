@@ -1,0 +1,12 @@
+{
+  "name": "@autopass/scripts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postcodes": "bun bring-postcodes.ts"
+  },
+  "dependencies": {
+    "@autopass/core": "workspace:*"
+  }
+}
