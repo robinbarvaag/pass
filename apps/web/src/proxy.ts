@@ -3,16 +3,40 @@ import { isAuthorized, unauthorizedResponse } from "./lib/site-gate";
 
 const PREFIXED = new Set(["en", "es", "de", "pl"]);
 
-// nb lives at the root: /faktura is served by /nb/faktura. Other languages are prefixed.
+// Signed by Sanity (SANITY_REVALIDATE_SECRET); the webhook cannot send a site password.
+const GATE_EXEMPT = new Set(["/api/revalidate", "/robots.txt"]);
+
+function isUnderSegment(pathname: string, segment: string): boolean {
+  return pathname === segment || pathname.startsWith(`${segment}/`);
+}
+
+// Paths that are not localized pages: Studio, route handlers, Next internals and public files.
+function skipsLocaleRouting(pathname: string): boolean {
+  return (
+    isUnderSegment(pathname, "/studio") ||
+    isUnderSegment(pathname, "/api") ||
+    isUnderSegment(pathname, "/_next") ||
+    /\.[a-z0-9]+$/i.test(pathname)
+  );
+}
+
 export default async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  // The password gate runs for every matched request, not only localized pages.
   const password = process.env.SITE_PASSWORD;
-  if (password && !(await isAuthorized(request.headers.get("authorization"), password))) {
+  if (
+    password &&
+    !GATE_EXEMPT.has(pathname) &&
+    !(await isAuthorized(request.headers.get("authorization"), password))
+  ) {
     return unauthorizedResponse();
   }
 
-  const { pathname } = request.nextUrl;
-  const first = pathname.split("/")[1] ?? "";
+  if (skipsLocaleRouting(pathname)) return NextResponse.next();
 
+  // nb lives at the root: /faktura is served by /nb/faktura. Other languages are prefixed.
+  const first = pathname.split("/")[1] ?? "";
   if (first === "nb") {
     const url = request.nextUrl.clone();
     url.pathname = pathname.slice(3) || "/";
@@ -26,5 +50,6 @@ export default async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!studio|api|_next|_vercel|.*\\..*).*)"],
+  // Everything except Next's build assets, so the gate cannot be bypassed by path shape.
+  matcher: ["/((?!_next/static/|_next/image).*)"],
 };
