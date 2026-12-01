@@ -5,6 +5,42 @@
 
 ---
 
+## Omfang for dette repoet (gjelder foran resten av planen)
+
+**Dette er en privat test, ikke selve tilbudet.** Repoet viser hvor langt vi kommer på relativt kort tid med stacken: Turborepo, Next.js, embedded Sanity, Designsystemet og ui-sdk. Selve tilbudet skrives på jobb.
+
+**Faller bort her:**
+- Alt tilbudsmateriell:
+  - W-oppgaver og `pass-bid`-repoet
+  - prising, Mercell- og TED-frister, MDM-gaten (D-01) og referanser
+  - kunderepo-regelen (D-06b)
+- Restriksjonen «konseptet er internt»: konseptet «Rett vei», temaer, Figma-ark og inspo kan vises fritt.
+- Budsjettkuttene i §10.1: vi bygger i rekkefølgen nedenfor, så langt vi rekker.
+
+**Gjelder fortsatt:** anbudets tekniske krav og UX-krav, så godt det lar seg gjøre:
+- Designsystemet først, og ui-sdk bare der DS mangler (D-02, modell A)
+- WCAG 2.1 AA for både nettsted og Studio
+- 5 språk
+- live forhåndsvisning
+- personvern ved design og data i EU/EØS
+- postnummervelger med ruting til riktig BPS
+- god redaktøropplevelse i Studio
+
+**Beslutninger (tatt 2026-12-01):** D-02 = modell A · D-04 = `@autopass/*` · D-05 = Bun · D-06/D-06b utgår.
+
+**Byggerekkefølge:**
+1. T-01s (minimalt rotoppsett) + T-08 `resolveActor`
+2. T-09 postnummer
+3. T-04s/T-06s tokens + UI
+4. T-13 postnummerflyt
+5. T-10/T-11 Sanity + Presentation
+6. T-04b temaer
+7. T-21/T-22 inspo + Figma
+8. T-14 kart
+9. T-16/T-17 Studio-verktøy
+
+---
+
 ## 0. Slik brukes planen (for mennesker og agenter)
 
 - **Planen styrer arbeidet.** Hvis du avviker fra planen, oppdaterer du den (eller skriver en ADR i `docs/adr/`) i samme commit.
