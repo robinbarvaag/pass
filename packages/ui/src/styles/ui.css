@@ -252,8 +252,19 @@
     }
   }
 
+  /* Prikken icons: the signal dot lights up when its tile is hovered, focused or active. */
+  .pass-prikken__dot {
+    fill: currentColor;
+    transition: fill 200ms;
+  }
+
+  :is(a, button, [data-active]):is(:hover, :focus-visible, [data-active]) .pass-prikken__dot {
+    fill: var(--ds-color-signal-base-default);
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .pass-signal-steps__arcs path {
+    .pass-signal-steps__arcs path,
+    .pass-prikken__dot {
       transition: none;
     }
   }
@@ -292,6 +303,7 @@
     color: var(--ds-color-neutral-text-default);
     font: inherit;
     font-weight: var(--ds-font-weight-medium);
+    white-space: nowrap;
     cursor: pointer;
 
     &:hover {

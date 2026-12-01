@@ -1,0 +1,113 @@
+import type { ReactNode } from "react";
+
+// «Prikken»: 1.6 px rounded stroke on a 24 grid, with the logo's signal dot top-right.
+// The dot lights up (signal colour) when the parent is hovered, focused or active (ui.css).
+const PATHS = {
+  receipt: (
+    <>
+      <path d="M5 3h9l4 4v14H5z" />
+      <path d="M14 3v4h4M8 11h7M8 14h7M8 17h4" />
+    </>
+  ),
+  tag: (
+    <>
+      <path d="M3 19 6 7h12l3 12z" />
+      <rect x="10" y="9" width="4" height="6" rx="1" />
+    </>
+  ),
+  wheelchair: (
+    <>
+      <circle cx="10" cy="4.5" r="1.6" />
+      <path d="M10 7v6h5l2 5" />
+      <path d="M7.5 10.5a5 5 0 1 0 6.6 6.6" />
+    </>
+  ),
+  toll: (
+    <>
+      <path d="M4 21V6h15" />
+      <path d="M9 6v3h3V6M14 6v3h3V6" />
+      <path d="M9 21l2-7h4l2 7" />
+    </>
+  ),
+  "map-pin": (
+    <>
+      <path d="M11 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z" />
+      <circle cx="11" cy="10" r="2.2" />
+    </>
+  ),
+  globe: (
+    <>
+      <circle cx="11" cy="13" r="8" />
+      <path d="M3 13h16M11 5c2.5 2.5 2.5 13.5 0 16M11 5c-2.5 2.5-2.5 13.5 0 16" />
+    </>
+  ),
+  scale: (
+    <>
+      <path d="M4 6h13v10H9l-5 4z" />
+      <path d="M10.5 8.5v3.5M10.5 14v.01" />
+    </>
+  ),
+  chat: (
+    <>
+      <path d="M4 6h13v10H9l-5 4z" />
+      <path d="M8 11h.01M10.5 11h.01M13 11h.01" />
+    </>
+  ),
+  car: (
+    <>
+      <path d="M4 9h12l-3-3M18 15H6l3 3" />
+    </>
+  ),
+  truck: (
+    <>
+      <path d="M3 7h10v9H3zM13 10h4l3 3v3h-7" />
+      <circle cx="7" cy="18" r="1.6" />
+      <circle cx="16.5" cy="18" r="1.6" />
+    </>
+  ),
+  coins: (
+    <>
+      <ellipse cx="10" cy="7" rx="6" ry="2.5" />
+      <path d="M4 7v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V7" />
+      <path d="M4 11v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4" />
+    </>
+  ),
+} satisfies Record<string, ReactNode>;
+
+export type PrikkenIconName = keyof typeof PATHS;
+
+export const PRIKKEN_ICON_NAMES = Object.keys(PATHS) as PrikkenIconName[];
+
+export function isPrikkenIconName(value: unknown): value is PrikkenIconName {
+  return typeof value === "string" && value in PATHS;
+}
+
+export type PrikkenIconProps = {
+  name: PrikkenIconName;
+  /** Accessible name. Omit when the icon is decorative (next to visible text). */
+  title?: string;
+  size?: number | string;
+};
+
+export function PrikkenIcon({ name, title, size = "1em" }: PrikkenIconProps) {
+  return (
+    <svg
+      className="pass-prikken"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      role={title ? "img" : undefined}
+      aria-label={title}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
+    >
+      {PATHS[name]}
+      <circle className="pass-prikken__dot" cx="20.5" cy="3.5" r="1.8" stroke="none" />
+    </svg>
+  );
+}

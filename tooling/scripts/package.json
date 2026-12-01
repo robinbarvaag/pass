@@ -5,13 +5,22 @@
   "type": "module",
   "scripts": {
     "postcodes": "bun bring-postcodes.ts",
-    "inspo": "bun inspo.ts"
+    "inspo": "bun inspo.ts",
+    "seed:sanity": "bun seed-sanity.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@autopass/core": "workspace:*"
+    "@autopass/core": "workspace:*",
+    "@sanity/client": "8.17.0",
+    "lexorank": "1.0.5"
   },
   "devDependencies": {
+    "@autopass/config": "workspace:*",
+    "@types/node": "26.6.11",
     "puppeteer-core": "25.18.1",
-    "sharp": "0.35.5"
+    "sharp": "0.35.5",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }

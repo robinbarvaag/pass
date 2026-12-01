@@ -1,0 +1,21 @@
+{
+  "extends": "@autopass/config/tsconfig-base.json",
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "allowJs": false,
+    "incremental": true,
+    "plugins": [{ "name": "next" }],
+    "paths": { "@/*": ["./src/*"] }
+  },
+  "include": [
+    "next-env.d.ts",
+    "src",
+    "*.ts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "../../packages/cms/sanity.types.ts",
+    "../../packages/tokens/dist/types.d.ts"
+  ],
+  "exclude": ["node_modules"]
+}

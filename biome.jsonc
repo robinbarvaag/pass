@@ -8,6 +8,9 @@
       "!**/.next",
       "!**/.turbo",
       "!**/sanity.types.ts",
+      "!**/schema.json",
+      "!**/.sanity",
+      "!**/.playwright-mcp",
       "!**/*.md",
       "!docs/concept/brand"
     ]

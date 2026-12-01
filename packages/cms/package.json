@@ -1,0 +1,57 @@
+{
+  "name": "@autopass/cms",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./studio": "./src/studio.ts",
+    "./client": "./src/client.ts",
+    "./live": "./src/live.ts",
+    "./token": "./src/token.ts",
+    "./draft-mode": "./src/draft-mode.ts",
+    "./queries": "./src/queries/index.ts",
+    "./languages": "./src/languages.ts",
+    "./types": "./sanity.types.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "next": "^16",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "dependencies": {
+    "@autopass/core": "workspace:*",
+    "@sanity/client": "8.17.0",
+    "@sanity/document-internationalization": "6.3.2",
+    "@sanity/icons": "5.4.0",
+    "@sanity/language-filter": "5.0.25",
+    "@sanity/locale-nb-no": "1.1.39",
+    "@sanity/orderable-document-list": "2.0.31",
+    "@sanity/themer": "0.11.1",
+    "@sanity/ui": "4.4.14",
+    "@sanity/vision": "6.26.0",
+    "groq": "6.26.0",
+    "next-sanity": "13.5.1",
+    "rxjs": "7.8.2",
+    "sanity": "6.26.0",
+    "sanity-plugin-internationalized-array": "5.3.11",
+    "sanity-plugin-media": "6.6.6",
+    "server-only": "0.0.1",
+    "styled-components": "6.7.0"
+  },
+  "devDependencies": {
+    "@autopass/config": "workspace:*",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

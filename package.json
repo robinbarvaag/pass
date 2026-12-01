@@ -25,7 +25,13 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "check": "biome check . && turbo typecheck test",
-    "inspo": "bun run --cwd tooling/scripts inspo"
+    "inspo": "bun run --cwd tooling/scripts inspo",
+    "seed:sanity": "bun tooling/scripts/seed-sanity.ts",
+    "typegen": "bun run --cwd apps/web typegen:sanity"
+  },
+  "overrides": {
+    "@sanity/client": "8.17.0",
+    "@portabletext/react": "8.0.2"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",

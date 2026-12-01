@@ -4,6 +4,7 @@ export * from "./patterns/actor-card";
 export * from "./patterns/handoff-notice";
 export * from "./patterns/official-bar";
 export * from "./patterns/postcode-field";
+export * from "./patterns/prikken-icon";
 export * from "./patterns/question-step";
 export * from "./patterns/signal-steps";
 export * from "./patterns/task-grid";

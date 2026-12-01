@@ -10,3 +10,7 @@ dist/
 Thumbs.db
 ~$*.docx
 inspo/_raw/
+
+.playwright-mcp/
+*.tsbuildinfo
+next-env.d.ts

@@ -1,3 +1,5 @@
+"use client";
+
 import { ChevronDownIcon, MenuHamburgerIcon, XMarkIcon } from "@navikt/aksel-icons";
 import {
   Drawer,

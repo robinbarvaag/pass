@@ -1,0 +1,166 @@
+/* Site layout. Only --ds-* tokens (ADR 0004). Loaded after DS css, the signal theme and ui.css. */
+@layer pass-site {
+  :root {
+    /* next/font gives Figtree a hashed family name; point DS at it. */
+    --ds-font-family: var(--font-figtree), system-ui, sans-serif;
+  }
+
+  html,
+  body {
+    margin: 0;
+  }
+
+  body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--ds-color-neutral-background-default);
+    color: var(--ds-color-neutral-text-default);
+    font-family: var(--ds-font-family);
+  }
+
+  main {
+    flex: 1;
+  }
+
+  .site-container {
+    inline-size: min(100% - 2 * var(--ds-size-4), 72rem);
+    margin-inline: auto;
+  }
+
+  .site-skip {
+    position: absolute;
+    inset-inline-start: var(--ds-size-2);
+    inset-block-start: -10rem;
+    z-index: 10;
+    padding: var(--ds-size-2) var(--ds-size-4);
+    background: var(--ds-color-accent-base-default);
+    color: var(--ds-color-accent-base-contrast-default);
+
+    &:focus {
+      inset-block-start: var(--ds-size-2);
+    }
+  }
+
+  .site-header {
+    border-block-end: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
+    background: var(--ds-color-neutral-background-default);
+
+    & .site-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--ds-size-4);
+      min-block-size: var(--ds-size-16);
+    }
+  }
+
+  .site-logo {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.05em;
+    color: var(--ds-color-accent-text-default);
+    text-decoration: none;
+    font-size: var(--ds-heading-sm-font-size);
+    line-height: 1;
+
+    & b {
+      font-weight: 800;
+    }
+
+    & span {
+      font-weight: 300;
+      letter-spacing: 0.08em;
+    }
+  }
+
+  .site-notice {
+    padding-block: var(--ds-size-3);
+
+    & p {
+      margin: 0;
+    }
+  }
+
+  .site-hero {
+    padding-block: var(--ds-size-12) var(--ds-size-8);
+    background: var(--ds-color-accent-surface-tinted);
+
+    & h1 {
+      margin: 0 0 var(--ds-size-3);
+    }
+  }
+
+  .site-section {
+    padding-block: var(--ds-size-10);
+  }
+
+  .site-article {
+    display: grid;
+    gap: var(--ds-size-6);
+    max-inline-size: 44rem;
+    padding-block: var(--ds-size-10);
+
+    & h1 {
+      margin: 0;
+    }
+  }
+
+  .site-prose {
+    display: grid;
+    gap: var(--ds-size-4);
+
+    & h2,
+    & h3,
+    & p,
+    & ul,
+    & ol {
+      margin: 0;
+    }
+
+    & h2 {
+      margin-block-start: var(--ds-size-6);
+    }
+  }
+
+  .site-meta {
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+  }
+
+  .site-contacts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--ds-size-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer {
+    margin-block-start: var(--ds-size-12);
+    padding-block: var(--ds-size-10);
+    background: var(--ds-color-accent-base-default);
+    color: var(--ds-color-accent-base-contrast-default);
+
+    & a,
+    & a:visited {
+      color: inherit;
+    }
+
+    & ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: var(--ds-size-2);
+    }
+  }
+
+  .site-draft-bar {
+    position: fixed;
+    inset-block-end: var(--ds-size-4);
+    inset-inline-end: var(--ds-size-4);
+    z-index: 20;
+  }
+}

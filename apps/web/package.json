@@ -1,0 +1,35 @@
+{
+  "name": "@autopass/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "typegen:sanity": "sanity schema extract --force && sanity typegen generate",
+    "studio:register": "sanity deploy --external --url https://REPLACE_HOST/studio --schema-required --yes"
+  },
+  "dependencies": {
+    "@autopass/cms": "workspace:*",
+    "@autopass/core": "workspace:*",
+    "@autopass/tokens": "workspace:*",
+    "@autopass/ui": "workspace:*",
+    "next": "16.4.6",
+    "next-sanity": "13.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sanity": "6.26.0",
+    "styled-components": "6.7.0"
+  },
+  "devDependencies": {
+    "@autopass/config": "workspace:*",
+    "@digdir/designsystemet-css": "1.24.1",
+    "@next/env": "16.4.6",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "catalog:"
+  }
+}

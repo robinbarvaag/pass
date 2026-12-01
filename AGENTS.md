@@ -11,13 +11,28 @@ Privat test av hvor langt vi kommer på kort tid med en løsning på anbudet «N
 - Ruting til riktig selskap skjer bare via `resolveActor` i `@autopass/core/routing`.
 
 ## Stack og kommandoer
-Bun-workspaces, Turborepo, Biome, TypeScript 6, Vitest. Senere kommer Next.js 16 med embedded Sanity Studio på Vercel.
+Bun-workspaces, Turborepo, Biome, TypeScript 6, Vitest, Next.js 16 (cacheComponents) med embedded Sanity Studio på `/studio`. Én `.env.local` i rotmappen; `next.config.ts` og `sanity.cli.ts` laster den.
 - `bun run check`: Biome, typecheck og tester. Må være grønn før commit.
 - `bun run format`: Biome med skriving.
+- `bun run dev`: nettsted på http://localhost:3000, Studio på http://localhost:3000/studio.
+- `bun run typegen`: henter skjema og genererer `packages/cms/sanity.types.ts`. Kjør etter endring i skjema eller spørringer.
+- `bun run seed:sanity`: tørrkjøring av innholdet i `content/autopass-no`. `--apply` skriver til Sanity (createOrReplace på faste id-er).
+- Etter produksjonsdeploy: `bun run --cwd apps/web studio:register` (registrerer Studio og deployer skjemaet). Ikke `sanity deploy` uten `--external`.
 
 ## Struktur
+- `apps/web`: nettsted + Studio. UI bare fra `@autopass/ui`, Sanity bare via `@autopass/cms`.
 - `packages/core`: ren TS. Får ikke importere react, next, sanity eller ui.
+- `packages/cms`: skjema, struktur, Studio-konfig, spørringer (`defineQuery`), client/live. Får ikke importere `@autopass/ui`. Ordforråd i `src/vocab.ts`.
+- `packages/ui`: komponentbibliotek (Designsystemet + mønstre + ui-sdk-utvidelser). Får ikke importere next, sanity eller cms.
+- `packages/tokens`: Designsystemet-tema `signal`.
 - `packages/config`: delt tsconfig.
+- `tooling/scripts`: seed, postnummer, inspo.
+
+## Sanity
+- Dokument-id-er uten punktum (`actor-ferde`, ikke `actor.ferde`). Punktum gjør dokumentet privat.
+- Felt-i18n: `task`, `actor`, `fritakType`, `rule`, `home`, `navigation`, `settings`. Dokument-i18n: `page`, `notice`.
+- GROQ løser språk med fallback til nb, så komponenter aldri ser i18n-arrays.
+- `stegaClean()` på alle verdier som brukes som verdi (href, data-color, id, lang).
 
 ## Konvensjoner
 - Kode og identifikatorer på engelsk, brukertekst på bokmål.
