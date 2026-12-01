@@ -1,5 +1,6 @@
 import "@digdir/designsystemet-css";
 import "@autopass/tokens/dist/signal.css";
+import "@autopass/tokens/src/signal-profile.css";
 import "@autopass/ui/ui.css";
 import "@/styles/site.css";
 import { isLocale, LOCALES } from "@autopass/cms/languages";

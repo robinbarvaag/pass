@@ -67,7 +67,13 @@ const TASK_CARD = `{
 export const HOME_QUERY = defineQuery(`*[_id == "home"][0]{
   "heading": coalesce(heading[language == $lang][0].value, heading[language == "nb"][0].value),
   "intro": coalesce(intro[language == $lang][0].value, intro[language == "nb"][0].value),
-  "tasks": tasks[]->${TASK_CARD}
+  // The language heading and intro are written in, so a nb fallback is marked lang="nb" (WCAG 3.1.2).
+  "headingLang": select(defined(heading[language == $lang][0].value) => $lang, "nb"),
+  "tasks": tasks[]->${TASK_CARD},
+  "discount": *[_type == "rule" && _id == "rule-brikkerabatt-20"][0]{
+    _id, source,
+    "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value)
+  }
 }`);
 
 const ACTOR_CARD = `{
@@ -132,3 +138,50 @@ export const SLUGS_QUERY = defineQuery(`{
 }`);
 
 export const ACTORS_QUERY = defineQuery(`*[_type == "actor"] | order(name asc)${ACTOR_CARD}`);
+
+// --- Veivisere (S2–S4) -----------------------------------------------------------------------
+// Routing is done by resolveActor in @autopass/core/routing. These queries only supply names,
+// labels and handoff targets for what the engine has already decided.
+
+/** Everything a wizard step needs besides the engine result: actor names, fritak types, task URLs. */
+export const FLOW_QUERY = defineQuery(`{
+  "actors": *[_type == "actor" && defined(actorId)] | order(name asc){
+    actorId, name, kind, colorKey, url,
+    "note": coalesce(note[language == $lang][0].value, note[language == "nb"][0].value),
+    "logo": logo{ alt, "url": asset->url },
+    "agreementUrl": coalesce(
+      handoffs[purpose == "avtale"][0].url[language == $lang][0].value,
+      handoffs[purpose == "avtale"][0].url[language == "nb"][0].value
+    )
+  },
+  "fritakTypes": *[_type == "fritakType" && defined(fritakId)] | order(orderRank asc){
+    fritakId, basis,
+    "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value),
+    "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value),
+    "projects": projects[]{ _key, name, "owner": actor->actorId }
+  },
+  "tasks": *[_type == "task" && defined(engineTask)]{
+    engineTask,
+    "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value),
+    "slug": coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value),
+    "language": select(defined(slug[language == $lang][0].value) => $lang, "nb")
+  }
+}`);
+
+/** «Ditt kort»: the actor the engine chose, with every handoff resolved for $lang. */
+export const ACTOR_BY_ID_QUERY = defineQuery(`*[_type == "actor" && actorId == $actorId][0]{
+  _id, actorId, name, kind, colorKey, url, phone, email, reviewedAt,
+  "note": coalesce(note[language == $lang][0].value, note[language == "nb"][0].value),
+  "openingHours": coalesce(openingHours[language == $lang][0].value, openingHours[language == "nb"][0].value),
+  "logo": logo{ alt, "url": asset->url },
+  "handoffs": handoffs[]{
+    _key, purpose,
+    "fritakId": fritakType->fritakId,
+    "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),
+    "url": coalesce(url[language == $lang][0].value, url[language == "nb"][0].value),
+    "whatYouNeed": whatYouNeed[]{
+      _key,
+      "text": coalesce(text[language == $lang][0].value, text[language == "nb"][0].value)
+    }
+  }
+}`);

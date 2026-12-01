@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>S1 Forside – Hva skal du gjøre?</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.9}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px; box-sizing: border-box; background: {{t.bg}}; color: {{t.text}}; font-family: {{t.font}}; display: flex; flex-direction: column">
+  <div style="background: {{t.brand}}; color: #ffffff; padding: 8px 16px; font-size: 12px; line-height: 1.4">Offisiell informasjon om bompenger · <a href="#" style="color: #ffffff">Slik kjenner du igjen svindel</a></div>
+  <header style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid {{t.borderSubtle}}">
+    <div style="display: flex; flex-direction: column">
+      <span style="font-size: 22px; font-weight: 700; color: {{t.brandText}}">AutoPASS</span>
+      <span style="font-size: 10px; color: {{t.textSubtle}}">Drevet av de regionale bompengeselskapene</span>
+    </div>
+    <button type="button" style="display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border: 0; background: transparent; border-radius: {{t.radius}}; font: inherit; font-size: 15px; font-weight: 500; color: {{t.text}}">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 6h17M3.5 12h17M3.5 18h17"></path></svg>
+      Meny
+    </button>
+  </header>
+
+  <main style="display: flex; flex-direction: column; gap: 22px; padding: 24px 16px 40px">
+    <h1 style="margin: 0; font-size: 34px; line-height: 1.15; font-weight: {{t.headWeight}}; color: {{t.brandText}}">Hva skal du gjøre?</h1>
+
+    <form role="search" style="display: flex; flex-direction: column; gap: 6px">
+      <label for="sok" style="font-size: 15px; font-weight: 600">Søk eller spør</label>
+      <div style="display: flex; align-items: center; gap: 8px; border: 1px solid {{t.borderDefault}}; border-radius: {{t.radius}}; padding: 0 12px; min-height: 48px">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.textSubtle}}" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5.5 5.5"></path></svg>
+        <input id="sok" type="search" placeholder="F.eks. «faktura uten brikke»" style="flex: 1; border: 0; outline: none; font: inherit; font-size: 16px; background: transparent; color: {{t.text}}">
+      </div>
+    </form>
+
+    <nav aria-label="Oppgaver">
+      <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{tasks}}" as="task" hint-placeholder-count="6">
+          <li>
+            <a href="{{task.href}}" style="display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid {{t.borderSubtle}}; border-radius: {{t.radius}}; text-decoration: none; background: {{t.bg}}">
+              <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+                <span style="font-size: 18px; font-weight: 600; color: {{t.accentText}}; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px">{{task.title}}</span>
+                <span style="font-size: 14px; color: {{t.textSubtle}}">{{task.hint}}</span>
+              </span>
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.accentText}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+          </li>
+        </sc-for>
+      </ul>
+    </nav>
+
+    <section style="display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: {{t.headWeight}}">Gjelder det deg?</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <a href="#" style="background: {{t.accentTint}}; color: {{t.accentText}}; border-radius: 999px; padding: 10px 16px; font-size: 15px; font-weight: 500; text-decoration: none">Privatperson</a>
+        <a href="#" style="background: {{t.accentTint}}; color: {{t.accentText}}; border-radius: 999px; padding: 10px 16px; font-size: 15px; font-weight: 500; text-decoration: none">Bedrift</a>
+        <a href="#" style="background: {{t.accentTint}}; color: {{t.accentText}}; border-radius: 999px; padding: 10px 16px; font-size: 15px; font-weight: 500; text-decoration: none">Utenlandsk bilist</a>
+        <a href="#" style="background: {{t.accentTint}}; color: {{t.accentText}}; border-radius: 999px; padding: 10px 16px; font-size: 15px; font-weight: 500; text-decoration: none">Fritak</a>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"retning":{"editor":"enum","options":["vegskilt","landskap","kvittering"],"default":"vegskilt"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const THEMES = {
+      vegskilt: { suffix: "", font: "Barlow, sans-serif", headWeight: 700, radius: "4px", bg: "#ffffff", text: "#272c32", textSubtle: "#555e6b", borderSubtle: "#b8bcc2", borderDefault: "#717986", accentText: "#062d4f", accentTint: "#e1eaf2", brand: "#253672", brandText: "#1c2855" },
+      landskap: { suffix: "-Landskap", font: "'Source Sans 3', sans-serif", headWeight: 700, radius: "12px", bg: "#ffffff", text: "#2e2b26", textSubtle: "#635c52", borderSubtle: "#bebbb6", borderDefault: "#7e786e", accentText: "#0e312f", accentTint: "#e0ebea", brand: "#253672", brandText: "#1c2855" },
+      kvittering: { suffix: "-Kvittering", font: "'IBM Plex Sans', sans-serif", headWeight: 600, radius: "2px", bg: "#ffffff", text: "#292c30", textSubtle: "#575e67", borderSubtle: "#b9bcc0", borderDefault: "#737982", accentText: "#1a2859", accentTint: "#e7e8ee", brand: "#253672", brandText: "#1c2855" },
+    };
+    const t = THEMES[this.props.retning ?? "vegskilt"] ?? THEMES.vegskilt;
+    const tasks = [
+      { title: "Jeg har fått en faktura", hint: "Hvem sendte den, og hvordan betaler du?", href: "#" },
+      { title: "Skaff brikke og avtale", hint: "Spar opptil 20 % på hver passering", href: "#" },
+      { title: "Søk fritak", hint: "For forflytningshemmede og andre", href: "#" },
+      { title: "Finn ditt bompengeselskap", hint: "Skriv postnummeret ditt", href: "Postnummer" + t.suffix + ".dc.html" },
+      { title: "Klag på passering eller faktura", hint: "Vi viser deg hvem som behandler klagen", href: "#" },
+      { title: "Kjøre i Norge med utenlandsk bil", hint: "Driving in Norway · Jazda po Norwegii", href: "#" },
+    ];
+    return { t, tasks };
+  }
+}
+</script>
+</body>
+</html>

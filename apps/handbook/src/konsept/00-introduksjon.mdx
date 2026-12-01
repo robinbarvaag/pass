@@ -1,0 +1,48 @@
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import { SignalSteps } from "@autopass/ui";
+import "../handbook.css";
+
+<Meta title="Konsept/Introduksjon" />
+
+# Profilhåndbok for nye autopass.no
+
+Dette er profilhåndboken og komponentkatalogen for konseptet **«Rett vei»** med profilen **«Signal»**. Alt du ser her er levende kode: fargene kommer fra temaet `signal` i `@autopass/tokens`, og komponentene kommer fra `@autopass/ui`. Endrer vi et token, endres håndboken.
+
+<Unstyled>
+  <div className="hb-block hb-stage hb-stage--tinted">
+    <SignalSteps current={3} total={3} done title="Riktig selskap funnet" />
+  </div>
+</Unstyled>
+
+## Slik er håndboken bygd opp
+
+Rekkefølgen følger veien fra idé til skjerm.
+
+- **Konsept** forteller hvorfor. [Rett vei](?path=/docs/konsept-rett-vei--docs) er tjenesteideen, [Signal-profilen](?path=/docs/konsept-signal-profilen--docs) viser hvordan logoen blir et helt språk, og [Egenart](?path=/docs/konsept-egenart--docs) samler de seks grepene som gjør siden gjenkjennelig.
+- **Grunnmur** er reglene alt annet står på: [Farger](?path=/docs/grunnmur-farger--docs), [Typografi](?path=/docs/grunnmur-typografi--docs), [Avstand og form](?path=/docs/grunnmur-avstand-og-form--docs) og [Tilgjengelighet](?path=/docs/grunnmur-tilgjengelighet--docs), pluss ikonene og illustrasjonene.
+- **Signal** er egenart-motivene som komponenter, for eksempel stegindikatoren [SignalSteps](?path=/story/signal-signalsteps--steg-1).
+- **Komponenter** viser Designsystemet slik vi bruker det, med temaet `signal`.
+- **Mønstre** er sammensatte løsninger: Aktørkort, oppgavefliser, postnummerfelt, spørsmålssteg og overleveringsvarsel.
+- **Skjermer** er hele sider: S1 Hjem, S2 Postnummer, S3 Ditt kort og S4 Faktura.
+- **Avvik** er [registeret](?path=/docs/avvik-register--docs) over steder der vi går utenfor Designsystemet, med begrunnelse og exit-plan.
+
+## Tre regler som gjelder overalt
+
+1. **Designsystemet først.** Vi bruker Digdirs Designsystemet der det dekker behovet. ui-sdk brukes bare der DS mangler noe, og hvert avvik står i registeret (ADR 0004).
+2. **WCAG 2.1 AA** for både nettsted og Studio. Hver komponent testes med axe, og panelet «Accessibility» nederst i Storybook viser resultatet for hver historie.
+3. **Avsender betyr ansvar.** Felles innhold er navy og nøytralt. Et bompengeselskaps farge vises bare når ansvaret går over til selskapet, og alltid sammen med logo og navn.
+
+## Slik bruker du Storybook
+
+- **Visningsstørrelser:** verktøylinjen har Mobil 390, Nettbrett 820 og Desktop 1440, de samme bredder som skjermskissene.
+- **Kontroller:** under hver historie kan du endre props og se tilstander, for eksempel steg og «Full signal».
+- **Tilgjengelighet:** fanen «Accessibility» kjører axe mot historien du ser på. Brudd er feil, ikke advarsler.
+
+## Kilder
+
+- Konseptet: `docs/concept/KONSEPT.md`
+- Krav og plan: `docs/PLAN.md` (krav K04 profilhåndbok og K05 komponentbibliotek)
+- Designlerretet: `docs/concept/canvas/*.dc.html`
+- Tokens: `packages/tokens` (Designsystemet-konfig og kontrasttester)
+
+AutoPASS er et registrert varemerke for bompengeordningen i Norge. Logoen brukes her bare i en konseptskisse.

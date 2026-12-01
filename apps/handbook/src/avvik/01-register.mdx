@@ -1,0 +1,89 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import "../handbook.css";
+
+<Meta title="Avvik/Register" />
+
+# Avviksregister
+
+Anbudet (K06) krever Digdirs Designsystemet som grunnlag. Tokens, komponenter, mønstre og UU-veiledning skal brukes der de dekker behovet, og **hvert avvik skal begrunnes og dokumenteres**. Dette registeret er det ene stedet avvikene står.
+
+## Regelen: ADR 0004
+
+*Designsystemet først, ui-sdk i utvidelser.* Vedtatt 1. desember 2026 (`docs/adr/0004-designsystem-og-ui-sdk.md`).
+
+`@autopass/ui` har tre nivåer:
+
+<table>
+  <thead>
+    <tr><th scope="col">Nivå</th><th scope="col">Innhold</th><th scope="col">Avvik?</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>core</code></td><td>Designsystemet React, re-eksportert eller tynt wrappet</td><td>Nei</td></tr>
+    <tr><td><code>patterns</code></td><td>Komposisjoner bygd bare av DS-komponenter, for eksempel Aktørkort og SignalSteps</td><td>Nei</td></tr>
+    <tr><td><code>extensions</code></td><td>Behov DS ikke dekker. Atferd (tastatur, fokus, ARIA) fra <code>@ui-sdk/react</code></td><td>Ja, hver får en DSA-post</td></tr>
+  </tbody>
+</table>
+
+- Styling i utvidelser bruker **bare `--ds-*`-tokens**. Vi tar ikke inn ui-sdk sin egen CSS.
+- Apper importerer UI **bare fra `@autopass/ui`**, aldri direkte fra `@ui-sdk/*` eller `@digdir/*`.
+- ui-sdk er i beta. Versjonen låses eksakt, og DS-komponenter er reserveløsningen.
+
+## Hva en DSA-post inneholder
+
+Hver post svarer på de samme spørsmålene, slik at oppdragsgiver kan vurdere avviket:
+
+1. **Type og DS-referanse:** utvidelse eller endring, og hva i DS som er nærmest.
+2. **Brukerbehov:** hvilket krav og hvilken brukerreise det løser.
+3. **Hvorfor DS ikke dekker behovet.**
+4. **UU-analyse:** atferd, testbevis og hva som gjenstår.
+5. **Exit-plan:** hva som skjer når DS får en tilsvarende komponent.
+
+## Register
+
+<table>
+  <thead>
+    <tr><th scope="col">ID</th><th scope="col">Komponent</th><th scope="col">Type</th><th scope="col">Status</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><a href="#dsa-001-sitenavigation">DSA-001</a></td><td>SiteNavigation</td><td>Utvidelse (ui-sdk)</td><td>Utkast (konseptfase)</td></tr>
+  </tbody>
+</table>
+
+## DSA-001: SiteNavigation
+
+<table>
+  <tbody>
+    <tr><th scope="row">Type</th><td>Utvidelse</td></tr>
+    <tr><th scope="row">DS-referanse</th><td>Ingen. Designsystemet 1.24 har ikke hovednavigasjon, megameny eller mobilmeny.</td></tr>
+    <tr><th scope="row">Brukerbehov</th><td>Finne oppgaver og målgruppesider fra alle sider (K09, PLAN §6.2).</td></tr>
+    <tr><th scope="row">Atferd</th><td><code>@ui-sdk/react/navigation-menu</code> (APG disclosure navigation) og <code>@ui-sdk/react/drawer</code> (dialog med fokusfelle).</td></tr>
+    <tr><th scope="row">Tokens</th><td>Bare <code>--ds-*</code>: farger, avstand, radius, skygge og fokus. Ingen <code>web.css</code> fra ui-sdk.</td></tr>
+    <tr><th scope="row">Kode</th><td><code>packages/ui/src/extensions/site-navigation/site-navigation.tsx</code></td></tr>
+    <tr><th scope="row">Status</th><td>Utkast (konseptfase)</td></tr>
+  </tbody>
+</table>
+
+### Hvorfor DS ikke dekker behovet
+
+- `Dropdown` er en meny for **handlinger** (`role="menu"`). Navigasjon med lenker skal være disclosure-navigasjon, ikke ARIA-meny.
+- `Dialog` kan brukes som mobilmeny, men har ikke sideplassering med dra-for-å-lukke. Drawer gir begge deler med samme fokus- og lukkeatferd.
+
+### UU-analyse
+
+- **Desktop:** knappene har `aria-expanded`, og panelene inneholder vanlige lenker. Aktiv side får `aria-current="page"`.
+- **Mobil:** Drawer er en modal dialog navngitt av tittelen («Meny»). Escape lukker den, og fokus går tilbake til «Meny»-knappen.
+- **Testbevis:** `packages/ui/test/site-navigation.test.tsx` sjekker `aria-expanded`, `aria-current`, dialognavn, fokusretur og axe for WCAG 2.1 A og AA.
+- **Gjenstår:** test i ekte nettleser (Playwright og axe) med fargekontrast, 200 % zoom og `forced-colors`.
+
+### Exit-plan
+
+Får Designsystemet en navigasjonskomponent, bytter vi den inn i `core` og fjerner utvidelsen. API-et (`groups`, `currentHref`, `actions`) holdes uavhengig av ui-sdk, så appene ikke merker byttet.
+
+## Legge til et avvik
+
+1. Sjekk Designsystemet først, også mønstre og UU-veiledningen. Kan behovet løses med en komposisjon i `patterns`, er det ikke et avvik.
+2. Skriv DSA-posten i `packages/ui/docs/avvik/DSA-<nr>-<navn>.md` før koden.
+3. Legg komponenten i `packages/ui/src/extensions/`, med tester for atferd og axe.
+4. Legg til en rad i registeret over, og lenk til historien under **Avvik**.
+
+Kildedokumentet for DSA-001 er `packages/ui/docs/avvik/DSA-001-site-navigation.md`. Ved uenighet gjelder det.

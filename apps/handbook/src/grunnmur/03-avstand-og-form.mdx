@@ -1,0 +1,84 @@
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import { Breakpoints, RadiusScale, ShadowScale, SizeScale } from "../components/handbook-blocks";
+import "../handbook.css";
+
+<Meta title="Grunnmur/Avstand og form" />
+
+# Avstand og form
+
+Avstand, radius og skygge kommer fra Designsystemet og temaet `signal`. Bruk tokenene direkte. Trenger du en verdi som ikke finnes, er det et tegn på at layouten bør endres, ikke at vi trenger et nytt tall.
+
+## Størrelsesskala
+
+Ett steg er **4 px** i standard størrelsesmodus (`--ds-size-1`). Hele skalaen vokser med `data-size` (`sm`, `md`, `lg`), så avstand og tekst skalerer sammen.
+
+<Unstyled>
+  <SizeScale />
+</Unstyled>
+
+<table>
+  <thead>
+    <tr><th scope="col">Bruk</th><th scope="col">Token</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Mellom ikon og tekst, tette lister</td><td><code>size-1</code> til <code>size-2</code></td></tr>
+    <tr><td>Inne i kort og felt</td><td><code>size-4</code> til <code>size-6</code></td></tr>
+    <tr><td>Mellom elementer i en seksjon</td><td><code>size-5</code> til <code>size-8</code></td></tr>
+    <tr><td>Mellom seksjoner på en side</td><td><code>size-12</code> til <code>size-18</code></td></tr>
+    <tr><td>Klikkflate, minst</td><td><code>size-11</code> (44 px)</td></tr>
+  </tbody>
+</table>
+
+## Radius
+
+Temaet har **grunnradius 12 px** (`--ds-border-radius-default`). Det gir myke, men tydelige hjørner, i slekt med den avrundede brikka i logoen. Mindre elementer får mindre radius, så hjørnene ser like ut i alle størrelser.
+
+<Unstyled>
+  <RadiusScale />
+</Unstyled>
+
+- **12 px:** kort, Aktørkort, felt og knapper.
+- **8 px:** små flater inne i kort, som «Hvorfor»-boksen og ikonflater.
+- **20 px:** store flater og illustrasjonsrammer.
+- **Pille (`full`):** bare for knapper og merkelapper. Bilder får signalvifta, aldri pille.
+- **Signalvifta** (`0 0 0 100%`) er en egen form og er ikke en radius-token. Den brukes bare på bilder.
+
+## Skygger
+
+Skygger brukes sparsomt. Flater skilles helst med farge og kant. Skyggen sier at noe ligger over noe annet.
+
+<Unstyled>
+  <ShadowScale />
+</Unstyled>
+
+- **`shadow-sm`:** Aktørkortet og andre kort som skal løftes litt.
+- **`shadow-md`:** nedtrekkspaneler, som megamenyen.
+- **`shadow-xl`:** mobilmenyen og dialoger.
+- Skygge alene viser aldri tilstand. Hover og fokus vises med flatefarge og fokusring.
+
+## Layoutbredder
+
+<table>
+  <thead>
+    <tr><th scope="col">Bredde</th><th scope="col">Bruk</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>65ch</td><td>Brødtekst og utfallssider</td></tr>
+    <tr><td>40rem (640 px)</td><td>Spørsmålssteg og postnummerfelt, ett spørsmål per skjerm</td></tr>
+    <tr><td>34rem</td><td>Aktørkort som står alene</td></tr>
+    <tr><td>1240 px</td><td>Maks innholdsbredde på desktop, med sidemarg <code>size-6</code></td></tr>
+  </tbody>
+</table>
+
+## Brytepunkter
+
+Vi designer for tre bredder, de samme som visningsstørrelsene i Storybook og skissene på lerretet. Layouten skal virke mellom dem også: bruk `minmax()`, `auto-fill` og `min()` i stedet for faste kolonner.
+
+<Unstyled>
+  <Breakpoints />
+</Unstyled>
+
+- **390 (mobil):** utgangspunktet. Alt skal fungere her først.
+- **820 (nettbrett):** to kolonner der innholdet tåler det.
+- **1440 (desktop):** full layout. Hovedmenyen bytter fra mobilpanel til megameny ved 64rem (1024 px).
+- Ved **320 px** bredde og 400 % zoom skal innholdet fortsatt kunne leses uten vannrett rulling (WCAG 1.4.10).

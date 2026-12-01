@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>S1 Hjem – desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1c2855}a:hover{color:#253672}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #ffffff; color: #292c30; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="border-bottom: 1px solid #e6e8ef">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+      <a href="HjemDesktop.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #1c2855">
+        <img src="/_blob/9847b90f26e049ba676d1a6a47efbec5" alt="AutoPASS – til forsiden" style="width: 32px; height: 51px">
+        <span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 20px; font-weight: 700">autopass.no</span><span style="font-size: 12px; color: #575e67">Drevet av de regionale bompengeselskapene</span></span>
+      </a>
+      <nav aria-label="Hovedmeny">
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px">
+          <li><a href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; font-weight: 600; text-decoration: none">Faktura og betaling</a></li>
+          <li><a href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; font-weight: 600; text-decoration: none">Brikke og avtale</a></li>
+          <li><a href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; font-weight: 600; text-decoration: none">Fritak og rabatter</a></li>
+          <li><a href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; font-weight: 600; text-decoration: none">Klage</a></li>
+          <li><a href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; font-weight: 600; text-decoration: none">Utenlandsk bilist</a></li>
+        </ul>
+      </nav>
+      <div style="display: flex; gap: 8px; align-items: center">
+        <a href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #253672; color: #ffffff; font-weight: 700; text-decoration: none">Hvem skal jeg kontakte?</a>
+        <button type="button" aria-label="Språk: norsk" style="min-height: 44px; padding: 0 14px; border: 2px solid #b5bbcf; border-radius: 999px; background: #ffffff; font: inherit; font-weight: 600; color: #1c2855">Norsk</button>
+      </div>
+    </div>
+  </header>
+
+  <section style="padding: 24px">
+    <div style="position: relative; overflow: hidden; max-width: 1240px; margin: 0 auto; box-sizing: border-box; border-radius: 28px; background: #253672; color: #ffffff; padding: 64px 56px; display: flex; flex-direction: column; gap: 22px">
+      <svg aria-hidden="true" width="620" height="620" viewBox="0 0 100 100" fill="none" stroke="#ffffff" stroke-width="7" style="position: absolute; right: -100px; top: -110px; opacity: 0.15"><circle cx="88" cy="12" r="5" fill="#ffffff" stroke="none"></circle><path d="M64 12 A24 24 0 0 0 88 36"></path><path d="M46 12 A42 42 0 0 0 88 54"></path><path d="M28 12 A60 60 0 0 0 88 72"></path></svg>
+      <p style="margin: 0; font-size: 14px; font-weight: 300; letter-spacing: 0.26em; text-transform: uppercase; color: #cfd3e0">Bompenger i Norge</p>
+      <h1 style="margin: 0; font-size: 72px; line-height: 1; font-weight: 800">Hva skal du gjøre?</h1>
+      <form role="search" style="display: flex; flex-direction: column; gap: 8px; max-width: 640px">
+        <label for="sok-d" style="font-size: 16px; font-weight: 500; color: #e6e8ef">Søk eller spør</label>
+        <div style="display: flex; align-items: center; gap: 8px; background: #ffffff; border-radius: 999px; padding: 0 6px 0 22px; min-height: 60px">
+          <input id="sok-d" type="search" placeholder="F.eks. «faktura uten brikke» eller «leiebil»" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 18px; color: #292c30; background: transparent">
+          <button type="submit" style="min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: #253672; color: #ffffff; font: inherit; font-weight: 700">Søk</button>
+        </div>
+        <p style="margin: 0; font-size: 13px; color: #cfd3e0">Ikke skriv personopplysninger, som fødselsnummer, i søket.</p>
+      </form>
+    </div>
+  </section>
+
+  <main style="max-width: 1240px; width: 100%; margin: 0 auto; box-sizing: border-box; padding: 16px 24px 64px; display: flex; flex-direction: column; gap: 56px">
+    <nav aria-label="Vanlige oppgaver">
+      <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+        <sc-for list="{{tasks}}" as="task" hint-placeholder-count="6">
+          <li style="display: grid">
+            <a href="{{task.href}}" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 24px; border-radius: 18px; background: #f2f3f7; text-decoration: none; color: #1c2855">
+              <span style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 22px; font-weight: 700">{{task.title}}</span><span style="font-size: 16px; color: #575e67">{{task.hint}}</span></span>
+              <svg aria-hidden="true" width="30" height="30" viewBox="0 0 100 100" fill="none" stroke="#253672" stroke-width="11"><circle cx="88" cy="12" r="9" fill="#253672" stroke="none"></circle><path d="M64 12 A24 24 0 0 0 88 36"></path><path d="M46 12 A42 42 0 0 0 88 54"></path></svg>
+            </a>
+          </li>
+        </sc-for>
+      </ul>
+    </nav>
+
+    <section style="display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <p style="margin: 0; font-size: 14px; font-weight: 300; letter-spacing: 0.24em; text-transform: uppercase; color: #4d5b8c">Hvem gjør hva?</p>
+        <h2 style="margin: 0; font-size: 40px; font-weight: 800; color: #1c2855">Avtalen din bestemmer hvem du kontakter</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+        <div style="border: 1px solid #b9bcc0; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+          <p style="margin: 0; font-size: 13px; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase; color: #4d5b8c">Med brikke og avtale</p>
+          <p style="margin: 0; font-size: 24px; font-weight: 700; color: #1c2855">Utstederen din</p>
+          <p style="margin: 0; font-size: 16px; line-height: 1.5">Faktura, betaling, brikke og avtale. Sju godkjente utstedere – som Flyt, AutoSync og SkyttelPASS.</p>
+        </div>
+        <div style="border: 1px solid #b9bcc0; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+          <p style="margin: 0; font-size: 13px; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase; color: #4d5b8c">Uten avtale · fritak</p>
+          <p style="margin: 0; font-size: 24px; font-weight: 700; color: #1c2855">Bompengeselskapet</p>
+          <p style="margin: 0; font-size: 16px; line-height: 1.5">Faktura i posten fra selskapet som eier bomstasjonen. Fritak søkes hos selskapet for bompengepakken.</p>
+        </div>
+        <div style="border: 1px solid #b9bcc0; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+          <p style="margin: 0; font-size: 13px; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase; color: #4d5b8c">Utenlandsk kjøretøy</p>
+          <p style="margin: 0; font-size: 24px; font-weight: 700; color: #1c2855">Epass24 eller avtale</p>
+          <p style="margin: 0; font-size: 16px; line-height: 1.5">Registrer deg hos Epass24 eller skaff avtale, så slipper du oppslagsgebyret.</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 300; letter-spacing: 0.24em; text-transform: uppercase; color: #4d5b8c">Gjelder det deg?</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+        <a href="#" style="padding: 20px; border: 2px solid #b5bbcf; border-radius: 18px; text-decoration: none; color: #1c2855; font-size: 20px; font-weight: 700">Privatperson</a>
+        <a href="#" style="padding: 20px; border: 2px solid #b5bbcf; border-radius: 18px; text-decoration: none; color: #1c2855; font-size: 20px; font-weight: 700">Bedrift</a>
+        <a href="#" style="padding: 20px; border: 2px solid #b5bbcf; border-radius: 18px; text-decoration: none; color: #1c2855; font-size: 20px; font-weight: 700">Utenlandsk bilist</a>
+        <a href="#" style="padding: 20px; border: 2px solid #b5bbcf; border-radius: 18px; text-decoration: none; color: #1c2855; font-size: 20px; font-weight: 700">Fritak</a>
+      </div>
+    </section>
+  </main>
+
+  <footer style="margin-top: auto; background: #f2f3f7">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 40px 24px; display: flex; flex-direction: column; gap: 20px">
+      <p style="margin: 0; font-size: 14px; font-weight: 300; letter-spacing: 0.22em; text-transform: uppercase; color: #4d5b8c">Drevet av de regionale bompengeselskapene</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
+        <span style="background: #ffffff; border-radius: 14px; height: 72px; display: grid; place-items: center; padding: 10px"><img src="/_blob/cf7827412dbef32266a889536af0033d" alt="Fjellinjen" style="max-width: 100%; max-height: 40px"></span>
+        <span style="background: #ffffff; border-radius: 14px; height: 72px; display: grid; place-items: center; padding: 10px"><img src="/_blob/12d748dd39715646a86951007115e4ca" alt="Vegfinans" style="max-width: 100%; max-height: 32px"></span>
+        <span style="background: #ffffff; border-radius: 14px; height: 72px; display: grid; place-items: center; padding: 10px"><img src="/_blob/d49cbf620cd1b71ab93993febad4febf" alt="Ferde" style="max-width: 100%; max-height: 32px"></span>
+        <span style="background: #ffffff; border-radius: 14px; height: 72px; display: grid; place-items: center; padding: 10px"><img src="/_blob/2b65c3b6341212ef1526d83b12988ef2" alt="Vegamot" style="max-width: 100%; max-height: 32px"></span>
+        <span style="background: #ffffff; border-radius: 14px; height: 72px; display: grid; place-items: center; padding: 10px"><img src="/_blob/a711ed0bcbc128d546e8c9f4b57a2e74" alt="Bompengeselskap Nord" style="max-width: 100%; max-height: 40px"></span>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: #575e67">Vi bruker ikke informasjonskapsler. · <a href="#">Tilgjengelighetserklæring</a> · <a href="#">Personvern</a> · <a href="#">Driftsmeldinger</a></p>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      tasks: [
+        { title: "Jeg har fått en faktura", hint: "Hvem sendte den, og hvordan betaler du?", href: "Faktura.dc.html" },
+        { title: "Finn ditt bompengeselskap", hint: "Skriv postnummeret ditt", href: "Postnr.dc.html" },
+        { title: "Skaff brikke og avtale", hint: "Spar opptil 20 % på passeringene", href: "#" },
+        { title: "Søk fritak", hint: "For forflytningshemmede og andre", href: "Postnr.dc.html" },
+        { title: "Klag på passering eller faktura", hint: "Vi viser deg hvem som behandler klagen", href: "#" },
+        { title: "Kjøpt eller solgt bil", hint: "Avtalen følger ikke bilen", href: "#" },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

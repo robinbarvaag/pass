@@ -17,3 +17,4 @@ next-env.d.ts
 
 # Anbudsdokumenter (lokale, ikke i git)
 *.docx
+storybook-static/

@@ -1,7 +1,8 @@
 // Seeds content/autopass-no into Sanity.
 //
 //   bun run seed:sanity            dry run: builds and validates, writes nothing
-//   bun run seed:sanity --apply    writes all documents in one transaction (createOrReplace)
+//   bun run seed:sanity --apply    uploads the BPS logos (deduplicated by sha1) and writes all
+//                                  documents in one transaction (createOrReplace)
 //   bun run seed:sanity --apply --reset-drafts   also deletes drafts that would hide the seed
 //
 // Reads SANITY_API_WRITE_TOKEN and the project id/dataset from the environment. Bun loads
@@ -10,6 +11,7 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 import { createClient } from "@sanity/client";
 import { buildSeed, danglingRefs } from "./sanity/build-seed";
+import { loadLogoFiles, withLogos } from "./sanity/logos";
 
 const { values } = parseArgs({
   options: {
@@ -19,13 +21,16 @@ const { values } = parseArgs({
 });
 
 const contentDir = path.resolve(import.meta.dirname, "../../content/autopass-no");
+const brandDir = path.resolve(import.meta.dirname, "../../docs/concept/brand/bps");
 const { docs, warnings } = buildSeed(contentDir);
+const logoFiles = loadLogoFiles(brandDir);
 const dangling = danglingRefs(docs);
 
 const byType = new Map<string, number>();
 for (const d of docs) byType.set(d._type, (byType.get(d._type) ?? 0) + 1);
 console.log(`Bygget ${docs.length} dokumenter:`);
 for (const [type, n] of [...byType].sort()) console.log(`  ${type}: ${n}`);
+console.log(`  logoer: ${logoFiles.map((f) => f.filename).join(", ")}`);
 for (const w of warnings) console.warn(`Advarsel: ${w}`);
 if (dangling.length) {
   console.error("Referanser uten mål:");
@@ -59,8 +64,28 @@ const client = createClient({
   useCdn: false,
 });
 
+// Logos first: the actor documents are replaced as a whole, so the logo must be part of them.
+// The same file always has the same sha1, so a re-run reuses the asset instead of uploading.
+const assetIdByActor = new Map<string, string>();
+for (const file of logoFiles) {
+  const existing = await client.fetch<string | null>(
+    `*[_type == "sanity.imageAsset" && sha1hash == $sha1][0]._id`,
+    { sha1: file.sha1 },
+  );
+  const assetId =
+    existing ??
+    (
+      await client.assets.upload("image", file.data, {
+        filename: file.filename,
+        tag: "autopass.seed",
+      })
+    )._id;
+  console.log(`${existing ? "Fant" : "Lastet opp"} logo ${file.filename} → ${assetId}`);
+  assetIdByActor.set(file.actorId, assetId);
+}
+
 const tx = client.transaction();
-for (const doc of docs) {
+for (const doc of withLogos(docs, assetIdByActor)) {
   tx.createOrReplace(doc);
   if (values["reset-drafts"]) tx.delete(`drafts.${doc._id}`);
 }

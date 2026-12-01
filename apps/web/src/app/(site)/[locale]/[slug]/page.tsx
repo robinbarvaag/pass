@@ -24,9 +24,17 @@ import { stegaClean } from "next-sanity";
 import { Suspense } from "react";
 import { Notices } from "@/components/notices";
 import { RichText } from "@/components/portable-text";
+import { TaskFlow } from "@/flows/flow";
+import { isEngineTask } from "@/flows/state";
 import { formatDate, localePath, t } from "@/lib/i18n";
 
+// Wizard steps read the query string, and each step must arrive as plain HTML so it works without
+// JavaScript (P5). A <Suspense> around it would stream the step in hidden and swap it in with a
+// script, so the wizard blocks instead. Reference pages never read searchParams and stay static.
+export const instant = false;
+
 type Params = { locale: string; slug: string };
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 export async function generateStaticParams(): Promise<Params[]> {
   const { data } = await cachedSanity({ query: SLUGS_QUERY, params: {}, ...PUBLISHED });
@@ -61,26 +69,39 @@ export async function generateMetadata({
   return { ...(title ? { title } : {}), ...(description ? { description } : {}) };
 }
 
-export default async function SlugPage({ params }: PageProps<"/[locale]/[slug]">) {
+export default async function SlugPage({ params, searchParams }: PageProps<"/[locale]/[slug]">) {
   const [p, { isEnabled }] = await Promise.all([params, draftMode()]);
   if (isEnabled) {
     return (
       <Suspense fallback={null}>
-        <DynamicContent params={p} />
+        <DynamicContent params={p} searchParams={searchParams} />
       </Suspense>
     );
   }
-  return <Content params={p} {...PUBLISHED} />;
+  return <Content params={p} searchParams={searchParams} {...PUBLISHED} />;
 }
 
-async function DynamicContent({ params }: { params: Params }) {
-  return <Content params={params} {...(await getDynamicFetchOptions())} />;
+async function DynamicContent({
+  params,
+  searchParams,
+}: {
+  params: Params;
+  searchParams: SearchParams;
+}) {
+  return (
+    <Content params={params} searchParams={searchParams} {...(await getDynamicFetchOptions())} />
+  );
 }
 
-async function Content({ params, ...opts }: { params: Params } & DynamicFetchOptions) {
+async function Content({
+  params,
+  searchParams,
+  ...opts
+}: { params: Params; searchParams: SearchParams } & DynamicFetchOptions) {
   const { page, task } = await load(params, opts);
   if (page) return <ReferencePage page={page} locale={params.locale} />;
   if (task) {
+    const engineTask = stegaClean(task.engineTask);
     return (
       <>
         <Notices
@@ -88,7 +109,18 @@ async function Content({ params, ...opts }: { params: Params } & DynamicFetchOpt
           where={{ placement: "tasks", taskId: task._id }}
           {...opts}
         />
-        <TaskPage task={task} locale={params.locale} />
+        {isEngineTask(engineTask) ? (
+          <TaskFlow
+            task={engineTask}
+            taskTitle={stegaClean(task.title) ?? params.slug}
+            slug={params.slug}
+            locale={params.locale}
+            searchParams={searchParams}
+            {...opts}
+          />
+        ) : (
+          <TaskPage task={task} locale={params.locale} />
+        )}
       </>
     );
   }

@@ -11,8 +11,14 @@
       "!**/schema.json",
       "!**/.sanity",
       "!**/.playwright-mcp",
+      "!**/storybook-static",
       "!**/*.md",
-      "!docs/concept/brand"
+      "!docs/concept/brand",
+      "!docs/concept/canvas",
+      // Written by the designsystemet CLI on every token build; formatting them would change
+      // the build inputs and defeat the turbo cache.
+      "!packages/tokens/design-tokens",
+      "!apps/web/public/brand"
     ]
   },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
@@ -38,7 +44,9 @@
         "**/*.config.ts",
         "**/app/**/{page,layout,route,not-found,error,loading}.tsx",
         "**/proxy.ts",
-        "**/sanity.cli.ts"
+        "**/sanity.cli.ts",
+        "**/*.stories.tsx",
+        "**/.storybook/**"
       ],
       "linter": { "rules": { "style": { "noDefaultExport": "off" } } }
     }

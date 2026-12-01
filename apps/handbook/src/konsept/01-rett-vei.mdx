@@ -1,0 +1,107 @@
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import { ActorCard } from "@autopass/ui";
+import "../handbook.css";
+
+<Meta title="Konsept/Rett vei" />
+
+# Rett vei
+
+> Nye autopass.no forklarer ikke bompengesystemet. Den spør **«Hva skal du gjøre?»** og sender deg til riktig selskap første gang, på tre steg eller færre.
+
+## Problemet
+
+- **Mange aktører.** Fem regionale bompengeselskaper, sju utstedere og Epass24. Bilisten vet ikke hvem som gjør hva og havner hos feil aktør. Det koster kundeservice tid og bilisten tålmodighet.
+- **Organisert etter eier.** Dagens autopass.no er bygd rundt tema og eier. Svarene ligger i FAQ-er og PDF-er.
+- **Fullpris uten avtale.** Bilister uten avtale betaler mer. Hver gang noen forstår at de kan spare med avtale, er det en gevinst.
+
+## Ideen: én motor, mange dører
+
+Alle innganger ender i samme mekanikk, **Aktørkortet**. Det spiller ingen rolle om du kommer fra en oppgaveflis, menyen, søket, «Hvem skal jeg kontakte?» eller postnummerfeltet.
+
+Aktørkortet svarer alltid på fire ting:
+
+1. **Hvem** kan hjelpe deg: logo, navn og avsenderfarge.
+2. **Hvorfor** akkurat dem: «Fordi du er folkeregistrert i Bergen».
+3. **Hva du må ha klart** før du går videre.
+4. **Neste steg:** én tydelig knapp, med beskjed om at du forlater autopass.no.
+
+Motoren er `resolveActor` i `@autopass/core/routing`. Den spør bare når svaret endrer utfallet, og det er det eneste stedet ruting skjer.
+
+<Unstyled>
+  <div className="hb-block hb-stage hb-stage--tinted" style={{ maxInlineSize: "34rem" }}>
+    <ActorCard
+      name="Ferde"
+      color="ferde"
+      logo={<img src="brand/bps/ferde.png" alt="Ferde" />}
+      endorsement={<img src="brand/autopass-logo.svg" alt="AutoPASS" width={24} height={38} />}
+      reason="Fordi du er folkeregistrert i Bergen (5003)."
+      prepare={["Registreringsnummeret", "Fakturanummeret, hvis du har fått faktura"]}
+      action={{ href: "https://ferde.no/", label: "Gå til Ferde", destination: "ferde.no" }}
+      wrongCompanyHref="#alle-selskaper"
+      headingLevel={3}
+      reviewed="Sist kontrollert 1. desember 2026 av Ferde"
+    />
+  </div>
+</Unstyled>
+
+## Fem sidetyper
+
+<table>
+  <thead>
+    <tr><th scope="col">Sidetype</th><th scope="col">Rolle</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Forside</td><td>«Hva skal du gjøre?», oppgavefliser og dører for hver målgruppe.</td></tr>
+    <tr><td>Veiviser</td><td>Ett spørsmål per skjerm, maks tre eller fire. «Vet ikke» med hint.</td></tr>
+    <tr><td>Steg for steg</td><td>Lengre prosesser, for eksempel utenlandsk bilist eller kjøpt og solgt bil.</td></tr>
+    <tr><td>Utfall</td><td>Konklusjon, dette må du gjøre, dette har du rett til, og Aktørkortet.</td></tr>
+    <tr><td>Referanse</td><td>Priser, rettigheter og plikter, og om ordningen.</td></tr>
+  </tbody>
+</table>
+
+## Målgrupper
+
+Vi bruker oppdragsgivers egen modell: **Privatperson, Bedrift, Utenlandsk bilist og Fritak**. Hver av dem finnes *med* og *uten* avtale, og avtalestatus er også rutenøkkelen.
+
+<table>
+  <thead>
+    <tr><th scope="col">Situasjon</th><th scope="col">Går til</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Med avtale</td><td>Utstederen du har avtale med</td></tr>
+    <tr><td>Uten avtale</td><td>Bompengeselskapet (BPS) for området</td></tr>
+    <tr><td>Utenlandsk kjøretøy uten brikke</td><td>Epass24</td></tr>
+  </tbody>
+</table>
+
+## Prinsipper P1–P9
+
+Prinsippene er sjekklisten for alle skjermer og komponenter. Bryter et forslag ett av dem, må det begrunnes.
+
+<table>
+  <thead>
+    <tr><th scope="col">Nr.</th><th scope="col">Prinsipp</th><th scope="col">I praksis</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>P1</td><td>Oppgaven først</td><td>Overskrifter og fliser bruker brukerens ord, ikke organisasjonens.</td></tr>
+    <tr><td>P2</td><td>Ett spørsmål per skjerm</td><td>Vanligste svar står først.</td></tr>
+    <tr><td>P3</td><td>Fast utfallsmal</td><td>Konklusjon, plikter, rettigheter, aktør. Alltid i den rekkefølgen.</td></tr>
+    <tr><td>P4</td><td>Alle utfall har en URL</td><td>Kan deles, indekseres og skrives ut.</td></tr>
+    <tr><td>P5</td><td>Fungerer uten JavaScript</td><td>Skjemaer er vanlige GET-skjemaer og server-renderes.</td></tr>
+    <tr><td>P6</td><td>Aldri blindvei</td><td>«Usikker? Se alle alternativer» og «Feil selskap?» finnes overalt.</td></tr>
+    <tr><td>P7</td><td>«Vis alt på én side»</td><td>For dem som heller vil lese enn å svare.</td></tr>
+    <tr><td>P8</td><td>Avsender betyr ansvar</td><td>Fargen skifter bare når ansvaret går over til et selskap.</td></tr>
+    <tr><td>P9</td><td>Spør om fakta, ikke identitet</td><td>«Er kjøretøyet over 3,5 tonn? (står i vognkortet, felt F.2)».</td></tr>
+  </tbody>
+</table>
+
+## Nøkkelskjermene
+
+Konseptet skal bevise seg på fire skjermer, som finnes under **Skjermer** i menyen:
+
+- **S1 Hjem:** «Hva skal du gjøre?», oppgavefliser, søk, målgruppedører og offisiell linje.
+- **S2 Postnummer:** skriv postnummer og få riktig selskap. Er postnummeret tvetydig, spør vi heller enn å gjette.
+- **S3 Ditt kort:** Aktørkortet som svar, med AutoPASS i hjørnet.
+- **S4 «Jeg har fått en faktura»:** velg avsender ut fra brevhodet og få utsteder eller BPS, pluss «Spar med avtale».
+
+Alle skjermer lages i 390 px (mobil) og 1440 px (desktop).

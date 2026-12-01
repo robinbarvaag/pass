@@ -1,0 +1,476 @@
+/* Profile handbook (apps/handbook/src): helper blocks for the MDX pages.
+   Only --ds-* tokens. Concept colours without a token (sand, signal-is) are derived with
+   color-mix() from tokens and noted where used. Prefix hb- = handbook only, never shipped. */
+
+/* Docs text in the profile font, so the handbook itself speaks the profile. */
+.sbdocs-content :is(h1, h2, h3, h4, p, li, td, th, a, figcaption, blockquote) {
+  font-family: var(--ds-font-family);
+}
+
+.hb-block {
+  font-family: var(--ds-font-family);
+  color: var(--ds-color-neutral-text-default);
+  margin-block: var(--ds-size-6);
+
+  & p,
+  & h2,
+  & h3,
+  & h4,
+  & figure {
+    margin: 0;
+  }
+}
+
+/* ---------- Grid helpers ---------- */
+
+.hb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--hb-min, 12rem)), 1fr));
+  gap: var(--ds-size-4);
+}
+
+.hb-caption {
+  color: var(--ds-color-neutral-text-subtle);
+  font-size: var(--ds-body-sm-font-size);
+  line-height: var(--ds-body-sm-line-height);
+}
+
+.hb-token {
+  font-family: ui-monospace, monospace;
+  font-size: var(--ds-body-xs-font-size);
+  color: var(--ds-color-neutral-text-subtle);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Colour roles ---------- */
+
+.hb-roles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+  gap: var(--ds-size-2);
+}
+
+.hb-role {
+  display: grid;
+  align-content: end;
+  gap: var(--ds-size-1);
+  min-block-size: var(--ds-size-22);
+  padding: var(--ds-size-3);
+  border-radius: var(--ds-border-radius-md);
+  font-size: var(--ds-body-sm-font-size);
+
+  & strong {
+    font-weight: var(--ds-font-weight-semibold);
+  }
+}
+
+.hb-role--base {
+  background: var(--ds-color-base-default);
+  color: var(--ds-color-base-contrast-default);
+}
+
+.hb-role--surface {
+  background: var(--ds-color-surface-tinted);
+  color: var(--ds-color-text-default);
+}
+
+.hb-role--background {
+  background: var(--ds-color-background-tinted);
+  color: var(--ds-color-text-subtle);
+}
+
+.hb-role--border {
+  background: var(--ds-color-neutral-background-default);
+  color: var(--ds-color-text-default);
+  box-shadow: inset 0 0 0 var(--ds-border-width-focus) var(--ds-color-border-strong);
+}
+
+/* ---------- Flater (egenart move 6) ---------- */
+
+.hb-surface {
+  display: grid;
+  align-content: end;
+  gap: var(--ds-size-1);
+  min-block-size: var(--ds-size-30);
+  padding: var(--ds-size-4);
+  border-radius: var(--ds-border-radius-lg);
+  color: var(--ds-color-accent-text-default);
+
+  & strong {
+    font-size: var(--ds-body-lg-font-size);
+    font-weight: var(--ds-font-weight-semibold);
+  }
+}
+
+.hb-surface--navy {
+  background: var(--ds-color-accent-base-default);
+  color: var(--ds-color-accent-base-contrast-default);
+}
+
+/* Signal-is (#dff2fa in the canvas): no own token, nearest is signal surface/background tinted. */
+.hb-surface--ice {
+  background: color-mix(
+    in srgb,
+    var(--ds-color-signal-surface-tinted) 50%,
+    var(--ds-color-signal-background-tinted)
+  );
+}
+
+/* Sand (#f6f1e7 in the canvas): no own token, warm sol tint mixed with neutral. */
+.hb-surface--sand {
+  background: color-mix(
+    in srgb,
+    var(--ds-color-sol-background-tinted) 55%,
+    var(--ds-color-neutral-background-tinted)
+  );
+}
+
+.hb-surface--sun {
+  background: var(--ds-color-sol-base-default);
+}
+
+/* ---------- Do / don't ---------- */
+
+.hb-dodont {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--ds-size-4);
+}
+
+.hb-rule {
+  display: grid;
+  gap: var(--ds-size-3);
+  padding: var(--ds-size-4);
+  border-radius: var(--ds-border-radius-md);
+  border-block-start: var(--ds-size-1) solid var(--ds-color-border-strong);
+  background: var(--ds-color-background-tinted);
+
+  & ul {
+    margin: 0;
+    padding-inline-start: var(--ds-size-5);
+    display: grid;
+    gap: var(--ds-size-1);
+  }
+}
+
+.hb-rule__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-size-2);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-color-text-default);
+}
+
+/* ---------- Logo ---------- */
+
+.hb-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--ds-size-6);
+}
+
+.hb-logo {
+  display: grid;
+  justify-items: start;
+  gap: var(--ds-size-2);
+
+  & img {
+    display: block;
+    block-size: auto;
+  }
+}
+
+/* Clear space = the width of the «a» in the logo, drawn as a dashed frame. */
+.hb-logo__clear {
+  padding: var(--ds-size-6);
+  border: var(--ds-border-width-default) dashed var(--ds-color-accent-border-default);
+  border-radius: var(--ds-border-radius-sm);
+}
+
+.hb-logo__navy {
+  padding: var(--ds-size-6);
+  border-radius: var(--ds-border-radius-md);
+  background: var(--ds-color-accent-base-default);
+
+  & img {
+    border-radius: var(--ds-border-radius-sm);
+    box-shadow: 0 0 0 2px
+      color-mix(in srgb, var(--ds-color-accent-base-contrast-default) 45%, transparent);
+  }
+}
+
+/* ---------- Brand architecture ---------- */
+
+.hb-arch {
+  display: grid;
+  gap: var(--ds-size-3);
+  padding: var(--ds-size-5);
+  border-radius: var(--ds-border-radius-lg);
+  background: var(--ds-color-surface-tinted);
+  color: var(--ds-color-text-default);
+  min-block-size: var(--ds-size-30);
+  align-content: start;
+  position: relative;
+}
+
+.hb-arch--navy {
+  background: var(--ds-color-accent-base-default);
+  color: var(--ds-color-accent-base-contrast-default);
+}
+
+.hb-arch__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--ds-size-3);
+
+  & img {
+    display: block;
+    block-size: var(--ds-size-8);
+    inline-size: auto;
+  }
+}
+
+.hb-arch__corner {
+  inline-size: var(--ds-size-6);
+
+  & img {
+    inline-size: 100%;
+    block-size: auto;
+  }
+}
+
+/* ---------- Typography ---------- */
+
+.hb-eyebrow {
+  font-weight: var(--ds-font-weight-regular);
+  font-size: var(--ds-body-sm-font-size);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ds-color-accent-text-subtle);
+}
+
+.hb-wordmark {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ds-size-6);
+  color: var(--ds-color-accent-text-default);
+}
+
+.hb-wordmark__bold {
+  font-size: var(--ds-heading-xl-font-size);
+  line-height: 1;
+  font-weight: 800;
+}
+
+.hb-wordmark__light {
+  font-size: var(--ds-heading-xl-font-size);
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+}
+
+.hb-figures {
+  font-size: var(--ds-heading-md-font-size);
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ds-color-accent-text-default);
+}
+
+.hb-scale {
+  display: grid;
+  gap: var(--ds-size-3);
+}
+
+.hb-scale__row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+  gap: var(--ds-size-4);
+  align-items: baseline;
+  padding-block: var(--ds-size-2);
+  border-block-end: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
+
+  & h2,
+  & h3,
+  & h4,
+  & h5,
+  & h6,
+  & p {
+    margin: 0;
+    color: var(--ds-color-accent-text-default);
+  }
+}
+
+.hb-measure {
+  max-inline-size: 65ch;
+  padding: var(--ds-size-4);
+  border-inline-start: var(--ds-size-1) solid var(--ds-color-accent-border-subtle);
+  background: var(--ds-color-neutral-background-tinted);
+  line-height: var(--ds-body-long-md-line-height);
+}
+
+/* ---------- Space and form ---------- */
+
+.hb-sizes {
+  display: grid;
+  gap: var(--ds-size-2);
+}
+
+.hb-size {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: var(--ds-size-3);
+  align-items: center;
+  font-size: var(--ds-body-sm-font-size);
+}
+
+.hb-size__bar {
+  block-size: var(--ds-size-3);
+  border-radius: var(--ds-border-radius-sm);
+  background: var(--ds-color-accent-base-default);
+}
+
+.hb-shape {
+  display: grid;
+  place-items: center;
+  gap: var(--ds-size-1);
+  min-block-size: var(--ds-size-26);
+  padding: var(--ds-size-3);
+  background: var(--ds-color-accent-surface-tinted);
+  color: var(--ds-color-accent-text-default);
+  text-align: center;
+  font-size: var(--ds-body-sm-font-size);
+}
+
+.hb-shape--shadow {
+  background: var(--ds-color-neutral-background-default);
+  border-radius: var(--ds-border-radius-default);
+}
+
+.hb-breakpoints {
+  display: grid;
+  gap: var(--ds-size-3);
+}
+
+.hb-breakpoint {
+  display: grid;
+  gap: var(--ds-size-1);
+}
+
+.hb-breakpoint__bar {
+  block-size: var(--ds-size-6);
+  border-radius: var(--ds-border-radius-sm);
+  background: var(--ds-color-accent-surface-tinted);
+  box-shadow: inset 0 0 0 var(--ds-border-width-default) var(--ds-color-accent-border-default);
+}
+
+/* ---------- Live component frames ---------- */
+
+.hb-stage {
+  display: grid;
+  gap: var(--ds-size-4);
+  padding: var(--ds-size-6);
+  border: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
+  border-radius: var(--ds-border-radius-lg);
+  background: var(--ds-color-neutral-background-default);
+}
+
+.hb-stage--tinted {
+  background: var(--ds-color-neutral-background-tinted);
+}
+
+.hb-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 7rem), 1fr));
+  gap: var(--ds-size-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hb-icon {
+  display: grid;
+  justify-items: center;
+  gap: var(--ds-size-2);
+  padding: var(--ds-size-4) var(--ds-size-2);
+  border-radius: var(--ds-border-radius-lg);
+  background: var(--ds-color-accent-background-tinted);
+  color: var(--ds-color-accent-base-default);
+  font-size: var(--ds-size-12);
+
+  & span {
+    font-size: var(--ds-body-sm-font-size);
+    font-weight: var(--ds-font-weight-semibold);
+    color: var(--ds-color-neutral-text-default);
+  }
+}
+
+/* Signalvifta sketch: placeholder photo in the shared .pass-signal-mask. */
+.hb-fan {
+  position: relative;
+  inline-size: min(100%, 20rem);
+  margin-inline-start: auto;
+
+  & svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+.hb-fan__sky {
+  fill: var(--ds-color-signal-background-tinted);
+}
+
+.hb-fan__far {
+  fill: var(--ds-color-accent-border-strong);
+}
+
+.hb-fan__near {
+  fill: var(--ds-color-accent-base-default);
+}
+
+.hb-fan__road {
+  stroke: var(--ds-color-accent-surface-tinted);
+}
+
+.hb-fan__lane {
+  stroke: var(--ds-color-accent-base-default);
+}
+
+.hb-fan__dot {
+  position: absolute;
+  inset-block-start: var(--ds-size-3);
+  inset-inline-end: var(--ds-size-3);
+  inline-size: var(--ds-size-4);
+  block-size: var(--ds-size-4);
+  border-radius: var(--ds-border-radius-full);
+  background: var(--ds-color-accent-base-contrast-default);
+  box-shadow: 0 0 0 var(--ds-size-1)
+    color-mix(in srgb, var(--ds-color-accent-base-contrast-default) 35%, transparent);
+}
+
+/* Rett vei-linjen sketch (decorative). */
+.hb-road {
+  inline-size: 100%;
+  block-size: auto;
+
+  & .hb-road__bed {
+    stroke: var(--ds-color-accent-surface-tinted);
+  }
+
+  & .hb-road__line {
+    stroke: var(--ds-color-accent-base-default);
+  }
+
+  & .hb-road__stop {
+    fill: var(--ds-color-accent-base-default);
+  }
+
+  & .hb-road__stop-core {
+    fill: var(--ds-color-accent-base-contrast-default);
+  }
+}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>S3 Aktørkort – Ferde kan hjelpe deg</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.9}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px; box-sizing: border-box; background: {{t.bg}}; color: {{t.text}}; font-family: {{t.font}}; display: flex; flex-direction: column">
+  <div style="background: {{t.brand}}; color: #ffffff; padding: 8px 16px; font-size: 12px; line-height: 1.4">Offisiell informasjon om bompenger · <a href="#" style="color: #ffffff">Slik kjenner du igjen svindel</a></div>
+  <header style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid {{t.borderSubtle}}">
+    <div style="display: flex; flex-direction: column">
+      <span style="font-size: 22px; font-weight: 700; color: {{t.brandText}}">AutoPASS</span>
+      <span style="font-size: 10px; color: {{t.textSubtle}}">Drevet av de regionale bompengeselskapene</span>
+    </div>
+    <button type="button" style="display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 500; color: {{t.text}}">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 6h17M3.5 12h17M3.5 18h17"></path></svg>
+      Meny
+    </button>
+  </header>
+
+  <main style="display: flex; flex-direction: column; gap: 20px; padding: 20px 16px 40px">
+    <a href="{{back}}" style="display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 500; color: {{t.accentLink}}; text-decoration: none; min-height: 44px">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"></path></svg>
+      Endre postnummer (5003)
+    </a>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <p style="margin: 0; font-size: 14px; color: {{t.textSubtle}}">Steg 2 av 2 · Ditt bompengeselskap</p>
+      <div aria-hidden="true" style="display: flex; gap: 4px">
+        <span style="flex: 1; height: 4px; border-radius: 2px; background: {{t.accent}}"></span>
+        <span style="flex: 1; height: 4px; border-radius: 2px; background: {{t.accent}}"></span>
+      </div>
+    </div>
+    <h1 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: {{t.headWeight}}; color: {{t.brandText}}">Ferde kan hjelpe deg</h1>
+
+    <section aria-labelledby="actor-name" style="display: flex; flex-direction: column; gap: 16px; padding: 20px; border: 1px solid {{t.borderSubtle}}; border-top: 6px solid #3f8f8a; border-radius: {{t.radius}}">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <span style="display: inline-flex; padding: 8px 10px; border-radius: {{t.radius}}; background: #ddebea; color: #15302e; font-weight: 700; font-size: 18px">ferde</span>
+        <div style="display: flex; flex-direction: column">
+          <span style="font-size: 13px; color: {{t.textSubtle}}">Dette selskapet kan hjelpe deg</span>
+          <h2 id="actor-name" style="margin: 0; font-size: 24px; font-weight: {{t.headWeight}}">Ferde</h2>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: {{t.radius}}; background: #ddebea">
+        <h3 style="margin: 0; font-size: 13px; font-weight: 600; color: #15302e">Hvorfor</h3>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5">Du er folkeregistrert i Bergen kommune, som hører til Ferde.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h3 style="margin: 0; font-size: 15px; font-weight: 600">Dette trenger du</h3>
+        <ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.55">
+          <li>Parkeringstillatelse for forflytningshemmede</li>
+          <li>Brikkenummer og registreringsnummer</li>
+          <li>Avtale med en utsteder i samme navn</li>
+        </ul>
+      </div>
+      <a href="#" style="display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 52px; border-radius: {{t.radius}}; background: {{t.accent}}; color: #ffffff; font-size: 17px; font-weight: 600; text-decoration: none">
+        Søk fritak hos Ferde
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+      <p style="margin: 0; display: flex; align-items: center; gap: 6px; font-size: 13px; color: {{t.textSubtle}}">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>
+        Du forlater autopass.no og går til ferde.no
+      </p>
+      <div style="display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid {{t.borderSubtle}}; font-size: 14px">
+        <a href="#" style="color: {{t.accentLink}}">Ring 51 00 00 00</a>
+        <a href="{{contact}}" style="color: {{t.accentLink}}">Feil selskap?</a>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: {{t.radius}}; background: {{t.hiTint}}; color: {{t.hiText}}">
+      <h2 style="margin: 0; font-size: 17px; font-weight: 600">Har du ikke avtale ennå?</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5">Fritaket krever avtale med en utsteder. Med avtale sparer du også opptil 20 % på hver passering.</p>
+      <a href="#" style="font-size: 15px; font-weight: 600; color: {{t.hiText}}">Skaff brikke og avtale</a>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"retning":{"editor":"enum","options":["vegskilt","landskap","kvittering"],"default":"vegskilt"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const THEMES = {
+      vegskilt: { suffix: "", font: "Barlow, sans-serif", headWeight: 700, radius: "4px", bg: "#ffffff", text: "#272c32", textSubtle: "#555e6b", borderSubtle: "#b8bcc2", accent: "#0b5394", accentLink: "#1d609c", brand: "#253672", brandText: "#1c2855", hiTint: "#ffe88d", hiText: "#352a00" },
+      landskap: { suffix: "-Landskap", font: "'Source Sans 3', sans-serif", headWeight: 700, radius: "12px", bg: "#ffffff", text: "#2e2b26", textSubtle: "#635c52", borderSubtle: "#bebbb6", accent: "#1f6f6b", accentLink: "#1d6864", brand: "#253672", brandText: "#1c2855", hiTint: "#ddebf4", hiText: "#252c31" },
+      kvittering: { suffix: "-Kvittering", font: "'IBM Plex Sans', sans-serif", headWeight: 600, radius: "2px", bg: "#ffffff", text: "#292c30", textSubtle: "#575e67", borderSubtle: "#b9bcc0", accent: "#1b2a5e", accentLink: "#505c84", brand: "#253672", brandText: "#1c2855", hiTint: "#dfebe4", hiText: "#12311f" },
+    };
+    const t = THEMES[this.props.retning ?? "vegskilt"] ?? THEMES.vegskilt;
+    return { t, back: "Postnummer" + t.suffix + ".dc.html", contact: "Forside" + t.suffix + ".dc.html" };
+  }
+}
+</script>
+</body>
+</html>

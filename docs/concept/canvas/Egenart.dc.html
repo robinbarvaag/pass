@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Egenart – Signal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1c2855}a:hover{color:#253672}
+</style>
+</helmet>
+<div style="width: 1440px; height: 2900px; box-sizing: border-box; padding: 96px; background: #ffffff; color: #292c30; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; gap: 80px">
+
+  <header style="display: flex; flex-direction: column; gap: 10px">
+    <p style="margin: 0; font-size: 15px; font-weight: 300; letter-spacing: 0.24em; text-transform: uppercase; color: #4d5b8c">Egenart · alt kommer fra logoen</p>
+    <h1 style="margin: 0; font-size: 72px; line-height: 1; font-weight: 800; color: #1c2855">Seks grep som gjør siden vår</h1>
+    <p style="margin: 0; max-width: 980px; font-size: 20px; line-height: 1.5">Ferde har pillen, Fjellinjen har illustrasjonene. Vi trenger noe som bare kan være AutoPASS – derfor henter hvert grep sin form fra brikka, signalet eller veien.</p>
+  </header>
+
+  <section style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center">
+    <div style="position: relative; height: 520px">
+      <svg aria-hidden="true" width="560" height="560" viewBox="0 0 100 100" fill="none" stroke="#b5bbcf" stroke-width="0.6" style="position: absolute; right: -40px; top: -40px"><path d="M10 0 A90 90 0 0 0 100 90"></path><path d="M2 0 A98 98 0 0 0 100 98" stroke="#59c3e8"></path></svg>
+      <div style="position: absolute; right: 0; top: 0; width: 480px; height: 480px; border-radius: 0 0 0 100%; overflow: hidden; background: #dff2fa">
+        <svg role="img" aria-label="Fotoplass: vei gjennom fjellandskap" width="480" height="480" viewBox="0 0 480 480"><rect width="480" height="480" fill="#dff2fa"></rect><path d="M0 300 L90 190 L170 260 L260 140 L360 250 L480 160 L480 480 L0 480 Z" fill="#4d5b8c"></path><path d="M0 360 L120 280 L220 330 L330 250 L480 320 L480 480 L0 480 Z" fill="#253672"></path><path d="M300 480 C300 420, 250 400, 270 340 C285 300, 330 290, 340 250" stroke="#e6e8ef" stroke-width="26" fill="none"></path><path d="M300 480 C300 420, 250 400, 270 340 C285 300, 330 290, 340 250" stroke="#253672" stroke-width="2" stroke-dasharray="10 10" fill="none"></path></svg>
+      </div>
+      <span aria-hidden="true" style="position: absolute; right: 18px; top: 18px; width: 22px; height: 22px; border-radius: 999px; background: #ffffff; box-shadow: 0 0 0 6px rgba(255,255,255,0.35)"></span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <p style="margin: 0; font-size: 14px; font-weight: 300; letter-spacing: 0.24em; text-transform: uppercase; color: #4d5b8c">1 · Signalvifta</p>
+      <h2 style="margin: 0; font-size: 44px; line-height: 1.05; font-weight: 800; color: #1c2855">Bildene våre er formet som signalet</h2>
+      <p style="margin: 0; font-size: 18px; line-height: 1.55">Ferde maskerer bilder som en pille. Vi maskerer dem som en kvartsirkel – den ytterste buen i logoen – med prikken i hjørnet. Tynne buer utenfor masken «sender» videre. Ett blikk, og du ser at det er AutoPASS.</p>
+      <ul style="margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.6; color: #575e67">
+        <li>Hero: stor vifte festet øverst til høyre</li>
+        <li>Kort og nyheter: liten vifte, alltid samme hjørne</li>
+        <li>CSS: <code>border-radius: 0 0 0 100%</code> – ingen bildebehandling</li>
+      </ul>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 10px; max-width: 900px">
+      <p style="margin: 0; font-size: 14px; font-weight: 300; letter-spacing: 0.24em; text-transform: uppercase; color: #4d5b8c">2 · Prikken</p>
+      <h2 style="margin: 0; font-size: 44px; line-height: 1.05; font-weight: 800; color: #1c2855">Hvert ikon har signalprikken i hjørnet</h2>
+      <p style="margin: 0; font-size: 18px; line-height: 1.55">Ett eget ikonsett: 2 px navy strek, runde ender – og logoens prikk øverst til høyre. Prikken lyser cyan når ikonet er aktivt.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 16px">
+      <figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 8px; border-radius: 18px; background: #f2f3f7">
+        <svg role="img" aria-label="Faktura" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#253672" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l4 4v14H5z"></path><path d="M14 3v4h4M8 11h7M8 14h7M8 17h4"></path><circle cx="20.5" cy="3.5" r="1.8" fill="#59c3e8" stroke="none"></circle></svg>
+        <figcaption style="font-size: 14px; font-weight: 600">Faktura</figcaption>
+      </figure>
+      <figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 8px; border-radius: 18px; background: #f2f3f7">
+        <svg role="img" aria-label="Brikke" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#253672" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 6 7h12l3 12z"></path><rect x="10" y="9" width="4" height="6" rx="1"></rect><circle cx="20.5" cy="3.5" r="1.8" fill="#253672" stroke="none"></circle></svg>
+        <figcaption style="font-size: 14px; font-weight: 600">Brikke</figcaption>
+      </figure>
+      <figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 8px; border-radius: 18px; background: #f2f3f7">
+        <svg role="img" aria-label="Fritak" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#253672" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="4.5" r="1.6"></circle><path d="M10 7v6h5l2 5"></path><path d="M7.5 10.5a5 5 0 1 0 6.6 6.6"></path><circle cx="20.5" cy="3.5" r="1.8" fill="#253672" stroke="none"></circle></svg>
+        <figcaption style="font-size: 14px; font-weight: 600">Fritak</figcaption>
+      </figure>
+      <figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 8px; border-radius: 18px; background: #f2f3f7">
+        <svg role="img" aria-label="Bomstasjon" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#253672" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6h15"></path><path d="M9 6v3h3V6M14 6v3h3V6"></path><path d="M9 21l2-7h4l2 7"></path><circle cx="20.5" cy="3.5" r="1.8" fill="#253672" stroke="none"></circle></svg>
+        <figcaption style="font-size: 14px; font-weight: 600">Bomstasjon</figcaption>
+      </figure>
+      <figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 8px; border-radius: 18px; background: #f2f3f7">
+        <svg role="img" aria-label="Postnummer" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#253672" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"></path><circle cx="11" cy="10" r="2.2"></circle><circle cx="20.5" cy="3.5" r="1.8" fill="#253672" stroke="none"></circle></svg>
+        <figcaption style="font-size: 14px; font-weight: 600">Postnummer</figcaption>
+      </figure>
+      <figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 8px; border-radius: 18px; background: #f2f3f7">
+        <svg role="img" aria-label="Utenlandsk kjøretøy" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#253672" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="13" r="8"></circle><path d="M3 13h16M11 5c2.5 2.5 2.5 13.5 0 16M11 5c-2.5 2.5-2.5 13.5 0 16"></path><circle cx="20.5" cy="3.5" r="1.8" fill="#253672" stroke="none"></circle></svg>
+        <figcaption style="font-size: 14px; font-weight: 600">Utenlandsk</figcaption>
+      </figure>
+      <figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 8px; border-radius: 18px; background: #f2f3f7">
+        <svg role="img" aria-label="Klage" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#253672" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h13v10H9l-5 4z"></path><path d="M10.5 8.5v3.5M10.5 14v.01"></path><circle cx="20.5" cy="3.5" r="1.8" fill="#253672" stroke="none"></circle></svg>
+        <figcaption style="font-size: 14px; font-weight: 600">Klage</figcaption>
+      </figure>
+      <figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 8px; border-radius: 18px; background: #f2f3f7">
+        <svg role="img" aria-label="Kjøpt eller solgt bil" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#253672" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12l-3-3M18 15H6l3 3"></path><circle cx="20.5" cy="3.5" r="1.8" fill="#253672" stroke="none"></circle></svg>
+        <figcaption style="font-size: 14px; font-weight: 600">Eierskifte</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); gap: 56px; align-items: center">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <p style="margin: 0; font-size: 14px; font-weight: 300; letter-spacing: 0.24em; text-transform: uppercase; color: #4d5b8c">3 · Offset-strek</p>
+      <h2 style="margin: 0; font-size: 44px; line-height: 1.05; font-weight: 800; color: #1c2855">Illustrasjoner som er litt «ute av register»</h2>
+      <p style="margin: 0; font-size: 18px; line-height: 1.55">Fjellinjen vinner på illustrasjoner. Vår stil: frontal, enkel og varm – navy strek, og fargeflaten forskjøvet litt ned og til høyre, som et trykk. Fire farger: navy, signal-is, kveldssol og sand. Signalet er alltid med et sted i bildet.</p>
+      <p style="margin: 0; font-size: 15px; color: #575e67">Ett motiv per oppgave og målgruppe – leveres som SVG-sett (K04).</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+      <figure style="margin: 0; border-radius: 20px; background: #f6f1e7; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+        <svg role="img" aria-label="Bil kjører under en bomstasjon som sender signal" width="100%" height="190" viewBox="0 0 200 190" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 182 L80 70 H120 L180 182 Z" fill="#e6e8ef" transform="translate(5 5)"></path>
+          <rect x="26" y="40" width="148" height="12" fill="#59c3e8" transform="translate(5 5)"></rect>
+          <rect x="66" y="118" width="68" height="42" rx="10" fill="#f2b84b" transform="translate(5 5)"></rect>
+          <path d="M20 182 L80 70 H120 L180 182" stroke="#253672" stroke-width="3"></path>
+          <path d="M100 90v14M100 120v14M100 150v14" stroke="#253672" stroke-width="3"></path>
+          <path d="M30 182 V40 H174 V182" stroke="#253672" stroke-width="3"></path>
+          <rect x="26" y="40" width="148" height="12" stroke="#253672" stroke-width="3"></rect>
+          <rect x="88" y="52" width="24" height="10" stroke="#253672" stroke-width="3"></rect>
+          <rect x="66" y="118" width="68" height="42" rx="10" stroke="#253672" stroke-width="3"></rect>
+          <path d="M74 118 l8 -18 h36 l8 18" stroke="#253672" stroke-width="3"></path>
+          <circle cx="80" cy="162" r="7" fill="#253672"></circle><circle cx="120" cy="162" r="7" fill="#253672"></circle>
+          <circle cx="160" cy="18" r="4" fill="#253672"></circle>
+          <path d="M146 18a14 14 0 0 0 14 14M136 18a24 24 0 0 0 24 24" stroke="#253672" stroke-width="3"></path>
+        </svg>
+        <figcaption style="font-size: 14px; font-weight: 600">Slik fungerer en bomstasjon</figcaption>
+      </figure>
+      <figure style="margin: 0; border-radius: 20px; background: #dff2fa; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+        <svg role="img" aria-label="Frontrute med AutoPASS-brikke" width="100%" height="190" viewBox="0 0 200 190" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M24 150 L50 50 H150 L176 150 Z" fill="#ffffff" transform="translate(6 6)"></path>
+          <rect x="88" y="58" width="24" height="38" rx="5" fill="#253672" transform="translate(4 4)"></rect>
+          <path d="M24 150 L50 50 H150 L176 150 Z" stroke="#253672" stroke-width="3"></path>
+          <rect x="88" y="58" width="24" height="38" rx="5" stroke="#253672" stroke-width="3" fill="#59c3e8"></rect>
+          <path d="M104 64a5 5 0 0 0 5 5" stroke="#ffffff" stroke-width="2.5"></path>
+          <circle cx="108" cy="63" r="1.8" fill="#ffffff"></circle>
+          <path d="M60 170 h80" stroke="#253672" stroke-width="3"></path>
+          <path d="M126 40a14 14 0 0 0 14 14M116 40a24 24 0 0 0 24 24M106 40a34 34 0 0 0 34 34" stroke="#253672" stroke-width="2.5" opacity="0.5"></path>
+        </svg>
+        <figcaption style="font-size: 14px; font-weight: 600">Skaff brikke og avtale</figcaption>
+      </figure>
+      <figure style="margin: 0; border-radius: 20px; background: #253672; padding: 16px; display: flex; flex-direction: column; gap: 8px; color: #ffffff">
+        <svg role="img" aria-label="Mobil som viser Ditt kort" width="100%" height="190" viewBox="0 0 200 190" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="62" y="14" width="76" height="164" rx="14" fill="#59c3e8" transform="translate(6 6)"></rect>
+          <rect x="62" y="14" width="76" height="164" rx="14" fill="#ffffff" stroke="#ffffff" stroke-width="3"></rect>
+          <rect x="72" y="34" width="56" height="90" rx="8" fill="#ddebea" stroke="#253672" stroke-width="2.5"></rect>
+          <rect x="72" y="34" width="56" height="22" rx="8" fill="#3f8f8a"></rect>
+          <path d="M80 70h40M80 80h30M80 90h36" stroke="#253672" stroke-width="2.5"></path>
+          <rect x="80" y="104" width="40" height="12" rx="6" fill="#253672"></rect>
+          <circle cx="124" cy="40" r="2.5" fill="#ffffff"></circle>
+          <path d="M160 40a10 10 0 0 0 10 10M152 40a18 18 0 0 0 18 18" stroke="#ffffff" stroke-width="3"></path>
+          <circle cx="170" cy="40" r="3" fill="#ffffff"></circle>
+        </svg>
+        <figcaption style="font-size: 14px; font-weight: 600">Ditt kort</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center">
+    <div style="position: relative; height: 380px; border-radius: 24px; background: #f2f3f7; overflow: hidden">
+      <svg aria-hidden="true" width="100%" height="380" viewBox="0 0 600 380" fill="none"><path d="M40 0 C40 90, 300 60, 300 150 S 560 210, 540 300 S 380 360, 380 380" stroke="#e6e8ef" stroke-width="34" stroke-linecap="round"></path><path d="M40 0 C40 90, 300 60, 300 150 S 560 210, 540 300 S 380 360, 380 380" stroke="#253672" stroke-width="3" stroke-dasharray="14 12"></path><circle cx="300" cy="150" r="14" fill="#253672"></circle><circle cx="540" cy="300" r="14" fill="#253672"></circle><circle cx="300" cy="150" r="5" fill="#ffffff"></circle><circle cx="540" cy="300" r="5" fill="#ffffff"></circle></svg>
+      <span style="position: absolute; left: 330px; top: 130px; padding: 8px 14px; border-radius: 999px; background: #ffffff; font-size: 15px; font-weight: 700; color: #1c2855">1 · Hva gjelder det?</span>
+      <span style="position: absolute; left: 330px; top: 250px; padding: 8px 14px; border-radius: 999px; background: #253672; font-size: 15px; font-weight: 700; color: #ffffff">2 · Ditt kort</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <p style="margin: 0; font-size: 14px; font-weight: 300; letter-spacing: 0.24em; text-transform: uppercase; color: #4d5b8c">4 · Rett vei-linjen</p>
+      <h2 style="margin: 0; font-size: 44px; line-height: 1.05; font-weight: 800; color: #1c2855">En vei som bokstavelig talt leder deg</h2>
+      <p style="margin: 0; font-size: 18px; line-height: 1.55">Konseptet heter «Rett vei» – så la det være en vei. En stiplet veilinje går gjennom forsiden og flytene og binder seksjonene sammen. Hvert stopp er et steg, og veien ender alltid i prikken: Ditt kort.</p>
+      <p style="margin: 0; font-size: 15px; color: #575e67">Dekor (aria-hidden). På mobil blir linjen en rett, vertikal stiplet linje langs stegene.</p>
+    </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 18px">
+      <p style="margin: 0; font-size: 14px; font-weight: 300; letter-spacing: 0.24em; text-transform: uppercase; color: #4d5b8c">5 · Signal i bevegelse</p>
+      <h2 style="margin: 0; font-size: 36px; line-height: 1.1; font-weight: 800; color: #1c2855">Kort som «sender» når du peker på dem</h2>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+        <div style="position: relative; padding: 18px; border-radius: 16px; background: #f2f3f7; min-height: 120px">
+          <span style="font-size: 17px; font-weight: 700; color: #1c2855">Søk fritak</span>
+          <p style="margin: 8px 0 0; font-size: 13px; color: #575e67">Hvile</p>
+        </div>
+        <div style="position: relative; overflow: hidden; padding: 18px; border-radius: 16px; background: #e6e8ef; min-height: 120px">
+          <svg aria-hidden="true" width="90" height="90" viewBox="0 0 100 100" fill="none" stroke="#253672" stroke-width="6" style="position: absolute; right: -6px; top: -6px"><circle cx="88" cy="12" r="6" fill="#253672" stroke="none"></circle><path d="M64 12 A24 24 0 0 0 88 36"></path><path d="M46 12 A42 42 0 0 0 88 54" opacity="0.6"></path><path d="M28 12 A60 60 0 0 0 88 72" opacity="0.3"></path></svg>
+          <span style="font-size: 17px; font-weight: 700; color: #1c2855">Søk fritak</span>
+          <p style="margin: 8px 0 0; font-size: 13px; color: #575e67">Hover: buene ruller ut</p>
+        </div>
+        <div style="position: relative; padding: 18px; border-radius: 16px; background: #f2f3f7; min-height: 120px; box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px #253672">
+          <span style="font-size: 17px; font-weight: 700; color: #1c2855">Søk fritak</span>
+          <p style="margin: 8px 0 0; font-size: 13px; color: #575e67">Fokus: tydelig navy ring</p>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 15px; color: #575e67">Laster: buene pulserer én gang. «Treff»: alle tre fylles. Redusert bevegelse: ingen animasjon, bare tilstand.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 18px">
+      <p style="margin: 0; font-size: 14px; font-weight: 300; letter-spacing: 0.24em; text-transform: uppercase; color: #4d5b8c">6 · Flater</p>
+      <h2 style="margin: 0; font-size: 36px; line-height: 1.1; font-weight: 800; color: #1c2855">Fire flater gir rytme – navy bærer alltid teksten</h2>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+        <div style="border-radius: 16px; background: #253672; color: #ffffff; padding: 16px; min-height: 120px; display: flex; flex-direction: column; justify-content: flex-end"><strong>Navy</strong><span style="font-size: 13px">hero, svar</span></div>
+        <div style="border-radius: 16px; background: #dff2fa; color: #1c2855; padding: 16px; min-height: 120px; display: flex; flex-direction: column; justify-content: flex-end"><strong>Signal-is</strong><span style="font-size: 13px">#dff2fa · hjelp</span></div>
+        <div style="border-radius: 16px; background: #f6f1e7; color: #1c2855; padding: 16px; min-height: 120px; display: flex; flex-direction: column; justify-content: flex-end"><strong>Sand</strong><span style="font-size: 13px">#f6f1e7 · forklaring</span></div>
+        <div style="border-radius: 16px; background: #f2b84b; color: #1c2855; padding: 16px; min-height: 120px; display: flex; flex-direction: column; justify-content: flex-end"><strong>Kveldssol</strong><span style="font-size: 13px">#f2b84b · bare pynt</span></div>
+      </div>
+      <p style="margin: 0; font-size: 15px; color: #575e67">Navy tekst på alle lyse flater (≥ 10:1). Kveldssol er en varm motvekt i illustrasjoner og «spar med avtale» – aldri tekstfarge.</p>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

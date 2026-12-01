@@ -1,0 +1,8 @@
+:root {
+  --ds-font-family: "Figtree Variable", system-ui, sans-serif;
+}
+
+.hb-root {
+  font-family: var(--ds-font-family);
+  color: var(--ds-color-neutral-text-default);
+}

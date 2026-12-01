@@ -1,0 +1,124 @@
+/* «Skjermer»: page frame for the full-screen stories. Mirrors apps/web site.css; only --ds-*
+   tokens (ADR 0004). */
+.hb-screen {
+  min-block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ds-color-neutral-background-default);
+  color: var(--ds-color-neutral-text-default);
+}
+
+.hb-screen__container {
+  inline-size: min(100% - 2 * var(--ds-size-4), 77.5rem);
+  margin-inline: auto;
+}
+
+.hb-screen__skip {
+  position: absolute;
+  inset-inline-start: var(--ds-size-2);
+  inset-block-start: -10rem;
+  z-index: 10;
+  padding: var(--ds-size-2) var(--ds-size-4);
+  background: var(--ds-color-accent-base-default);
+  color: var(--ds-color-accent-base-contrast-default);
+
+  &:focus {
+    inset-block-start: var(--ds-size-2);
+  }
+}
+
+.hb-screen__header {
+  border-block-end: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
+}
+
+.hb-screen__header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-size-4);
+  min-block-size: var(--ds-size-16);
+}
+
+.hb-screen__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-size-3);
+  color: var(--ds-color-accent-text-default);
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
+    outline-offset: var(--ds-border-width-focus);
+  }
+}
+
+.hb-screen__logo img {
+  inline-size: auto;
+  block-size: var(--ds-size-9);
+}
+
+.hb-screen__wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.05em;
+  font-size: var(--ds-heading-sm-font-size);
+  line-height: 1;
+
+  & b {
+    font-weight: 800;
+  }
+
+  & span {
+    font-weight: 300;
+    letter-spacing: 0.08em;
+  }
+}
+
+.hb-screen__main {
+  flex: 1;
+  padding-block-end: var(--ds-size-12);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+/* S1 */
+.hb-screen__sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(var(--ds-size-7), 5vw, var(--ds-size-18));
+}
+
+.hb-screen__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--ds-size-6);
+}
+
+.hb-screen__notice {
+  padding-block-end: var(--ds-size-6);
+}
+
+/* S2–S4: one 40rem column (FlowShell) with room above and below. */
+.hb-screen__flow {
+  padding-block: var(--ds-size-8);
+}
+
+.hb-screen__stack {
+  display: grid;
+  gap: var(--ds-size-6);
+}
+
+/* Same reading column as FlowShell. */
+.hb-screen__column {
+  max-inline-size: 40rem;
+}
+
+/* Phones: the wordmark alone, so «Hvem skal jeg kontakte?» keeps two lines next to «Meny». */
+@media (max-width: 29.99rem) {
+  .hb-screen__logo img {
+    display: none;
+  }
+}

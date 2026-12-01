@@ -1,0 +1,260 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Signal.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 2600,
+      "title": "Konsept – Signal",
+      "page": "konsept"
+    },
+    "Profil.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 2600,
+      "title": "Profil – logo, signalbuer, farge, type",
+      "page": "konsept"
+    },
+    "Hjem.dc.html": {
+      "x": 0,
+      "y": 3000,
+      "w": 390,
+      "h": 1100,
+      "title": "S1 Hjem (mobil)",
+      "page": "konsept",
+      "is_interactive": true
+    },
+    "Postnr.dc.html": {
+      "x": 470,
+      "y": 3000,
+      "w": 390,
+      "h": 1100,
+      "title": "S2 Finn ditt bompengeselskap",
+      "page": "konsept",
+      "is_interactive": true
+    },
+    "Kort.dc.html": {
+      "x": 940,
+      "y": 3000,
+      "w": 390,
+      "h": 1100,
+      "title": "S3 Ditt kort (Aktørkort)",
+      "page": "konsept",
+      "is_interactive": true
+    },
+    "Faktura.dc.html": {
+      "x": 1410,
+      "y": 3000,
+      "w": 390,
+      "h": 1100,
+      "title": "S4 Jeg har fått en faktura",
+      "page": "konsept",
+      "is_interactive": true
+    },
+    "HjemDesktop.dc.html": {
+      "x": 1880,
+      "y": 3000,
+      "w": 1440,
+      "h": 1500,
+      "title": "S1 Hjem (desktop)",
+      "page": "konsept",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Egenart.dc.html": {
+      "x": 3520,
+      "y": 0,
+      "w": 1440,
+      "h": 2900,
+      "title": "Egenart – signalvifte, ikoner, illustrasjoner, rett vei-linjen",
+      "page": "konsept"
+    },
+    "HjemDesktop2.dc.html": {
+      "x": 3400,
+      "y": 3000,
+      "w": 1440,
+      "h": 2400,
+      "title": "S1 Hjem (desktop) v2 – med egenart",
+      "page": "konsept",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Main.dc.html": {
+      "h": 2240,
+      "title": "Konsept – Rett vei (tidlig)",
+      "w": 1440,
+      "x": 0,
+      "y": 0,
+      "page": "utforsking"
+    },
+    "Forside.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "S1 Forside · Vegskilt",
+      "w": 390,
+      "x": 0,
+      "y": 2600,
+      "page": "utforsking"
+    },
+    "Postnummer.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "S2 Postnummer · Vegskilt",
+      "w": 390,
+      "x": 470,
+      "y": 2600,
+      "page": "utforsking"
+    },
+    "Aktorkort.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "S3 Aktørkort · Vegskilt",
+      "w": 390,
+      "x": 940,
+      "y": 2600,
+      "page": "utforsking"
+    },
+    "Forside-Landskap.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "S1 Forside · Landskap",
+      "w": 390,
+      "x": 0,
+      "y": 3790,
+      "page": "utforsking"
+    },
+    "Postnummer-Landskap.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "S2 Postnummer · Landskap",
+      "w": 390,
+      "x": 470,
+      "y": 3790,
+      "page": "utforsking"
+    },
+    "Aktorkort-Landskap.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "S3 Aktørkort · Landskap",
+      "w": 390,
+      "x": 940,
+      "y": 3790,
+      "page": "utforsking"
+    },
+    "Forside-Kvittering.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "S1 Forside · Kvittering",
+      "w": 390,
+      "x": 0,
+      "y": 4980,
+      "page": "utforsking"
+    },
+    "Postnummer-Kvittering.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "S2 Postnummer · Kvittering",
+      "w": 390,
+      "x": 470,
+      "y": 4980,
+      "page": "utforsking"
+    },
+    "Aktorkort-Kvittering.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "S3 Aktørkort · Kvittering",
+      "w": 390,
+      "x": 940,
+      "y": 4980,
+      "page": "utforsking"
+    }
+  },
+  "createdOnFiles": { "at": "2026-12-01T21:30:00Z", "v": 1 },
+  "designSystems": [],
+  "launch": { "view": "canvas", "page": "konsept" },
+  "noteOrder": ["rowA", "rowB", "rowC", "how", "screens", "signalNote"],
+  "notes": {
+    "screens": {
+      "x": 0,
+      "y": 2740,
+      "text": "Nøkkelskjermer – én motor, mange dører",
+      "kind": "title1",
+      "maxW": 4840,
+      "page": "konsept"
+    },
+    "signalNote": {
+      "x": 3040,
+      "y": 0,
+      "w": 380,
+      "size": "m",
+      "fill": "blue",
+      "page": "konsept",
+      "text": "Privat konseptskisse – ikke offisiell side. AutoPASS-logoen er hentet fra autopass.no, BPS-logoene fra anbudsdokumentet. Play på S1 → «Finn ditt bompengeselskap» → skriv 5003 → Ditt kort."
+    },
+    "how": {
+      "fill": "blue",
+      "size": 24,
+      "text": "Tidlig utforsking: samme skjermer, bare tokens skifter. Erstattet av konseptet «Signal».",
+      "w": 360,
+      "x": 1420,
+      "y": 2600,
+      "page": "utforsking"
+    },
+    "rowA": {
+      "kind": "title1",
+      "maxW": 1330,
+      "text": "A · Vegskilt – tydelig som et skilt",
+      "w": 240,
+      "x": 0,
+      "y": 2340,
+      "page": "utforsking"
+    },
+    "rowB": {
+      "kind": "title1",
+      "maxW": 1330,
+      "text": "B · Landskap – rolig vei gjennom landet",
+      "w": 240,
+      "x": 0,
+      "y": 3530,
+      "page": "utforsking"
+    },
+    "rowC": {
+      "kind": "title1",
+      "maxW": 1330,
+      "text": "C · Kvittering – presist som en kvittering",
+      "w": 240,
+      "x": 0,
+      "y": 4720,
+      "page": "utforsking"
+    }
+  },
+  "order": [
+    "Signal.dc.html",
+    "Profil.dc.html",
+    "Hjem.dc.html",
+    "Postnr.dc.html",
+    "Kort.dc.html",
+    "Faktura.dc.html",
+    "HjemDesktop.dc.html",
+    "Egenart.dc.html",
+    "HjemDesktop2.dc.html",
+    "Main.dc.html",
+    "Forside.dc.html",
+    "Postnummer.dc.html",
+    "Aktorkort.dc.html",
+    "Forside-Landskap.dc.html",
+    "Postnummer-Landskap.dc.html",
+    "Aktorkort-Landskap.dc.html",
+    "Forside-Kvittering.dc.html",
+    "Postnummer-Kvittering.dc.html",
+    "Aktorkort-Kvittering.dc.html"
+  ],
+  "pages": [
+    { "id": "konsept", "name": "Konsept: Signal" },
+    { "id": "utforsking", "name": "Utforsking (tidlig)" }
+  ],
+  "title": "AutoPASS – Rett vei (konsept)"
+}

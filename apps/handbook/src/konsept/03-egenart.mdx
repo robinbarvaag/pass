@@ -1,0 +1,105 @@
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import {
+  DoDont,
+  PrikkenGallery,
+  RoadSketch,
+  SignalFanSketch,
+  Surfaces,
+} from "../components/handbook-blocks";
+import "../handbook.css";
+
+<Meta title="Konsept/Egenart" />
+
+# Egenart: seks grep, alle fra logoen
+
+Ferde har pillen. Fjellinjen har illustrasjonene. Vi trenger noe som bare kan være AutoPASS. Derfor henter hvert grep formen sin fra **brikka, signalet eller veien**, og ingenting er lånt fra andre.
+
+Grepene er bygd som komponenter og klasser i `@autopass/ui`. Historiene ligger under **Signal** og **Grunnmur** i menyen. Under hvert grep står navnet i koden, så du finner det igjen med søket øverst til venstre.
+
+## 1. Signalvifta
+
+**Bildene våre er formet som signalet.** Vi maskerer bilder som en kvartsirkel, den ytterste buen i logoen, med prikken i hjørnet. Ett blikk, og du ser at det er AutoPASS.
+
+- Hero: stor vifte festet øverst til høyre.
+- Kort og nyheter: liten vifte, alltid i samme hjørne.
+- Ren CSS (`.pass-signal-mask`, `border-radius: 0 0 0 100%`). Ingen bildebehandling.
+- Bildet trenger alt-tekst som ellers. Masken er bare form.
+
+<Unstyled>
+  <SignalFanSketch />
+</Unstyled>
+
+I koden: klassen `.pass-signal-mask`.
+
+## 2. Prikken
+
+**Hvert ikon har signalprikken i hjørnet.** Et eget ikonsett med navy strek, runde ender og logoens prikk øverst til høyre. Prikken lyser cyan når ikonet er aktivt, eller når flisen det står i får pekeren eller fokus.
+
+<Unstyled>
+  <PrikkenGallery />
+</Unstyled>
+
+Ikoner ved siden av synlig tekst er dekor og skjules for skjermlesere. Står et ikon alene, får det en `title`. I koden: `PrikkenIcon`.
+
+## 3. Offset-strek
+
+**Illustrasjoner som er litt «ute av register».** Frontale, enkle og varme motiver med navy strek, og fargeflaten forskjøvet litt ned og til høyre, som et trykk. Fire farger: navy, signal-is, kveldssol og sand. Signalet er alltid med et sted i bildet.
+
+- Ett motiv per oppgave og målgruppe, levert som SVG-sett (K04).
+- Ingen tekst i bildene. Motivet forklares i teksten rundt.
+- Illustrasjoner med innhold får `role="img"` og en kort beskrivelse. Rene pyntebilder er `aria-hidden`.
+
+Historiene ligger under **Grunnmur/Illustrasjoner**.
+
+## 4. Rett vei-linjen
+
+**En vei som bokstavelig talt leder deg.** En stiplet veilinje går gjennom forsiden og flytene og binder seksjonene sammen. Hvert stopp er et steg, og veien ender alltid i prikken: Ditt kort.
+
+<Unstyled>
+  <RoadSketch />
+</Unstyled>
+
+Linjen er dekor (`aria-hidden`). På mobil blir den en rett, vertikal stiplet linje langs stegene.
+## 5. Signal i bevegelse
+
+**Kort som «sender» når du peker på dem.**
+
+- **Peker eller fokus:** buene ruller ut i hjørnet av kortet.
+- **Fokus:** i tillegg en tydelig navy fokusring. Bevegelsen erstatter aldri fokusringen.
+- **Laster:** buene pulserer én gang.
+- **Treff:** alle tre buer fylles («Full signal»).
+- **Redusert bevegelse:** ingen animasjon, bare tilstanden (`prefers-reduced-motion`).
+
+Stegindikatoren viser «Full signal» i [Signal/SignalSteps](?path=/story/signal-signalsteps--full-signal).
+
+## 6. Flater
+
+**Fire flater gir rytme, og navy bærer alltid teksten.** Navy tekst på alle lyse flater gir kontrast over 10:1. Kveldssol er en varm motvekt i illustrasjoner og i «Spar med avtale», og brukes aldri som tekstfarge.
+
+<Unstyled>
+  <Surfaces />
+</Unstyled>
+
+Signal-is og sand har ikke egne tokens. De blandes fra `signal`, `sol` og `neutral` med `color-mix()`, slik at de følger temaet. Se [Farger](?path=/docs/grunnmur-farger--docs).
+
+## Hva vi ikke gjør
+
+Egenarten skal være vår, ikke en kopi av bompengeselskapene. Siden peker videre til dem, og da må det være tydelig hvem som er hvem.
+
+<Unstyled>
+  <DoDont
+    dos={[
+      "Hent hver form fra logoen: brikka, prikken og de tre buene, eller veien.",
+      "La BPS-farger vises bare på kort som overleverer til selskapet, sammen med logo og navn.",
+      "Hold kjernen rolig: navy, nøytraler og én flate om gangen.",
+      "Vis tilstander med tekst, form og farge samtidig.",
+    ]}
+    donts={[
+      "Ingen pilleformede bildemasker som etterligner Ferde. Våre bilder er signalvifter.",
+      "Ingen illustrasjonsstil som etterligner Fjellinjen eller andre selskaper.",
+      "Ikke bruk BPS-farger på felles innhold, menyer eller knapper.",
+      "Ikke bruk signalcyan eller kveldssol som tekstfarge.",
+      "Ikke animer uten at tilstanden også vises statisk.",
+    ]}
+  />
+</Unstyled>

@@ -1,0 +1,1065 @@
+/* «Signal» egenart: the six moves from KONSEPT §5, built from the AutoPASS logo.
+   Only --ds-* tokens. Concept colours without their own token are derived with color-mix():
+   - signal-is (#dff2fa): signal background-tinted 70 % + signal surface-tinted
+   - sand (#f6f1e7): sol background-tinted 55 % + neutral background-tinted
+   Physical top/right is deliberate where the logo corner is meant (it does not flip in RTL). */
+@layer pass-ext {
+  /* ---------- Navy inversion: Designsystemet colours flipped for navy surfaces ---------- */
+
+  .pass-on-navy {
+    --ds-color-background-default: var(--ds-color-accent-base-default);
+    --ds-color-background-tinted: var(--ds-color-accent-base-hover);
+    --ds-color-surface-default: var(--ds-color-accent-base-default);
+    --ds-color-surface-tinted: var(--ds-color-accent-base-hover);
+    --ds-color-surface-hover: var(--ds-color-accent-base-hover);
+    --ds-color-surface-active: var(--ds-color-accent-base-active);
+    --ds-color-border-subtle: var(--ds-color-accent-base-contrast-subtle);
+    --ds-color-border-default: var(--ds-color-accent-base-contrast-subtle);
+    --ds-color-border-strong: var(--ds-color-accent-base-contrast-default);
+    --ds-color-text-subtle: var(--ds-color-accent-base-contrast-subtle);
+    --ds-color-text-default: var(--ds-color-accent-base-contrast-default);
+    --ds-color-base-default: var(--ds-color-accent-base-contrast-default);
+    --ds-color-base-hover: var(--ds-color-accent-base-contrast-subtle);
+    --ds-color-base-active: var(--ds-color-accent-base-contrast-subtle);
+    --ds-color-base-contrast-subtle: var(--ds-color-accent-text-subtle);
+    --ds-color-base-contrast-default: var(--ds-color-accent-text-default);
+    --ds-color-focus-outer: var(--ds-color-accent-base-contrast-default);
+    --ds-color-focus-inner: var(--ds-color-accent-base-default);
+    background: var(--ds-color-accent-base-default);
+    color: var(--ds-color-accent-base-contrast-default);
+  }
+
+  /* ---------- 6 · Flater ---------- */
+
+  .pass-surface {
+    --pass-surface-pad: var(--ds-size-12);
+    --pass-surface-gutter: var(--ds-size-4);
+    position: relative;
+    padding-block: var(--pass-surface-pad);
+    padding-inline: var(--pass-surface-gutter);
+
+    &[data-padding="none"] {
+      --pass-surface-pad: 0;
+    }
+
+    &[data-padding="sm"] {
+      --pass-surface-pad: var(--ds-size-6);
+    }
+
+    &[data-padding="lg"] {
+      --pass-surface-pad: var(--ds-size-15);
+    }
+
+    &[data-shape="rounded"] {
+      --pass-surface-gutter: var(--ds-size-6);
+      border-radius: var(--ds-border-radius-xl);
+    }
+
+    &[data-tone="signal-is"],
+    &[data-tone="sand"],
+    &[data-tone="kveldssol"] {
+      color: var(--ds-color-accent-text-default);
+    }
+
+    &[data-tone="signal-is"] {
+      background: color-mix(
+        in srgb,
+        var(--ds-color-signal-background-tinted) 70%,
+        var(--ds-color-signal-surface-tinted)
+      );
+    }
+
+    &[data-tone="sand"] {
+      background: color-mix(
+        in srgb,
+        var(--ds-color-sol-background-tinted) 55%,
+        var(--ds-color-neutral-background-tinted)
+      );
+    }
+
+    /* Kveldssol is decoration: every subtle text colour falls back to navy to keep ≥ 4.5:1. */
+    &[data-tone="kveldssol"] {
+      --ds-color-text-subtle: var(--ds-color-accent-text-default);
+      --ds-color-accent-text-subtle: var(--ds-color-accent-text-default);
+      --ds-color-neutral-text-subtle: var(--ds-color-accent-text-default);
+      --ds-color-focus-outer: var(--ds-color-accent-text-default);
+      background: var(--ds-color-sol-base-default);
+    }
+
+    & h1,
+    & h2,
+    & h3 {
+      color: inherit;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .pass-surface {
+      --pass-surface-gutter: var(--ds-size-6);
+
+      &[data-shape="rounded"] {
+        --pass-surface-gutter: var(--ds-size-12);
+      }
+
+      &[data-padding="lg"] {
+        --pass-surface-pad: var(--ds-size-18);
+      }
+    }
+  }
+
+  .pass-surface__inner {
+    position: relative;
+
+    &[data-contained] {
+      max-inline-size: 77.5rem;
+      margin-inline: auto;
+    }
+
+    &[data-road] {
+      display: grid;
+      grid-template-columns: var(--ds-size-8) minmax(0, 1fr);
+      column-gap: var(--ds-size-6);
+    }
+  }
+
+  .pass-surface__road {
+    display: flex;
+    justify-content: center;
+
+    & > .pass-road-line {
+      block-size: 100%;
+    }
+  }
+
+  .pass-surface__content {
+    min-inline-size: 0;
+  }
+
+  /* ---------- Signalmerket: the logo's dot and three arcs ---------- */
+
+  .pass-signal-mark {
+    --pass-mark-on: var(--ds-color-accent-base-default);
+    --pass-mark-off: var(--ds-color-accent-border-subtle);
+    --pass-mark-size: var(--ds-size-10);
+    flex: none;
+    display: inline-block;
+    inline-size: var(--pass-mark-size);
+    block-size: var(--pass-mark-size);
+    overflow: visible;
+    vertical-align: middle;
+
+    &[data-scale="xs"] {
+      --pass-mark-size: var(--ds-size-4);
+    }
+
+    &[data-scale="sm"] {
+      --pass-mark-size: var(--ds-size-6);
+    }
+
+    &[data-scale="lg"] {
+      --pass-mark-size: var(--ds-size-15);
+    }
+
+    &[data-scale="xl"] {
+      --pass-mark-size: var(--ds-size-30);
+    }
+
+    &[data-tone="signal"] {
+      --pass-mark-on: var(--ds-color-signal-base-default);
+      --pass-mark-off: var(--ds-color-signal-surface-tinted);
+    }
+
+    &[data-tone="sol"] {
+      --pass-mark-on: var(--ds-color-sol-base-default);
+      --pass-mark-off: var(--ds-color-sol-surface-tinted);
+    }
+
+    &[data-tone="contrast"] {
+      --pass-mark-on: var(--ds-color-accent-base-contrast-default);
+      --pass-mark-off: color-mix(
+        in srgb,
+        var(--ds-color-accent-base-contrast-default) 30%,
+        transparent
+      );
+    }
+
+    &[data-tone="current"] {
+      --pass-mark-on: currentColor;
+      --pass-mark-off: color-mix(in srgb, currentColor 30%, transparent);
+    }
+
+    &[data-corner] {
+      position: absolute;
+      top: 0;
+      right: 0;
+      pointer-events: none;
+    }
+  }
+
+  .pass-signal-mark__dot {
+    fill: var(--pass-mark-on);
+  }
+
+  .pass-signal-mark__arc {
+    fill: none;
+    stroke: var(--pass-mark-off);
+    stroke-width: 10;
+    transition: stroke 300ms;
+
+    &[data-lit] {
+      stroke: var(--pass-mark-on);
+    }
+  }
+
+  .pass-signal-mark[data-fade] .pass-signal-mark__arc {
+    &:nth-of-type(2) {
+      opacity: 0.55;
+    }
+
+    &:nth-of-type(3) {
+      opacity: 0.25;
+    }
+  }
+
+  /* ---------- 5 · Signal i bevegelse ----------
+     Put .pass-signal-host on a card, tile or link. Inside it:
+     - SignalMark with `animate`: the arcs roll out from the dot on hover/focus.
+     - .pass-signal-roll: any element slides in from the corner on hover/focus.
+     [data-active] on the host shows the rolled-out state without interaction. */
+
+  .pass-signal-host {
+    position: relative;
+  }
+
+  .pass-signal-mark[data-animate] .pass-signal-mark__arc {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+    transition:
+      stroke-dashoffset 320ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      stroke 300ms;
+
+    &:nth-of-type(2) {
+      transition-delay: 70ms;
+    }
+
+    &:nth-of-type(3) {
+      transition-delay: 140ms;
+    }
+  }
+
+  .pass-signal-roll {
+    opacity: 0;
+    translate: var(--ds-size-2) calc(var(--ds-size-2) * -1);
+    transition:
+      opacity 250ms,
+      translate 250ms;
+  }
+
+  .pass-signal-host:focus-visible,
+  .pass-signal-host:has(:focus-visible),
+  .pass-signal-host[data-active] {
+    & .pass-signal-mark[data-animate] .pass-signal-mark__arc {
+      stroke-dashoffset: 0;
+    }
+
+    & .pass-signal-roll {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @media (hover: hover) {
+    .pass-signal-host:hover {
+      & .pass-signal-mark[data-animate] .pass-signal-mark__arc {
+        stroke-dashoffset: 0;
+      }
+
+      & .pass-signal-roll {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+  }
+
+  /* Loading: the arcs pulse outwards in turn. */
+  @keyframes pass-signal-pulse {
+    0%,
+    100% {
+      stroke: var(--pass-mark-off);
+    }
+
+    40% {
+      stroke: var(--pass-mark-on);
+    }
+  }
+
+  .pass-signal-mark[data-pulse] .pass-signal-mark__arc {
+    animation: pass-signal-pulse 1.2s ease-in-out infinite;
+
+    &:nth-of-type(2) {
+      animation-delay: 150ms;
+    }
+
+    &:nth-of-type(3) {
+      animation-delay: 300ms;
+    }
+  }
+
+  /* ---------- 1 · Signalvifta ---------- */
+
+  .pass-signal-fan {
+    --pass-fan-size: 16rem;
+    --pass-fan-bg: color-mix(
+      in srgb,
+      var(--ds-color-signal-background-tinted) 70%,
+      var(--ds-color-signal-surface-tinted)
+    );
+    --pass-fan-echo: var(--ds-color-signal-base-default);
+    position: relative;
+    inline-size: var(--pass-fan-size);
+    max-inline-size: 100%;
+    aspect-ratio: 1;
+
+    &[data-scale="sm"] {
+      --pass-fan-size: 8rem;
+    }
+
+    &[data-scale="lg"] {
+      --pass-fan-size: 31.25rem;
+    }
+
+    &[data-scale="fill"] {
+      --pass-fan-size: 100%;
+    }
+
+    &[data-tone="accent"] {
+      --pass-fan-bg: var(--ds-color-accent-surface-tinted);
+      --pass-fan-echo: var(--ds-color-accent-base-default);
+    }
+
+    &[data-tone="sol"] {
+      --pass-fan-bg: var(--ds-color-sol-background-tinted);
+      --pass-fan-echo: var(--ds-color-sol-base-default);
+    }
+  }
+
+  .pass-signal-fan__mask {
+    position: absolute;
+    inset: 0;
+    border-radius: 0 0 0 100%;
+    overflow: hidden;
+    background: var(--pass-fan-bg);
+
+    & > :is(img, svg, picture, video) {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    & > picture img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+  }
+
+  /* Echo arcs: a box 25 % larger than the mask, sharing its top-right corner. */
+  .pass-signal-fan__echo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    inline-size: 125%;
+    block-size: 125%;
+    overflow: visible;
+    pointer-events: none;
+
+    & path {
+      fill: none;
+      stroke: var(--ds-color-accent-border-subtle);
+      stroke-width: 2px;
+      vector-effect: non-scaling-stroke;
+    }
+
+    & path:last-child {
+      stroke: var(--pass-fan-echo);
+    }
+  }
+
+  .pass-signal-fan__dot {
+    position: absolute;
+    top: 4%;
+    right: 4%;
+    inline-size: max(4.6%, var(--ds-size-2));
+    aspect-ratio: 1;
+    border-radius: var(--ds-border-radius-full);
+    background: var(--ds-color-neutral-background-default);
+    box-shadow: 0 0 0 calc(var(--pass-fan-size) * 0.0125 + 2px)
+      color-mix(in srgb, var(--ds-color-neutral-background-default) 40%, transparent);
+  }
+
+  /* Placeholder art: a road through the mountains under the evening sun. */
+  .pass-fan-art__sky {
+    fill: var(--pass-fan-bg, var(--ds-color-signal-background-tinted));
+  }
+
+  .pass-fan-art__sun {
+    fill: var(--ds-color-sol-base-default);
+  }
+
+  .pass-fan-art__far {
+    fill: var(--ds-color-accent-border-strong);
+  }
+
+  .pass-fan-art__near {
+    fill: var(--ds-color-accent-base-default);
+  }
+
+  .pass-fan-art__road,
+  .pass-fan-art__lane {
+    fill: none;
+  }
+
+  .pass-fan-art__road {
+    stroke: var(--ds-color-accent-surface-tinted);
+    stroke-width: 26;
+  }
+
+  .pass-fan-art__lane {
+    stroke: var(--ds-color-accent-base-default);
+    stroke-width: 2;
+    stroke-dasharray: 10 10;
+  }
+
+  /* ---------- 4 · Rett vei-linjen ---------- */
+
+  .pass-road-line,
+  .pass-road-steps,
+  .pass-wdw {
+    --pass-road-dash: var(--ds-color-accent-base-default);
+    --pass-road-band: var(--ds-color-accent-surface-tinted);
+    --pass-road-core: var(--ds-color-neutral-background-default);
+    --pass-road-dash-width: 3px;
+    --pass-road-dash-length: var(--ds-size-3);
+    --pass-road-band-width: var(--ds-size-8);
+    --pass-road-dot: var(--ds-size-7);
+  }
+
+  :is(.pass-road-line, .pass-road-steps)[data-tone="contrast"],
+  .pass-on-navy :is(.pass-road-line, .pass-road-steps) {
+    --pass-road-dash: var(--ds-color-accent-base-contrast-default);
+    --pass-road-band: color-mix(
+      in srgb,
+      var(--ds-color-accent-base-contrast-default) 14%,
+      transparent
+    );
+    --pass-road-core: var(--ds-color-accent-base-default);
+  }
+
+  .pass-road-line {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    inline-size: max(var(--pass-road-band-width), var(--pass-road-dot));
+    block-size: 100%;
+    min-block-size: var(--ds-size-22);
+    pointer-events: none;
+  }
+
+  .pass-road-line__track {
+    flex: 1 1 auto;
+    align-self: center;
+    inline-size: var(--pass-road-dash-width);
+    border-radius: var(--ds-border-radius-full);
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--pass-road-dash) 0 var(--pass-road-dash-length),
+      transparent var(--pass-road-dash-length) calc(var(--pass-road-dash-length) * 2)
+    );
+  }
+
+  .pass-road-line[data-band] .pass-road-line__track {
+    inline-size: var(--pass-road-band-width);
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        var(--pass-road-dash) 0 var(--pass-road-dash-length),
+        transparent var(--pass-road-dash-length) calc(var(--pass-road-dash-length) * 2)
+      )
+      center / var(--pass-road-dash-width) 100% no-repeat,
+      var(--pass-road-band);
+  }
+
+  .pass-road-line__dot,
+  .pass-road-steps__dot,
+  .pass-wdw__dot {
+    flex: none;
+    display: block;
+    inline-size: var(--pass-road-dot);
+    block-size: var(--pass-road-dot);
+    border-radius: var(--ds-border-radius-full);
+    background: radial-gradient(
+      circle,
+      var(--pass-road-core) 0 30%,
+      var(--pass-road-dash) calc(30% + 1px)
+    );
+  }
+
+  .pass-road-line[data-orientation="horizontal"] {
+    flex-direction: row;
+    inline-size: 100%;
+    block-size: max(var(--pass-road-band-width), var(--pass-road-dot));
+    min-block-size: 0;
+
+    & .pass-road-line__track {
+      align-self: center;
+      inline-size: auto;
+      block-size: var(--pass-road-dash-width);
+      background: repeating-linear-gradient(
+        to right,
+        var(--pass-road-dash) 0 var(--pass-road-dash-length),
+        transparent var(--pass-road-dash-length) calc(var(--pass-road-dash-length) * 2)
+      );
+    }
+
+    &[data-band] .pass-road-line__track {
+      inline-size: auto;
+      block-size: var(--pass-road-band-width);
+      background:
+        repeating-linear-gradient(
+          to right,
+          var(--pass-road-dash) 0 var(--pass-road-dash-length),
+          transparent var(--pass-road-dash-length) calc(var(--pass-road-dash-length) * 2)
+        )
+        center / 100% var(--pass-road-dash-width) no-repeat,
+        var(--pass-road-band);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .pass-road-line[data-orientation="auto"] {
+      flex-direction: row;
+      inline-size: 100%;
+      block-size: max(var(--pass-road-band-width), var(--pass-road-dot));
+      min-block-size: 0;
+
+      & .pass-road-line__track {
+        align-self: center;
+        inline-size: auto;
+        block-size: var(--pass-road-dash-width);
+        background: repeating-linear-gradient(
+          to right,
+          var(--pass-road-dash) 0 var(--pass-road-dash-length),
+          transparent var(--pass-road-dash-length) calc(var(--pass-road-dash-length) * 2)
+        );
+      }
+
+      &[data-band] .pass-road-line__track {
+        inline-size: auto;
+        block-size: var(--pass-road-band-width);
+        background:
+          repeating-linear-gradient(
+            to right,
+            var(--pass-road-dash) 0 var(--pass-road-dash-length),
+            transparent var(--pass-road-dash-length) calc(var(--pass-road-dash-length) * 2)
+          )
+          center / 100% var(--pass-road-dash-width) no-repeat,
+          var(--pass-road-band);
+      }
+    }
+  }
+
+  /* Winding: an SVG curve stretched to the box; strokes keep their width. */
+  .pass-road-line[data-shape="winding"] {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: var(--ds-size-30);
+
+    & .pass-road-line__curve {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      overflow: visible;
+    }
+
+    & .pass-road-line__band {
+      stroke: var(--pass-road-band);
+      stroke-width: var(--pass-road-band-width);
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    & .pass-road-line__dash {
+      stroke: var(--pass-road-dash);
+      stroke-width: var(--pass-road-dash-width);
+      stroke-dasharray: 14 12;
+      vector-effect: non-scaling-stroke;
+    }
+
+    & .pass-road-line__dot {
+      position: absolute;
+      translate: -50% -50%;
+    }
+
+    /* Vertical curve ends at (250, 610) of 300 × 620; horizontal at (610, 250) of 620 × 300. */
+    &:is([data-orientation="vertical"], [data-orientation="auto"]) {
+      & .pass-road-line__curve[data-axis="horizontal"] {
+        display: none;
+      }
+
+      & .pass-road-line__dot {
+        left: 83.33%;
+        top: 98.39%;
+      }
+    }
+
+    &[data-orientation="horizontal"] {
+      & .pass-road-line__curve[data-axis="vertical"] {
+        display: none;
+      }
+
+      & .pass-road-line__dot {
+        left: 98.39%;
+        top: 83.33%;
+      }
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .pass-road-line[data-shape="winding"][data-orientation="auto"] {
+      & .pass-road-line__curve[data-axis="horizontal"] {
+        display: block;
+      }
+
+      & .pass-road-line__curve[data-axis="vertical"] {
+        display: none;
+      }
+
+      & .pass-road-line__dot {
+        left: 98.39%;
+        top: 83.33%;
+      }
+    }
+  }
+
+  /* ---------- RoadSteps: steg for steg langs veien ---------- */
+
+  .pass-road-steps {
+    --pass-road-marker: var(--ds-size-10);
+    --pass-road-marker-fg: var(--ds-color-accent-base-contrast-default);
+    --pass-road-band-width: var(--ds-size-6);
+    container-type: inline-size;
+  }
+
+  .pass-road-steps[data-tone="contrast"],
+  .pass-on-navy .pass-road-steps {
+    --pass-road-marker-fg: var(--ds-color-accent-base-default);
+  }
+
+  .pass-road-steps__list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pass-road-steps__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--pass-road-marker) minmax(0, 1fr);
+    column-gap: var(--ds-size-4);
+    padding-block-end: var(--ds-size-8);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: calc((var(--pass-road-marker) - var(--pass-road-band-width)) / 2);
+      inline-size: var(--pass-road-band-width);
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          var(--pass-road-dash) 0 var(--pass-road-dash-length),
+          transparent var(--pass-road-dash-length) calc(var(--pass-road-dash-length) * 2)
+        )
+        center / var(--pass-road-dash-width) 100% no-repeat,
+        var(--pass-road-band);
+    }
+
+    &:first-child::before {
+      border-start-start-radius: var(--ds-border-radius-full);
+      border-start-end-radius: var(--ds-border-radius-full);
+    }
+  }
+
+  .pass-road-steps__marker {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: var(--pass-road-marker);
+    block-size: var(--pass-road-marker);
+    border: var(--ds-border-width-focus) solid var(--pass-road-dash);
+    border-radius: var(--ds-border-radius-full);
+    box-sizing: border-box;
+    background: var(--pass-road-dash);
+    color: var(--pass-road-marker-fg);
+    font-weight: var(--ds-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pass-road-steps__item[data-state="ahead"] .pass-road-steps__marker {
+    background: var(--pass-road-core);
+    color: var(--pass-road-dash);
+  }
+
+  /* Current: a ring around the marker, so the state is not carried by colour alone. */
+  .pass-road-steps__item[data-state="current"] .pass-road-steps__marker {
+    box-shadow:
+      0 0 0 var(--ds-size-1) var(--pass-road-core),
+      0 0 0 calc(var(--ds-size-1) + var(--ds-border-width-focus)) var(--pass-road-dash);
+  }
+
+  .pass-road-steps__content {
+    display: grid;
+    align-content: start;
+    gap: var(--ds-size-2);
+    padding-block-start: var(--ds-size-2);
+
+    & > :is(h2, h3, h4, p) {
+      margin: 0;
+    }
+  }
+
+  .pass-road-steps__end {
+    display: grid;
+    grid-template-columns: var(--pass-road-marker) minmax(0, 1fr);
+    column-gap: var(--ds-size-4);
+    align-items: center;
+
+    & .pass-road-steps__dot {
+      justify-self: center;
+    }
+  }
+
+  .pass-road-steps__destination {
+    margin: 0;
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  /* Horizontal: markers on a line across, the dot at the far end. */
+  .pass-road-steps[data-orientation="horizontal"] {
+    & .pass-road-steps__layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    & .pass-road-steps__list {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+    }
+
+    & .pass-road-steps__item {
+      grid-template-columns: none;
+      grid-template-rows: var(--pass-road-marker) auto;
+      row-gap: var(--ds-size-3);
+      padding-block-end: 0;
+      padding-inline-end: var(--ds-size-6);
+
+      &::before {
+        inset-inline: 0;
+        inset-block: calc((var(--pass-road-marker) - var(--pass-road-band-width)) / 2) auto;
+        inline-size: auto;
+        block-size: var(--pass-road-band-width);
+        border-radius: 0;
+        background:
+          repeating-linear-gradient(
+            to right,
+            var(--pass-road-dash) 0 var(--pass-road-dash-length),
+            transparent var(--pass-road-dash-length) calc(var(--pass-road-dash-length) * 2)
+          )
+          center / 100% var(--pass-road-dash-width) no-repeat,
+          var(--pass-road-band);
+      }
+    }
+
+    & .pass-road-steps__content {
+      padding-block-start: 0;
+    }
+
+    & .pass-road-steps__end {
+      grid-template-columns: none;
+      grid-template-rows: var(--pass-road-marker) auto;
+      row-gap: var(--ds-size-3);
+      align-items: start;
+      justify-items: center;
+      max-inline-size: 10rem;
+
+      & .pass-road-steps__dot {
+        align-self: center;
+      }
+    }
+
+    & .pass-road-steps__destination {
+      text-align: center;
+    }
+  }
+
+  @container (min-width: 48rem) {
+    .pass-road-steps[data-orientation="auto"] {
+      & .pass-road-steps__layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+
+      & .pass-road-steps__list {
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+      }
+
+      & .pass-road-steps__item {
+        grid-template-columns: none;
+        grid-template-rows: var(--pass-road-marker) auto;
+        row-gap: var(--ds-size-3);
+        padding-block-end: 0;
+        padding-inline-end: var(--ds-size-6);
+
+        &::before {
+          inset-inline: 0;
+          inset-block: calc((var(--pass-road-marker) - var(--pass-road-band-width)) / 2) auto;
+          inline-size: auto;
+          block-size: var(--pass-road-band-width);
+          border-radius: 0;
+          background:
+            repeating-linear-gradient(
+              to right,
+              var(--pass-road-dash) 0 var(--pass-road-dash-length),
+              transparent var(--pass-road-dash-length) calc(var(--pass-road-dash-length) * 2)
+            )
+            center / 100% var(--pass-road-dash-width) no-repeat,
+            var(--pass-road-band);
+        }
+      }
+
+      & .pass-road-steps__content {
+        padding-block-start: 0;
+      }
+
+      & .pass-road-steps__end {
+        grid-template-columns: none;
+        grid-template-rows: var(--pass-road-marker) auto;
+        row-gap: var(--ds-size-3);
+        align-items: start;
+        justify-items: center;
+        max-inline-size: 10rem;
+
+        & .pass-road-steps__dot {
+          align-self: center;
+        }
+      }
+
+      & .pass-road-steps__destination {
+        text-align: center;
+      }
+    }
+  }
+
+  /* ---------- Hvem gjør hva ---------- */
+
+  .pass-wdw {
+    --pass-wdw-lane: var(--ds-size-8);
+    --pass-wdw-gap: var(--ds-size-4);
+  }
+
+  .pass-wdw__layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ds-size-10);
+  }
+
+  .pass-wdw__intro {
+    flex: 1 1 22rem;
+    min-inline-size: 0;
+    display: grid;
+    /* Long compound words («bompengeselskaper») break instead of widening the page at 320 px. */
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: var(--ds-size-4);
+    overflow-wrap: break-word;
+    hyphens: auto;
+
+    & > :is(h2, h3, p) {
+      margin: 0;
+      max-inline-size: 100%;
+    }
+  }
+
+  .pass-wdw__eyebrow {
+    margin: 0;
+    color: var(--ds-color-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+    font-weight: var(--ds-font-weight-regular);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  .pass-wdw__road {
+    flex: 1 1 26rem;
+    min-inline-size: 0;
+    position: relative;
+    display: grid;
+    /* minmax(0, 1fr): the cards must shrink to the lane at 320 px (WCAG 1.4.10 reflow). */
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-size-4);
+    padding-inline-start: calc(var(--pass-wdw-lane) + var(--pass-wdw-gap));
+
+    /* The road runs from «Du» to the dot, in a lane along the cards. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block: var(--ds-size-5) calc(var(--pass-road-dot) / 2);
+      inset-inline-start: 0;
+      inline-size: var(--pass-wdw-lane);
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          var(--pass-road-dash) 0 var(--pass-road-dash-length),
+          transparent var(--pass-road-dash-length) calc(var(--pass-road-dash-length) * 2)
+        )
+        center / var(--pass-road-dash-width) 100% no-repeat,
+        var(--pass-road-band);
+    }
+  }
+
+  .pass-wdw__start {
+    position: relative;
+    justify-self: start;
+    margin: 0;
+    margin-inline-start: calc((var(--pass-wdw-lane) + var(--pass-wdw-gap)) * -1);
+    padding: var(--ds-size-2) var(--ds-size-4);
+    border-radius: var(--ds-border-radius-full);
+    background: var(--ds-color-neutral-background-default);
+    color: var(--ds-color-accent-text-default);
+    font-weight: var(--ds-font-weight-semibold);
+    box-shadow: 0 2px 0 var(--ds-color-accent-border-subtle);
+  }
+
+  .pass-wdw__roles {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-size-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pass-wdw__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    /* A stop on the road beside each card. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block-start: var(--ds-size-6);
+      inset-inline-start: calc(
+        (var(--pass-wdw-lane) + var(--pass-wdw-gap)) *
+        -1 +
+        (var(--pass-wdw-lane) - var(--ds-size-4)) /
+        2
+      );
+      inline-size: var(--ds-size-4);
+      block-size: var(--ds-size-4);
+      border-radius: var(--ds-border-radius-full);
+      background: var(--pass-road-dash);
+    }
+  }
+
+  .pass-wdw__role {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-size-2);
+    overflow-wrap: break-word;
+    hyphens: auto;
+
+    & :is(h3, h4, p) {
+      margin: 0;
+    }
+  }
+
+  .pass-wdw__role-head {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-size-3);
+
+    & > :is(h3, h4) {
+      min-inline-size: 0;
+    }
+  }
+
+  .pass-wdw__mark {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--ds-size-10);
+    block-size: var(--ds-size-10);
+    border-radius: var(--ds-border-radius-md);
+    background: var(--ds-color-surface-tinted);
+    color: var(--ds-color-text-default);
+    font-size: var(--ds-size-6);
+
+    & img {
+      max-inline-size: 100%;
+      max-block-size: 100%;
+    }
+  }
+
+  .pass-wdw__who {
+    color: var(--ds-color-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  .pass-wdw__dot {
+    margin-inline-start: calc(
+      (var(--pass-wdw-lane) + var(--pass-wdw-gap)) *
+      -1 +
+      (var(--pass-wdw-lane) - var(--pass-road-dot)) /
+      2
+    );
+    position: relative;
+  }
+
+  /* ---------- Reduced motion: show the state, skip the movement ---------- */
+
+  @media (prefers-reduced-motion: reduce) {
+    .pass-signal-mark__arc,
+    .pass-signal-mark[data-animate] .pass-signal-mark__arc,
+    .pass-signal-roll {
+      transition: none;
+    }
+
+    .pass-signal-mark[data-pulse] .pass-signal-mark__arc {
+      animation: none;
+    }
+  }
+
+  /* Forced colours: keep the road and markers visible as system colours. */
+  @media (forced-colors: active) {
+    .pass-road-steps__marker {
+      border-color: CanvasText;
+    }
+
+    .pass-signal-mark__dot {
+      fill: CanvasText;
+    }
+
+    .pass-signal-mark__arc[data-lit] {
+      stroke: CanvasText;
+    }
+  }
+}

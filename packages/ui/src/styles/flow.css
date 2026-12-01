@@ -1,0 +1,564 @@
+/* Flyt and Utfall patterns (PLAN §4.9). Only --ds-* tokens (ADR 0004).
+   Sand has no token: it is derived from the sol scale with color-mix (see --pass-flow-sand). */
+@layer pass-ext {
+  .pass-flow,
+  .pass-outcome,
+  .pass-sender-picker,
+  .pass-eligibility,
+  .pass-answers,
+  .pass-duty-right {
+    --pass-flow-sand: color-mix(
+      in srgb,
+      var(--ds-color-sol-surface-tinted) 45%,
+      var(--ds-color-neutral-background-default)
+    );
+    --pass-flow-dash: var(--ds-border-width-default) dashed var(--ds-color-neutral-border-subtle);
+  }
+
+  /* Ordbildet: thin, spaced caps for labels ("PASS"); bold headings carry the user's words. */
+  .pass-flow-eyebrow {
+    margin: 0;
+    color: var(--ds-color-text-subtle);
+    font-size: var(--ds-body-xs-font-size);
+    font-weight: var(--ds-font-weight-regular);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .pass-flow-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-size-6);
+    align-items: center;
+  }
+
+  /* ---------- FlowShell ---------- */
+
+  .pass-flow {
+    display: grid;
+    gap: var(--ds-size-6);
+    max-inline-size: 40rem;
+  }
+
+  .pass-flow__back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ds-size-1);
+    justify-self: start;
+    min-block-size: var(--ds-size-11);
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  .pass-flow__head {
+    display: grid;
+    gap: var(--ds-size-3);
+
+    & h1,
+    & p {
+      margin: 0;
+    }
+  }
+
+  .pass-flow__title {
+    color: var(--ds-color-accent-text-default);
+  }
+
+  .pass-flow__body {
+    display: grid;
+    gap: var(--ds-size-5);
+  }
+
+  .pass-flow__aside {
+    padding: var(--ds-size-4);
+    border-radius: var(--ds-border-radius-lg);
+    background: var(--ds-color-neutral-surface-tinted);
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+
+    & p {
+      margin: 0;
+    }
+  }
+
+  /* ---------- PostcodeResult ---------- */
+
+  .pass-postcode-result {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--ds-size-3);
+    align-items: start;
+    padding: var(--ds-size-4);
+    border-radius: var(--ds-border-radius-lg);
+    border-inline-start: calc(var(--ds-border-width-default) * 4) solid var(--ds-color-base-default);
+    background: var(--ds-color-surface-tinted);
+    color: var(--ds-color-text-default);
+
+    & p {
+      margin: 0;
+    }
+  }
+
+  .pass-postcode-result__icon {
+    inline-size: var(--ds-size-6);
+    block-size: var(--ds-size-6);
+    color: var(--ds-color-base-default);
+  }
+
+  .pass-postcode-result__text {
+    display: grid;
+    gap: var(--ds-size-1);
+  }
+
+  .pass-postcode-result__message {
+    font-weight: var(--ds-font-weight-semibold);
+
+    &[data-found] {
+      font-size: var(--ds-body-lg-font-size);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .pass-postcode-result__change {
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  /* ---------- InvoiceSenderPicker ---------- */
+
+  .pass-sender-picker {
+    display: grid;
+    gap: var(--ds-size-6);
+    max-inline-size: 40rem;
+  }
+
+  .pass-sender-picker__legend :is(h1, h2) {
+    margin: 0;
+    color: var(--ds-color-accent-text-default);
+  }
+
+  .pass-sender-picker__group {
+    margin-block-start: var(--ds-size-3);
+  }
+
+  .pass-sender-picker__options {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+    gap: var(--ds-size-2);
+
+    /* Chips size to their names and wrap. */
+    &:is([data-kind="issuer"], [data-kind="other"]) {
+      display: flex;
+      flex-wrap: wrap;
+    }
+  }
+
+  .pass-sender {
+    position: relative;
+    box-sizing: border-box;
+    justify-self: stretch;
+    inline-size: auto;
+    min-inline-size: 0;
+    align-items: center;
+    padding: var(--ds-size-3);
+    border: calc(var(--ds-border-width-default) * 2) solid var(--ds-color-neutral-border-subtle);
+    border-radius: var(--ds-border-radius-lg);
+    background: var(--ds-color-neutral-background-default);
+    transition:
+      border-color 150ms,
+      background-color 150ms;
+
+    /* The whole tile is the label's hit area. */
+    & label::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    &:hover {
+      border-color: var(--ds-color-accent-border-default);
+    }
+
+    &:has(input:checked) {
+      border-color: var(--ds-color-accent-base-default);
+      background: var(--ds-color-accent-surface-tinted);
+    }
+
+    &:has(input:focus-visible) {
+      outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
+      outline-offset: var(--ds-border-width-focus);
+    }
+  }
+
+  .pass-sender--logo label {
+    display: grid;
+    gap: var(--ds-size-1);
+    justify-items: start;
+  }
+
+  .pass-sender__logo {
+    display: block;
+    block-size: var(--ds-size-7);
+    inline-size: auto;
+    max-inline-size: min(100%, 7rem);
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .pass-sender label {
+    min-inline-size: 0;
+  }
+
+  .pass-sender__name {
+    font-weight: var(--ds-font-weight-medium);
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  /* The logo names the company; the name under it is smaller, so «Bompengeselskap Nord»
+     fits a half-width tile on a 390 px phone without breaking inside the word. */
+  .pass-sender--logo .pass-sender__name {
+    font-size: var(--ds-body-xs-font-size);
+  }
+
+  @media (max-width: 29.99rem) {
+    .pass-sender--logo {
+      padding-inline: var(--ds-size-2);
+    }
+  }
+
+  /* Issuers are chips (Faktura.dc.html); toll companies are logo tiles. */
+  .pass-sender-picker__options[data-kind="issuer"] .pass-sender,
+  .pass-sender-picker__options[data-kind="other"] .pass-sender:not(.pass-sender--unknown) {
+    border-radius: var(--ds-border-radius-full);
+    padding-inline: var(--ds-size-4);
+  }
+
+  .pass-sender--unknown {
+    grid-column: 1 / -1;
+    flex-basis: 100%;
+    border-style: dashed;
+  }
+
+  /* ---------- EligibilityChecklist ---------- */
+
+  .pass-eligibility {
+    display: grid;
+    gap: var(--ds-size-5);
+    max-inline-size: 40rem;
+  }
+
+  .pass-eligibility__head {
+    display: grid;
+    gap: var(--ds-size-2);
+
+    & :is(h1, h2, h3, p) {
+      margin: 0;
+    }
+  }
+
+  .pass-eligibility__list {
+    display: grid;
+    gap: var(--ds-size-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pass-eligibility__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--ds-size-3);
+    align-items: start;
+    padding: var(--ds-size-4);
+    border-radius: var(--ds-border-radius-lg);
+    background: var(--pass-flow-sand);
+    color: var(--ds-color-accent-text-default);
+  }
+
+  .pass-eligibility__icon {
+    inline-size: var(--ds-size-7);
+    block-size: var(--ds-size-7);
+    padding: var(--ds-size-1);
+    border-radius: var(--ds-border-radius-full);
+    background: var(--ds-color-accent-base-default);
+    color: var(--ds-color-accent-base-contrast-default);
+
+    [data-state="open"] > & {
+      background: transparent;
+      color: var(--ds-color-accent-base-default);
+    }
+
+    [data-state="not-met"] > & {
+      background: var(--ds-color-danger-base-default);
+      color: var(--ds-color-danger-base-contrast-default);
+    }
+  }
+
+  .pass-eligibility__text {
+    display: grid;
+    gap: var(--ds-size-1);
+  }
+
+  .pass-eligibility__label {
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  .pass-eligibility__hint {
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+  }
+
+  .pass-eligibility__question {
+    padding-block-end: var(--ds-size-5);
+    border-block-end: var(--pass-flow-dash);
+  }
+
+  .pass-eligibility__answers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-size-2) var(--ds-size-8);
+  }
+
+  /* ---------- AnswerSummary ---------- */
+
+  .pass-answers {
+    display: grid;
+    gap: var(--ds-size-2);
+    max-inline-size: 40rem;
+
+    & h2,
+    & h3 {
+      margin: 0;
+    }
+  }
+
+  .pass-answers__list {
+    margin: 0;
+    border-block-start: var(--pass-flow-dash);
+  }
+
+  .pass-answers__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--ds-size-1) var(--ds-size-4);
+    padding-block: var(--ds-size-3);
+    border-block-end: var(--pass-flow-dash);
+  }
+
+  .pass-answers__question {
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+  }
+
+  .pass-answers__answer {
+    grid-column: 1;
+    margin: 0;
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  .pass-answers__change {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin: 0;
+  }
+
+  @media (min-width: 40rem) {
+    .pass-answers__row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+      align-items: baseline;
+    }
+
+    .pass-answers__question {
+      font-size: inherit;
+    }
+
+    .pass-answers__answer {
+      grid-column: 2;
+    }
+
+    .pass-answers__change {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+
+  /* ---------- OutcomeHeader + ShortAnswer ---------- */
+
+  .pass-outcome {
+    display: grid;
+    gap: var(--ds-size-5);
+    max-inline-size: 40rem;
+  }
+
+  .pass-outcome__title {
+    display: grid;
+    gap: var(--ds-size-2);
+
+    & h1 {
+      margin: 0;
+      color: var(--ds-color-accent-text-default);
+    }
+  }
+
+  /* Full signal: the logo's card, navy with white arcs. */
+  .pass-outcome__signal {
+    padding: var(--ds-size-3) var(--ds-size-4);
+    border-radius: var(--ds-border-radius-lg);
+    background: var(--ds-color-accent-base-default);
+    color: var(--ds-color-accent-base-contrast-default);
+
+    & .pass-signal-steps__label {
+      color: var(--ds-color-accent-base-contrast-subtle);
+    }
+
+    & .pass-signal-steps__arcs circle {
+      fill: currentColor;
+    }
+
+    & .pass-signal-steps__arcs path {
+      stroke: var(--ds-color-accent-base-contrast-subtle);
+    }
+
+    & .pass-signal-steps__arcs path[data-lit] {
+      stroke: currentColor;
+    }
+  }
+
+  .pass-short-answer {
+    display: grid;
+    gap: var(--ds-size-2);
+    padding: var(--ds-size-5);
+    border-radius: var(--ds-border-radius-xl);
+    background: var(--ds-color-accent-base-default);
+    color: var(--ds-color-accent-base-contrast-default);
+    font-size: var(--ds-body-lg-font-size);
+    line-height: var(--ds-body-lg-line-height);
+
+    & .pass-flow-eyebrow {
+      color: var(--ds-color-accent-base-contrast-subtle);
+    }
+
+    & a,
+    & a:visited {
+      color: inherit;
+    }
+
+    &[data-variant="subtle"] {
+      background: var(--ds-color-signal-surface-tinted);
+      color: var(--ds-color-accent-text-default);
+
+      & .pass-flow-eyebrow {
+        color: var(--ds-color-accent-text-subtle);
+      }
+    }
+  }
+
+  .pass-short-answer__text {
+    display: grid;
+    gap: var(--ds-size-2);
+
+    & p {
+      margin: 0;
+    }
+  }
+
+  /* ---------- DutyRightPair + RuleItem ---------- */
+
+  .pass-duty-right {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--ds-size-4);
+  }
+
+  .pass-duty-right__card {
+    --dsc-card-border-color: transparent;
+    --dsc-card-padding: var(--ds-size-5);
+    display: grid;
+    align-content: start;
+    gap: var(--ds-size-5);
+    color: var(--ds-color-accent-text-default);
+
+    &[data-kind="duty"] {
+      --dsc-card-background: var(--pass-flow-sand);
+    }
+
+    &[data-kind="right"] {
+      --dsc-card-background: var(--ds-color-signal-surface-tinted);
+    }
+  }
+
+  .pass-duty-right__head {
+    display: flex;
+    gap: var(--ds-size-3);
+    align-items: flex-start;
+
+    & h2,
+    & h3 {
+      margin: 0;
+    }
+  }
+
+  .pass-duty-right__icon {
+    flex: none;
+    inline-size: var(--ds-size-8);
+    block-size: var(--ds-size-8);
+    color: var(--ds-color-accent-base-default);
+  }
+
+  .pass-duty-right__list {
+    display: grid;
+    gap: var(--ds-size-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & > li + li {
+      padding-block-start: var(--ds-size-4);
+      border-block-start: var(--pass-flow-dash);
+    }
+  }
+
+  .pass-rule {
+    display: grid;
+    gap: var(--ds-size-2);
+
+    & :is(h3, h4, h5, p) {
+      margin: 0;
+    }
+  }
+
+  .pass-rule__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-size-1) var(--ds-size-4);
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+  }
+
+  /* Signal in motion: on «Treff» the arcs light up one after another. */
+  @media (prefers-reduced-motion: no-preference) {
+    .pass-outcome__signal .pass-signal-steps__arcs path[data-lit] {
+      animation: pass-flow-arc-in 360ms ease-out both;
+    }
+
+    .pass-outcome__signal .pass-signal-steps__arcs path:nth-of-type(2) {
+      animation-delay: 120ms;
+    }
+
+    .pass-outcome__signal .pass-signal-steps__arcs path:nth-of-type(3) {
+      animation-delay: 240ms;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pass-sender {
+      transition: none;
+    }
+  }
+
+  @keyframes pass-flow-arc-in {
+    from {
+      opacity: 0;
+    }
+  }
+}

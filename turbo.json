@@ -6,7 +6,8 @@
   "tasks": {
     "build": { "dependsOn": ["^build"], "outputs": [".next/**", "!.next/cache/**", "dist/**"] },
     "dev": { "cache": false, "persistent": true },
-    "typecheck": { "dependsOn": ["^typecheck"] },
-    "test": { "dependsOn": ["^build"] }
+    "typecheck": { "dependsOn": ["^typecheck", "^build"] },
+    "test": { "dependsOn": ["^build"] },
+    "@autopass/tokens#test": { "dependsOn": ["build"] }
   }
 }
