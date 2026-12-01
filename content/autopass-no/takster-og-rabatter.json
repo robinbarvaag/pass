@@ -1,0 +1,126 @@
+{
+  "slug": "takster-og-rabatter",
+  "url": "https://www.autopass.no/no/kunde/takster-og-rabatter/",
+  "fetchedAt": "2026-12-01",
+  "lastUpdated": "2024-11-11",
+  "language": "nn",
+  "title": "Takstar og rabattar",
+  "lead": null,
+  "siteNotice": "**NB! AutoPASS sender ikke ut SMS-meldinger eller e-post med betalingskrav. Alle pengekrav med avsender AutoPASS er svindel.\n[Svindel på SMS og e-post | Statens vegvesen](https://www.vegvesen.no/om-oss/kontakt-oss/nettsvindel/)**",
+  "sections": [
+    {
+      "heading": "Takstar",
+      "body": "[Kontakt eit bompengeselskap](https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/) for å få informasjon om takstar."
+    },
+    {
+      "heading": "Takstgrupper",
+      "body": "Desse takstgruppene gjeld ved passering i bomstasjonar i Noreg:\n\n### Takstgruppe 1\n\n- Køyretøy med tillaten totalvekt inntil 3 500 kg, og alle bilar uavhengig av vekt i køyretøygruppe M1.\n- For at køyretøy over 3 500 kg i køyretøygruppe M1 skal inngå i takstgruppe 1, er det krav om gyldig brukaravtale og brikke i køyretøyet.\n\n### Takstgruppe 2\n\n- Køyretøy med tillaten totalvekt over 3 500 kg med unntak av bilar som er registrert i køyretøygruppe M1 med gyldig brukaravtale og brikke.\n- Obligatorisk brikke: Køyretøy over 3 500 kg som er registrerte på føretak eller blir brukte i næringsverksemd må ha gyldig brukaravtale og brikke. [Les meir om obligatorisk brikke for tunge køyretøy](https://www.autopass.no/no/kunde/obligatoriskbrikke/)"
+    },
+    {
+      "heading": "Takstgrupper ved miljødifferensiering",
+      "body": "- I anlegg som bruker miljødifferensiert takst kan det vere inntil fire ulike takstar for takstgruppe 1 og for takstgruppe 2.\n- Takstgruppe 1 blir delt inn i nullutslepp, ladbar hybrid, diesel og andre (bensin, gass, etanol etc).\n- Takstgruppe 2 blir delt inn i nullutslepp, ladbar hybrid, Euro VI og Pre-Euro VI.\n- Per januar 2022 er det miljødifferensierte takstar i Oslo, Bergen og Kristiansand (takstgruppe 2).\n\nUtanlandske køyretøy må betale høgaste takst dersom køyretøyet sin euroklasse eller drivstofftype ikkje er registrert. Registrering kan gjerast hos:\n\n- Brikkeutferdar dersom du har brikkeavtale.\n- www.autopass.no/ed dersom du ikkje har brikkeavtale.\n\n[Les meir om unntak og fritak](https://www.autopass.no/no/kunde/fritak/)"
+    },
+    {
+      "heading": "Køyretøygruppe M1",
+      "body": "Køyretøygruppe M1 inkluderer bilar for persontransport med maks åtte sitjeplassar i tillegg til førarsetet. Dei fleste bubilar, campingbilar og enkelte andre større personbilar er inkludert i denne køyretøygruppa.\n\nDet er krav om gyldig brukaravtale og brikke for at bilar frå og med 3 501 kg i køyretøygruppe M1 skal inngå i takstgruppe 1.\n\nDenne ordninga gjeld alle bompengeanlegg, med unntak av bompengar på ferjer. [Sjå Ferje/AutoPASS](https://www.autopass.no/no/kunde/ferjer/)"
+    },
+    {
+      "heading": "Norske bilar",
+      "body": "Norske bilar i køyretøygruppe M1, med gyldig brukaravtale og brikke, inngår automatisk i takstgruppe 1 så lenge køyretøyet er riktig registrert i Autosys."
+    },
+    {
+      "heading": "Utanlandsregistrerte bilar med AutoPASS-brikke",
+      "body": "Eigarar av utanlandsregistrerte bilar i køyretøygruppe M1, med gyldig brukaravtale og brikke, må kontakte utferdarselskapet sitt for å sikre at dei blir belasta i takstgruppe 1."
+    },
+    {
+      "heading": "Rabattar",
+      "body": "Alle rabattar føreset gyldig brukaravtale og brikke. Alle med gyldig brukaravtale og brikke i takstgruppe 1 får 20 prosent rabatt på passeringar.\n\n[Kontakt eit bompengeselskap](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/) for å få informasjon om takstar."
+    },
+    {
+      "heading": "Nullutsleppskøyretøy",
+      "body": "Med gyldig brukaravtale og brikke frå ein utferdar blir det gitt mellom 30 og 100 pst rabatt for nullutsleppskøyretøy. Storleiken på rabatten kan variere mellom dei ulike bompengeprosjekta. For meir informasjon om denne rabatten i eit konkret prosjekt, gå til [heimesida til bompengeselskapa](https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/) og søk opp prosjektet.\n\nI bypakker med miljødifferensierte takstar, dvs. eigne takstklassar etter køyretøyet sitt drivstoff og/eller motoreigenskapar, gjeld fastsett takst for nullutsleppskøyretøy uavhengig av om du har gyldig brukaravtale og brikke. Ein får likevel brikkerabatt på 20 prosent for køyretøy i takstgruppe 1 ved gyldig brukaravtale og brikke. I tillegg kan gyldig brukaravtale og brikke opne for at køyretøy i takstklassen nullutsleppskøyretøy kan søkje om fritak.\n\nLokale variasjonar går fram av heimesida til bompengeselskapa.\n\n[Teikn avtale hos eit utferdarselskap.](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/)"
+    }
+  ],
+  "faqs": [],
+  "contacts": [
+    {
+      "name": "Bompengeselskap",
+      "role": "Informasjon om takstar. Storleiken på nullutsleppsrabatten i eit konkret prosjekt og lokale variasjonar går fram av heimesida til bompengeselskapa.",
+      "url": "https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/",
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Brikkeutferdar",
+      "role": "Registrering av euroklasse/drivstofftype for utanlandske køyretøy dersom du har brikkeavtale. Eigarar av utanlandsregistrerte bilar i M1 med brikke må kontakte utferdarselskapet sitt for å sikre takstgruppe 1.",
+      "url": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/",
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "www.autopass.no/ed",
+      "role": "Registrering av euroklasse/drivstofftype for utanlandske køyretøy dersom du ikkje har brikkeavtale.",
+      "url": "https://www.autopass.no/ed",
+      "phone": null,
+      "email": null
+    }
+  ],
+  "links": [
+    {
+      "label": "Kontakt eit bompengeselskap",
+      "url": "https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/"
+    },
+    {
+      "label": "Les meir om obligatorisk brikke for tunge køyretøy",
+      "url": "https://www.autopass.no/no/kunde/obligatoriskbrikke/"
+    },
+    {
+      "label": "Les meir om unntak og fritak",
+      "url": "https://www.autopass.no/no/kunde/fritak/"
+    },
+    {
+      "label": "Sjå Ferje/AutoPASS",
+      "url": "https://www.autopass.no/no/kunde/ferjer/"
+    },
+    {
+      "label": "Kontakt eit bompengeselskap",
+      "url": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+    },
+    {
+      "label": "heimesida til bompengeselskapa",
+      "url": "https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/"
+    },
+    {
+      "label": "Teikn avtale hos eit utferdarselskap.",
+      "url": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+    }
+  ],
+  "mapsTo": {
+    "tasks": ["priser", "tunge", "utenlandsk"],
+    "audiences": ["privatperson", "bedrift", "utenlandsk"],
+    "agreement": ["med-avtale", "uten-avtale"]
+  },
+  "structured": {
+    "rules": [
+      "Alle rabattar føreset gyldig brukaravtale og brikke. Alle med gyldig brukaravtale og brikke i takstgruppe 1 får 20 prosent rabatt på passeringar.",
+      "Med gyldig brukaravtale og brikke frå ein utferdar blir det gitt mellom 30 og 100 pst rabatt for nullutsleppskøyretøy. Storleiken på rabatten kan variere mellom dei ulike bompengeprosjekta.",
+      "Per januar 2022 er det miljødifferensierte takstar i Oslo, Bergen og Kristiansand (takstgruppe 2).",
+      "Utanlandske køyretøy må betale høgaste takst dersom køyretøyet sin euroklasse eller drivstofftype ikkje er registrert."
+    ],
+    "takstgrupper": [
+      {
+        "group": "Takstgruppe 1",
+        "text": [
+          "Køyretøy med tillaten totalvekt inntil 3 500 kg, og alle bilar uavhengig av vekt i køyretøygruppe M1.",
+          "For at køyretøy over 3 500 kg i køyretøygruppe M1 skal inngå i takstgruppe 1, er det krav om gyldig brukaravtale og brikke i køyretøyet."
+        ]
+      },
+      {
+        "group": "Takstgruppe 2",
+        "text": [
+          "Køyretøy med tillaten totalvekt over 3 500 kg med unntak av bilar som er registrert i køyretøygruppe M1 med gyldig brukaravtale og brikke."
+        ]
+      }
+    ]
+  }
+}

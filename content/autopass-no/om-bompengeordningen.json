@@ -1,0 +1,67 @@
+{
+  "slug": "om-bompengeordningen",
+  "url": "https://www.autopass.no/no/kunde/om-bompengeordningen/",
+  "fetchedAt": "2026-12-01",
+  "lastUpdated": "2024-01-15",
+  "language": "nn",
+  "title": "Om bompengeordninga i Noreg",
+  "lead": null,
+  "siteNotice": "**NB! AutoPASS sender ikke ut SMS-meldinger eller e-post med betalingskrav. Alle pengekrav med avsender AutoPASS er svindel.\n[Svindel på SMS og e-post | Statens vegvesen](https://www.vegvesen.no/om-oss/kontakt-oss/nettsvindel/)**",
+  "sections": [
+    {
+      "heading": null,
+      "body": "AutoPASS er ei samlenemning for alle tekniske løysingar relaterte til bompengeinnkrevjing på det offentlege vegnettet i Noreg. Systemet består av fleire delar eigde av ulike aktørar, d.v.s. samarbeidspartnarar som arbeider med bompengeordninga i landet.\n\nStatens vegvesen har fått i oppdrag frå Samferdselsdepartementet å forvalte, føre tilsyn med og handtere tvistar mellom aktørane som verkar innanfor AutoPASS-systemet. Det inkluderer også samordningsoppgåver i AutoPASS Samvirke, drift og forvalting av det tekniske kjernesystemet som handterer registrering og innkrevjing av bompengar.\n\nBompengeselskapa sin relasjon til Statens vegvesen er regulert gjennom bompengeavtalen og i føringar frå Samferdselsdepartementet. Utferdarselskapa si verksemd er regulert i forskrift (utferdarforskrifta), og dei må inngå utferdaravtale med alle bompengeselskap i Noreg for å kunne verke."
+    },
+    {
+      "heading": "Hovudføremålet",
+      "body": "Hovudføremålet med bompengefinansieringa er å finansiere planlegging og bygging av offentleg veg for å få til ei raskare utbygging av infrastruktur på veg. Dessutan kan bompengane på visse vilkår brukast til investeringar i faste anlegg for kollektivtrafikk på jernbane, inkludert sporvogn og tunnelbane. Som ein del av ein plan for eit heilskapleg og samordna transportsystem i eit byområde, kan bompengane brukast til tiltak for å drifte kollektivtrafikk og bidra til utbygging av gang-og sykkelveg.\n\nDet er også opna for at ein, i enkelte byområde, kan fastsetje takstane på ein slik måte at dei bidrar til å oppnå særskilte behov. Det kan innebere at takstane kan differensierast ut frå vekta og/eller miljøeigenskapane til køyretøyet, fastsetjast på ein slik måte at dei påverkar val av reisemiddel eller variere ut frå tidspunkt på døgnet. Sjå meir informasjon i Nasjonal transportplan (NTP) 2018-2029 og veglova § 27."
+    },
+    {
+      "heading": "Slik fungerer bompengeordninga:",
+      "body": "### 1. Vedtak om bompengefinansiering\n\n- Først må det gjerast eit lokalpolitisk vedtak i aktuelle kommunar.\n- Bompengesaka, dvs. forslag til stortingsproposisjon, må førebuast av den aktuelle oppdragsgivaren, som er den som har ansvaret for å byggje ut aktuell vegstrekning, som Statens vegvesen eller Nye vegar AS for riksvegar og aktuelt fylke for fylkesveg.\n- Stortingsproposisjonen skal kvalitetssikrast av Statens vegvesen ved Vegdirektoratet, før han blir behandla i Samferdselsdepartementet og fremja av regjeringa for Stortinget.\n- Stortinget vedtar proposisjonen.\n\n### 2. Bompengeinnkrevjinga\n\n- Det er fem fylkeskommunalt eigde bompengeselskap i Noreg.\n- Bompengeselskapa har ansvar for finansiering av vegprosjekt med bompengefinansiering, for å etablere og drifte bomstasjonar og for innkrevjing av bompengar for kundar utan brukaravtale.\n- Bompengeselskapa avsluttar innkrevjinga når låna er nedbetalte eller når innkrevjingsperioden som det er gitt løyve til, går ut.\n- Utferdarselskapa er kommersielle selskap som krev inn betaling på vegner av bompengeselskapa frå brukarar av AutoPASS-systemet.\n- Utferdarselskapa er ansvarlege for etablering av brukaravtale, brikkedistribusjon til brukarar, oppfølging og fakturering av avtalekundane sine.\n\n### 3. Innkrevjingssystemet\n\n- Bompasseringane blir registrerte ved at køyretøyet blir identifisert med brikke, eller med bilete av registreringsnummer for dei som ikkje har brukaravtale.\n- Passeringane blir oversende til eit utferdarselskap, som fakturerer brukarar med avtale. Bompengeselskapa fakturerer brukarar utan avtale."
+    },
+    {
+      "heading": "Fakta:",
+      "body": "- Alle bomstasjonar i Noreg er automatiske.\n- Det er fleire kategoriar bompengeprosjekt:\n  - på vegstrekningar\n  - ferjeavløysingsprosjekt\n  - som del av bypakker\n\n- Takstskilt i byar er avgrensa, men blir brukt i stor grad på vegar utanfor og mellom byar.\n- Innkrevjing av bompengar kan gå føre seg etter, parallelt med eller før utbygging av eit bompengeprosjekt (etterskotsinnkrevjing, parallellinnkrevjing og førehandsinnkrevjing).\n- Brikker som er utferda av godkjende utferdarar, kan brukast i alle automatiske bompengeanlegg og som betaling av ferjebillett på enkelte ferjestrekningar i Noreg. Sjå [autopassferje.no](https://autopassferje.no/) om kva ferjestrekningar det gjeld.\n  Det er to typar AutoPASS-betaling på ferje, anten med AutoPASS-brikke eller med AutoPASS ferjekort, avhengig av kva ferjesamband som nytta.\n\nFor meir informasjon om resultata av ordninga viser vi til sida [Årsapporter.](https://www.autopass.no/no/bompengebransjen/arsrapporter/)"
+    }
+  ],
+  "faqs": [],
+  "contacts": [
+    {
+      "name": "Statens vegvesen",
+      "role": "Har fått i oppdrag frå Samferdselsdepartementet å forvalte, føre tilsyn med og handtere tvistar mellom aktørane som verkar innanfor AutoPASS-systemet. Inkluderer samordningsoppgåver i AutoPASS Samvirke, drift og forvalting av det tekniske kjernesystemet.",
+      "url": null,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Bompengeselskapa",
+      "role": "Det er fem fylkeskommunalt eigde bompengeselskap i Noreg. Ansvar for finansiering av vegprosjekt med bompengefinansiering, for å etablere og drifte bomstasjonar og for innkrevjing av bompengar for kundar utan brukaravtale. Fakturerer brukarar utan avtale.",
+      "url": null,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Utferdarselskapa",
+      "role": "Kommersielle selskap som krev inn betaling på vegner av bompengeselskapa frå brukarar av AutoPASS-systemet. Ansvarlege for etablering av brukaravtale, brikkedistribusjon til brukarar, oppfølging og fakturering av avtalekundane sine.",
+      "url": null,
+      "phone": null,
+      "email": null
+    }
+  ],
+  "links": [
+    {
+      "label": "autopassferje.no",
+      "url": "https://autopassferje.no/"
+    },
+    {
+      "label": "Årsapporter.",
+      "url": "https://www.autopass.no/no/bompengebransjen/arsrapporter/"
+    }
+  ],
+  "mapsTo": {
+    "tasks": ["kontakt", "faktura"],
+    "audiences": ["privatperson", "bedrift", "utenlandsk", "fritak"],
+    "agreement": ["med-avtale", "uten-avtale"]
+  }
+}

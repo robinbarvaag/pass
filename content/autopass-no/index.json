@@ -1,0 +1,102 @@
+[
+  {
+    "slug": "betaling",
+    "url": "https://www.autopass.no/no/kunde/nyheter2/",
+    "title": "Betaling",
+    "mapsTo": {
+      "tasks": ["faktura"],
+      "audiences": ["privatperson", "bedrift"],
+      "agreement": ["med-avtale", "uten-avtale"]
+    }
+  },
+  {
+    "slug": "kontakt-et-utstederselskap",
+    "url": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/",
+    "title": "Kontakt et utstederselskap",
+    "mapsTo": {
+      "tasks": ["brikke", "kontakt", "fritak"],
+      "audiences": ["privatperson", "bedrift", "utenlandsk", "fritak"],
+      "agreement": ["med-avtale", "uten-avtale"]
+    }
+  },
+  {
+    "slug": "rabatt-med-brikke",
+    "url": "https://www.autopass.no/no/kunde/rabatt-med-brikke/",
+    "title": "Rabatt med brikke",
+    "mapsTo": {
+      "tasks": ["brikke", "priser"],
+      "audiences": ["privatperson", "bedrift"],
+      "agreement": ["uten-avtale"]
+    }
+  },
+  {
+    "slug": "fritak",
+    "url": "https://www.autopass.no/no/kunde/fritak/",
+    "title": "Fritak",
+    "mapsTo": {
+      "tasks": ["fritak"],
+      "audiences": ["fritak", "privatperson"],
+      "agreement": ["med-avtale"]
+    }
+  },
+  {
+    "slug": "foreign-vehicles",
+    "url": "https://www.autopass.no/en/user/foreign-vehicles-2/",
+    "title": "Foreign vehicles",
+    "mapsTo": {
+      "tasks": ["utenlandsk", "faktura", "klage", "brikke", "priser"],
+      "audiences": ["utenlandsk"],
+      "agreement": ["med-avtale", "uten-avtale"]
+    }
+  },
+  {
+    "slug": "klage",
+    "url": "https://www.autopass.no/no/kunde/klage/",
+    "title": "Klage",
+    "mapsTo": {
+      "tasks": ["klage", "faktura", "fritak", "tunge"],
+      "audiences": ["privatperson", "bedrift", "fritak"],
+      "agreement": ["med-avtale", "uten-avtale"]
+    }
+  },
+  {
+    "slug": "takster-og-rabatter",
+    "url": "https://www.autopass.no/no/kunde/takster-og-rabatter/",
+    "title": "Takstar og rabattar",
+    "mapsTo": {
+      "tasks": ["priser", "tunge", "utenlandsk"],
+      "audiences": ["privatperson", "bedrift", "utenlandsk"],
+      "agreement": ["med-avtale", "uten-avtale"]
+    }
+  },
+  {
+    "slug": "eierskifte-bil",
+    "url": "https://www.autopass.no/no/kunde/eierskifte-bil/",
+    "title": "Eierskifte bil, meld endring i din brukeravtale",
+    "mapsTo": {
+      "tasks": ["eierskifte"],
+      "audiences": ["privatperson", "bedrift"],
+      "agreement": ["med-avtale", "uten-avtale"]
+    }
+  },
+  {
+    "slug": "obligatorisk-brikke",
+    "url": "https://www.autopass.no/no/kunde/obligatoriskbrikke/",
+    "title": "Obligatorisk brikke for tunge kjøretøy",
+    "mapsTo": {
+      "tasks": ["tunge", "brikke"],
+      "audiences": ["bedrift", "utenlandsk"],
+      "agreement": ["uten-avtale", "med-avtale"]
+    }
+  },
+  {
+    "slug": "om-bompengeordningen",
+    "url": "https://www.autopass.no/no/kunde/om-bompengeordningen/",
+    "title": "Om bompengeordninga i Noreg",
+    "mapsTo": {
+      "tasks": ["kontakt", "faktura"],
+      "audiences": ["privatperson", "bedrift", "utenlandsk", "fritak"],
+      "agreement": ["med-avtale", "uten-avtale"]
+    }
+  }
+]

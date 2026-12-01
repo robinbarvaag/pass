@@ -1,0 +1,60 @@
+{
+  "slug": "betaling",
+  "url": "https://www.autopass.no/no/kunde/nyheter2/",
+  "fetchedAt": "2026-12-01",
+  "lastUpdated": "2025-03-05",
+  "language": "nb",
+  "title": "Betaling",
+  "lead": null,
+  "siteNotice": "**NB! AutoPASS sender ikke ut SMS-meldinger eller e-post med betalingskrav. Alle pengekrav med avsender AutoPASS er svindel.\n[Svindel på SMS og e-post | Statens vegvesen](https://www.vegvesen.no/om-oss/kontakt-oss/nettsvindel/)**",
+  "sections": [
+    {
+      "heading": null,
+      "body": "Det offentlige veinettet i Norge er delvis finansiert av bompenger. Satsen som blir belastet ved passering av et bomsnitt (bomstasjon) fastsettes ut fra type kjøretøy, tid på døgnet m.m. For mer informasjon velg kategori.\n\n[Foreign vehicles](https://www.autopass.no/en/user/foreign-vehicles-2/)\n\n[Tunge kjøretøy (over 3.5 tonn)](https://www.autopass.no/no/kunde/obligatoriskbrikke/)"
+    },
+    {
+      "heading": "Betaling for norske kjøretøy",
+      "body": "### Med brikke\n\nEn avtale med en AutoPASS-utsteder gir deg som bruker tilgang til rabattordninger og månedlige passeringstak. Med brukeravtale og brikke får du faktura tilsendt fra det utstederselskapet som du har inngått avtalen med. Bompasseringene blir automatisk registrerte på avtalen din.\n\nDersom du lurer på noe om avtalen din, faktura eller andre spørsmål om kundeforholdet ditt, kontakt det [utstederselskapet](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/) som du har avtale med.\n\n### Uten brikke\n\nBetaling for bompasseringer er lovregulert gjennom betalingsforskrifta. Kjører du uten brikkeavtale, blir det tatt bilte av registreringsnummeret til bilen. Du får faktura i posten på ordinær passeringsavgift uten gebyr fra [bompengeselskapet som eig den bomstasjonen som du har passert.](https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/)"
+    }
+  ],
+  "faqs": [],
+  "contacts": [
+    {
+      "name": "Utstederselskapet du har avtale med",
+      "role": "Sender faktura til deg som har brukeravtale og brikke. Kontakt ved spørsmål om avtalen, faktura eller kundeforholdet.",
+      "url": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/",
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Bompengeselskapet som eier bomstasjonen du har passert",
+      "role": "Sender faktura i posten på ordinær passeringsavgift uten gebyr når du kjører uten brikkeavtale.",
+      "url": "https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/",
+      "phone": null,
+      "email": null
+    }
+  ],
+  "links": [
+    {
+      "label": "Foreign vehicles",
+      "url": "https://www.autopass.no/en/user/foreign-vehicles-2/"
+    },
+    {
+      "label": "Tunge kjøretøy (over 3.5 tonn)",
+      "url": "https://www.autopass.no/no/kunde/obligatoriskbrikke/"
+    },
+    {
+      "label": "utstederselskapet",
+      "url": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+    },
+    {
+      "label": "bompengeselskapet som eig den bomstasjonen som du har passert.",
+      "url": "https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/"
+    }
+  ],
+  "mapsTo": {
+    "tasks": ["faktura"],
+    "audiences": ["privatperson", "bedrift"],
+    "agreement": ["med-avtale", "uten-avtale"]
+  }
+}

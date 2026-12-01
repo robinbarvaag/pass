@@ -1,0 +1,56 @@
+{
+  "slug": "rabatt-med-brikke",
+  "url": "https://www.autopass.no/no/kunde/rabatt-med-brikke/",
+  "fetchedAt": "2026-12-01",
+  "lastUpdated": "2024-04-05",
+  "language": "nn",
+  "title": "Rabatt med brikke",
+  "lead": null,
+  "siteNotice": "**NB! AutoPASS sender ikke ut SMS-meldinger eller e-post med betalingskrav. Alle pengekrav med avsender AutoPASS er svindel.\n[Svindel på SMS og e-post | Statens vegvesen](https://www.vegvesen.no/om-oss/kontakt-oss/nettsvindel/)**",
+  "sections": [
+    {
+      "heading": null,
+      "body": "Med brukaravtale og innstallert brikke i køyretøyet får du rabatt i alle automatiske bomstasjonar i landet merkte med AutoPASS.\n\nDu må ta [kontakt med eit utferdarselskap](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/) for å få brikke og inngå brukaravtale."
+    },
+    {
+      "heading": "Kva utferdarselskap skal eg velje?",
+      "body": "Du kan inngå avtale med eit kva som helst godkjent utferdarselskap som tilbyr brukaravtale og brikke. Avtalen gjeld i heile landet."
+    },
+    {
+      "heading": "Dersom du ikkje har brikke",
+      "body": "Bompengeselskapa vil krevje inn bompengar dersom du ikkje har brikke. Spørsmål om takst- og rabattopplegget i det enkelte bompengeprosjekt blir framleis handterte av bompengeselskapet. Det same gjeld spørsmål om fakturering for passeringar som ikkje er knytte til ein brukaravtale.\n\n[Selskap med løyve til å utferde brikker i AutoPASS Samvirke](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/)"
+    }
+  ],
+  "faqs": [],
+  "contacts": [
+    {
+      "name": "Utferdarselskap",
+      "role": "Få brikke og inngå brukaravtale.",
+      "url": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/",
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Bompengeselskapa",
+      "role": "Krev inn bompengar dersom du ikkje har brikke. Handterer spørsmål om takst- og rabattopplegget i det enkelte bompengeprosjekt og fakturering for passeringar som ikkje er knytte til ein brukaravtale.",
+      "url": null,
+      "phone": null,
+      "email": null
+    }
+  ],
+  "links": [
+    {
+      "label": "kontakt med eit utferdarselskap",
+      "url": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+    },
+    {
+      "label": "Selskap med løyve til å utferde brikker i AutoPASS Samvirke",
+      "url": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+    }
+  ],
+  "mapsTo": {
+    "tasks": ["brikke", "priser"],
+    "audiences": ["privatperson", "bedrift"],
+    "agreement": ["uten-avtale"]
+  }
+}

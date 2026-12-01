@@ -1,0 +1,166 @@
+{
+  "slug": "kontakt-et-utstederselskap",
+  "url": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/",
+  "fetchedAt": "2026-12-01",
+  "lastUpdated": "2024-11-19",
+  "language": "nb",
+  "title": "Kontakt et utstederselskap",
+  "lead": null,
+  "siteNotice": "**NB! AutoPASS sender ikke ut SMS-meldinger eller e-post med betalingskrav. Alle pengekrav med avsender AutoPASS er svindel.\n[Svindel på SMS og e-post | Statens vegvesen](https://www.vegvesen.no/om-oss/kontakt-oss/nettsvindel/)**",
+  "sections": [
+    {
+      "heading": null,
+      "body": "Det er kun utstederselskaper som har tillatelse til å inngå brukeravtale og utstede brikker for bruk i AutoPASS Samvirke.\n\nTa kontakt med ett av følgende utstederselskap for å tegne avtale med AutoPASS-utsteder og få brikke, eller hvis du har spørsmål om avtalen din."
+    },
+    {
+      "heading": "Godkjente utstederselskap:",
+      "body": "- [Flyt](https://flytpass.no/)\n- [AutoSync](https://autosync.no/)\n- [SkyttelPASS](https://skyttelpass.no/)\n- [Tolltickets](https://www.tolltickets.com/en/)\n- [ØresundPay](https://oresundpay.com/no)\n- [BroBizz](https://brobizz.com/) Utsteder brikker kun til forretningskunder\n- [Ayvens Norge AS](https://www.ayvens.com/nb-no/min-bil/ayvens-bombrikke/) Utsteder også på vegne av NF Fleet Norge AS. Gjelder kun biler som har leasingavtale og/eller administrasjonsavtale.\n\nAlle selskapene er godkjent EETS-utstedere og tilbyr brukeravtale og brikker som kan benyttes ellers i Europa hvor det er elektronisk innkreving på det offentlige vegnettet. Se på selskapets hjemmesider hvilke samband brikken kan benyttes i."
+    },
+    {
+      "heading": "Har du ikke avtale med AutoPASS-utsteder eller har spørsmål om fritaksordningen, ta kontakt med et bompengeselskap:",
+      "body": "- [Bompengeselskap Nord](https://bpsnord.no/)\n- [Ferde](https://ferde.no/)\n- [Fjellinjen](https://www.fjellinjen.no/)\n- [Vegfinans](https://www.vegfinans.no/)\n- [Vegamot](https://www.vegamot.no/Forside.aspx)"
+    }
+  ],
+  "faqs": [],
+  "contacts": [
+    {
+      "name": "Flyt",
+      "role": "Godkjent utstederselskap: tegne avtale med AutoPASS-utsteder og få brikke, eller spørsmål om avtalen din.",
+      "url": "https://flytpass.no/",
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "AutoSync",
+      "role": "Godkjent utstederselskap: tegne avtale med AutoPASS-utsteder og få brikke, eller spørsmål om avtalen din.",
+      "url": "https://autosync.no/",
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "SkyttelPASS",
+      "role": "Godkjent utstederselskap: tegne avtale med AutoPASS-utsteder og få brikke, eller spørsmål om avtalen din.",
+      "url": "https://skyttelpass.no/",
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Tolltickets",
+      "role": "Godkjent utstederselskap: tegne avtale med AutoPASS-utsteder og få brikke, eller spørsmål om avtalen din.",
+      "url": "https://www.tolltickets.com/en/",
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "ØresundPay",
+      "role": "Godkjent utstederselskap: tegne avtale med AutoPASS-utsteder og få brikke, eller spørsmål om avtalen din.",
+      "url": "https://oresundpay.com/no",
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "BroBizz",
+      "role": "Godkjent utstederselskap: tegne avtale med AutoPASS-utsteder og få brikke, eller spørsmål om avtalen din. Utsteder brikker kun til forretningskunder",
+      "url": "https://brobizz.com/",
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Ayvens Norge AS",
+      "role": "Godkjent utstederselskap: tegne avtale med AutoPASS-utsteder og få brikke, eller spørsmål om avtalen din. Utsteder også på vegne av NF Fleet Norge AS. Gjelder kun biler som har leasingavtale og/eller administrasjonsavtale.",
+      "url": "https://www.ayvens.com/nb-no/min-bil/ayvens-bombrikke/",
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Bompengeselskap Nord",
+      "role": "Bompengeselskap: kontakt hvis du ikke har avtale med AutoPASS-utsteder eller har spørsmål om fritaksordningen.",
+      "url": "https://bpsnord.no/",
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Ferde",
+      "role": "Bompengeselskap: kontakt hvis du ikke har avtale med AutoPASS-utsteder eller har spørsmål om fritaksordningen.",
+      "url": "https://ferde.no/",
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Fjellinjen",
+      "role": "Bompengeselskap: kontakt hvis du ikke har avtale med AutoPASS-utsteder eller har spørsmål om fritaksordningen.",
+      "url": "https://www.fjellinjen.no/",
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Vegfinans",
+      "role": "Bompengeselskap: kontakt hvis du ikke har avtale med AutoPASS-utsteder eller har spørsmål om fritaksordningen.",
+      "url": "https://www.vegfinans.no/",
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Vegamot",
+      "role": "Bompengeselskap: kontakt hvis du ikke har avtale med AutoPASS-utsteder eller har spørsmål om fritaksordningen.",
+      "url": "https://www.vegamot.no/Forside.aspx",
+      "phone": null,
+      "email": null
+    }
+  ],
+  "links": [
+    {
+      "label": "Flyt",
+      "url": "https://flytpass.no/"
+    },
+    {
+      "label": "AutoSync",
+      "url": "https://autosync.no/"
+    },
+    {
+      "label": "SkyttelPASS",
+      "url": "https://skyttelpass.no/"
+    },
+    {
+      "label": "Tolltickets",
+      "url": "https://www.tolltickets.com/en/"
+    },
+    {
+      "label": "ØresundPay",
+      "url": "https://oresundpay.com/no"
+    },
+    {
+      "label": "BroBizz",
+      "url": "https://brobizz.com/"
+    },
+    {
+      "label": "Ayvens Norge AS",
+      "url": "https://www.ayvens.com/nb-no/min-bil/ayvens-bombrikke/"
+    },
+    {
+      "label": "Bompengeselskap Nord",
+      "url": "https://bpsnord.no/"
+    },
+    {
+      "label": "Ferde",
+      "url": "https://ferde.no/"
+    },
+    {
+      "label": "Fjellinjen",
+      "url": "https://www.fjellinjen.no/"
+    },
+    {
+      "label": "Vegfinans",
+      "url": "https://www.vegfinans.no/"
+    },
+    {
+      "label": "Vegamot",
+      "url": "https://www.vegamot.no/Forside.aspx"
+    }
+  ],
+  "mapsTo": {
+    "tasks": ["brikke", "kontakt", "fritak"],
+    "audiences": ["privatperson", "bedrift", "utenlandsk", "fritak"],
+    "agreement": ["med-avtale", "uten-avtale"]
+  }
+}

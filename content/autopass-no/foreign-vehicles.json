@@ -1,0 +1,144 @@
+{
+  "slug": "foreign-vehicles",
+  "url": "https://www.autopass.no/en/user/foreign-vehicles-2/",
+  "fetchedAt": "2026-12-01",
+  "lastUpdated": "2026-01-21",
+  "language": "en",
+  "title": "Foreign vehicles",
+  "lead": null,
+  "siteNotice": null,
+  "sections": [
+    {
+      "heading": "Driving a foreign registered vehicle in Norway?",
+      "body": "All vehicles must pay road tolls in Norway. Please note that there are special regulations for vehicles heavier than 3,500 kg. More information is available at [mandatory tag for all heavy commercial vehicles](https://www.autopass.no/en/user/compulsory-tag/)."
+    },
+    {
+      "heading": "Lookup fee",
+      "body": "As a driver, you may be charged a fee for looking up vehicle owner details in your country’s public vehicle register. The fee will only be for the actual costs incurred for the lookup, and will be itemised on the invoice.\n\nAt present, lookup fees are charged at the following rates (correct as of 1 May 2025):\n\n- Austria: EUR 14.00\n- Germany: EUR 5.10\n- Poland: PLN 47.40\n- Spain: EUR 8.67\n\nYou can avoid being charged a lookup fee if you register for an account on [Epass24](https://www.epass24.com/customer-support) or [sign up for an AutoPASS agreement](https://www.autopass.no/en/user/contact-a-toll-service-provider/). An AutoPASS agreement provides discounts on toll crossings and may be more convenient for you if you often drive in Norway."
+    },
+    {
+      "heading": "Option 1 - User agreement",
+      "body": "Register a user agreement with a [toll service provider](https://www.autopass.no/en/user/contact-a-toll-service-provider/) and receive a toll tag by post.\n\nYou receive a toll tag that must be mounted on the inside of the vehicle’s windscreen. You will receive discounted toll rates of 20 % on each transaction and [other discounts](https://www.autopass.no/en/user/rates-and-discounts/). You will be charged the correct toll rate based on your vehicle’s environmental data (i.e. diesel, petrol, zero-emission etc.)\n\nIf you choose this option, you should select one of the toll service providers listed here: [https://www.autopass.no/en/user/contact-a-toll-service-provider/](https://www.autopass.no/en/user/contact-a-toll-service-provider/). The toll service provider will also register your car’s environmental data when you enter into a user agreement.\n\nPlease note:\nIt is not possible to get a toll tag for light vehicles up to 3,500 kg at Norwegian border. If you have to order well in advance before driving to Norway."
+    },
+    {
+      "heading": "Option 2 – Epass24 registration",
+      "body": "Register your vehicle at Epass24 and drive without a toll tag.\n\nYou will have no discounts, but in cities with environmental toll system, you will be charged the correct toll rate based on your vehicle’s environmental data.\n\n[Environmental register – Epass24](https://www.epass24.com/da/faq/environmental-register/)\n\n### Contact Epass24\n\nIf you need assistance, contact [https://www.epass24.com/customer-support](https://www.epass24.com/customer-support)\noffering customer service in most European languages.\n\nPhone: +46 8 44 68 00 00\nemail: [en@epass24.com](mailto:en@epass24.com)\n\nFile an appeal here if you believe the toll charge is incorrect: [https://www.epass24.com/appeal/](https://www.epass24.com/appeal/)\n\nInformation in other languages:\n\n- [French](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---fransk.pdf)\n- [Polish](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---polsk.pdf)\n- [Romanian](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---rumensk.pdf)\n- [Spanish](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---spansk.pdf)\n- [German](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---tysk.pdf)\n- [Ukrainian](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---ukrainsk.pdf)"
+    }
+  ],
+  "faqs": [],
+  "contacts": [
+    {
+      "name": "Epass24",
+      "role": "Register your vehicle at Epass24 and drive without a toll tag (no discounts; correct environmental rate in cities with environmental toll system). Registering avoids the lookup fee. Customer service in most European languages. Appeals if you believe the toll charge is incorrect.",
+      "url": "https://www.epass24.com/customer-support",
+      "phone": "+46 8 44 68 00 00",
+      "email": "en@epass24.com"
+    },
+    {
+      "name": "Toll service provider (utsteder)",
+      "role": "Register a user agreement and receive a toll tag by post. 20 % discount on each transaction; registers the car's environmental data.",
+      "url": "https://www.autopass.no/en/user/contact-a-toll-service-provider/",
+      "phone": null,
+      "email": null
+    }
+  ],
+  "links": [
+    {
+      "label": "mandatory tag for all heavy commercial vehicles",
+      "url": "https://www.autopass.no/en/user/compulsory-tag/"
+    },
+    {
+      "label": "Epass24",
+      "url": "https://www.epass24.com/customer-support"
+    },
+    {
+      "label": "sign up for an AutoPASS agreement",
+      "url": "https://www.autopass.no/en/user/contact-a-toll-service-provider/"
+    },
+    {
+      "label": "toll service provider",
+      "url": "https://www.autopass.no/en/user/contact-a-toll-service-provider/"
+    },
+    {
+      "label": "other discounts",
+      "url": "https://www.autopass.no/en/user/rates-and-discounts/"
+    },
+    {
+      "label": "https://www.autopass.no/en/user/contact-a-toll-service-provider/",
+      "url": "https://www.autopass.no/en/user/contact-a-toll-service-provider/"
+    },
+    {
+      "label": "Environmental register – Epass24",
+      "url": "https://www.epass24.com/da/faq/environmental-register/"
+    },
+    {
+      "label": "https://www.epass24.com/customer-support",
+      "url": "https://www.epass24.com/customer-support"
+    },
+    {
+      "label": "https://www.epass24.com/appeal/",
+      "url": "https://www.epass24.com/appeal/"
+    },
+    {
+      "label": "French",
+      "url": "https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---fransk.pdf"
+    },
+    {
+      "label": "Polish",
+      "url": "https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---polsk.pdf"
+    },
+    {
+      "label": "Romanian",
+      "url": "https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---rumensk.pdf"
+    },
+    {
+      "label": "Spanish",
+      "url": "https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---spansk.pdf"
+    },
+    {
+      "label": "German",
+      "url": "https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---tysk.pdf"
+    },
+    {
+      "label": "Ukrainian",
+      "url": "https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---ukrainsk.pdf"
+    }
+  ],
+  "mapsTo": {
+    "tasks": ["utenlandsk", "faktura", "klage", "brikke", "priser"],
+    "audiences": ["utenlandsk"],
+    "agreement": ["med-avtale", "uten-avtale"]
+  },
+  "structured": {
+    "lookupFeesFrom": "2025-05-01",
+    "lookupFees": [
+      {
+        "country": "Austria",
+        "fee": "EUR 14.00"
+      },
+      {
+        "country": "Germany",
+        "fee": "EUR 5.10"
+      },
+      {
+        "country": "Poland",
+        "fee": "PLN 47.40"
+      },
+      {
+        "country": "Spain",
+        "fee": "EUR 8.67"
+      }
+    ],
+    "options": [
+      {
+        "option": "Option 1 - User agreement",
+        "summary": "Register a user agreement with a [toll service provider](https://www.autopass.no/en/user/contact-a-toll-service-provider/) and receive a toll tag by post."
+      },
+      {
+        "option": "Option 2 – Epass24 registration",
+        "summary": "Register your vehicle at Epass24 and drive without a toll tag."
+      }
+    ],
+    "noteNorwegianPage": "Den norske sida https://www.autopass.no/no/kunde/utenlandske-kjoretoy/ inneheld berre «Kun i engelsk versjon.»"
+  }
+}

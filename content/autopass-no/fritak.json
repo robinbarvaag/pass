@@ -1,0 +1,160 @@
+{
+  "slug": "fritak",
+  "url": "https://www.autopass.no/no/kunde/fritak/",
+  "fetchedAt": "2026-12-01",
+  "lastUpdated": "2025-02-11",
+  "language": "nn",
+  "title": "Fritak",
+  "lead": "Syklande, gåande og passasjerar i alle typar køyretøy skal som hovudregel ikkje bli belasta bompengar.",
+  "siteNotice": "**NB! AutoPASS sender ikke ut SMS-meldinger eller e-post med betalingskrav. Alle pengekrav med avsender AutoPASS er svindel.\n[Svindel på SMS og e-post | Statens vegvesen](https://www.vegvesen.no/om-oss/kontakt-oss/nettsvindel/)**",
+  "sections": [
+    {
+      "heading": null,
+      "body": "Dei følgjande kan søkje om fritak for bompengar:\n\n- Uniformerte og sivile utrykkingskøyretøy i tenesteoppdrag\n- Kollektivtransport i rute (med unntak av enkelte ferjeavløysingsprosjekt)\n- NATO-køyretøy i øving\n- Køyretøy eigd av NATO-hovudkvarteret JWC på Jåttå. Fritaket kan givast for inntil to år av gongen\n- Diplomatkøyretøy i Oslopakke 3\n- I bomringar gjeld det i tillegg forflyttingshemma (med parkeringsløyve frå kommunen)\n- Landbrukskøyretøy (traktor) når ein eller fleire bomstasjonar deler eit gardsbruk eller ein landbrukseigedom i to.\n\nDet kan i innkrevjingsopplegget Stortinget har slutta seg til, og i avgjerd frå Samferdselsdepartementet, finnast særskilde fritak utover ovannemnde.\n\nFor alle fritaksordningar må du ha inngått brukaravtale med ein utferdar om bruk av brikke.\n\nBompengeselskapet som innvilgar søknad om betalingsfritak, registrerer fritaket i AutoPASS sitt prissystem. Slik får du rett pris ved bompassering i bomstasjonar der du har fått innvilga fritak.\n\nMotorsyklar og mopedar blir ikkje belasta for bompengar ved passering av automatiske bomstasjonar.\n\nDet kan, i særskilte tilfelle, førekome lokale fritaksordningar utover dei ovannemnde nasjonale ordningane. [Ta kontakt med eit bompengeselskap](https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/) for meir informasjon."
+    },
+    {
+      "heading": "Forflyttingshemma",
+      "body": "Forflyttingshemma med gyldig parkeringsløyve frå kommunen har rett til fri passering i bomringar rundt byområde. Ordninga gjeld i følgjande bompengeprosjekt (bompengeselskapet i parentes).\n\n- Askøypakka (Ferde)\n- Bypakke Bergen (Ferde)\n- Bypakke Bodø (Bompengeselskap Nord)\n- Bypakke Grenland (Vegfinans)\n- Bypakke Nedre Glomma (Vegfinans)\n- Bypakke Nord-Jæren (Ferde)\n- Bypakke Tenk Tromsø (Bompengeselskap Nord)\n- Bypakke Ålesund (Vegamot)\n- Førdepakka (Ferde)\n- Haugalandspakka (Ferde)\n- Miljøpakka Trondheim (Vegamot)\n- Oslopakke 3 (Fjellinjen)\n- Samferdselspakke Kristiansand (Ferde)\n- Vegpakke Harstad (Bompengeselskap Nord)\n- Nordhordalandspakka (Ferde)\n\nFor å kunne søkje om fritak hos eit bompengeselskap, må du kunne leggje fram gyldig parkeringsløyve og brukaravtale med ein utferdar om bruk av brikke. Parkeringsløyvet skal vere gyldig i minimum to år.\n\nParkeringsløyvet og avtalen med utferdar skal stå i same namn. Unntaket er at føresette kan inngå brukaravtalen der parkeringsløyvet er gitt til barn under 18 år.\n\nBrikka er knytt til éin bil og kan ikkje flyttast mellom bilar utan å endre avtalen. Avtalen kan ikkje endrast for at fritakshavar skal kunne nytte fritaket i fleire køyretøy. Om fritakshavar har fleire køyretøy, må ein velje det køyretøyet som er mest føremålstenleg å ha fritaket knytt til.\n\nFritaket gjeld ikkje for institusjonar."
+    },
+    {
+      "heading": "Les også",
+      "body": "- [Lovdata: Forskrift om parkeringstillatelse for forflytningshemmede](https://lovdata.no/dokument/SF/forskrift/2016-03-18-264)"
+    }
+  ],
+  "faqs": [],
+  "contacts": [
+    {
+      "name": "Bompengeselskap Nord",
+      "role": "Bompengeselskap som behandlar søknad om fritak for forflyttingshemma i: Bypakke Bodø, Bypakke Tenk Tromsø, Vegpakke Harstad.",
+      "url": null,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Ferde",
+      "role": "Bompengeselskap som behandlar søknad om fritak for forflyttingshemma i: Askøypakka, Bypakke Bergen, Bypakke Nord-Jæren, Førdepakka, Haugalandspakka, Samferdselspakke Kristiansand, Nordhordalandspakka.",
+      "url": null,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Fjellinjen",
+      "role": "Bompengeselskap som behandlar søknad om fritak for forflyttingshemma i: Oslopakke 3.",
+      "url": null,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Vegfinans",
+      "role": "Bompengeselskap som behandlar søknad om fritak for forflyttingshemma i: Bypakke Grenland, Bypakke Nedre Glomma.",
+      "url": null,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Vegamot",
+      "role": "Bompengeselskap som behandlar søknad om fritak for forflyttingshemma i: Bypakke Ålesund, Miljøpakka Trondheim.",
+      "url": null,
+      "phone": null,
+      "email": null
+    }
+  ],
+  "links": [
+    {
+      "label": "Ta kontakt med eit bompengeselskap",
+      "url": "https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/"
+    },
+    {
+      "label": "Lovdata: Forskrift om parkeringstillatelse for forflytningshemmede",
+      "url": "https://lovdata.no/dokument/SF/forskrift/2016-03-18-264"
+    }
+  ],
+  "mapsTo": {
+    "tasks": ["fritak"],
+    "audiences": ["fritak", "privatperson"],
+    "agreement": ["med-avtale"]
+  },
+  "structured": {
+    "fritakTypes": [
+      "Uniformerte og sivile utrykkingskøyretøy i tenesteoppdrag",
+      "Kollektivtransport i rute (med unntak av enkelte ferjeavløysingsprosjekt)",
+      "NATO-køyretøy i øving",
+      "Køyretøy eigd av NATO-hovudkvarteret JWC på Jåttå. Fritaket kan givast for inntil to år av gongen",
+      "Diplomatkøyretøy i Oslopakke 3",
+      "I bomringar gjeld det i tillegg forflyttingshemma (med parkeringsløyve frå kommunen)",
+      "Landbrukskøyretøy (traktor) når ein eller fleire bomstasjonar deler eit gardsbruk eller ein landbrukseigedom i to."
+    ],
+    "forflyttingshemmaByProject": [
+      {
+        "project": "Askøypakka",
+        "bps": "Ferde"
+      },
+      {
+        "project": "Bypakke Bergen",
+        "bps": "Ferde"
+      },
+      {
+        "project": "Bypakke Bodø",
+        "bps": "Bompengeselskap Nord"
+      },
+      {
+        "project": "Bypakke Grenland",
+        "bps": "Vegfinans"
+      },
+      {
+        "project": "Bypakke Nedre Glomma",
+        "bps": "Vegfinans"
+      },
+      {
+        "project": "Bypakke Nord-Jæren",
+        "bps": "Ferde"
+      },
+      {
+        "project": "Bypakke Tenk Tromsø",
+        "bps": "Bompengeselskap Nord"
+      },
+      {
+        "project": "Bypakke Ålesund",
+        "bps": "Vegamot"
+      },
+      {
+        "project": "Førdepakka",
+        "bps": "Ferde"
+      },
+      {
+        "project": "Haugalandspakka",
+        "bps": "Ferde"
+      },
+      {
+        "project": "Miljøpakka Trondheim",
+        "bps": "Vegamot"
+      },
+      {
+        "project": "Oslopakke 3",
+        "bps": "Fjellinjen"
+      },
+      {
+        "project": "Samferdselspakke Kristiansand",
+        "bps": "Ferde"
+      },
+      {
+        "project": "Vegpakke Harstad",
+        "bps": "Bompengeselskap Nord"
+      },
+      {
+        "project": "Nordhordalandspakka",
+        "bps": "Ferde"
+      }
+    ],
+    "forflyttingshemmaRequirements": [
+      "For å kunne søkje om fritak hos eit bompengeselskap, må du kunne leggje fram gyldig parkeringsløyve og brukaravtale med ein utferdar om bruk av brikke. Parkeringsløyvet skal vere gyldig i minimum to år.",
+      "Parkeringsløyvet og avtalen med utferdar skal stå i same namn. Unntaket er at føresette kan inngå brukaravtalen der parkeringsløyvet er gitt til barn under 18 år.",
+      "Brikka er knytt til éin bil og kan ikkje flyttast mellom bilar utan å endre avtalen.",
+      "Fritaket gjeld ikkje for institusjonar."
+    ],
+    "notCharged": [
+      "Syklande, gåande og passasjerar i alle typar køyretøy skal som hovudregel ikkje bli belasta bompengar.",
+      "Motorsyklar og mopedar blir ikkje belasta for bompengar ved passering av automatiske bomstasjonar."
+    ]
+  }
+}

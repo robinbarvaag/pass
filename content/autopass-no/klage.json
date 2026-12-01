@@ -1,0 +1,62 @@
+{
+  "slug": "klage",
+  "url": "https://www.autopass.no/no/kunde/klage/",
+  "fetchedAt": "2026-12-01",
+  "lastUpdated": "2025-03-20",
+  "language": "nb",
+  "title": "Klage",
+  "lead": null,
+  "siteNotice": "**NB! AutoPASS sender ikke ut SMS-meldinger eller e-post med betalingskrav. Alle pengekrav med avsender AutoPASS er svindel.\n[Svindel på SMS og e-post | Statens vegvesen](https://www.vegvesen.no/om-oss/kontakt-oss/nettsvindel/)**",
+  "sections": [
+    {
+      "heading": "Klage for lette kjøretøy",
+      "body": "En klage knyttet til feil i faktura skal sendes skriftlig til den du har fått fakturaen fra. Dette er enten et utstederselskap eller et bompengeselskap. Har du avtale med et utstederselskap, er det denne avtalen som regulerer forholdet mellom deg og selskapet.\n\nFakturering av enkeltpasseringer for kjøretøy uten avtale blir gjort av det bompengeselskapet som eier den bomstasjonen du har passert. Her er det forskrift om betaling av bompenger som regulerer forholdet mellom deg og selskapet. Rettslige tvister mellom en utsteder/bomselskap og kunde om faktura følger reglene i tvistelova om mekling og rettergang i sivile saker.\n\nEn søknad om fritak må du sende til et bompengeselskap som avgjør om fritak kan innvilges. En slik avgjørelse kan du klage på til Vegdirektoratet."
+    },
+    {
+      "heading": "Klage på ilagt gebyr for tunge kjøretøy",
+      "body": "Informasjon om [kontroll, gebyr og klage på obligatorisk brikke finnes på sida til Statens vegvesen.](https://www.vegvesen.no/kjoretoy/yrkestransport/bombrikke/)"
+    }
+  ],
+  "faqs": [],
+  "contacts": [
+    {
+      "name": "Utstederselskap eller bompengeselskap (den du har fått fakturaen fra)",
+      "role": "Mottar skriftlig klage knyttet til feil i faktura.",
+      "url": null,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Bompengeselskapet som eier bomstasjonen",
+      "role": "Fakturerer enkeltpasseringer for kjøretøy uten avtale. Avgjør søknad om fritak.",
+      "url": null,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Vegdirektoratet",
+      "role": "Klageinstans for bompengeselskapets avgjørelse om fritak.",
+      "url": null,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Statens vegvesen",
+      "role": "Informasjon om kontroll, gebyr og klage på obligatorisk brikke (tunge kjøretøy).",
+      "url": "https://www.vegvesen.no/kjoretoy/yrkestransport/bombrikke/",
+      "phone": null,
+      "email": null
+    }
+  ],
+  "links": [
+    {
+      "label": "kontroll, gebyr og klage på obligatorisk brikke finnes på sida til Statens vegvesen.",
+      "url": "https://www.vegvesen.no/kjoretoy/yrkestransport/bombrikke/"
+    }
+  ],
+  "mapsTo": {
+    "tasks": ["klage", "faktura", "fritak", "tunge"],
+    "audiences": ["privatperson", "bedrift", "fritak"],
+    "agreement": ["med-avtale", "uten-avtale"]
+  }
+}

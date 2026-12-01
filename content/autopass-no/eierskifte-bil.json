@@ -1,0 +1,42 @@
+{
+  "slug": "eierskifte-bil",
+  "url": "https://www.autopass.no/no/kunde/eierskifte-bil/",
+  "fetchedAt": "2026-12-01",
+  "lastUpdated": "2026-04-28",
+  "language": "nb",
+  "title": "Eierskifte bil, meld endring i din brukeravtale",
+  "lead": null,
+  "siteNotice": "**NB! AutoPASS sender ikke ut SMS-meldinger eller e-post med betalingskrav. Alle pengekrav med avsender AutoPASS er svindel.\n[Svindel på SMS og e-post | Statens vegvesen](https://www.vegvesen.no/om-oss/kontakt-oss/nettsvindel/)**",
+  "sections": [
+    {
+      "heading": "Med brukeravtale (bombrikke)",
+      "body": "### For selger\n\nNår du selger et kjøretøy som har bombrikke og brukeravtale med utsteder, må du huske å:\n\n- Si opp brukeravtalen\n- Fjerne bombrikken fra bilen som du selger\n\nHvis ikke vil du bli belastet for bompasseringer til den nye eieren frem til oppsigelsen er registrert. Fra du sier opp brukeravtalen din tar det normalt én til fem virkedager før oppsigelsen er registrert i AutoPASS Samvirke og du slutter å bli belastet for bompasseringer.\n\n### For kjøper\n\nNår du kjøper et kjøretøy bør du forsikre deg om at selger har sagt opp brukeravtalen sin før du overtar kjøretøyet. Hvis ikke det er gjort kan selger se tid, sted og annen informasjon i brukeravtalen for bompasseringer frem til oppsigelsen er registrert. Det er ikke mulig for deg å opprette ny brukeravtale hos samme brikkeutsteder som selger har brukeravtale med før selger har sagt opp sin avtale."
+    },
+    {
+      "heading": "Uten brukeravtale (uten bombrikke)",
+      "body": "Eierskifte av bil blir registrert i Kjøretøyregisteret når alle parter har signert salgsmelding. Dette betyr at selger er ansvarlig frem til registreringen skjer og kjøper er ansvarlig etter at kjøper er registrert som eier. Kjøper betaler dermed for alle bompasseringer fra det tidspunktet kjøperen er registrert som eier."
+    }
+  ],
+  "faqs": [],
+  "contacts": [
+    {
+      "name": "Utsteder (brikkeutsteder)",
+      "role": "Selger må si opp brukeravtalen. Kjøper kan ikke opprette ny brukeravtale hos samme brikkeutsteder som selger før selger har sagt opp sin avtale.",
+      "url": null,
+      "phone": null,
+      "email": null
+    }
+  ],
+  "links": [],
+  "mapsTo": {
+    "tasks": ["eierskifte"],
+    "audiences": ["privatperson", "bedrift"],
+    "agreement": ["med-avtale", "uten-avtale"]
+  },
+  "structured": {
+    "rules": [
+      "Fra du sier opp brukeravtalen din tar det normalt én til fem virkedager før oppsigelsen er registrert i AutoPASS Samvirke og du slutter å bli belastet for bompasseringer.",
+      "Eierskifte av bil blir registrert i Kjøretøyregisteret når alle parter har signert salgsmelding. Dette betyr at selger er ansvarlig frem til registreringen skjer og kjøper er ansvarlig etter at kjøper er registrert som eier."
+    ]
+  }
+}

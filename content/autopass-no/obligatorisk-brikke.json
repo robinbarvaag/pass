@@ -1,0 +1,63 @@
+{
+  "slug": "obligatorisk-brikke",
+  "url": "https://www.autopass.no/no/kunde/obligatoriskbrikke/",
+  "fetchedAt": "2026-12-01",
+  "lastUpdated": "2025-08-12",
+  "language": "nb",
+  "title": "Obligatorisk brikke for tunge kjøretøy",
+  "lead": "Før du kjører i Norge med et kjøretøy med tillatt totalvekt over 3500 kg må du ha skaffet deg en brikke og inngått avtale med en utsteder.",
+  "siteNotice": "**NB! AutoPASS sender ikke ut SMS-meldinger eller e-post med betalingskrav. Alle pengekrav med avsender AutoPASS er svindel.\n[Svindel på SMS og e-post | Statens vegvesen](https://www.vegvesen.no/om-oss/kontakt-oss/nettsvindel/)**",
+  "sections": [
+    {
+      "heading": "Hvordan inngå avtale og skaffe deg en brikke?",
+      "body": "Du har to valg:\n\n- Du kan motta AutoPASS-brikke i posten ved å inngå brukeravtale på internett med en [utsteder](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/).\n- Ved innreise til Norge kan du hente ut AutoPASS-brikke på tollsteder langs grensen og ved grensekryssende ferjer. Når du er på grensen og har mottatt brikken må du inngå avtale med SkyttelPASS via lenken under. Brikken er ikke gyldig før du har inngått brukeravtale med SkyttelPASS.\n\nSkyttelPASS kan kontaktes via:\n\n- Nettside: [SkyttelPASS obligatorisk brikke](https://tolltag.skyttelpass.no/no)\n- Telefon: +47 55 30 00 30\n- E-post: tolltag@skyttelpass.no"
+    },
+    {
+      "heading": "Om obligatorisk brikke for tunge kjøretøy",
+      "body": "Alle norske og utenlandske motorvogner med tillatt totalvekt over 3500 kg registrert på foretak, stat, fylkeskommune eller kommune, eller som på annen måte benyttes i næringsvirksomhet, skal ved all kjøring på offentlig veg være utstyrt med gyldig bombrikke knyttet til gyldig brukeravtale for betaling av bompenger i Norge. Kjøretøy som er registrerte på privatpersoner og som blir brukt i næringsvirksomhet må ha brikke. For eksempel transport i samband med egen gardsdrift, på vegne av arbeidsgiver eller som er egnet til å gi betaling. Eier av kjøretøy, leasingtaker eller fører er ansvarlig for å inngå brukeravtale og montere bombrikke.\n\nBombrikke er ikke obligatorisk for bobiler og andre kjøretøy som er registrert på privatepersoner og som kun blir brukte til private gjøremål. Påbudet gjelder ikke traktorer og motorredskaper. Tilsvarende gjelder påbudet ikke kjøretøy som er knyttet til NATO militære hovedkvarter, utenlandske NATO-styrker og styrker som er med i Partnerskap for fred. Påbudet gjelder heller ikke kjøretøy tilpasset militært formål som er eid av Forsvaret.\n\nDet er brukeravtalen for brikken som knytter sammen brikkenummeret og registreringsnummeret til kjøretøyet. Om brikken skal flyttes til et annet kjøretøy må brukeravtalen endres. Det blir gitt gebyr i kontroll dersom brikkenummeret er knyttet til et annet registreringsnummer eller dersom brukeravtalen ikke er gyldig.\n\nKravet om obligatorisk brikke er hjemlet i Lov 18. juni 1965 nr.4 om vegtrafikk § 13, § 31 og § 31a og [Forskrift om krav til bruk av elektronisk betalingsenhet i motorvogner over 3,5 tonn](https://lovdata.no/dokument/SF/forskrift/2014-10-10-1276) (Lovdata)."
+    }
+  ],
+  "faqs": [],
+  "contacts": [
+    {
+      "name": "SkyttelPASS",
+      "role": "Ved innreise til Norge kan du hente ut AutoPASS-brikke på tollsteder langs grensen og ved grensekryssende ferjer, og må da inngå avtale med SkyttelPASS. Brikken er ikke gyldig før du har inngått brukeravtale med SkyttelPASS.",
+      "url": "https://tolltag.skyttelpass.no/no",
+      "phone": "+47 55 30 00 30",
+      "email": "tolltag@skyttelpass.no"
+    },
+    {
+      "name": "Utsteder",
+      "role": "Du kan motta AutoPASS-brikke i posten ved å inngå brukeravtale på internett med en utsteder.",
+      "url": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/",
+      "phone": null,
+      "email": null
+    }
+  ],
+  "links": [
+    {
+      "label": "utsteder",
+      "url": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+    },
+    {
+      "label": "SkyttelPASS obligatorisk brikke",
+      "url": "https://tolltag.skyttelpass.no/no"
+    },
+    {
+      "label": "Forskrift om krav til bruk av elektronisk betalingsenhet i motorvogner over 3,5 tonn",
+      "url": "https://lovdata.no/dokument/SF/forskrift/2014-10-10-1276"
+    }
+  ],
+  "mapsTo": {
+    "tasks": ["tunge", "brikke"],
+    "audiences": ["bedrift", "utenlandsk"],
+    "agreement": ["uten-avtale", "med-avtale"]
+  },
+  "structured": {
+    "rules": [
+      "Alle norske og utenlandske motorvogner med tillatt totalvekt over 3500 kg registrert på foretak, stat, fylkeskommune eller kommune, eller som på annen måte benyttes i næringsvirksomhet, skal ved all kjøring på offentlig veg være utstyrt med gyldig bombrikke knyttet til gyldig brukeravtale for betaling av bompenger i Norge.",
+      "Bombrikke er ikke obligatorisk for bobiler og andre kjøretøy som er registrert på privatepersoner og som kun blir brukte til private gjøremål. Påbudet gjelder ikke traktorer og motorredskaper.",
+      "Det blir gitt gebyr i kontroll dersom brikkenummeret er knyttet til et annet registreringsnummer eller dersom brukeravtalen ikke er gyldig."
+    ]
+  }
+}

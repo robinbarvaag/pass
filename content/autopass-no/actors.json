@@ -1,0 +1,468 @@
+{
+  "source": "https://www.autopass.no/",
+  "fetchedAt": "2026-12-01",
+  "note": "Kun fakta som står på de 10 uttrukne sidene. Hvert faktum har kilde-URL. Telefon/e-post er null der sidene ikke oppgir dem. '[...]' markerer utelatt tekst i sitat.",
+  "actors": [
+    {
+      "id": "fjellinjen",
+      "name": "Fjellinjen",
+      "kind": "bps",
+      "url": {
+        "value": "https://www.fjellinjen.no/",
+        "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+      },
+      "phone": null,
+      "email": null,
+      "helpsWith": [
+        {
+          "text": "Fritak for forflyttingshemma i: Oslopakke 3 (bompengeselskapet i parentes i lista).",
+          "source": "https://www.autopass.no/no/kunde/fritak/"
+        },
+        {
+          "text": "Har du ikke avtale med AutoPASS-utsteder eller har spørsmål om fritaksordningen, ta kontakt med et bompengeselskap",
+          "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+        },
+        {
+          "text": "Kjører du uten brikkeavtale [...] Du får faktura i posten på ordinær passeringsavgift uten gebyr fra bompengeselskapet som eig den bomstasjonen som du har passert.",
+          "source": "https://www.autopass.no/no/kunde/nyheter2/"
+        },
+        {
+          "text": "En søknad om fritak må du sende til et bompengeselskap som avgjør om fritak kan innvilges. En slik avgjørelse kan du klage på til Vegdirektoratet.",
+          "source": "https://www.autopass.no/no/kunde/klage/"
+        },
+        {
+          "text": "Spørsmål om takst- og rabattopplegget i det enkelte bompengeprosjekt blir framleis handterte av bompengeselskapet. Det same gjeld spørsmål om fakturering for passeringar som ikkje er knytte til ein brukaravtale.",
+          "source": "https://www.autopass.no/no/kunde/rabatt-med-brikke/"
+        },
+        {
+          "text": "Bompengeselskapa har ansvar for finansiering av vegprosjekt med bompengefinansiering, for å etablere og drifte bomstasjonar og for innkrevjing av bompengar for kundar utan brukaravtale.",
+          "source": "https://www.autopass.no/no/kunde/om-bompengeordningen/"
+        }
+      ]
+    },
+    {
+      "id": "vegfinans",
+      "name": "Vegfinans",
+      "kind": "bps",
+      "url": {
+        "value": "https://www.vegfinans.no/",
+        "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+      },
+      "phone": null,
+      "email": null,
+      "helpsWith": [
+        {
+          "text": "Fritak for forflyttingshemma i: Bypakke Grenland, Bypakke Nedre Glomma (bompengeselskapet i parentes i lista).",
+          "source": "https://www.autopass.no/no/kunde/fritak/"
+        },
+        {
+          "text": "Har du ikke avtale med AutoPASS-utsteder eller har spørsmål om fritaksordningen, ta kontakt med et bompengeselskap",
+          "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+        },
+        {
+          "text": "Kjører du uten brikkeavtale [...] Du får faktura i posten på ordinær passeringsavgift uten gebyr fra bompengeselskapet som eig den bomstasjonen som du har passert.",
+          "source": "https://www.autopass.no/no/kunde/nyheter2/"
+        },
+        {
+          "text": "En søknad om fritak må du sende til et bompengeselskap som avgjør om fritak kan innvilges. En slik avgjørelse kan du klage på til Vegdirektoratet.",
+          "source": "https://www.autopass.no/no/kunde/klage/"
+        },
+        {
+          "text": "Spørsmål om takst- og rabattopplegget i det enkelte bompengeprosjekt blir framleis handterte av bompengeselskapet. Det same gjeld spørsmål om fakturering for passeringar som ikkje er knytte til ein brukaravtale.",
+          "source": "https://www.autopass.no/no/kunde/rabatt-med-brikke/"
+        },
+        {
+          "text": "Bompengeselskapa har ansvar for finansiering av vegprosjekt med bompengefinansiering, for å etablere og drifte bomstasjonar og for innkrevjing av bompengar for kundar utan brukaravtale.",
+          "source": "https://www.autopass.no/no/kunde/om-bompengeordningen/"
+        }
+      ]
+    },
+    {
+      "id": "ferde",
+      "name": "Ferde",
+      "kind": "bps",
+      "url": {
+        "value": "https://ferde.no/",
+        "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+      },
+      "phone": null,
+      "email": null,
+      "helpsWith": [
+        {
+          "text": "Fritak for forflyttingshemma i: Askøypakka, Bypakke Bergen, Bypakke Nord-Jæren, Førdepakka, Haugalandspakka, Samferdselspakke Kristiansand, Nordhordalandspakka (bompengeselskapet i parentes i lista).",
+          "source": "https://www.autopass.no/no/kunde/fritak/"
+        },
+        {
+          "text": "Har du ikke avtale med AutoPASS-utsteder eller har spørsmål om fritaksordningen, ta kontakt med et bompengeselskap",
+          "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+        },
+        {
+          "text": "Kjører du uten brikkeavtale [...] Du får faktura i posten på ordinær passeringsavgift uten gebyr fra bompengeselskapet som eig den bomstasjonen som du har passert.",
+          "source": "https://www.autopass.no/no/kunde/nyheter2/"
+        },
+        {
+          "text": "En søknad om fritak må du sende til et bompengeselskap som avgjør om fritak kan innvilges. En slik avgjørelse kan du klage på til Vegdirektoratet.",
+          "source": "https://www.autopass.no/no/kunde/klage/"
+        },
+        {
+          "text": "Spørsmål om takst- og rabattopplegget i det enkelte bompengeprosjekt blir framleis handterte av bompengeselskapet. Det same gjeld spørsmål om fakturering for passeringar som ikkje er knytte til ein brukaravtale.",
+          "source": "https://www.autopass.no/no/kunde/rabatt-med-brikke/"
+        },
+        {
+          "text": "Bompengeselskapa har ansvar for finansiering av vegprosjekt med bompengefinansiering, for å etablere og drifte bomstasjonar og for innkrevjing av bompengar for kundar utan brukaravtale.",
+          "source": "https://www.autopass.no/no/kunde/om-bompengeordningen/"
+        }
+      ]
+    },
+    {
+      "id": "vegamot",
+      "name": "Vegamot",
+      "kind": "bps",
+      "url": {
+        "value": "https://www.vegamot.no/Forside.aspx",
+        "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+      },
+      "phone": null,
+      "email": null,
+      "helpsWith": [
+        {
+          "text": "Fritak for forflyttingshemma i: Bypakke Ålesund, Miljøpakka Trondheim (bompengeselskapet i parentes i lista).",
+          "source": "https://www.autopass.no/no/kunde/fritak/"
+        },
+        {
+          "text": "Har du ikke avtale med AutoPASS-utsteder eller har spørsmål om fritaksordningen, ta kontakt med et bompengeselskap",
+          "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+        },
+        {
+          "text": "Kjører du uten brikkeavtale [...] Du får faktura i posten på ordinær passeringsavgift uten gebyr fra bompengeselskapet som eig den bomstasjonen som du har passert.",
+          "source": "https://www.autopass.no/no/kunde/nyheter2/"
+        },
+        {
+          "text": "En søknad om fritak må du sende til et bompengeselskap som avgjør om fritak kan innvilges. En slik avgjørelse kan du klage på til Vegdirektoratet.",
+          "source": "https://www.autopass.no/no/kunde/klage/"
+        },
+        {
+          "text": "Spørsmål om takst- og rabattopplegget i det enkelte bompengeprosjekt blir framleis handterte av bompengeselskapet. Det same gjeld spørsmål om fakturering for passeringar som ikkje er knytte til ein brukaravtale.",
+          "source": "https://www.autopass.no/no/kunde/rabatt-med-brikke/"
+        },
+        {
+          "text": "Bompengeselskapa har ansvar for finansiering av vegprosjekt med bompengefinansiering, for å etablere og drifte bomstasjonar og for innkrevjing av bompengar for kundar utan brukaravtale.",
+          "source": "https://www.autopass.no/no/kunde/om-bompengeordningen/"
+        }
+      ]
+    },
+    {
+      "id": "bps-nord",
+      "name": "Bompengeselskap Nord",
+      "kind": "bps",
+      "url": {
+        "value": "https://bpsnord.no/",
+        "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+      },
+      "phone": null,
+      "email": null,
+      "helpsWith": [
+        {
+          "text": "Fritak for forflyttingshemma i: Bypakke Bodø, Bypakke Tenk Tromsø, Vegpakke Harstad (bompengeselskapet i parentes i lista).",
+          "source": "https://www.autopass.no/no/kunde/fritak/"
+        },
+        {
+          "text": "Har du ikke avtale med AutoPASS-utsteder eller har spørsmål om fritaksordningen, ta kontakt med et bompengeselskap",
+          "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+        },
+        {
+          "text": "Kjører du uten brikkeavtale [...] Du får faktura i posten på ordinær passeringsavgift uten gebyr fra bompengeselskapet som eig den bomstasjonen som du har passert.",
+          "source": "https://www.autopass.no/no/kunde/nyheter2/"
+        },
+        {
+          "text": "En søknad om fritak må du sende til et bompengeselskap som avgjør om fritak kan innvilges. En slik avgjørelse kan du klage på til Vegdirektoratet.",
+          "source": "https://www.autopass.no/no/kunde/klage/"
+        },
+        {
+          "text": "Spørsmål om takst- og rabattopplegget i det enkelte bompengeprosjekt blir framleis handterte av bompengeselskapet. Det same gjeld spørsmål om fakturering for passeringar som ikkje er knytte til ein brukaravtale.",
+          "source": "https://www.autopass.no/no/kunde/rabatt-med-brikke/"
+        },
+        {
+          "text": "Bompengeselskapa har ansvar for finansiering av vegprosjekt med bompengefinansiering, for å etablere og drifte bomstasjonar og for innkrevjing av bompengar for kundar utan brukaravtale.",
+          "source": "https://www.autopass.no/no/kunde/om-bompengeordningen/"
+        }
+      ]
+    },
+    {
+      "id": "flyt",
+      "name": "Flyt",
+      "kind": "issuer",
+      "url": {
+        "value": "https://flytpass.no/",
+        "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+      },
+      "phone": null,
+      "email": null,
+      "helpsWith": [
+        {
+          "text": "Ta kontakt med ett av følgende utstederselskap for å tegne avtale med AutoPASS-utsteder og få brikke, eller hvis du har spørsmål om avtalen din.",
+          "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+        },
+        {
+          "text": "Alle selskapene er godkjent EETS-utstedere og tilbyr brukeravtale og brikker som kan benyttes ellers i Europa hvor det er elektronisk innkreving på det offentlige vegnettet.",
+          "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+        },
+        {
+          "text": "Med brukeravtale og brikke får du faktura tilsendt fra det utstederselskapet som du har inngått avtalen med.",
+          "source": "https://www.autopass.no/no/kunde/nyheter2/"
+        }
+      ]
+    },
+    {
+      "id": "autosync",
+      "name": "AutoSync",
+      "kind": "issuer",
+      "url": {
+        "value": "https://autosync.no/",
+        "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+      },
+      "phone": null,
+      "email": null,
+      "helpsWith": [
+        {
+          "text": "Ta kontakt med ett av følgende utstederselskap for å tegne avtale med AutoPASS-utsteder og få brikke, eller hvis du har spørsmål om avtalen din.",
+          "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+        },
+        {
+          "text": "Alle selskapene er godkjent EETS-utstedere og tilbyr brukeravtale og brikker som kan benyttes ellers i Europa hvor det er elektronisk innkreving på det offentlige vegnettet.",
+          "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+        },
+        {
+          "text": "Med brukeravtale og brikke får du faktura tilsendt fra det utstederselskapet som du har inngått avtalen med.",
+          "source": "https://www.autopass.no/no/kunde/nyheter2/"
+        }
+      ]
+    },
+    {
+      "id": "skyttelpass",
+      "name": "SkyttelPASS",
+      "kind": "issuer",
+      "url": {
+        "value": "https://skyttelpass.no/",
+        "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+      },
+      "phone": {
+        "value": "+47 55 30 00 30",
+        "source": "https://www.autopass.no/no/kunde/obligatoriskbrikke/"
+      },
+      "email": {
+        "value": "tolltag@skyttelpass.no",
+        "source": "https://www.autopass.no/no/kunde/obligatoriskbrikke/"
+      },
+      "helpsWith": [
+        {
+          "text": "Ved innreise til Norge kan du hente ut AutoPASS-brikke på tollsteder langs grensen og ved grensekryssende ferjer. Når du er på grensen og har mottatt brikken må du inngå avtale med SkyttelPASS [...] Brikken er ikke gyldig før du har inngått brukeravtale med SkyttelPASS.",
+          "source": "https://www.autopass.no/no/kunde/obligatoriskbrikke/"
+        },
+        {
+          "text": "Nettside: SkyttelPASS obligatorisk brikke – https://tolltag.skyttelpass.no/no",
+          "source": "https://www.autopass.no/no/kunde/obligatoriskbrikke/"
+        },
+        {
+          "text": "Ta kontakt med ett av følgende utstederselskap for å tegne avtale med AutoPASS-utsteder og få brikke, eller hvis du har spørsmål om avtalen din.",
+          "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+        },
+        {
+          "text": "Alle selskapene er godkjent EETS-utstedere og tilbyr brukeravtale og brikker som kan benyttes ellers i Europa hvor det er elektronisk innkreving på det offentlige vegnettet.",
+          "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+        },
+        {
+          "text": "Med brukeravtale og brikke får du faktura tilsendt fra det utstederselskapet som du har inngått avtalen med.",
+          "source": "https://www.autopass.no/no/kunde/nyheter2/"
+        }
+      ]
+    },
+    {
+      "id": "tolltickets",
+      "name": "Tolltickets",
+      "kind": "issuer",
+      "url": {
+        "value": "https://www.tolltickets.com/en/",
+        "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+      },
+      "phone": null,
+      "email": null,
+      "helpsWith": [
+        {
+          "text": "Ta kontakt med ett av følgende utstederselskap for å tegne avtale med AutoPASS-utsteder og få brikke, eller hvis du har spørsmål om avtalen din.",
+          "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+        },
+        {
+          "text": "Alle selskapene er godkjent EETS-utstedere og tilbyr brukeravtale og brikker som kan benyttes ellers i Europa hvor det er elektronisk innkreving på det offentlige vegnettet.",
+          "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+        },
+        {
+          "text": "Med brukeravtale og brikke får du faktura tilsendt fra det utstederselskapet som du har inngått avtalen med.",
+          "source": "https://www.autopass.no/no/kunde/nyheter2/"
+        }
+      ]
+    },
+    {
+      "id": "oresundpay",
+      "name": "ØresundPay",
+      "kind": "issuer",
+      "url": {
+        "value": "https://oresundpay.com/no",
+        "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+      },
+      "phone": null,
+      "email": null,
+      "helpsWith": [
+        {
+          "text": "Ta kontakt med ett av følgende utstederselskap for å tegne avtale med AutoPASS-utsteder og få brikke, eller hvis du har spørsmål om avtalen din.",
+          "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+        },
+        {
+          "text": "Alle selskapene er godkjent EETS-utstedere og tilbyr brukeravtale og brikker som kan benyttes ellers i Europa hvor det er elektronisk innkreving på det offentlige vegnettet.",
+          "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+        },
+        {
+          "text": "Med brukeravtale og brikke får du faktura tilsendt fra det utstederselskapet som du har inngått avtalen med.",
+          "source": "https://www.autopass.no/no/kunde/nyheter2/"
+        }
+      ]
+    },
+    {
+      "id": "brobizz",
+      "name": "BroBizz",
+      "kind": "issuer",
+      "url": {
+        "value": "https://brobizz.com/",
+        "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+      },
+      "phone": null,
+      "email": null,
+      "helpsWith": [
+        {
+          "text": "Utsteder brikker kun til forretningskunder",
+          "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+        },
+        {
+          "text": "Ta kontakt med ett av følgende utstederselskap for å tegne avtale med AutoPASS-utsteder og få brikke, eller hvis du har spørsmål om avtalen din.",
+          "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+        },
+        {
+          "text": "Alle selskapene er godkjent EETS-utstedere og tilbyr brukeravtale og brikker som kan benyttes ellers i Europa hvor det er elektronisk innkreving på det offentlige vegnettet.",
+          "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+        },
+        {
+          "text": "Med brukeravtale og brikke får du faktura tilsendt fra det utstederselskapet som du har inngått avtalen med.",
+          "source": "https://www.autopass.no/no/kunde/nyheter2/"
+        }
+      ]
+    },
+    {
+      "id": "ayvens",
+      "name": "Ayvens Norge AS",
+      "kind": "issuer",
+      "url": {
+        "value": "https://www.ayvens.com/nb-no/min-bil/ayvens-bombrikke/",
+        "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+      },
+      "phone": null,
+      "email": null,
+      "helpsWith": [
+        {
+          "text": "Utsteder også på vegne av NF Fleet Norge AS. Gjelder kun biler som har leasingavtale og/eller administrasjonsavtale.",
+          "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+        },
+        {
+          "text": "Ta kontakt med ett av følgende utstederselskap for å tegne avtale med AutoPASS-utsteder og få brikke, eller hvis du har spørsmål om avtalen din.",
+          "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+        },
+        {
+          "text": "Alle selskapene er godkjent EETS-utstedere og tilbyr brukeravtale og brikker som kan benyttes ellers i Europa hvor det er elektronisk innkreving på det offentlige vegnettet.",
+          "source": "https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/"
+        },
+        {
+          "text": "Med brukeravtale og brikke får du faktura tilsendt fra det utstederselskapet som du har inngått avtalen med.",
+          "source": "https://www.autopass.no/no/kunde/nyheter2/"
+        }
+      ]
+    },
+    {
+      "id": "epass24",
+      "name": "Epass24",
+      "kind": "epass24",
+      "url": {
+        "value": "https://www.epass24.com/customer-support",
+        "source": "https://www.autopass.no/en/user/foreign-vehicles-2/"
+      },
+      "phone": {
+        "value": "+46 8 44 68 00 00",
+        "source": "https://www.autopass.no/en/user/foreign-vehicles-2/"
+      },
+      "email": {
+        "value": "en@epass24.com",
+        "source": "https://www.autopass.no/en/user/foreign-vehicles-2/"
+      },
+      "helpsWith": [
+        {
+          "text": "Register your vehicle at Epass24 and drive without a toll tag.",
+          "source": "https://www.autopass.no/en/user/foreign-vehicles-2/"
+        },
+        {
+          "text": "You will have no discounts, but in cities with environmental toll system, you will be charged the correct toll rate based on your vehicle’s environmental data.",
+          "source": "https://www.autopass.no/en/user/foreign-vehicles-2/"
+        },
+        {
+          "text": "You can avoid being charged a lookup fee if you register for an account on Epass24 or sign up for an AutoPASS agreement.",
+          "source": "https://www.autopass.no/en/user/foreign-vehicles-2/"
+        },
+        {
+          "text": "offering customer service in most European languages.",
+          "source": "https://www.autopass.no/en/user/foreign-vehicles-2/"
+        },
+        {
+          "text": "File an appeal here if you believe the toll charge is incorrect: https://www.epass24.com/appeal/",
+          "source": "https://www.autopass.no/en/user/foreign-vehicles-2/"
+        },
+        {
+          "text": "Environmental register – Epass24: https://www.epass24.com/da/faq/environmental-register/",
+          "source": "https://www.autopass.no/en/user/foreign-vehicles-2/"
+        }
+      ]
+    },
+    {
+      "id": "statens-vegvesen",
+      "name": "Statens vegvesen",
+      "kind": "authority",
+      "url": null,
+      "phone": null,
+      "email": null,
+      "helpsWith": [
+        {
+          "text": "Statens vegvesen har fått i oppdrag frå Samferdselsdepartementet å forvalte, føre tilsyn med og handtere tvistar mellom aktørane som verkar innanfor AutoPASS-systemet. Det inkluderer også samordningsoppgåver i AutoPASS Samvirke, drift og forvalting av det tekniske kjernesystemet som handterer registrering og innkrevjing av bompengar.",
+          "source": "https://www.autopass.no/no/kunde/om-bompengeordningen/"
+        },
+        {
+          "text": "Informasjon om kontroll, gebyr og klage på obligatorisk brikke finnes på sida til Statens vegvesen: https://www.vegvesen.no/kjoretoy/yrkestransport/bombrikke/",
+          "source": "https://www.autopass.no/no/kunde/klage/"
+        },
+        {
+          "text": "NB! AutoPASS sender ikke ut SMS-meldinger eller e-post med betalingskrav. Alle pengekrav med avsender AutoPASS er svindel. Svindel på SMS og e-post | Statens vegvesen: https://www.vegvesen.no/om-oss/kontakt-oss/nettsvindel/",
+          "source": "https://www.autopass.no/no/kunde/nyheter2/"
+        }
+      ]
+    },
+    {
+      "id": "vegdirektoratet",
+      "name": "Vegdirektoratet",
+      "kind": "authority",
+      "url": null,
+      "phone": null,
+      "email": null,
+      "helpsWith": [
+        {
+          "text": "En søknad om fritak må du sende til et bompengeselskap som avgjør om fritak kan innvilges. En slik avgjørelse kan du klage på til Vegdirektoratet.",
+          "source": "https://www.autopass.no/no/kunde/klage/"
+        }
+      ]
+    }
+  ]
+}

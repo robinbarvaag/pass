@@ -65,7 +65,49 @@ Motoren er `resolveActor` (`packages/core/routing`). Den spør bare når svaret 
 - **Rolig kjerne, overlevering med avsender:** alt felles innhold er nøytralt og navy. BPS-farge brukes bare som stripe eller kant på Aktørkort, postnummerresultat, kontaktblokker og kartregioner. Den vises alltid sammen med logo og navn, aldri farge alene (WCAG 1.4.1).
 - Flere BPS-farger ligner hverandre (navy, teal, grønn). Logo og navn er derfor primær identifikator, og fargen er bare en markør.
 
-## 5. Tre visuelle retninger (temaer)
+## 5. Profilkonsept: «Signal» (valgt 2026-12-01)
+
+> En brikke sender et signal, og bomstasjonen vet med en gang hvem du er. Nye autopass.no gjør det samme for folk: noen få spørsmål, og du er hos riktig selskap.
+
+Profilen bygges ut fra **dagens AutoPASS-logo** (K03, `docs/concept/brand/autopass-logo.svg`). Logoen består av tre ting, og hver av dem får en jobb:
+
+| Element i logoen | Blir til | Brukes i |
+|---|---|---|
+| **Kortet**: stående, avrundet navy brikke | **Ditt kort**: Aktørkortet som svar | Aktørkort, oppgavekort, kontaktkort. Kan skrives ut og deles (egen URL) |
+| **Signalet**: prikk og tre buer | **Stegindikator**: prikken er deg, buene er stegene, og «full signal» betyr riktig selskap funnet | Steg, søk/laster, «Treff», supergrafikk |
+| **Ordbildet**: fet «auto» og tynn «PASS» | **Typografiregel**: fete overskrifter i brukerens ord og tynne, sperrede versaler for etiketter og tall | Hele nettstedet. Fonten Figtree avklares i profilverksted |
+
+**Merkearkitektur, «AutoPASS i hjørnet» (K02, E8):**
+- AutoPASS sine egne logoregler sier at BPS-ene skal bruke både AutoPASS-logoen og sin egen, med AutoPASS øverst i høyre hjørne. Det blir et designprinsipp.
+- **BPS-kort:** BPS-logo og -farge i toppfeltet, og et lite AutoPASS-merke i høyre hjørne.
+- **Utstederkort:** nøytrale kort med «Godkjent AutoPASS-utsteder».
+- **Felles innhold:** navy autopass.no-kort.
+
+**Farger:**
+- Logo-navy `#253672` er kjernen (11,4:1 på hvitt), med nøytraler og DS success for «Treff».
+- Signalcyan `#59C3E8` brukes bare som pynt på navy.
+- BPS-farger brukes bare på kort.
+
+**Illustrasjoner:** bygget av signalbuen og veilinjen. Flate, navy og uten tekst.
+
+**Lerret:** https://claude.ai/artifact/LyvGTnCZq5HW77GcVheFFp (siden «Konsept: Signal»)
+
+| Del | Innhold |
+|---|---|
+| Konsepttavle og profil | Logoanalyse, signalsystemet, farger, typografi, komponenter og illustrasjoner |
+| S1 Hjem | Mobil og desktop |
+| S2 Finn ditt bompengeselskap | Interaktiv |
+| S3 Ditt kort | Ferde, med AutoPASS i hjørnet |
+| S4 Jeg har fått en faktura | Interaktiv, med fakta fra autopass.no |
+
+**Innhold:** `content/autopass-no/` har 10 sider fra autopass.no, hentet 2026-12-01, klare til seed i Sanity. Se README der for mapping og mangler.
+
+**Neste i kode:**
+1. Tema `signal` i `packages/tokens`: accent/brand `#253672`, radius 12, Figtree.
+2. `ActorCard` får toppfelt med logo og AutoPASS-hjørnemerke.
+3. `SignalSteps` som et komponert mønster som erstatter `StepIndicator`.
+
+## 5b. Tidlig utforsking (erstattet av «Signal»): tre visuelle retninger
 
 Alle tre er **Designsystemet-temaer** med de samme fargenavnene (`accent`, `brand`, `neutral` og alvorlighetsgradene). Komponentene er like, og bare tokenverdiene skifter. I Figma er de *modes* i samme variabelsamling, og i koden ligger de bak `?theme=` / `data-theme`. Vi velger én retning, eller en blanding, etter et konseptverksted.
 
