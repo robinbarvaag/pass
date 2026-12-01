@@ -8,6 +8,7 @@ import { presentationTool } from "sanity/presentation";
 import { structureTool } from "sanity/structure";
 import { internationalizedArray } from "sanity-plugin-internationalized-array";
 import { media } from "sanity-plugin-media";
+import { TranslateAction } from "./actions/translate";
 import { apiVersion, dataset, projectId, studioBasePath } from "./env";
 import { BASE_LANGUAGE, DOC_I18N_TYPES, FIELD_I18N_TYPES, LANGS } from "./languages";
 import { resolve } from "./presentation/resolve";
@@ -21,6 +22,7 @@ const languages = LANGS.map(({ id, title }) => ({ id, title }));
 const ADMIN_ONLY_TOOLS = new Set(["vision"]);
 const BLOCKED_ON_SINGLETON = new Set(["delete", "unpublish", "duplicate"]);
 const DOC_I18N = new Set<string>(DOC_I18N_TYPES);
+const TRANSLATABLE = new Set<string>([...DOC_I18N_TYPES, ...FIELD_I18N_TYPES]);
 
 // Document-level i18n types are created per language: hide the language-less default templates.
 function templates(prev: Template[]): Template[] {
@@ -34,6 +36,9 @@ export const studioConfig = defineConfig({
   projectId,
   dataset,
   theme,
+  // Token login: the «Oversett» action sends the editor's token to /api/translate, which checks
+  // it against Sanity. Cookie sessions are not readable from the page.
+  auth: { loginMethod: "token" },
   plugins: [
     structureTool({ structure, title: "Innhold" }),
     presentationTool({
@@ -72,7 +77,11 @@ export const studioConfig = defineConfig({
   schema: { types: schemaTypes, templates },
   document: {
     singletons,
-    actions: (prev: DocumentActionComponent[], ctx) =>
-      ctx.singleton ? prev.filter((a) => !BLOCKED_ON_SINGLETON.has(a.action ?? "")) : prev,
+    actions: (prev: DocumentActionComponent[], ctx) => {
+      const actions = ctx.singleton
+        ? prev.filter((a) => !BLOCKED_ON_SINGLETON.has(a.action ?? ""))
+        : prev;
+      return TRANSLATABLE.has(ctx.schemaType) ? [...actions, TranslateAction] : actions;
+    },
   },
 });

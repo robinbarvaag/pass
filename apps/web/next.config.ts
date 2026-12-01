@@ -25,7 +25,13 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   cacheLife: { default: sanity },
   // 'use cache' in @autopass/cms must be compiled by Next.
-  transpilePackages: ["@autopass/cms", "@autopass/ui", "@autopass/core", "@autopass/tokens"],
+  transpilePackages: [
+    "@autopass/cms",
+    "@autopass/ui",
+    "@autopass/core",
+    "@autopass/tokens",
+    "@autopass/translate",
+  ],
   turbopack: { root },
   images: { remotePatterns: [new URL("https://cdn.sanity.io/**")] },
   async headers() {

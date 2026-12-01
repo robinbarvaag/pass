@@ -2,7 +2,14 @@
   "$schema": "https://turborepo.com/schema.json",
   "globalDependencies": ["**/.env.*local"],
   "globalEnv": ["NEXT_PUBLIC_SANITY_*", "SANITY_PROJECT_ID", "SANITY_DATASET", "DB_STRING"],
-  "globalPassThroughEnv": ["SANITY_API_READ_TOKEN", "SANITY_API_WRITE_TOKEN", "SANITY_AUTH_TOKEN"],
+  "globalPassThroughEnv": [
+    "SANITY_API_READ_TOKEN",
+    "SANITY_API_WRITE_TOKEN",
+    "SANITY_AUTH_TOKEN",
+    "ANTHROPIC_API_KEY",
+    "TRANSLATE_PROVIDER",
+    "TRANSLATE_MODEL"
+  ],
   "tasks": {
     "build": { "dependsOn": ["^build"], "outputs": [".next/**", "!.next/cache/**", "dist/**"] },
     "dev": { "cache": false, "persistent": true },
