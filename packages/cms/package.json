@@ -12,7 +12,9 @@
     "./draft-mode": "./src/draft-mode.ts",
     "./queries": "./src/queries/index.ts",
     "./languages": "./src/languages.ts",
-    "./types": "./sanity.types.ts"
+    "./types": "./sanity.types.ts",
+    "./studio-user": "./src/studio-user.ts",
+    "./translation": "./src/translation.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
@@ -25,6 +27,7 @@
   },
   "dependencies": {
     "@autopass/core": "workspace:*",
+    "@autopass/translate": "workspace:*",
     "@sanity/client": "8.17.0",
     "@sanity/document-internationalization": "6.3.2",
     "@sanity/icons": "5.4.0",

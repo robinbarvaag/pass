@@ -1,5 +1,6 @@
 import { actor } from "./documents/actor";
 import { fritakType } from "./documents/fritak-type";
+import { glossaryTerm } from "./documents/glossary-term";
 import { notice } from "./documents/notice";
 import { page } from "./documents/page";
 import { rule } from "./documents/rule";
@@ -27,6 +28,7 @@ export const documentTypes = [
   home,
   navigation,
   settings,
+  glossaryTerm,
 ];
 
 export const objectTypes = [
