@@ -3,7 +3,6 @@ import {
   buildDocumentTranslation,
   extractDocumentUnits,
   extractFieldUnits,
-  KEEP_TERMS,
   type PatchOperation,
   type TranslateResult,
   type Unit,
@@ -19,9 +18,9 @@ import {
   useDocumentOperation,
 } from "sanity";
 import { apiVersion } from "../env";
-import { BASE_LANGUAGE, DOC_I18N_TYPES, FIELD_I18N_TYPES, LANGS } from "../languages";
+import { BASE_LANGUAGE, DOC_I18N_TYPES, FIELD_I18N_TYPES, TARGET_LANGS } from "../languages";
 
-const TARGETS = LANGS.filter((l) => l.id !== BASE_LANGUAGE);
+const TARGETS = TARGET_LANGS;
 const FIELD_TYPES = new Set<string>(FIELD_I18N_TYPES);
 const DOC_TYPES = new Set<string>(DOC_I18N_TYPES);
 const ROUTE = "/api/translate";
@@ -98,7 +97,7 @@ async function translateDocument(
   const existingId = metadata?.translations?.find((t) => t.language === target)?.value?._ref;
   if (existingId && !replace) return { state: "skipped", reason: "Finnes allerede" };
 
-  const units = extractDocumentUnits(source, { keep: KEEP_TERMS });
+  const units = extractDocumentUnits(source);
   const result = await callRoute(client, target, units);
   const translated = buildDocumentTranslation(source, units, translationsOf(result), target);
   const summary = summarize(units, result);
@@ -177,7 +176,6 @@ function TranslateDialog({ props, mode, onClose }: DialogProps) {
         const units = extractFieldUnits(source, {
           target: lang,
           onlyMissing: !replace,
-          keep: KEEP_TERMS,
         });
         if (units.length === 0) {
           set(lang, { state: "skipped", reason: "Ingen felt å oversette" });

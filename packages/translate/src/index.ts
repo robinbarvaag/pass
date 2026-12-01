@@ -12,12 +12,14 @@ export {
   isI18nArray,
   SOURCE_LANGUAGE,
 } from "./extract";
-export { glossaryFor, KEEP_TERMS } from "./glossary";
+export { BUILTIN_KEEP, buildGlossary, type GlossaryInput } from "./glossary";
 export { getAtPath, pathToString } from "./path";
+export { languageName } from "./prompt";
 export { toSlug } from "./slug";
 export {
   chunkUnits,
   type TranslateBody,
+  type TranslateOptions,
   type TranslateResult,
   translateBodySchema,
   translateUnits,

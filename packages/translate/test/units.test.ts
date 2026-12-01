@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  buildGlossary,
   chunkUnits,
-  glossaryFor,
+  languageName,
   type TranslateRequest,
   type TranslationProvider,
   toSlug,
@@ -11,7 +12,7 @@ import {
 } from "../src";
 import { decodeSpans, encodeBlock } from "../src/portable-text";
 import { protect } from "../src/protect";
-import { compareTags, unprotect } from "../src/tags";
+import { compareTags } from "../src/tags";
 
 const rich = (text: string): WireUnit => ({ id: "x", kind: "rich", text });
 
@@ -112,7 +113,12 @@ describe("portable text", () => {
 
 describe("validateUnit", () => {
   it("warns on glossary misses and large length changes", () => {
-    const glossary = glossaryFor("en");
+    const glossary = buildGlossary({
+      terms: [
+        { source: "brikke", target: "tag" },
+        { source: "rabatt", target: "discount" },
+      ],
+    });
     const result = validateUnit(
       rich("Du må ha en gyldig brikke fra et utstederselskap for å få rabatt."),
       "You need a valid chip.",
@@ -155,19 +161,24 @@ describe("chunkUnits", () => {
 
 describe("translateUnits", () => {
   const units: WireUnit[] = [
-    { id: "title", kind: "plain", text: "Betal <k0>AutoPASS</k0>-faktura" },
+    { id: "title", kind: "plain", text: "Betal AutoPASS-faktura" },
     { id: "body", kind: "rich", text: "Les <m0>vilkårene</m0>." },
   ];
 
+  const glossary = buildGlossary();
+
   function provider(
     replies: Record<string, string>[],
-  ): TranslationProvider & { calls: string[][] } {
+  ): TranslationProvider & { calls: string[][]; sent: string[] } {
     const calls: string[][] = [];
+    const sent: string[] = [];
     return {
       name: "fake",
       calls,
+      sent,
       async translate(request: TranslateRequest) {
         calls.push(request.units.map((u) => u.id));
+        sent.push(...request.units.map((u) => u.text));
         const reply = replies[calls.length - 1] ?? {};
         return {
           model: "fake-1",
@@ -185,22 +196,78 @@ describe("translateUnits", () => {
       { title: "Pay the <k0>AutoPASS</k0> invoice", body: "Read the terms." },
       { body: "Read the <m0>terms</m0>." },
     ]);
-    const result = await translateUnits(fake, { target: "en", units });
+    const result = await translateUnits(fake, { target: "en", units }, { glossary });
     expect(fake.calls).toEqual([["title", "body"], ["body"]]);
+    expect(fake.sent[0]).toContain("Betal <k0>AutoPASS</k0>-faktura");
+    // Protection is removed before the result leaves the route; mark tags stay.
     expect(result.translations).toEqual({
-      title: "Pay the <k0>AutoPASS</k0> invoice",
+      title: "Pay the AutoPASS invoice",
       body: "Read the <m0>terms</m0>.",
     });
     expect(result.issues).toEqual({});
     expect(result.usage.inputTokens).toBe(20);
-    expect(unprotect(result.translations.title ?? "")).toBe("Pay the AutoPASS invoice");
   });
 
   it("reports units that still fail instead of returning them", async () => {
     const fake = provider([{ title: "Pay the invoice" }, { title: "Pay the invoice" }]);
-    const result = await translateUnits(fake, { target: "en", units });
+    const result = await translateUnits(fake, { target: "en", units }, { glossary });
     expect(result.translations).toEqual({});
     expect(result.issues.title?.errors[0]).toMatch(/AutoPASS/);
     expect(result.issues.body?.errors).toEqual(["Mangler i svaret"]);
+  });
+});
+
+describe("translateUnits input checks", () => {
+  it("rejects source text that already contains our tags, without calling the model", async () => {
+    let called = false;
+    const fake: TranslationProvider = {
+      name: "fake",
+      async translate() {
+        called = true;
+        throw new Error("should not be called");
+      },
+    };
+    const result = await translateUnits(
+      fake,
+      { target: "en", units: [{ id: "t", kind: "plain", text: "Se <m0>her</m0>" }] },
+      { glossary: buildGlossary() },
+    );
+    expect(called).toBe(false);
+    expect(result.issues.t?.errors[0]).toMatch(/ligner en tagg/);
+  });
+});
+
+describe("buildGlossary", () => {
+  it("merges built-in names, actor names and Sanity terms; drops blanks", () => {
+    const glossary = buildGlossary({
+      keep: ["Ferde", " ", null, "Ferde"],
+      terms: [
+        { source: "brikke", target: "tag", note: "never chip" },
+        { source: "bomstasjon", target: "" },
+        { source: "Vegamot", keep: true },
+        { source: "  ", target: "x" },
+      ],
+      languageNote: "  Address the reader as Sie. ",
+    });
+    expect(glossary.keep).toEqual([
+      "AutoPASS Samvirke",
+      "AutoPASS",
+      "autopass.no",
+      "Ferde",
+      "Vegamot",
+    ]);
+    expect(glossary.terms).toEqual([{ source: "brikke", target: "tag", note: "never chip" }]);
+    expect(glossary.languageNote).toBe("Address the reader as Sie.");
+  });
+});
+
+describe("languageName", () => {
+  it.each([
+    ["en", "English"],
+    ["pl", "Polish"],
+    ["uk", "Ukrainian"],
+    ["lt", "Lithuanian"],
+  ])("%s → %s", (code, name) => {
+    expect(languageName(code)).toBe(name);
   });
 });

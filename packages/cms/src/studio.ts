@@ -22,7 +22,10 @@ const languages = LANGS.map(({ id, title }) => ({ id, title }));
 const ADMIN_ONLY_TOOLS = new Set(["vision"]);
 const BLOCKED_ON_SINGLETON = new Set(["delete", "unpublish", "duplicate"]);
 const DOC_I18N = new Set<string>(DOC_I18N_TYPES);
-const TRANSLATABLE = new Set<string>([...DOC_I18N_TYPES, ...FIELD_I18N_TYPES]);
+// The glossary is the input to translation, so it is not translated itself.
+const TRANSLATABLE = new Set<string>(
+  [...DOC_I18N_TYPES, ...FIELD_I18N_TYPES].filter((t) => t !== "glossaryTerm"),
+);
 
 // Document-level i18n types are created per language: hide the language-less default templates.
 function templates(prev: Template[]): Template[] {

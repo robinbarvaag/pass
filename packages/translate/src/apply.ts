@@ -1,14 +1,12 @@
-import { isI18nArray } from "./extract";
+import { isI18nArray, SOURCE_LANGUAGE } from "./extract";
 import { getAtPath, setAtPath } from "./path";
 import { type Block, decodeSpans, isBlock } from "./portable-text";
 import { toSlug } from "./slug";
-import { unprotect } from "./tags";
 import type { Unit } from "./types";
 
-/** Final text for a unit: protection tags removed, slugs normalized. Mark tags stay for rich. */
+/** Final text for a unit: slugs normalized, the rest trimmed. Mark tags stay for rich. */
 export function finalizeText(unit: Unit, translated: string): string {
-  const text = unprotect(translated);
-  return unit.kind === "slug" ? toSlug(text) : text.trim();
+  return unit.kind === "slug" ? toSlug(translated) : translated.trim();
 }
 
 /** Sanity patch operations, as accepted by `client.patch().…` and `patch.execute()`. */
@@ -39,7 +37,7 @@ export function applyFieldTranslations<T>(
     if (translated === undefined) continue;
     const array = getAtPath(next, unit.path);
     if (!isI18nArray(array)) throw new Error(`${unit.id} er ikke en språkliste`);
-    const source = array.find((i) => i.language === "nb");
+    const source = array.find((i) => i.language === SOURCE_LANGUAGE);
     if (!source) throw new Error(`${unit.id} mangler bokmål`);
 
     const value = finalizeText(unit, translated);

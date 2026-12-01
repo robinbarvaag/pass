@@ -1,4 +1,5 @@
 import { BellIcon } from "@sanity/icons/Bell";
+import { BookIcon } from "@sanity/icons/Book";
 import { CaseIcon } from "@sanity/icons/Case";
 import { ClockIcon } from "@sanity/icons/Clock";
 import { DocumentsIcon } from "@sanity/icons/Documents";
@@ -25,6 +26,7 @@ export const PLACED_TYPES = new Set([
   "home",
   "navigation",
   "settings",
+  "glossaryTerm",
 ]);
 
 /** Plugin types editors never open directly. */
@@ -183,6 +185,9 @@ export function buildStructure(S: StructureBuilder, context: ConfigContext) {
         ],
         ClockIcon,
       ),
+
+      S.divider().title("Oversettelse"),
+      S.documentTypeListItem("glossaryTerm").id("glossary").title("Ordliste").icon(BookIcon),
 
       S.divider().title("Navigasjon og oppsett"),
       S.listItem().singleton(SINGLETONS.navigation.id),

@@ -205,6 +205,23 @@ export type SourceInfo = {
   editorNote?: string;
 };
 
+export type GlossaryTerm = {
+  _id: string;
+  _type: "glossaryTerm";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  term?: InternationalizedArrayString;
+  keep?: boolean;
+  note?: string;
+};
+
+export type InternationalizedArrayString = Array<
+  {
+    _key: string;
+  } & InternationalizedArrayStringValue
+>;
+
 export type Settings = {
   _id: string;
   _type: "settings";
@@ -218,12 +235,6 @@ export type Settings = {
   privacyLine?: InternationalizedArrayString;
   accessibilityStatementUrl?: string;
 };
-
-export type InternationalizedArrayString = Array<
-  {
-    _key: string;
-  } & InternationalizedArrayStringValue
->;
 
 export type Navigation = {
   _id: string;
@@ -725,8 +736,9 @@ export type AllSanitySchemaTypes =
   | ContactCard
   | I18nListItem
   | SourceInfo
-  | Settings
+  | GlossaryTerm
   | InternationalizedArrayString
+  | Settings
   | Navigation
   | InternationalizedArrayText
   | Home
@@ -1228,6 +1240,19 @@ export type ACTORS_QUERY_RESULT = Array<{
   } | null;
 }>;
 
+// Source: ../../packages/cms/src/translation.ts
+// Variable: TRANSLATION_GLOSSARY_QUERY
+// Query: {  "terms": *[_type == "glossaryTerm"]{    keep,    note,    "source": term[language == "nb"][0].value,    "target": term[language == $lang][0].value  },  "names": *[_type == "actor" && defined(name)].name}
+export type TRANSLATION_GLOSSARY_QUERY_RESULT = {
+  terms: Array<{
+    keep: boolean | null;
+    note: string | null;
+    source: string | null;
+    target: string | null;
+  }>;
+  names: Array<string>;
+};
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -1239,6 +1264,7 @@ declare global {
     '*[_type == "task" && count(slug[language == $lang && value == $slug]) > 0][0]{\n  _id, icon, engineTask,\n  "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value),\n  "intro": coalesce(intro[language == $lang][0].value, intro[language == "nb"][0].value),\n  "pages": *[_type == "page" && language == $lang && ^._id in tasks[]._ref] | order(title asc){\n    _id, title, lead, "slug": slug.current\n  },\n  "rules": *[_type == "rule" && ^._id in tasks[]._ref]{\n    _id, kind, source,\n    "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value),\n    "text": coalesce(text[language == $lang][0].value, text[language == "nb"][0].value)\n  }\n}': TASK_QUERY_RESULT;
     '{\n  "pages": *[_type == "page" && defined(slug.current)]{ "slug": slug.current, "lang": language },\n  "tasks": *[_type == "task"]{ "slugs": slug[defined(value)]{ "slug": value, "lang": language } }\n}': SLUGS_QUERY_RESULT;
     '*[_type == "actor"] | order(name asc){\n  _id, actorId, name, kind, colorKey, url, phone, email,\n  "note": coalesce(note[language == $lang][0].value, note[language == "nb"][0].value),\n  "logo": logo{ alt, "url": asset->url }\n}': ACTORS_QUERY_RESULT;
+    '{\n  "terms": *[_type == "glossaryTerm"]{\n    keep,\n    note,\n    "source": term[language == "nb"][0].value,\n    "target": term[language == $lang][0].value\n  },\n  "names": *[_type == "actor" && defined(name)].name\n}': TRANSLATION_GLOSSARY_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

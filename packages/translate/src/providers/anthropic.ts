@@ -3,7 +3,7 @@
 // serverFallbacks: false; the request shape is the same.
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
-import { glossaryPrompt, RESPONSE_SCHEMA, STYLE_GUIDE, userMessage } from "../prompt";
+import { languagePrompt, RESPONSE_SCHEMA, STYLE_GUIDE, userMessage } from "../prompt";
 import type { TranslateRequest, TranslateResponse, TranslationProvider } from "../types";
 
 export const DEFAULT_MODEL = "claude-opus-5-5";
@@ -46,7 +46,7 @@ export function createClaudeProvider(options: ClaudeProviderOptions): Translatio
             { type: "text", text: STYLE_GUIDE },
             {
               type: "text",
-              text: glossaryPrompt(request.target, request.glossary),
+              text: languagePrompt(request.target, request.glossary),
               cache_control: { type: "ephemeral", ttl: "1h" },
             },
           ],

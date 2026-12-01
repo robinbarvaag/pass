@@ -1,13 +1,44 @@
 // Content languages (K26). nb is always the source. No Sanity imports: shared by schema,
 // queries, the seed script and Next.
 
+type LanguageConfig = {
+  id: string;
+  title: string;
+  nativeName: string;
+  /** Style instructions for AI translation into this language (form of address, conventions). */
+  translationNote?: string;
+};
+
+// Adding a language: add it here (and UI strings in apps/web). Studio, the site, the «Oversett»
+// action and the translation route all read this list.
 export const LANGS = [
   { id: "nb", title: "Bokmål", nativeName: "Norsk bokmål" },
-  { id: "en", title: "English", nativeName: "English" },
-  { id: "es", title: "Español", nativeName: "Español" },
-  { id: "de", title: "Deutsch", nativeName: "Deutsch" },
-  { id: "pl", title: "Polski", nativeName: "Polski" },
-] as const;
+  {
+    id: "en",
+    title: "English",
+    nativeName: "English",
+    translationNote: 'Address the reader as "you".',
+  },
+  {
+    id: "es",
+    title: "Español",
+    nativeName: "Español",
+    translationNote: 'Address the reader formally with "usted".',
+  },
+  {
+    id: "de",
+    title: "Deutsch",
+    nativeName: "Deutsch",
+    translationNote: 'Address the reader formally with "Sie".',
+  },
+  {
+    id: "pl",
+    title: "Polski",
+    nativeName: "Polski",
+    translationNote:
+      'Use second-person imperative forms as Polish public service websites do ("sprawdź", "zapłać").',
+  },
+] as const satisfies readonly LanguageConfig[];
 
 export type Locale = (typeof LANGS)[number]["id"];
 
@@ -17,6 +48,9 @@ export const LOCALES: readonly Locale[] = LANGS.map((l) => l.id);
 export function isLocale(value: unknown): value is Locale {
   return typeof value === "string" && (LOCALES as readonly string[]).includes(value);
 }
+
+/** Languages content is translated into: every configured language except the source. */
+export const TARGET_LANGS: readonly LanguageConfig[] = LANGS.filter((l) => l.id !== BASE_LANGUAGE);
 
 /** Document-level i18n: one document per language, linked by translation.metadata. */
 export const DOC_I18N_TYPES = ["page", "notice"] as const;
@@ -30,6 +64,7 @@ export const FIELD_I18N_TYPES = [
   "home",
   "navigation",
   "settings",
+  "glossaryTerm",
 ] as const;
 
 export type I18nValue<T = string> = { _key: string; language: string; value?: T };

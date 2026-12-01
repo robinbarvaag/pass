@@ -1,20 +1,20 @@
 import type { Glossary, WireUnit } from "./types";
 
-export const LANGUAGE_NAMES: Record<string, string> = {
-  en: "English",
-  es: "Spanish",
-  de: "German",
-  pl: "Polish",
-  nb: "Norwegian Bokmål",
-};
+const names = new Intl.DisplayNames(["en"], { type: "language" });
+
+/** English name of any BCP 47 code: "pl" → "Polish". No list to keep in sync. */
+export function languageName(code: string): string {
+  return names.of(code) ?? code;
+}
 
 // Stable across every call: keep it first so it can be cached. Written in English because the
-// model follows it best that way; the content itself is Norwegian.
+// model follows it best that way; the content itself is Norwegian. Nothing language-specific
+// here: that comes from LANGS (languageNote) and the glossary.
 export const STYLE_GUIDE = `You translate content for autopass.no, the public website for road tolls (bompenger) in Norway. Readers are drivers, many of them foreign visitors, hauliers and new residents who do not know the Norwegian toll system. Some are stressed because they received an invoice.
 
 Write as a public service writes to the public:
 - Plain language. Short sentences. Say what the reader must do.
-- Address the reader directly. English: "you". German: "Sie". Spanish: "usted". Polish: second-person imperative as on Polish public service sites ("sprawdź", "zapłać").
+- Address the reader directly, with the form of address given in the language notes. Without a note, use the form public service websites in the target language normally use.
 - Keep the meaning exact. Laws, rules, deadlines, amounts and conditions must not be softened, extended or summarised.
 - Do not add explanations, notes or content that is not in the source.
 - Keep amounts in Norwegian kroner as written ("kr"), but use the target language's number and date conventions around them.
@@ -31,15 +31,17 @@ Unit kinds:
 - "rich": a paragraph, heading or list item.
 - "slug": the last part of a page URL. Return a short, natural phrase in the target language that says the same thing. It is turned into a URL afterwards.`;
 
-export function glossaryPrompt(target: string, glossary: Glossary): string {
-  const name = LANGUAGE_NAMES[target] ?? target;
+/** Per-language block: stable for every call in the same language, so it is cached too. */
+export function languagePrompt(target: string, glossary: Glossary): string {
+  const name = languageName(target);
   const terms = glossary.terms.length
     ? glossary.terms
         .map((t) => `- ${t.source} → ${t.target}${t.note ? ` (${t.note})` : ""}`)
         .join("\n")
     : "- (no approved terms yet: use the established term of the Norwegian toll system)";
+  const note = glossary.languageNote ? `\nLanguage notes: ${glossary.languageNote}\n` : "";
   return `Target language: ${name} (${target}).
-
+${note}
 Approved terminology (Norwegian → ${name}). Use these terms and inflect them as needed:
 ${terms}
 
@@ -48,7 +50,7 @@ Never translate these names: ${glossary.keep.join(", ")}.`;
 
 export function userMessage(target: string, units: readonly WireUnit[]): string {
   return JSON.stringify({
-    targetLanguage: `${LANGUAGE_NAMES[target] ?? target} (${target})`,
+    targetLanguage: `${languageName(target)} (${target})`,
     units: units.map(({ id, kind, text }) => ({ id, kind, text })),
   });
 }

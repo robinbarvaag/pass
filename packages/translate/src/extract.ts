@@ -1,6 +1,5 @@
 import { isObject, pathToString } from "./path";
 import { encodeBlock, isBlock } from "./portable-text";
-import { protect } from "./protect";
 import type { Path, PathSegment, Unit, UnitKind } from "./types";
 
 export const SOURCE_LANGUAGE = "nb";
@@ -31,15 +30,14 @@ function segmentFor(item: unknown, index: number): PathSegment {
   return isObject(item) && typeof item._key === "string" ? { _key: item._key } : index;
 }
 
-function makeUnit(path: Path, kind: UnitKind, text: string, keep: readonly string[]): Unit {
-  return { id: pathToString(path), path, kind, text: kind === "slug" ? text : protect(text, keep) };
+function makeUnit(path: Path, kind: UnitKind, text: string): Unit {
+  return { id: pathToString(path), path, kind, text };
 }
 
 export type FieldExtractOptions = {
   target: string;
   /** Skip values that already have a translation in `target`. Protects manual work. */
   onlyMissing?: boolean;
-  keep?: readonly string[];
 };
 
 /**
@@ -49,7 +47,6 @@ export type FieldExtractOptions = {
  */
 export function extractFieldUnits(doc: unknown, options: FieldExtractOptions): Unit[] {
   const units: Unit[] = [];
-  const keep = options.keep ?? [];
 
   const walk = (value: unknown, path: PathSegment[]) => {
     if (isI18nArray(value)) {
@@ -58,7 +55,7 @@ export function extractFieldUnits(doc: unknown, options: FieldExtractOptions): U
       const existing = value.find((i) => i.language === options.target);
       if (options.onlyMissing && existing && filled(existing.value)) return;
       const kind: UnitKind = path.at(-1) === "slug" ? "slug" : "plain";
-      units.push(makeUnit(path, kind, source.value as string, keep));
+      units.push(makeUnit(path, kind, source.value as string));
       return;
     }
     if (Array.isArray(value)) {
@@ -82,15 +79,12 @@ const DOC_TEXT_FIELDS = new Set(["title", "lead", "question", "role"]);
 /** Never descended into: metadata, editor notes and language markers. */
 const DOC_SKIP_FIELDS = new Set(["source", "language", "textLang", "reviewedAt"]);
 
-export type DocumentExtractOptions = { keep?: readonly string[] };
-
 /**
  * Document-level i18n (page, notice): a whitelist of string fields, the slug and every Portable
  * Text block at any depth (body, callouts, FAQ answers).
  */
-export function extractDocumentUnits(doc: unknown, options: DocumentExtractOptions = {}): Unit[] {
+export function extractDocumentUnits(doc: unknown): Unit[] {
   const units: Unit[] = [];
-  const keep = options.keep ?? [];
 
   const walk = (value: unknown, path: PathSegment[]) => {
     if (Array.isArray(value)) {
@@ -99,7 +93,7 @@ export function extractDocumentUnits(doc: unknown, options: DocumentExtractOptio
         if (isBlock(item)) {
           const encoded = encodeBlock(item);
           if (!encoded) return;
-          const unit = makeUnit(itemPath, "rich", encoded.text, keep);
+          const unit = makeUnit(itemPath, "rich", encoded.text);
           units.push({ ...unit, marks: encoded.marks });
         } else walk(item, itemPath);
       });
@@ -109,9 +103,9 @@ export function extractDocumentUnits(doc: unknown, options: DocumentExtractOptio
     for (const [key, child] of Object.entries(value)) {
       if (key.startsWith("_") || DOC_SKIP_FIELDS.has(key)) continue;
       if (DOC_TEXT_FIELDS.has(key) && filled(child)) {
-        units.push(makeUnit([...path, key], "plain", child as string, keep));
+        units.push(makeUnit([...path, key], "plain", child as string));
       } else if (key === "slug" && isObject(child) && filled(child.current)) {
-        units.push(makeUnit([...path, key, "current"], "slug", child.current as string, keep));
+        units.push(makeUnit([...path, key, "current"], "slug", child.current as string));
       } else walk(child, [...path, key]);
     }
   };

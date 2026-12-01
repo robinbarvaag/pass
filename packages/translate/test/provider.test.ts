@@ -1,6 +1,6 @@
 import type Anthropic from "@anthropic-ai/sdk";
 import { describe, expect, it } from "vitest";
-import { glossaryFor } from "../src";
+import { buildGlossary } from "../src";
 import { createClaudeProvider, TranslationRefusedError } from "../src/providers/anthropic";
 
 type Params = Record<string, unknown>;
@@ -29,7 +29,7 @@ const usage = {
 const request = {
   target: "en",
   units: [{ id: "title", kind: "plain" as const, text: "Klage" }],
-  glossary: glossaryFor("en"),
+  glossary: buildGlossary({ languageNote: 'Address the reader as "you".' }),
 };
 
 describe("createClaudeProvider", () => {

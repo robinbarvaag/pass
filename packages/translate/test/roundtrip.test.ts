@@ -5,16 +5,17 @@ import { describe, expect, it } from "vitest";
 import { buildSeed } from "../../../tooling/scripts/sanity/build-seed";
 import {
   applyFieldTranslations,
+  BUILTIN_KEEP,
   buildDocumentTranslation,
   extractDocumentUnits,
   extractFieldUnits,
   getAtPath,
   isI18nArray,
-  KEEP_TERMS,
   type Unit,
   validateBatch,
 } from "../src";
 import { encodeBlock, isBlock } from "../src/portable-text";
+import { protect } from "../src/protect";
 import { unprotect } from "../src/tags";
 
 const FIELD_TYPES = new Set([
@@ -65,7 +66,7 @@ describe("seed data", () => {
 describe("field-level round trip", () => {
   it.each(fieldDocs.map((d) => [d._id, d] as const))("%s", (_id, doc) => {
     // pl: the seed has no Polish yet, so every pl item is ours.
-    const units = extractFieldUnits(doc, { target: "pl", keep: KEEP_TERMS });
+    const units = extractFieldUnits(doc, { target: "pl" });
     expect(
       validateBatch(
         units,
@@ -119,7 +120,7 @@ describe("field-level round trip", () => {
 
 describe("document-level round trip", () => {
   it.each(nbDocs.map((d) => [d._id, d] as const))("%s", (_id, doc) => {
-    const units = extractDocumentUnits(doc, { keep: KEEP_TERMS });
+    const units = extractDocumentUnits(doc);
     expect(units.length).toBeGreaterThan(0);
     const translated = buildDocumentTranslation(doc, units, identity(units), "nb");
 
@@ -130,13 +131,15 @@ describe("document-level round trip", () => {
   it("keeps links on the right words when every word changes", () => {
     const doc = nbDocs.find((d) => JSON.stringify(d).includes("handoffLink"));
     if (!doc) throw new Error("no page with handoff links");
-    const units = extractDocumentUnits(doc, { keep: KEEP_TERMS });
-    const fake = new Map(units.map((u) => [u.id, shout(u.text)]));
-    const { issues } = validateBatch(
-      units,
-      [...fake].map(([id, text]) => ({ id, text })),
-    );
+    const units = extractDocumentUnits(doc);
+    // What the route does: protect, «translate», validate against the protected source, unprotect.
+    const keep = [...BUILTIN_KEEP, "Flyt", "AutoSync"];
+    const sent = units.map((u) => ({ ...u, text: protect(u.text, keep) }));
+    const answers = sent.map((u) => ({ id: u.id, text: shout(u.text) }));
+    const { issues } = validateBatch(sent, answers);
     expect([...issues.values()].flatMap((i) => i.errors)).toEqual([]);
+    const fake = new Map(answers.map((a) => [a.id, unprotect(a.text)]));
+    expect([...fake.values()].join(" ")).toContain("AutoSync");
 
     const translated = buildDocumentTranslation(doc, units, fake, "en");
     expect(translated.language).toBe("en");
@@ -147,7 +150,7 @@ describe("document-level round trip", () => {
       const after = getAtPath(translated, unit.path);
       if (!isBlock(before) || !isBlock(after)) throw new Error("not a block");
       expect(after.markDefs).toEqual(before.markDefs);
-      expect(encodeBlock(after)?.text).toBe(unprotect(shout(unit.text)));
+      expect(encodeBlock(after)?.text).toBe(fake.get(unit.id));
     }
   });
 

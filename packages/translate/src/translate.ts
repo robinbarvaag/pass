@@ -1,11 +1,13 @@
 import { z } from "zod";
-import { glossaryFor } from "./glossary";
-import type { TranslationProvider, UnitIssues, Usage, WireUnit } from "./types";
+import { protect } from "./protect";
+import { unprotect } from "./tags";
+import type { Glossary, TranslationProvider, UnitIssues, Usage, WireUnit } from "./types";
 import { validateBatch } from "./validate";
 
 /** Request body for the translation route. Limits keep one call bounded in cost and time. */
 export const translateBodySchema = z.object({
-  target: z.enum(["en", "es", "de", "pl"]),
+  // Any BCP 47-ish code. The route checks it against the configured languages (LANGS).
+  target: z.string().regex(/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/),
   units: z
     .array(
       z.object({
@@ -66,16 +68,27 @@ const addUsage = (a: Usage, b: Usage): Usage => ({
   cacheWriteTokens: a.cacheWriteTokens + b.cacheWriteTokens,
 });
 
+/** Source text must not already contain our tags: we could not tell ours from theirs. */
+function rejectTagLike(unit: WireUnit): string | null {
+  if (/<\/?k\d+>/.test(unit.text)) return "Teksten inneholder noe som ligner en tagg (<kN>)";
+  if (unit.kind !== "rich" && /<\/?m\d+>/.test(unit.text)) {
+    return "Teksten inneholder noe som ligner en tagg (<mN>)";
+  }
+  return null;
+}
+
+export type TranslateOptions = { glossary: Glossary; signal?: AbortSignal };
+
 /**
- * Translate units with any provider: chunk, call, validate, and retry the units that failed
- * validation once. Units that still fail are reported, never returned half-translated.
+ * Translate units with any provider: protect names, chunk, call, validate, and retry the units
+ * that failed validation once. Units that still fail are reported, never returned. Returned
+ * texts have protection removed; rich texts keep their `<mN>` tags.
  */
 export async function translateUnits(
   provider: TranslationProvider,
   body: TranslateBody,
-  signal?: AbortSignal,
+  { glossary, signal }: TranslateOptions,
 ): Promise<TranslateResult> {
-  const glossary = glossaryFor(body.target);
   const translations: Record<string, string> = {};
   const issues: Record<string, UnitIssues> = {};
   let usage: Usage = { inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0 };
@@ -97,7 +110,7 @@ export async function translateUnits(
       usage = addUsage(usage, response.usage);
       const sent = chunks[i] ?? [];
       const { accepted, issues: found } = validateBatch(sent, response.units, glossary);
-      for (const [id, text] of accepted) translations[id] = text;
+      for (const [id, text] of accepted) translations[id] = unprotect(text);
       for (const unit of sent) {
         const issue = found.get(unit.id);
         if (issue) issues[unit.id] = issue;
@@ -108,7 +121,17 @@ export async function translateUnits(
     return failed;
   };
 
-  const failed = await run(body.units);
+  const protectedUnits: WireUnit[] = [];
+  for (const unit of body.units) {
+    const problem = rejectTagLike(unit);
+    if (problem) issues[unit.id] = { errors: [problem], warnings: [] };
+    else {
+      const text = unit.kind === "slug" ? unit.text : protect(unit.text, glossary.keep);
+      protectedUnits.push({ ...unit, text });
+    }
+  }
+
+  const failed = protectedUnits.length ? await run(protectedUnits) : [];
   if (failed.length) await run(failed);
   return { translations, issues, model, usage };
 }

@@ -8,10 +8,10 @@ export type Path = readonly PathSegment[];
  */
 export type UnitKind = "plain" | "rich" | "slug";
 
-/** What crosses the wire to the translation route: id, kind and the protected source text. */
+/** What crosses the wire to the translation route: id, kind and source text (mark tags only). */
 export type WireUnit = { id: string; kind: UnitKind; text: string };
 
-/** A translatable unit extracted from a document. `text` is protected (tags added). */
+/** A translatable unit extracted from a document. */
 export type Unit = WireUnit & {
   path: Path;
   /** rich only: the marks of each `<mN>` tag, by N. */
@@ -20,13 +20,16 @@ export type Unit = WireUnit & {
 
 export type UnitIssues = { errors: string[]; warnings: string[] };
 
-/** Approved term translations for one target language (PLAN §5.3). */
+/** An approved term translation for one target language (PLAN §5.3). */
 export type GlossaryTerm = { source: string; target: string; note?: string };
 
+/** Everything language-specific the model gets. Built per request from Sanity and LANGS. */
 export type Glossary = {
   /** Never translated: product and company names. Wrapped in `<kN>` before the call. */
   keep: readonly string[];
   terms: readonly GlossaryTerm[];
+  /** Style for this language, e.g. form of address. From LANGS in @autopass/cms/languages. */
+  languageNote?: string;
 };
 
 export type Usage = {
