@@ -9,6 +9,7 @@
   },
   "scripts": {
     "tokens": "designsystemet --config designsystemet.config.json --yes",
+    "build": "bun run tokens",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
