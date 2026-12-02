@@ -29,6 +29,7 @@ const nextConfig: NextConfig = {
     "@autopass/cms",
     "@autopass/ui",
     "@autopass/core",
+    "@autopass/toll-engine",
     "@autopass/tokens",
     "@autopass/translate",
   ],

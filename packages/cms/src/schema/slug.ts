@@ -11,7 +11,9 @@ export const RESERVED_SLUGS = new Set<string>([
   "api",
   "_next",
   "_vercel",
+  // Routes the app serves itself.
   "sok",
+  "bompengekalkulator",
 ]);
 
 // Tasks and reference pages share one URL namespace per language: /<slug> (nb) and /<lang>/<slug>.

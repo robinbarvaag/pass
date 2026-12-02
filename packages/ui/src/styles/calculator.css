@@ -1,0 +1,444 @@
+/* Bompengekalkulator (PLAN §6.8). Only --ds-* tokens. Sand and signal-is are derived the same
+   way as in signal.css; the route sketch borrows the «Rett vei» road from RoadSteps. */
+@layer pass-ext {
+  /* ---------- One screen: form and answer ---------- */
+
+  .pass-calc {
+    display: grid;
+    gap: var(--ds-size-8);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "form" "result";
+  }
+
+  .pass-calc__head {
+    grid-area: head;
+    display: grid;
+    gap: var(--ds-size-3);
+    min-inline-size: 0;
+    max-inline-size: 48rem;
+
+    & > * {
+      margin: 0;
+    }
+
+    /* «Bompengekalkulator» is one long word; at 320 px it must break, not scroll sideways. */
+    & h1 {
+      hyphens: auto;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .pass-calc__form {
+    grid-area: form;
+    min-inline-size: 0;
+  }
+
+  .pass-calc__result {
+    grid-area: result;
+    display: grid;
+    align-content: start;
+    gap: var(--ds-size-6);
+    min-inline-size: 0;
+  }
+
+  @media (min-width: 64rem) {
+    .pass-calc {
+      grid-template-columns: minmax(20rem, 26rem) minmax(0, 1fr);
+      grid-template-areas: "head head" "form result";
+      column-gap: var(--ds-size-10);
+    }
+
+    .pass-calc__form {
+      align-self: start;
+    }
+  }
+
+  /* ---------- The form, on a sand card ---------- */
+
+  .pass-calc-form {
+    display: grid;
+    gap: var(--ds-size-6);
+    padding: var(--ds-size-6);
+    border-radius: var(--ds-border-radius-xl);
+    background: color-mix(
+      in srgb,
+      var(--ds-color-sol-background-tinted) 55%,
+      var(--ds-color-neutral-background-tinted)
+    );
+    color: var(--ds-color-neutral-text-default);
+
+    & .ds-fieldset,
+    & .ds-field {
+      margin: 0;
+    }
+  }
+
+  .pass-calc-form__heading {
+    margin: 0;
+    color: var(--ds-color-accent-text-default);
+  }
+
+  .pass-calc-form__places {
+    display: grid;
+    gap: var(--ds-size-4);
+  }
+
+  .pass-calc-form__note {
+    margin: 0;
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+  }
+
+  .pass-calc-form__pair {
+    display: grid;
+    gap: var(--ds-size-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  }
+
+  .pass-calc-form__options {
+    display: grid;
+    gap: var(--ds-size-2) var(--ds-size-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  }
+
+  .pass-calc-form__agreement {
+    padding: var(--ds-size-4);
+    border-radius: var(--ds-border-radius-lg);
+    background: var(--ds-color-neutral-background-default);
+  }
+
+  .pass-calc-form__submit {
+    justify-self: start;
+  }
+
+  /* ---------- «Full signal»: the total on navy ---------- */
+
+  .pass-toll-total {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    gap: var(--ds-size-2);
+    padding: var(--ds-size-8) var(--ds-size-6);
+    padding-inline-end: var(--ds-size-18);
+    border-radius: var(--ds-border-radius-xl);
+
+    & > * {
+      margin: 0;
+    }
+
+    &:focus-visible {
+      outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
+      outline-offset: var(--ds-border-width-focus);
+    }
+  }
+
+  .pass-toll-total__mark {
+    position: absolute;
+    top: var(--ds-size-4);
+    right: var(--ds-size-4);
+    inline-size: var(--ds-size-14);
+    block-size: var(--ds-size-14);
+  }
+
+  .pass-toll-total__eyebrow {
+    color: var(--ds-color-accent-base-contrast-subtle);
+    font-size: var(--ds-body-xs-font-size);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .pass-toll-total__route {
+    color: inherit;
+    font-size: var(--ds-heading-xs-font-size);
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: var(--ds-heading-xs-line-height);
+  }
+
+  .pass-toll-total__amount {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--ds-size-2);
+    margin-block-start: var(--ds-size-2);
+  }
+
+  .pass-toll-total__number {
+    font-size: var(--ds-heading-2xl-font-size);
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  .pass-toll-total__unit {
+    font-size: var(--ds-heading-md-font-size);
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  .pass-toll-total__label {
+    flex-basis: 100%;
+    color: var(--ds-color-accent-base-contrast-subtle);
+    font-size: var(--ds-body-md-font-size);
+  }
+
+  .pass-toll-total__other {
+    font-size: var(--ds-body-lg-font-size);
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  .pass-toll-total__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-size-1) var(--ds-size-4);
+    margin-block-start: var(--ds-size-3);
+    padding: var(--ds-size-3) 0 0;
+    border-block-start: var(--ds-border-width-default) solid
+      var(--ds-color-accent-base-contrast-subtle);
+    list-style: none;
+    color: var(--ds-color-accent-base-contrast-subtle);
+    font-size: var(--ds-body-sm-font-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- Sketch and savings side by side ---------- */
+
+  .pass-route-sketch {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: var(--ds-border-radius-xl);
+    background: color-mix(
+      in srgb,
+      var(--ds-color-signal-background-tinted) 70%,
+      var(--ds-color-signal-surface-tinted)
+    );
+  }
+
+  .pass-toll-overview {
+    display: grid;
+    gap: var(--ds-size-6);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    align-items: stretch;
+
+    /* The sketch fills its cell next to the card; the drawing stays centred in it. */
+    & > :has(> .pass-route-sketch),
+    & > .pass-route-sketch {
+      min-block-size: 14rem;
+    }
+
+    & > :has(> .pass-route-sketch) > .pass-route-sketch {
+      block-size: 100%;
+    }
+
+    /* Keep the Offset-strek motif a spot illustration here, not a hero. */
+    & .pass-fact .pass-fact__illustration :is(svg, img) {
+      inline-size: 9rem;
+    }
+  }
+
+  .pass-route-sketch__band {
+    stroke: var(--ds-color-neutral-background-default);
+    stroke-width: 14;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pass-route-sketch__dash {
+    stroke: var(--ds-color-accent-base-default);
+    stroke-width: 3;
+    stroke-dasharray: 7 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pass-route-sketch__start {
+    fill: var(--ds-color-neutral-background-default);
+    stroke: var(--ds-color-accent-base-default);
+    stroke-width: 3;
+  }
+
+  .pass-route-sketch__stop {
+    & circle {
+      fill: var(--ds-color-accent-base-default);
+      stroke: var(--ds-color-neutral-background-default);
+      stroke-width: 2;
+    }
+
+    & text {
+      fill: var(--ds-color-accent-base-contrast-default);
+      font-size: var(--ds-body-xs-font-size);
+      font-weight: var(--ds-font-weight-semibold);
+      font-family: inherit;
+    }
+  }
+
+  .pass-route-sketch__end {
+    & circle {
+      fill: var(--ds-color-accent-base-default);
+    }
+
+    & path {
+      stroke: var(--ds-color-signal-base-default);
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+  }
+
+  /* ---------- Passages along Rett vei-linjen ---------- */
+
+  .pass-toll-passages .pass-road-steps__item {
+    padding-block-end: var(--ds-size-6);
+  }
+
+  .pass-toll-passage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--ds-size-1) var(--ds-size-4);
+    align-items: baseline;
+
+    & p {
+      margin: 0;
+    }
+  }
+
+  .pass-toll-passage__when {
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pass-toll-passage__price {
+    grid-row: 1;
+    grid-column: 2;
+    display: grid;
+    justify-items: end;
+    font-variant-numeric: tabular-nums;
+
+    & strong {
+      font-size: var(--ds-body-lg-font-size);
+      color: var(--ds-color-accent-text-default);
+    }
+  }
+
+  .pass-toll-passage__other {
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-xs-font-size);
+  }
+
+  .pass-toll-passage__chips {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-size-2);
+    margin: var(--ds-size-1) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* ---------- «Slik regnet vi» ---------- */
+
+  .pass-how__content {
+    display: grid;
+    gap: var(--ds-size-5);
+  }
+
+  .pass-how__group {
+    display: grid;
+    gap: var(--ds-size-2);
+
+    & > h3,
+    & > h4 {
+      margin: 0;
+      color: var(--ds-color-accent-text-default);
+    }
+  }
+
+  .pass-how__list {
+    display: grid;
+    gap: var(--ds-size-2);
+    margin: 0;
+    padding-inline-start: var(--ds-size-5);
+  }
+
+  .pass-how__assumption {
+    vertical-align: baseline;
+  }
+
+  .pass-how__footer {
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+
+    & p {
+      margin: 0 0 var(--ds-size-2);
+    }
+  }
+
+  /* ---------- Estimate, price date and source ---------- */
+
+  .pass-toll-note {
+    display: grid;
+    gap: var(--ds-size-2);
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+
+    & p {
+      margin: 0;
+    }
+  }
+
+  .pass-toll-note__date {
+    color: var(--ds-color-neutral-text-default);
+  }
+
+  /* ---------- Before the first calculation ---------- */
+
+  .pass-calc-empty {
+    display: grid;
+    justify-items: start;
+    gap: var(--ds-size-4);
+    padding: var(--ds-size-8) var(--ds-size-6);
+    border: var(--ds-border-width-default) dashed var(--ds-color-neutral-border-subtle);
+    border-radius: var(--ds-border-radius-xl);
+    color: var(--ds-color-neutral-text-subtle);
+
+    & .pass-illu {
+      inline-size: min(12rem, 60%);
+      block-size: auto;
+    }
+
+    & p {
+      margin: 0;
+      max-inline-size: 36rem;
+    }
+  }
+
+  /* ---------- Motion and forced colours ---------- */
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pass-toll-total .pass-signal-mark__arc[data-lit] {
+      animation: pass-calc-arc-in 360ms ease-out both;
+    }
+
+    .pass-toll-total .pass-signal-mark__arc:nth-of-type(2) {
+      animation-delay: 120ms;
+    }
+
+    .pass-toll-total .pass-signal-mark__arc:nth-of-type(3) {
+      animation-delay: 240ms;
+    }
+  }
+
+  @keyframes pass-calc-arc-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .pass-toll-total,
+    .pass-calc-form,
+    .pass-route-sketch {
+      border: 1px solid CanvasText;
+    }
+  }
+}

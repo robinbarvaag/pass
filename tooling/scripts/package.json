@@ -9,10 +9,12 @@
     "seed:sanity": "bun seed-sanity.ts",
     "statement:apply": "bun --env-file=../../.env.local apply-statement.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "toll-data": "bun toll-data.ts"
   },
   "dependencies": {
     "@autopass/core": "workspace:*",
+    "@autopass/toll-engine": "workspace:*",
     "@sanity/client": "8.17.0",
     "lexorank": "1.0.5"
   },

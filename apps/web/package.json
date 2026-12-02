@@ -17,6 +17,7 @@
     "@autopass/cms": "workspace:*",
     "@autopass/core": "workspace:*",
     "@autopass/tokens": "workspace:*",
+    "@autopass/toll-engine": "workspace:*",
     "@autopass/translate": "workspace:*",
     "@autopass/ui": "workspace:*",
     "next": "16.4.6",
