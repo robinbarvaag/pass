@@ -487,7 +487,6 @@
 
   .pass-road-line__dot,
   .pass-road-steps__dot,
-  .pass-wdw__dot,
   .pass-wdw__arrive {
     flex: none;
     display: block;
@@ -910,23 +909,15 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--ds-size-4);
     padding-inline-start: calc(var(--pass-wdw-lane) + var(--pass-wdw-gap));
+    /* The road is drawn per card: a trunk down the lane and an exit into the card. */
+    --pass-wdw-arrive: var(--ds-size-6);
+    /* Where the exit leaves the lane, from the card's top: one row gap above it. */
+    --pass-wdw-exit-at: calc(var(--ds-size-4) * -1);
+  }
 
-    /* The road runs from «Du» to the dot, in a lane along the cards. */
-    &::before {
-      content: "";
-      position: absolute;
-      inset-block: var(--ds-size-5) calc(var(--pass-road-dot) / 2);
-      inset-inline-start: 0;
-      inline-size: var(--pass-wdw-lane);
-      background:
-        repeating-linear-gradient(
-          to bottom,
-          var(--pass-road-dash) 0 var(--pass-road-dash-length),
-          transparent var(--pass-road-dash-length) calc(var(--pass-road-dash-length) * 2)
-        )
-        center / var(--pass-road-dash-width) 100% no-repeat,
-        var(--pass-road-band);
-    }
+  /* Full cards: turn in level with the heading (card padding + half the mark). */
+  .pass-wdw__road[data-layout="list"] {
+    --pass-wdw-exit-at: var(--ds-size-1);
   }
 
   .pass-wdw__start {
@@ -956,22 +947,35 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
 
-    /* A stop on the road beside each card. */
+    /* The trunk: down the lane from the card above, through this card to the next. */
     &::before {
       content: "";
       position: absolute;
-      inset-block-start: var(--ds-size-6);
-      inset-inline-start: calc(
-        (var(--pass-wdw-lane) + var(--pass-wdw-gap)) *
-        -1 +
-        (var(--pass-wdw-lane) - var(--ds-size-4)) /
-        2
-      );
-      inline-size: var(--ds-size-4);
-      block-size: var(--ds-size-4);
-      border-radius: var(--ds-border-radius-full);
-      background: var(--pass-road-dash);
+      inset-block: calc(var(--ds-size-4) * -1) 0;
+      inset-inline-start: calc((var(--pass-wdw-lane) + var(--pass-wdw-gap)) * -1);
+      inline-size: var(--pass-wdw-lane);
+      background:
+        linear-gradient(to bottom, var(--pass-road-dash) 50%, transparent 0) center
+        calc(var(--pass-wdw-drive) * -1) / var(--pass-road-dash-width)
+        calc(var(--pass-road-dash-length) * 2) repeat-y,
+        var(--pass-road-band);
     }
+
+    /* The last card: the trunk only reaches its exit, and the road ends there. */
+    &:last-child::before {
+      inset-block-end: auto;
+      block-size: max(0px, calc(var(--pass-wdw-exit-at) + var(--ds-size-4)));
+    }
+  }
+
+  /* AutoPASS: the scheme over every road. A sign spanning the lane, so the road runs under it. */
+  .pass-wdw__role[data-frame] {
+    /* Positioned, so it paints over the trunk (an absolutely positioned ::before). */
+    position: relative;
+    margin-inline-start: calc((var(--pass-wdw-lane) + var(--pass-wdw-gap)) * -1);
+    border: 2px solid var(--ds-color-accent-border-default);
+    border-block-start-width: var(--ds-size-2);
+    box-shadow: 0 var(--ds-size-1) 0 var(--ds-color-accent-border-subtle);
   }
 
   .pass-wdw__role {
@@ -1019,31 +1023,12 @@
     font-weight: var(--ds-font-weight-semibold);
   }
 
-  .pass-wdw__dot {
-    margin-inline-start: calc(
-      (var(--pass-wdw-lane) + var(--pass-wdw-gap)) *
-      -1 +
-      (var(--pass-wdw-lane) - var(--pass-road-dot)) /
-      2
-    );
-    position: relative;
-  }
-
   /* Fork: the road from «Du» splits in a Y, one branch per condition, and each branch ends in
      a dot on its card. Narrow: a lane down the inline start that turns off into each card. */
   .pass-wdw__fork {
     flex: 1 1 30rem;
     min-inline-size: 0;
     container-type: inline-size;
-  }
-
-  .pass-wdw__road:is([data-layout="fork"], [data-layout="diagonal"]) {
-    --pass-wdw-arrive: var(--ds-size-6);
-
-    /* The lane is drawn per card instead, so the trunk can stop at the last exit. */
-    &::before {
-      display: none;
-    }
   }
 
   .pass-wdw__fork-road,
@@ -1074,35 +1059,14 @@
     stroke: var(--pass-road-dash);
     stroke-width: var(--pass-road-dash-width);
     stroke-dasharray: var(--pass-road-dash-length) var(--pass-road-dash-length);
+    stroke-dashoffset: var(--pass-wdw-drive);
   }
 
-  /* Narrow: the trunk runs through every card but the last, where its exit ends the road. */
-  .pass-wdw__road:is([data-layout="fork"], [data-layout="diagonal"]) .pass-wdw__item::before {
-    inset-block: calc(var(--ds-size-4) * -1) 0;
-    inset-inline-start: calc((var(--pass-wdw-lane) + var(--pass-wdw-gap)) * -1);
-    inline-size: var(--pass-wdw-lane);
-    block-size: auto;
-    border-radius: 0;
-    background:
-      repeating-linear-gradient(
-        to bottom,
-        var(--pass-road-dash) 0 var(--pass-road-dash-length),
-        transparent var(--pass-road-dash-length) calc(var(--pass-road-dash-length) * 2)
-      )
-      center / var(--pass-road-dash-width) 100% no-repeat,
-      var(--pass-road-band);
-  }
-
-  .pass-wdw__road:is([data-layout="fork"], [data-layout="diagonal"])
-    .pass-wdw__item:last-child::before {
-    display: none;
-  }
-
-  /* The exit leaves the lane where the trunk enters the card (one row gap above it) and meets
-     the card edge; its box is lane + gap square, the unit grid the EXIT path is drawn on. */
+  /* The exit leaves the lane at --pass-wdw-exit-at and meets the card edge; its box is lane +
+     gap square, the unit grid the EXIT path is drawn on. */
   .pass-wdw__exit {
     position: absolute;
-    inset-block-start: calc(var(--ds-size-4) * -1);
+    inset-block-start: var(--pass-wdw-exit-at);
     inset-inline-start: calc((var(--pass-wdw-lane) + var(--pass-wdw-gap)) * -1);
     inline-size: calc(var(--pass-wdw-lane) + var(--pass-wdw-gap));
     block-size: calc(var(--pass-wdw-lane) + var(--pass-wdw-gap));
@@ -1111,11 +1075,11 @@
   .pass-wdw__arrive {
     position: absolute;
     z-index: 1;
-    /* 10 of 12 units down the exit box, which starts one row gap above the card. */
+    /* 10 of 12 units down the exit box. */
     inset-block-start: calc(
+      var(--pass-wdw-exit-at) +
       (var(--pass-wdw-lane) + var(--pass-wdw-gap)) *
-      10 / 12 -
-      var(--ds-size-4)
+      10 / 12
     );
     inset-inline-start: 0;
     inline-size: var(--pass-wdw-arrive);
@@ -1262,6 +1226,28 @@
     }
   }
 
+  /* Driving: as «Hvem gjør hva» scrolls into view the dashes run along the road towards the
+     cards. Scroll-driven, so it follows the reader; static where unsupported or unwanted. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .pass-wdw__road {
+        animation: pass-wdw-drive linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 60%;
+      }
+    }
+  }
+
+  @keyframes pass-wdw-drive {
+    from {
+      --pass-wdw-drive: calc(var(--pass-road-dash-length) * 12);
+    }
+
+    to {
+      --pass-wdw-drive: 0px;
+    }
+  }
+
   /* ---------- Reduced motion: show the state, skip the movement ---------- */
 
   @media (prefers-reduced-motion: reduce) {
@@ -1290,4 +1276,11 @@
       stroke: CanvasText;
     }
   }
+}
+
+/* Registered so the road's dash offset can animate (@property is not allowed inside @layer). */
+@property --pass-wdw-drive {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
 }

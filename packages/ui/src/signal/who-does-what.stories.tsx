@@ -12,6 +12,7 @@ const roles: WhoDoesWhatRole[] = [
     when: "Du vil forstå hvordan bompenger fungerer.",
     link: { href: "/om-bompengeordningen", label: "Om bompengeordningen" },
     mark: <PrikkenIcon name="toll" />,
+    frame: true,
   },
   {
     id: "utsteder",
@@ -69,7 +70,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Den sandfargede «Hvem gjør hva»-seksjonen fra forsiden. Den forklarer de tre rollene, AutoPASS-ordningen, utstederen og bompengeselskapet, side om side, bundet sammen av Rett vei-linjen fra «Du» til prikken. Seksjonen svarer på «hvem skal jeg kontakte?» før brukeren må spørre, og sender videre til veiviseren. Ett kort kan løftes fram i navy som det svaret flest leter etter. Den har tre oppsett: «list» med fulle kort langs en loddrett vei, «diagonal» (forsiden) der én vei faller skrått fra «Du» og kortene står trinnvis langs den, og «fork» der veien fra «Du» deler seg i en Y med én gren og ett kort per vilkår, og hver gren ender i sin egen prikk. Gaffelen viser det som faktisk skjer: du går ikke innom alle rollene, avtalen avgjør hvilken vei du tar. Veien er pynt; kortene er en liste, og vilkåret («Med avtale», «Uten avtale») står i teksten, så fargen aldri bærer meningen alene. Selve rutingen skjer alltid i `resolveActor`; denne seksjonen bare forklarer.",
+          "Den sandfargede «Hvem gjør hva»-seksjonen fra forsiden. Den forklarer de tre rollene, AutoPASS-ordningen, utstederen og bompengeselskapet, side om side, bundet sammen av Rett vei-linjen fra «Du» til prikken. Seksjonen svarer på «hvem skal jeg kontakte?» før brukeren må spørre, og sender videre til veiviseren. Ett kort kan løftes fram i navy som det svaret flest leter etter. Den har tre oppsett: «list» med fulle kort langs en loddrett vei som svinger av inn i hvert kort (en rolle med `frame`, AutoPASS-ordningen, er et skilt veien går under, ikke en avkjøring), «diagonal» (forsiden) der én vei faller skrått fra «Du» og kortene står trinnvis langs den, og «fork» der veien fra «Du» deler seg i en Y med én gren og ett kort per vilkår, og hver gren ender i sin egen prikk. Gaffelen viser det som faktisk skjer: du går ikke innom alle rollene, avtalen avgjør hvilken vei du tar. Stiplene «kjører» mot kortene når seksjonen scrolles inn, med mindre brukeren har bedt om redusert bevegelse. Veien er pynt; kortene er en liste, og vilkåret («Med avtale», «Uten avtale») står i teksten, så fargen aldri bærer meningen alene. Selve rutingen skjer alltid i `resolveActor`; denne seksjonen bare forklarer.",
       },
     },
   },

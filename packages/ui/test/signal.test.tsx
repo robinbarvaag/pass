@@ -235,7 +235,10 @@ describe("WhoDoesWhat", () => {
     expect(screen.getByText("Kontakt dem når:")).toBeTruthy();
     expect(screen.getByRole("link", { name: "Finn ut hvem du skal kontakte" })).toBeTruthy();
     expect(container.querySelectorAll(".pass-on-navy")).toHaveLength(1);
-    expect(container.querySelector(".pass-wdw__dot")?.getAttribute("aria-hidden")).toBe("true");
+    // The road turns off into every card and ends in a dot on each; all decoration.
+    const arrivals = container.querySelectorAll(".pass-wdw__arrive");
+    expect(arrivals).toHaveLength(3);
+    for (const dot of arrivals) expect(dot.getAttribute("aria-hidden")).toBe("true");
     await expectNoAxeViolations(container);
   });
 
@@ -252,6 +255,21 @@ describe("WhoDoesWhat", () => {
     expect(screen.getAllByRole("heading", { level: 4 })).toHaveLength(3);
     expect(screen.getByText("You")).toBeTruthy();
     expect(screen.getByText("Roles")).toBeTruthy();
+  });
+
+  it("draws the scheme as a sign over the road, not a turn, and keeps it in the list", async () => {
+    const { container } = render(
+      <WhoDoesWhat
+        heading="Avtalen din bestemmer hvem du kontakter"
+        roles={roles.map((role) => (role.id === "ordningen" ? { ...role, frame: true } : role))}
+      />,
+    );
+    const items = within(screen.getByRole("list")).getAllByRole("listitem");
+    expect(items).toHaveLength(3);
+    expect(items[0]?.hasAttribute("data-frame")).toBe(true);
+    expect(items[0]?.querySelector(".pass-wdw__arrive")).toBeNull();
+    expect(container.querySelectorAll(".pass-wdw__arrive")).toHaveLength(2);
+    await expectNoAxeViolations(container);
   });
 
   it("forks into a list of conditions in text, with the road as decoration", async () => {
@@ -293,9 +311,9 @@ describe("WhoDoesWhat", () => {
     const arrivals = container.querySelectorAll(".pass-wdw__arrive");
     expect(arrivals).toHaveLength(2);
     for (const dot of arrivals) expect(dot.getAttribute("aria-hidden")).toBe("true");
-    // No role headings and no single end dot in the fork; «Du» still starts the road.
+    // No role headings in the fork; «Du» still starts the road.
     expect(within(region).getAllByRole("heading")).toHaveLength(1);
-    expect(container.querySelector(".pass-wdw__dot")).toBeNull();
+
     expect(screen.getByText("Du")).toBeTruthy();
     await expectNoAxeViolations(container);
   });
