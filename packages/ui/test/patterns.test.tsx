@@ -187,6 +187,28 @@ describe("small patterns", () => {
     expect(container.querySelectorAll("path[data-lit]")).toHaveLength(3);
   });
 
+  it("SignalSteps on the road lights the gantries from the outside in and shows you on it", () => {
+    const { container } = render(
+      <SignalSteps variant="road" current={2} total={3} title="Kjøpt bil" />,
+    );
+    expect(screen.getByText("Steg 2 av 3")).toBeTruthy();
+    expect(container.querySelector(".pass-signal-steps__road")?.getAttribute("aria-hidden")).toBe(
+      "true",
+    );
+    const gantries = [...container.querySelectorAll(".pass-signal-steps__gantries path")];
+    expect(gantries.map((p) => p.hasAttribute("data-lit"))).toEqual([false, true, true]);
+    expect(container.querySelector(".pass-signal-steps__you")).not.toBeNull();
+  });
+
+  it("SignalSteps on the road has reached the dot when done", () => {
+    const { container } = render(<SignalSteps variant="road" current={3} total={3} done />);
+    expect(screen.getByText("Full signal")).toBeTruthy();
+    expect(container.querySelectorAll(".pass-signal-steps__gantries path[data-lit]")).toHaveLength(
+      3,
+    );
+    expect(container.querySelector(".pass-signal-steps__you")).toBeNull();
+  });
+
   it("OfficialBar links to the fraud guide", () => {
     render(<OfficialBar />);
     expect(
