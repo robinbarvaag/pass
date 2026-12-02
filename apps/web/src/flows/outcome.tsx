@@ -1,16 +1,16 @@
 import { cachedSanity, type DynamicFetchOptions } from "@autopass/cms/live";
 import { ACTOR_BY_ID_QUERY } from "@autopass/cms/queries";
 import type { ACTOR_BY_ID_QUERY_RESULT } from "@autopass/cms/types";
-import type { RouteContext, RouteResult, RoutingData } from "@autopass/core/routing";
+import type { RouteContext, RoutingData } from "@autopass/core/routing";
 import { ActorCard, bpsCompanies, Heading, Paragraph } from "@autopass/ui";
 import { stegaClean } from "next-sanity";
 import { useId } from "react";
 import { formatDate } from "@/lib/i18n";
 import { CardActions } from "./card-actions";
+import { type ActorResult, outcomeAction, reasonText } from "./outcome-model";
 import { hostOf, InternalLink } from "./steps";
 import type { FlowStrings } from "./strings";
 
-type ActorResult = Extract<RouteResult, { kind: "actor" }>;
 type ActorDoc = NonNullable<ACTOR_BY_ID_QUERY_RESULT>;
 
 export async function loadActor(actorId: string, lang: string, opts: DynamicFetchOptions) {
@@ -21,55 +21,6 @@ export async function loadActor(actorId: string, lang: string, opts: DynamicFetc
   });
   // The card compares purposes and ids, so stega markers must go (preview only).
   return data ? stegaClean(data) : null;
-}
-
-/** The handoff for the engine's purpose, the one for this fritak type first. */
-export function pickHandoff(actor: ActorDoc, result: ActorResult, ctx: RouteContext) {
-  const fritakId =
-    typeof ctx.fritakType === "string" && ctx.fritakType !== "unknown" ? ctx.fritakType : null;
-  const matching = (actor.handoffs ?? []).filter(
-    (h) => stegaClean(h.purpose) === result.handoff && h.url,
-  );
-  return (
-    (fritakId ? matching.find((h) => stegaClean(h.fritakId) === fritakId) : undefined) ??
-    matching.find((h) => !h.fritakId) ??
-    matching[0] ??
-    null
-  );
-}
-
-/** «Hvorfor Ferde»: the engine's ReasonCode in words, with the place or station it used. */
-export function reasonText(
-  s: FlowStrings,
-  result: ActorResult,
-  name: string,
-  data: RoutingData,
-): string {
-  const via = result.via ?? {};
-  switch (result.reason) {
-    case "bosted": {
-      const kommune = via.kommunenr ? data.kommuner[via.kommunenr]?.name : undefined;
-      const postcode = via.postcode ? data.postcodes[via.postcode] : undefined;
-      const place = kommune
-        ? s.reasons.kommune(kommune)
-        : postcode && via.postcode
-          ? `${via.postcode} ${postcode.place}`
-          : "";
-      return place ? `${s.reasons.bosted(place)} ${s.reasons.bostedWhy}` : s.reasons.bostedWhy;
-    }
-    case "postcodeOverride":
-      return s.reasons.postcodeOverride(via.postcode ?? "", name);
-    case "invoiceSender":
-      return s.reasons.invoiceSender(name);
-    case "agreementIssuer":
-      return s.reasons.agreementIssuer(name);
-    case "stationOwner": {
-      const station = via.stationId ? data.stations[via.stationId]?.name : undefined;
-      return s.reasons.stationOwner(station ?? "", name);
-    }
-    case "foreignNoAgreement":
-      return s.reasons.foreignNoAgreement;
-  }
 }
 
 /**
@@ -97,12 +48,11 @@ export function ActorOutcome({
 }) {
   const asideId = useId();
   const name = actor.name ?? data.actors[result.actor]?.name ?? result.actor;
-  const handoff = pickHandoff(actor, result, ctx);
-  const href = handoff?.url ?? actor.url;
-  if (!href) return null;
+  const action = outcomeAction(s, actor, result, ctx, name);
+  if (!action) return null;
 
   const checked = formatDate(actor.reviewedAt, locale);
-  const prepare = (handoff?.whatYouNeed ?? []).flatMap((i) => (i.text ? [i.text] : []));
+  const { prepare } = action;
   const phone = stegaClean(actor.phone);
   const colorKey = stegaClean(actor.colorKey);
   // Until the logos are uploaded to Sanity (seed --apply), BPS cards use the local brand files.
@@ -113,7 +63,8 @@ export function ActorOutcome({
     actor.kind === "bps" && (result.reason === "bosted" || result.reason === "postcodeOverride");
 
   const title = s.card.title(name);
-  const host = hostOf(stegaClean(href));
+  const href = stegaClean(action.href);
+  const host = hostOf(href);
 
   return (
     <>
@@ -122,10 +73,10 @@ export function ActorOutcome({
         title={title}
         headingLevel={1}
         color={colorKey ?? "accent"}
-        reason={reasonText(s, result, name, data)}
+        reason={reasonText(s, result, name, data, ctx.task)}
         action={{
-          href: stegaClean(href),
-          label: handoff?.label ?? s.card.action[result.handoff](name),
+          href,
+          label: action.label,
           destination: host,
           notice: s.card.leaving(host),
         }}
@@ -154,7 +105,7 @@ export function ActorOutcome({
         title={title}
         labels={{ share: s.card.share, print: s.card.print, copied: s.card.copied }}
       />
-      {result.handoff === "fritak" && agreementTask ? (
+      {action.agreementNote && agreementTask ? (
         <section aria-labelledby={asideId} className="site-flow__note">
           <Heading level={2} data-size="sm" id={asideId}>
             {s.card.noAgreementTitle}

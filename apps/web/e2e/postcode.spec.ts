@@ -78,6 +78,13 @@ test("5003 from the home page ends on Ferde's card", async ({ page }) => {
   expect(targetAttr).not.toBe("_blank");
   await expect(card.getByText("Du forlater autopass.no og går til ferde.no.")).toBeVisible();
 
+  // A contact card, not a fritak card: no fritak button, requirements or agreement upsell.
+  await expect(handoff).toHaveAccessibleName(/^Kontakt Ferde/);
+  await expect(card.getByText("Ferde er bompengeselskapet der du bor.")).toBeVisible();
+  await expect(page.getByRole("main").getByText(/Søk fritak/)).toHaveCount(0);
+  await expect(card.getByRole("heading", { name: "Dette trenger du" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Har du ikke avtale ennå?" })).toHaveCount(0);
+
   // «Dine svar» repeats the answer in words, with a way back to change it.
   const answers = page.getByRole("region", { name: "Dine svar" });
   await expect(answers.getByText("5003 Bergen")).toBeVisible();

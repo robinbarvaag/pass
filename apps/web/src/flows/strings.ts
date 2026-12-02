@@ -205,6 +205,7 @@ const nb = {
   reasons: {
     bosted: (place: string) => `Du er folkeregistrert i ${place}.`,
     bostedWhy: "Det er bompengeselskapet der du bor, som behandler saken.",
+    bostedCompany: (name: string) => `${name} er bompengeselskapet der du bor.`,
     postcodeOverride: (pc: string, name: string) => `Postnummeret ${pc} hører til ${name}.`,
     invoiceSender: (name: string) =>
       `${name} står øverst på fakturaen. Det er avsenderen som kan svare på fakturaen og behandle saken.`,
@@ -419,6 +420,7 @@ const en: FlowStrings = {
   reasons: {
     bosted: (place) => `You are registered as living in ${place}.`,
     bostedWhy: "The toll company where you live handles the case.",
+    bostedCompany: (name) => `${name} is the toll company where you live.`,
     postcodeOverride: (pc, name) => `The postcode ${pc} belongs to ${name}.`,
     invoiceSender: (name) =>
       `${name} is at the top of the invoice. The sender can answer questions about it and handle the case.`,

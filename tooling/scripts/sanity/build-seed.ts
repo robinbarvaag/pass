@@ -197,7 +197,12 @@ const ISSUER_AUDIENCES: Record<string, string[]> = {
   skyttelpass: ["privatperson", "bedrift", "utenlandsk"],
 };
 
+/**
+ * foreign-vehicles.json: «register for an account on Epass24» and «Contact Epass24» both link to
+ * customer-support; «File an appeal here» links to /appeal/.
+ */
 const EPASS24_HANDOFFS = [
+  { purpose: "kontakt", url: "https://www.epass24.com/customer-support" },
   { purpose: "registrering", url: "https://www.epass24.com/customer-support" },
   { purpose: "klage", url: "https://www.epass24.com/appeal/" },
 ];
@@ -224,6 +229,18 @@ function bpsHandoffs(url: string): HandoffSeed[] {
   ];
 }
 
+/**
+ * Issuers: «Ta kontakt med ett av følgende utstederselskap for å tegne avtale [...] eller hvis du
+ * har spørsmål om avtalen din» (kontakt-et-utstederselskap). The source gives no deeper links, so
+ * both point at the issuer's site. Faktura and klage fall back to kontakt in the card.
+ */
+function issuerHandoffs(url: string): HandoffSeed[] {
+  return [
+    { purpose: "avtale", url },
+    { purpose: "kontakt", url },
+  ];
+}
+
 function buildActors(actors: ActorJson[], langBySource: Map<string, string>): SeedDoc[] {
   return actors.map((a) => {
     const actorId = actorIdOf(a.id);
@@ -234,7 +251,7 @@ function buildActors(actors: ActorJson[], langBySource: Map<string, string>): Se
         : url && a.kind === "bps"
           ? bpsHandoffs(url)
           : url && a.kind !== "authority"
-            ? [{ purpose: "avtale", url }]
+            ? issuerHandoffs(url)
             : [];
     return {
       _id: `actor-${actorId}`,
@@ -374,10 +391,11 @@ export const TASKS: TaskSeed[] = [
   },
 ];
 
+// Most common first (P2): the first two are the home page's top tasks (TaskGrid featured={2}).
 const HOME_TASKS = [
+  "faktura",
   "finn-bps",
   "fritak",
-  "faktura",
   "klage",
   "kontakt",
   "brikke",
