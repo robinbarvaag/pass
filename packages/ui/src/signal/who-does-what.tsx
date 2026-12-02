@@ -1,6 +1,6 @@
 import { Button, Card, Heading, Link, Paragraph } from "@digdir/designsystemet-react";
 import { ArrowRightIcon } from "@navikt/aksel-icons";
-import { type ReactNode, useId } from "react";
+import { type CSSProperties, type ReactNode, useId } from "react";
 import { Surface, type SurfaceTone } from "./surface";
 
 export type WhoDoesWhatRole = {
@@ -9,9 +9,15 @@ export type WhoDoesWhatRole = {
   title: string;
   /** Who this is in practice, e.g. «For eksempel Flyt eller SkyttelPASS». */
   who?: string;
-  summary: ReactNode;
+  /** Shown in the «list» layout. */
+  summary?: ReactNode;
   /** When you contact them, e.g. «Du har brikke og avtale». */
   when?: string;
+  /**
+   * The «fork» layout's condition, written first in the card, e.g. «Med avtale». It carries the
+   * meaning, so the card colour never has to.
+   */
+  condition?: string;
   link?: { href: string; label: string };
   /** A logo or Prikken icon shown next to the title. Decorative unless it has its own name. */
   mark?: ReactNode;
@@ -37,6 +43,12 @@ export type WhoDoesWhatProps = {
   intro?: ReactNode;
   action?: { href: string; label: string };
   roles: WhoDoesWhatRole[];
+  /**
+   * «list»: the roles as full cards stacked along a vertical road.
+   * «fork»: the road from «Du» splits in a Y, one branch and one short card per condition,
+   * usually two («Med avtale», «Uten avtale»). In narrow space the branches turn off a lane.
+   */
+  layout?: "list" | "fork";
   headingLevel?: 2 | 3;
   tone?: Extract<SurfaceTone, "sand" | "signal-is" | "plain">;
   labels?: Partial<WhoDoesWhatLabels>;
@@ -50,6 +62,7 @@ export function WhoDoesWhat({
   intro,
   action,
   roles,
+  layout = "list",
   headingLevel = 2,
   tone = "sand",
   labels,
@@ -62,7 +75,7 @@ export function WhoDoesWhat({
 
   return (
     <Surface tone={tone} shape="rounded" padding="lg" labelledBy={headingId} className={classes}>
-      <div className="pass-wdw__layout">
+      <div className="pass-wdw__layout" data-layout={layout}>
         <div className="pass-wdw__intro">
           <p className="pass-wdw__eyebrow">{t.eyebrow}</p>
           <Heading level={headingLevel} data-size="lg" id={headingId}>
@@ -79,40 +92,132 @@ export function WhoDoesWhat({
           ) : null}
         </div>
 
-        <div className="pass-wdw__road">
-          <p className="pass-wdw__start">{t.start}</p>
-          <ul className="pass-wdw__roles">
-            {roles.map((role) => (
-              <li key={role.id} className="pass-wdw__item">
-                <Card
-                  className={role.emphasis ? "pass-wdw__role pass-on-navy" : "pass-wdw__role"}
-                  data-emphasis={role.emphasis ? "" : undefined}
-                >
-                  <div className="pass-wdw__role-head">
-                    {role.mark ? <span className="pass-wdw__mark">{role.mark}</span> : null}
-                    <Heading level={roleLevel} data-size="2xs">
-                      {role.title}
-                    </Heading>
-                  </div>
-                  {role.who ? <p className="pass-wdw__who">{role.who}</p> : null}
-                  {typeof role.summary === "string" ? (
-                    <Paragraph data-size="sm">{role.summary}</Paragraph>
-                  ) : (
-                    role.summary
-                  )}
-                  {role.when ? (
-                    <Paragraph data-size="sm" className="pass-wdw__when">
-                      <strong>{t.when}</strong> {role.when}
-                    </Paragraph>
-                  ) : null}
-                  {role.link ? <Link href={role.link.href}>{role.link.label}</Link> : null}
-                </Card>
-              </li>
-            ))}
-          </ul>
-          <span className="pass-wdw__dot" aria-hidden="true" />
-        </div>
+        {layout === "fork" ? (
+          <ForkRoad roles={roles} start={t.start} />
+        ) : (
+          <div className="pass-wdw__road">
+            <p className="pass-wdw__start">{t.start}</p>
+            <ul className="pass-wdw__roles">
+              {roles.map((role) => (
+                <li key={role.id} className="pass-wdw__item">
+                  <Card
+                    className={role.emphasis ? "pass-wdw__role pass-on-navy" : "pass-wdw__role"}
+                    data-emphasis={role.emphasis ? "" : undefined}
+                  >
+                    <div className="pass-wdw__role-head">
+                      {role.mark ? <span className="pass-wdw__mark">{role.mark}</span> : null}
+                      <Heading level={roleLevel} data-size="2xs">
+                        {role.title}
+                      </Heading>
+                    </div>
+                    {role.who ? <p className="pass-wdw__who">{role.who}</p> : null}
+                    {typeof role.summary === "string" ? (
+                      <Paragraph data-size="sm">{role.summary}</Paragraph>
+                    ) : (
+                      role.summary
+                    )}
+                    {role.when ? (
+                      <Paragraph data-size="sm" className="pass-wdw__when">
+                        <strong>{t.when}</strong> {role.when}
+                      </Paragraph>
+                    ) : null}
+                    {role.link ? <Link href={role.link.href}>{role.link.label}</Link> : null}
+                  </Card>
+                </li>
+              ))}
+            </ul>
+            <span className="pass-wdw__dot" aria-hidden="true" />
+          </div>
+        )}
       </div>
     </Surface>
   );
+}
+
+// The fork: a real Y. One road leaves «Du» and splits, one branch per condition, and every
+// branch ends in its own dot on the card it leads to. Wide: the split is drawn in its own grid
+// row above the cards, so the branch ends line up with the card centres however tall the text
+// gets. Narrow: the road runs down a lane and turns off into each card like an exit. The road
+// is decoration; the cards are a list and the condition is written in each.
+function ForkRoad({ roles, start }: { roles: WhoDoesWhatRole[]; start: string }) {
+  const branches = forkBranches(roles.length);
+  return (
+    <div className="pass-wdw__fork">
+      <div
+        className="pass-wdw__road"
+        data-layout="fork"
+        style={{ "--pass-wdw-branches": roles.length } as CSSProperties}
+      >
+        <p className="pass-wdw__start">{start}</p>
+        <svg
+          className="pass-wdw__fork-road"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          {branches.map((d) => (
+            <path key={`band-${d}`} className="pass-wdw__fork-band" d={d} />
+          ))}
+          {branches.map((d) => (
+            <path key={`dash-${d}`} className="pass-wdw__fork-dash" d={d} />
+          ))}
+        </svg>
+        <ul className="pass-wdw__roles">
+          {roles.map((role) => (
+            <li key={role.id} className="pass-wdw__item">
+              <svg
+                className="pass-wdw__exit"
+                viewBox="0 0 12 12"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path className="pass-wdw__fork-band" d={EXIT} />
+                <path className="pass-wdw__fork-dash" d={EXIT} />
+              </svg>
+              <span className="pass-wdw__arrive" aria-hidden="true" />
+              <div
+                className={role.emphasis ? "pass-wdw__stop pass-on-navy" : "pass-wdw__stop"}
+                data-emphasis={role.emphasis ? "" : undefined}
+              >
+                {role.condition ? (
+                  <p className="pass-wdw__condition">
+                    <strong>{role.condition}</strong>
+                  </p>
+                ) : null}
+                <p className="pass-wdw__stop-text">
+                  {role.title}
+                  {role.who ? ` – ${role.who}` : null}
+                </p>
+                {role.link ? <Link href={role.link.href}>{role.link.label}</Link> : null}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The exit in the narrow layout, in units of `--ds-size-1`: the lane is 8 wide with its centre
+ * at 4, the gap to the card 4, so the curve leaves the lane centre and meets the card edge.
+ */
+const EXIT = "M4 0 C4 6, 6 10, 12 10";
+
+/**
+ * The split in the wide layout, in a 0–100 box stretched over the cards: a short trunk down from
+ * «Du», then one S-curve per branch that arrives straight down on the centre of its column.
+ * Every branch starts at the trunk, so the shared dashes line up.
+ */
+function forkBranches(count: number): string[] {
+  const n = Math.max(1, count);
+  return Array.from({ length: n }, (_, i) => {
+    const x = round(((i + 0.5) * 100) / n);
+    return `M50 0 L50 30 C50 70, ${x} 55, ${x} 100`;
+  });
+}
+
+function round(value: number): number {
+  return Math.round(value * 100) / 100;
 }

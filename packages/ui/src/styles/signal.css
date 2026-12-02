@@ -85,12 +85,6 @@
       --ds-color-focus-outer: var(--ds-color-accent-text-default);
       background: var(--ds-color-sol-base-default);
     }
-
-    & h1,
-    & h2,
-    & h3 {
-      color: inherit;
-    }
   }
 
   @media (min-width: 48rem) {
@@ -493,7 +487,8 @@
 
   .pass-road-line__dot,
   .pass-road-steps__dot,
-  .pass-wdw__dot {
+  .pass-wdw__dot,
+  .pass-wdw__arrive {
     flex: none;
     display: block;
     inline-size: var(--pass-road-dot);
@@ -1032,6 +1027,195 @@
       2
     );
     position: relative;
+  }
+
+  /* Fork: the road from «Du» splits in a Y, one branch per condition, and each branch ends in
+     a dot on its card. Narrow: a lane down the inline start that turns off into each card. */
+  .pass-wdw__fork {
+    flex: 1 1 30rem;
+    min-inline-size: 0;
+    container-type: inline-size;
+  }
+
+  .pass-wdw__road[data-layout="fork"] {
+    --pass-wdw-arrive: var(--ds-size-6);
+
+    /* The lane is drawn per card instead, so the trunk can stop at the last exit. */
+    &::before {
+      display: none;
+    }
+  }
+
+  .pass-wdw__fork-road,
+  .pass-wdw__exit {
+    overflow: visible;
+    pointer-events: none;
+
+    & path {
+      fill: none;
+      vector-effect: non-scaling-stroke;
+    }
+
+    &:dir(rtl) {
+      scale: -1 1;
+    }
+  }
+
+  .pass-wdw__fork-road {
+    display: none;
+  }
+
+  .pass-wdw__fork-band {
+    stroke: var(--pass-road-band);
+    stroke-width: var(--pass-road-band-width);
+  }
+
+  .pass-wdw__fork-dash {
+    stroke: var(--pass-road-dash);
+    stroke-width: var(--pass-road-dash-width);
+    stroke-dasharray: var(--pass-road-dash-length) var(--pass-road-dash-length);
+  }
+
+  /* Narrow: the trunk runs through every card but the last, where its exit ends the road. */
+  .pass-wdw__road[data-layout="fork"] .pass-wdw__item::before {
+    inset-block: calc(var(--ds-size-4) * -1) 0;
+    inset-inline-start: calc((var(--pass-wdw-lane) + var(--pass-wdw-gap)) * -1);
+    inline-size: var(--pass-wdw-lane);
+    block-size: auto;
+    border-radius: 0;
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        var(--pass-road-dash) 0 var(--pass-road-dash-length),
+        transparent var(--pass-road-dash-length) calc(var(--pass-road-dash-length) * 2)
+      )
+      center / var(--pass-road-dash-width) 100% no-repeat,
+      var(--pass-road-band);
+  }
+
+  .pass-wdw__road[data-layout="fork"] .pass-wdw__item:last-child::before {
+    display: none;
+  }
+
+  /* The exit leaves the lane where the trunk enters the card (one row gap above it) and meets
+     the card edge; its box is lane + gap square, the unit grid the EXIT path is drawn on. */
+  .pass-wdw__exit {
+    position: absolute;
+    inset-block-start: calc(var(--ds-size-4) * -1);
+    inset-inline-start: calc((var(--pass-wdw-lane) + var(--pass-wdw-gap)) * -1);
+    inline-size: calc(var(--pass-wdw-lane) + var(--pass-wdw-gap));
+    block-size: calc(var(--pass-wdw-lane) + var(--pass-wdw-gap));
+  }
+
+  .pass-wdw__arrive {
+    position: absolute;
+    z-index: 1;
+    /* 10 of 12 units down the exit box, which starts one row gap above the card. */
+    inset-block-start: calc(
+      (var(--pass-wdw-lane) + var(--pass-wdw-gap)) *
+      10 / 12 -
+      var(--ds-size-4)
+    );
+    inset-inline-start: 0;
+    inline-size: var(--pass-wdw-arrive);
+    block-size: var(--pass-wdw-arrive);
+    translate: -50% -50%;
+
+    &:dir(rtl) {
+      translate: 50% -50%;
+    }
+  }
+
+  .pass-wdw__stop {
+    position: relative;
+    display: grid;
+    gap: var(--ds-size-1);
+    padding: var(--ds-size-3) var(--ds-size-4);
+    border-radius: var(--ds-border-radius-lg);
+    background: var(--ds-color-neutral-background-default);
+    color: var(--ds-color-neutral-text-default);
+    box-shadow: 0 2px 0 var(--ds-color-accent-border-subtle);
+    overflow-wrap: break-word;
+    hyphens: auto;
+
+    & > p {
+      margin: 0;
+    }
+
+    &[data-emphasis] {
+      background: var(--ds-color-accent-base-default);
+      color: var(--ds-color-accent-base-contrast-default);
+      box-shadow: none;
+    }
+  }
+
+  .pass-wdw__condition {
+    color: var(--ds-color-accent-text-default);
+
+    [data-emphasis] > & {
+      color: inherit;
+    }
+  }
+
+  .pass-wdw__stop-text {
+    font-size: var(--ds-body-sm-font-size);
+  }
+
+  /* Wide: «Du» on top, the split in its own row, the cards side by side under the branch ends.
+     No column gap, so the columns' centres are exactly where the branches land. */
+  @container (min-width: 30rem) {
+    .pass-wdw__road[data-layout="fork"] {
+      grid-template-columns: repeat(var(--pass-wdw-branches, 2), minmax(0, 1fr));
+      gap: 0;
+      padding-inline-start: 0;
+
+      & .pass-wdw__start {
+        grid-column: 1 / -1;
+        justify-self: center;
+        z-index: 1;
+        margin-inline-start: 0;
+      }
+
+      & .pass-wdw__fork-road {
+        display: block;
+        grid-column: 1 / -1;
+        inline-size: 100%;
+        block-size: var(--ds-size-30);
+        /* Tuck the trunk under «Du». */
+        margin-block-start: calc(var(--ds-size-3) * -1);
+      }
+
+      & .pass-wdw__roles {
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+        gap: 0;
+      }
+
+      & .pass-wdw__item {
+        padding-inline: calc(var(--pass-wdw-gap) / 2);
+
+        &::before {
+          display: none;
+        }
+      }
+
+      & .pass-wdw__exit {
+        display: none;
+      }
+
+      & .pass-wdw__arrive {
+        inset-block-start: 0;
+        left: 50%;
+        right: auto;
+        translate: -50% -50%;
+      }
+
+      & .pass-wdw__stop {
+        padding-block-start: calc(var(--pass-wdw-arrive) / 2 + var(--ds-size-3));
+        text-align: center;
+        justify-items: center;
+      }
+    }
   }
 
   /* ---------- Reduced motion: show the state, skip the movement ---------- */

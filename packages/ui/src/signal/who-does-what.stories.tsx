@@ -36,6 +36,22 @@ const roles: WhoDoesWhatRole[] = [
   },
 ];
 
+/** The two conditions from canvas HjemDesktop2. */
+const forkRoles: WhoDoesWhatRole[] = [
+  {
+    id: "utsteder",
+    condition: "Med avtale",
+    title: "Utstederen din",
+    who: "f.eks. Flyt eller SkyttelPASS",
+  },
+  {
+    id: "bompengeselskap",
+    condition: "Uten avtale",
+    title: "Bompengeselskapet som eier bomstasjonen",
+    emphasis: true,
+  },
+];
+
 const meta = {
   title: "Signal/Hvem gjør hva",
   component: WhoDoesWhat,
@@ -53,7 +69,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Den sandfargede «Hvem gjør hva»-seksjonen fra forsiden. Den forklarer de tre rollene, AutoPASS-ordningen, utstederen og bompengeselskapet, side om side, bundet sammen av Rett vei-linjen fra «Du» til prikken. Seksjonen svarer på «hvem skal jeg kontakte?» før brukeren må spørre, og sender videre til veiviseren. Ett kort kan løftes fram i navy som det svaret flest leter etter. Selve rutingen skjer alltid i `resolveActor`; denne seksjonen bare forklarer.",
+          "Den sandfargede «Hvem gjør hva»-seksjonen fra forsiden. Den forklarer de tre rollene, AutoPASS-ordningen, utstederen og bompengeselskapet, side om side, bundet sammen av Rett vei-linjen fra «Du» til prikken. Seksjonen svarer på «hvem skal jeg kontakte?» før brukeren må spørre, og sender videre til veiviseren. Ett kort kan løftes fram i navy som det svaret flest leter etter. Den har to oppsett: «list» med fulle kort langs en loddrett vei, og «fork» (forsiden) der veien fra «Du» deler seg i en Y med én gren og ett kort per vilkår, og hver gren ender i sin egen prikk. Gaffelen viser det som faktisk skjer: du går ikke innom alle rollene, avtalen avgjør hvilken vei du tar. Veien er pynt; kortene er en liste, og vilkåret («Med avtale», «Uten avtale») står i teksten, så fargen aldri bærer meningen alene. Selve rutingen skjer alltid i `resolveActor`; denne seksjonen bare forklarer.",
       },
     },
   },
@@ -63,6 +79,34 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Standard: Story = {};
+
+export const Gaffel: Story = {
+  name: "Gaffel (forsiden)",
+  args: { layout: "fork", roles: forkRoles },
+  globals: { viewport: { value: "desktop", isRotated: false } },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Oppsettet fra forsiden: «Du» øverst, veien deler seg, og hver gren lander midt på sitt kort. Delingen tegnes i en egen rad over kortene, så grenene treffer kortene uansett hvor mye tekst de har.",
+      },
+    },
+  },
+};
+
+export const GaffelMobil: Story = {
+  name: "Gaffel på mobil",
+  args: { layout: "fork", roles: forkRoles },
+  globals: { viewport: { value: "mobil", isRotated: false } },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Når det er smalt, legger kortene seg under hverandre. Veien går ned langs kanten og svinger av inn i hvert kort, som en avkjøring; ved det siste kortet slutter den.",
+      },
+    },
+  },
+};
 
 export const SignalIs: Story = {
   name: "På signal-is",

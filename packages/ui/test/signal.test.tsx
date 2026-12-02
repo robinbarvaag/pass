@@ -253,4 +253,50 @@ describe("WhoDoesWhat", () => {
     expect(screen.getByText("You")).toBeTruthy();
     expect(screen.getByText("Roles")).toBeTruthy();
   });
+
+  it("forks into a list of conditions in text, with the road as decoration", async () => {
+    const { container } = render(
+      <WhoDoesWhat
+        layout="fork"
+        heading="Avtalen din bestemmer hvem du kontakter"
+        action={{ href: "/kontakt", label: "Finn ut hvem du skal kontakte" }}
+        roles={[
+          {
+            id: "utsteder",
+            condition: "Med avtale",
+            title: "Utstederen din",
+            who: "f.eks. Flyt eller SkyttelPASS",
+          },
+          {
+            id: "bps",
+            condition: "Uten avtale",
+            title: "Bompengeselskapet som eier bomstasjonen",
+            emphasis: true,
+          },
+        ]}
+      />,
+    );
+    const region = screen.getByRole("region", { name: "Avtalen din bestemmer hvem du kontakter" });
+    const items = within(within(region).getByRole("list")).getAllByRole("listitem");
+    expect(items.map((li) => li.textContent)).toEqual([
+      "Med avtaleUtstederen din – f.eks. Flyt eller SkyttelPASS",
+      "Uten avtaleBompengeselskapet som eier bomstasjonen",
+    ]);
+    // The condition is words, not only the navy colour.
+    expect(items[1]?.querySelector("strong")?.textContent).toBe("Uten avtale");
+    expect(items[1]?.querySelector(".pass-on-navy")).not.toBeNull();
+    expect(container.querySelector(".pass-wdw__fork-road")?.getAttribute("aria-hidden")).toBe(
+      "true",
+    );
+    // A real fork: one branch and one end dot per condition, all decoration.
+    expect(container.querySelectorAll(".pass-wdw__fork-road .pass-wdw__fork-dash")).toHaveLength(2);
+    const arrivals = container.querySelectorAll(".pass-wdw__arrive");
+    expect(arrivals).toHaveLength(2);
+    for (const dot of arrivals) expect(dot.getAttribute("aria-hidden")).toBe("true");
+    // No role headings and no single end dot in the fork; «Du» still starts the road.
+    expect(within(region).getAllByRole("heading")).toHaveLength(1);
+    expect(container.querySelector(".pass-wdw__dot")).toBeNull();
+    expect(screen.getByText("Du")).toBeTruthy();
+    await expectNoAxeViolations(container);
+  });
 });
