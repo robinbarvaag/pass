@@ -14,6 +14,7 @@ export const RESERVED_SLUGS = new Set<string>([
   // Routes the app serves itself.
   "sok",
   "bompengekalkulator",
+  "roadmap",
   "bompengeselskap-kart",
 ]);
 

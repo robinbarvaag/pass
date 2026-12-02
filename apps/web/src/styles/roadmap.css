@@ -1,0 +1,44 @@
+@layer pass-site {
+  .roadmap {
+    display: grid;
+    gap: var(--ds-size-12);
+    padding-block-end: var(--ds-size-15);
+  }
+
+  .roadmap-section {
+    display: grid;
+    gap: var(--ds-size-3);
+  }
+
+  .roadmap-scroll {
+    overflow-x: auto;
+    border-radius: var(--ds-border-radius-md);
+
+    &:focus-visible {
+      outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
+      outline-offset: 2px;
+    }
+  }
+
+  .roadmap-table {
+    inline-size: 100%;
+    min-inline-size: 44rem;
+
+    & th,
+    & td {
+      vertical-align: top;
+    }
+  }
+
+  .roadmap-id {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    color: var(--ds-color-neutral-text-subtle);
+  }
+
+  .roadmap-what {
+    min-inline-size: 14rem;
+    font-weight: 600;
+    text-align: start;
+  }
+}
