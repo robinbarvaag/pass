@@ -1,0 +1,25 @@
+{
+  "slug": "platnosc",
+  "title": "Płatność",
+  "lead": null,
+  "sections": [
+    {
+      "heading": null,
+      "body": "Publiczna sieć dróg w Norwegii jest częściowo finansowana z opłat drogowych. Stawka naliczana przy przejeździe przez punkt poboru opłat zależy m.in. od rodzaju pojazdu i pory dnia. Wybierz kategorię, aby dowiedzieć się więcej.\n\n[Pojazdy zagraniczne](https://www.autopass.no/en/user/foreign-vehicles-2/)\n\n[Pojazdy ciężkie (powyżej 3,5 tony)](https://www.autopass.no/no/kunde/obligatoriskbrikke/)"
+    },
+    {
+      "heading": "Płatność za pojazdy norweskie",
+      "body": "### Z transponderem\n\nUmowa z dostawcą usług opłat drogowych AutoPASS daje dostęp do zniżek i miesięcznych limitów płatnych przejazdów. Jeśli masz umowę użytkownika i transponder, fakturę wystawia ci dostawca usług, z którym masz umowę. Twoje przejazdy są automatycznie rejestrowane na twojej umowie.\n\nJeśli masz pytania dotyczące umowy, faktury lub innych spraw związanych z obsługą klienta, skontaktuj się z [dostawcą usług opłat drogowych](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/), z którym masz umowę.\n\n### Bez transpondera\n\nPłatności za przejazdy regulują przepisy prawa, czyli rozporządzenie o płatnościach. Jeśli jeździsz bez umowy na transponder, robione jest zdjęcie numeru rejestracyjnego samochodu. Fakturę na zwykłą opłatę za przejazd, bez dodatkowych opłat, otrzymasz pocztą od [operatora opłat drogowych, do którego należy punkt poboru opłat na trasie przejazdu.](https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/)"
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Dostawca usług opłat drogowych, z którym masz umowę",
+      "role": "Wysyła ci fakturę, jeśli masz umowę użytkownika i transponder. Skontaktuj się z nim w sprawie umowy, faktury lub obsługi klienta."
+    },
+    {
+      "name": "Operator opłat drogowych, do którego należy punkt poboru opłat na trasie przejazdu",
+      "role": "Wysyła pocztą fakturę na zwykłą opłatę za przejazd, bez dodatkowych opłat, jeśli jeździsz bez umowy na transponder."
+    }
+  ]
+}

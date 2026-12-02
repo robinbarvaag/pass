@@ -237,7 +237,7 @@ async function Home({ locale, ...opts }: { locale: string } & DynamicFetchOption
             href: calcHref(calcBase, { from, to }),
             label: calc.routeName(placeName(from), placeName(to)),
           }))}
-          illustration={<Illustration name="bomstasjon" surface="sand" />}
+          illustration={<Illustration name="tur" surface="sand" />}
         >
           {calc.teaser.text}
         </TollCalculatorTeaser>

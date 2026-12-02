@@ -1,0 +1,52 @@
+{
+  "slug": "tarife-und-rabatte",
+  "title": "Tarife und Rabatte",
+  "lead": null,
+  "sections": [
+    {
+      "heading": "Tarife",
+      "body": "[Wenden Sie sich an eine Mautgesellschaft](https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/), um Informationen über die Tarife zu erhalten."
+    },
+    {
+      "heading": "Tarifgruppen",
+      "body": "Diese Tarifgruppen gelten bei der Durchfahrt von Mautstationen in Norwegen:\n\n### Tarifgruppe 1\n\n- Fahrzeuge mit einem zulässigen Gesamtgewicht bis 3.500 kg sowie alle Autos der Fahrzeugklasse M1 unabhängig vom Gewicht.\n- Damit Fahrzeuge der Fahrzeugklasse M1 über 3.500 kg in Tarifgruppe 1 fallen, brauchen sie einen gültigen Nutzervertrag und eine Mautbox im Fahrzeug.\n\n### Tarifgruppe 2\n\n- Fahrzeuge mit einem zulässigen Gesamtgewicht über 3.500 kg, außer Autos der Fahrzeugklasse M1 mit gültigem Nutzervertrag und Mautbox.\n- Mautbox-Pflicht: Fahrzeuge über 3.500 kg, die auf ein Unternehmen zugelassen sind oder gewerblich genutzt werden, müssen einen gültigen Nutzervertrag und eine Mautbox haben. [Mehr über die Mautbox-Pflicht für schwere Fahrzeuge](https://www.autopass.no/no/kunde/obligatoriskbrikke/)"
+    },
+    {
+      "heading": "Tarifgruppen mit Umweltdifferenzierung",
+      "body": "- Mautstationen mit umweltabhängigen Tarifen können bis zu vier verschiedene Tarife für Tarifgruppe 1 und für Tarifgruppe 2 haben.\n- Tarifgruppe 1 ist unterteilt in emissionsfrei, Plug-in-Hybrid, Diesel und Sonstige (Benzin, Gas, Ethanol usw.).\n- Tarifgruppe 2 ist unterteilt in emissionsfrei, Plug-in-Hybrid, Euro VI und vor Euro VI.\n- Seit Januar 2022 gibt es umweltabhängige Tarife in Oslo, Bergen und Kristiansand (Tarifgruppe 2).\n\nAusländische Fahrzeuge müssen den höchsten Tarif zahlen, wenn die Euro-Schadstoffklasse oder die Kraftstoffart des Fahrzeugs nicht registriert ist. Registrieren können Sie sie:\n\n- bei Ihrem Mautdienstanbieter, wenn Sie einen Mautbox-Vertrag haben.\n- unter www.autopass.no/ed, wenn Sie keinen Mautbox-Vertrag haben.\n\n[Mehr über Ausnahmen und Befreiungen](https://www.autopass.no/no/kunde/fritak/)"
+    },
+    {
+      "heading": "Fahrzeugklasse M1",
+      "body": "Die Fahrzeugklasse M1 umfasst Autos zur Personenbeförderung mit höchstens acht Sitzplätzen zusätzlich zum Fahrersitz. Die meisten Wohnmobile, Campingbusse und einige andere größere Pkw gehören zu dieser Fahrzeugklasse.\n\nAutos der Fahrzeugklasse M1 ab 3.501 kg brauchen einen gültigen Nutzervertrag und eine Mautbox, um in Tarifgruppe 1 zu fallen.\n\nDas gilt an allen Mautstationen, außer bei der Maut auf Fähren. [Siehe Fähren/AutoPASS (auf Norwegisch)](https://www.autopass.no/no/kunde/ferjer/)"
+    },
+    {
+      "heading": "Norwegische Autos",
+      "body": "Norwegische Autos der Fahrzeugklasse M1 mit gültigem Nutzervertrag und Mautbox fallen automatisch in Tarifgruppe 1, solange das Fahrzeug in Autosys korrekt registriert ist."
+    },
+    {
+      "heading": "Im Ausland zugelassene Autos mit AutoPASS-Mautbox",
+      "body": "Halter von im Ausland zugelassenen Autos der Fahrzeugklasse M1 mit gültigem Nutzervertrag und Mautbox müssen sich an ihren Mautdienstanbieter wenden, damit sie in Tarifgruppe 1 abgerechnet werden."
+    },
+    {
+      "heading": "Rabatte",
+      "body": "Alle Rabatte setzen einen gültigen Nutzervertrag und eine Mautbox voraus. Alle mit gültigem Nutzervertrag und Mautbox in Tarifgruppe 1 erhalten 20 Prozent Rabatt auf Durchfahrten.\n\n[Wenden Sie sich an eine Mautgesellschaft](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/), um Informationen über die Tarife zu erhalten."
+    },
+    {
+      "heading": "Emissionsfreie Fahrzeuge",
+      "body": "Mit einem gültigen Nutzervertrag und einer Mautbox von einem Mautdienstanbieter erhalten emissionsfreie Fahrzeuge einen Rabatt zwischen 30 und 100 Prozent. Die Höhe des Rabatts kann sich zwischen den Mautprojekten unterscheiden. Mehr über diesen Rabatt in einem bestimmten Projekt erfahren Sie auf [den Websites der Mautgesellschaften](https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/), wo Sie nach dem Projekt suchen können.\n\nIn städtischen Verkehrspaketen mit umweltabhängigen Tarifen, also eigenen Tarifklassen nach Kraftstoff und/oder Motoreigenschaften des Fahrzeugs, gilt der festgelegte Tarif für emissionsfreie Fahrzeuge unabhängig davon, ob Sie einen gültigen Nutzervertrag und eine Mautbox haben. Den Mautbox-Rabatt von 20 Prozent für Fahrzeuge in Tarifgruppe 1 mit gültigem Nutzervertrag und Mautbox erhalten Sie trotzdem. Ein gültiger Nutzervertrag und eine Mautbox können es Fahrzeugen in der Tarifklasse für emissionsfreie Fahrzeuge außerdem ermöglichen, eine Befreiung zu beantragen.\n\nLokale Unterschiede finden Sie auf den Websites der Mautgesellschaften.\n\n[Schließen Sie einen Vertrag mit einem Mautdienstanbieter ab.](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/)"
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Mautgesellschaft",
+      "role": "Informationen über die Tarife. Die Websites der Mautgesellschaften zeigen die Höhe des Rabatts für emissionsfreie Fahrzeuge in einem bestimmten Projekt und lokale Unterschiede."
+    },
+    {
+      "name": "Mautdienstanbieter",
+      "role": "Registriert die Euro-Schadstoffklasse oder die Kraftstoffart ausländischer Fahrzeuge, wenn Sie einen Mautbox-Vertrag haben. Halter von im Ausland zugelassenen M1-Autos mit Mautbox müssen sich an ihren Anbieter wenden, damit sie in Tarifgruppe 1 fallen."
+    },
+    {
+      "role": "Registriert die Euro-Schadstoffklasse oder die Kraftstoffart ausländischer Fahrzeuge, wenn Sie keinen Mautbox-Vertrag haben."
+    }
+  ]
+}

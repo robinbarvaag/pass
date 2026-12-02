@@ -11,8 +11,8 @@ describe("buildSeed", () => {
     const count = (type: string) => docs.filter((d) => d._type === type).length;
     expect(count("actor")).toBe(15);
     expect(count("task")).toBe(10);
-    // 10 source pages, 9 in English, 4 each in es, de and pl.
-    expect(count("page")).toBe(31);
+    // 10 source pages, 9 in English, 10 each in es, de and pl.
+    expect(count("page")).toBe(49);
     expect(count("fritakType")).toBe(7);
     expect(count("rule")).toBe(14);
     expect(count("notice")).toBe(5);

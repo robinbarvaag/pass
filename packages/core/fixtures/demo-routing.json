@@ -7,7 +7,7 @@
     "bpsnord": { "kind": "bps", "name": "Bompengeselskap Nord" },
     "flyt": { "kind": "issuer", "name": "Flyt" },
     "autosync": { "kind": "issuer", "name": "AutoSync" },
-    "skyttelpass": { "kind": "issuer", "name": "SkyttelPASS" },
+    "skyttelpass": { "kind": "issuer", "name": "SkyttelPASS", "supportsHeavyVehicles": true },
     "tolltickets": { "kind": "issuer", "name": "Tolltickets" },
     "oresundpay": { "kind": "issuer", "name": "ØresundPay" },
     "brobizz": { "kind": "issuer", "name": "BroBizz" },

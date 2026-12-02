@@ -1,0 +1,25 @@
+{
+  "slug": "zahlung",
+  "title": "Bezahlung",
+  "lead": null,
+  "sections": [
+    {
+      "heading": null,
+      "body": "Das öffentliche Straßennetz in Norwegen wird zum Teil durch Maut finanziert. Der Tarif, der Ihnen bei der Durchfahrt einer Mautstation berechnet wird, hängt unter anderem von der Fahrzeugart und der Tageszeit ab. Wählen Sie eine Kategorie, um mehr zu erfahren.\n\n[Ausländische Fahrzeuge](https://www.autopass.no/en/user/foreign-vehicles-2/)\n\n[Schwere Fahrzeuge (über 3,5 Tonnen)](https://www.autopass.no/no/kunde/obligatoriskbrikke/)"
+    },
+    {
+      "heading": "Bezahlung für norwegische Fahrzeuge",
+      "body": "### Mit Mautbox\n\nEin Vertrag mit einem AutoPASS-Mautdienstanbieter gibt Ihnen Zugang zu Rabatten und zu monatlichen Obergrenzen für die Zahl der bezahlten Durchfahrten. Mit Nutzervertrag und Mautbox erhalten Sie die Rechnung von dem Mautdienstanbieter, mit dem Sie den Vertrag geschlossen haben. Ihre Durchfahrten werden automatisch auf Ihrem Vertrag registriert.\n\nWenn Sie Fragen zu Ihrem Vertrag, Ihrer Rechnung oder etwas anderem zu Ihrem Kundenverhältnis haben, wenden Sie sich an den [Mautdienstanbieter](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/), mit dem Sie einen Vertrag haben.\n\n### Ohne Mautbox\n\nDie Bezahlung von Durchfahrten ist gesetzlich in der Zahlungsverordnung geregelt. Wenn Sie ohne Mautbox-Vertrag fahren, wird das Kennzeichen des Autos fotografiert. Sie erhalten per Post eine Rechnung über die normale Maut ohne Gebühr von [der Mautgesellschaft, der die passierte Mautstation gehört.](https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/)"
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Der Mautdienstanbieter, mit dem Sie einen Vertrag haben",
+      "role": "Schickt Ihnen die Rechnung, wenn Sie einen Nutzervertrag und eine Mautbox haben. Wenden Sie sich an ihn bei Fragen zu Ihrem Vertrag, Ihrer Rechnung oder Ihrem Kundenverhältnis."
+    },
+    {
+      "name": "Die Mautgesellschaft, der die passierte Mautstation gehört",
+      "role": "Schickt Ihnen per Post eine Rechnung über die normale Maut ohne Gebühr, wenn Sie ohne Mautbox-Vertrag fahren."
+    }
+  ]
+}

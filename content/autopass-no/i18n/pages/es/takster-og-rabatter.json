@@ -1,0 +1,52 @@
+{
+  "slug": "tarifas-y-descuentos",
+  "title": "Tarifas y descuentos",
+  "lead": null,
+  "sections": [
+    {
+      "heading": "Tarifas",
+      "body": "[Póngase en contacto con una empresa de peaje](https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/) para obtener información sobre las tarifas."
+    },
+    {
+      "heading": "Grupos de tarifa",
+      "body": "Estos grupos de tarifa se aplican al pasar por puntos de peaje en Noruega:\n\n### Grupo de tarifa 1\n\n- Vehículos con una masa máxima autorizada de hasta 3500 kg, y todos los coches de la categoría de vehículo M1, independientemente de su peso.\n- Para que los vehículos de más de 3500 kg de la categoría de vehículo M1 estén en el grupo de tarifa 1, deben tener un contrato de usuario válido y un dispositivo de peaje en el vehículo.\n\n### Grupo de tarifa 2\n\n- Vehículos con una masa máxima autorizada de más de 3500 kg, excepto los coches registrados en la categoría de vehículo M1 con contrato de usuario y dispositivo de peaje válidos.\n- Dispositivo de peaje obligatorio: los vehículos de más de 3500 kg registrados a nombre de una empresa o utilizados en una actividad comercial deben tener un contrato de usuario y un dispositivo de peaje válidos. [Más información sobre el dispositivo de peaje obligatorio para vehículos pesados](https://www.autopass.no/no/kunde/obligatoriskbrikke/)"
+    },
+    {
+      "heading": "Grupos de tarifa con diferenciación ambiental",
+      "body": "- Los puntos de peaje con tarifas diferenciadas por criterios ambientales pueden tener hasta cuatro tarifas distintas para el grupo de tarifa 1 y para el grupo de tarifa 2.\n- El grupo de tarifa 1 se divide en cero emisiones, híbrido enchufable, diésel y otros (gasolina, gas, etanol, etc.).\n- El grupo de tarifa 2 se divide en cero emisiones, híbrido enchufable, Euro VI y anterior a Euro VI.\n- Desde enero de 2022 hay tarifas diferenciadas por criterios ambientales en Oslo, Bergen y Kristiansand (grupo de tarifa 2).\n\nLos vehículos extranjeros deben pagar la tarifa más alta si no están registrados la clase de emisiones Euro o el tipo de combustible del vehículo. Puede registrarlos:\n\n- Con su proveedor de servicios de peaje, si tiene contrato de dispositivo de peaje.\n- En www.autopass.no/ed, si no tiene contrato de dispositivo de peaje.\n\n[Más información sobre excepciones y exenciones](https://www.autopass.no/no/kunde/fritak/)"
+    },
+    {
+      "heading": "Categoría de vehículo M1",
+      "body": "La categoría de vehículo M1 incluye los coches para el transporte de personas con un máximo de ocho plazas además del asiento del conductor. La mayoría de las autocaravanas, furgonetas camper y algunos otros turismos de mayor tamaño pertenecen a esta categoría de vehículo.\n\nLos coches de la categoría de vehículo M1 de 3501 kg o más deben tener un contrato de usuario y un dispositivo de peaje válidos para estar en el grupo de tarifa 1.\n\nEsto se aplica en todos los puntos de peaje, excepto en los peajes de los ferris. [Ver Ferris/AutoPASS (en noruego)](https://www.autopass.no/no/kunde/ferjer/)"
+    },
+    {
+      "heading": "Coches noruegos",
+      "body": "Los coches noruegos de la categoría de vehículo M1 con contrato de usuario y dispositivo de peaje válidos están automáticamente en el grupo de tarifa 1, siempre que el vehículo esté correctamente registrado en Autosys."
+    },
+    {
+      "heading": "Coches con matrícula extranjera y dispositivo de peaje AutoPASS",
+      "body": "Los propietarios de coches con matrícula extranjera de la categoría de vehículo M1 con contrato de usuario y dispositivo de peaje válidos deben ponerse en contacto con su proveedor de servicios de peaje para asegurarse de que se les cobra en el grupo de tarifa 1."
+    },
+    {
+      "heading": "Descuentos",
+      "body": "Todos los descuentos requieren un contrato de usuario y un dispositivo de peaje válidos. Todas las personas con contrato de usuario y dispositivo de peaje válidos en el grupo de tarifa 1 obtienen un 20 % de descuento en los pasos por peaje.\n\n[Póngase en contacto con una empresa de peaje](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/) para obtener información sobre las tarifas."
+    },
+    {
+      "heading": "Vehículos de cero emisiones",
+      "body": "Con un contrato de usuario y un dispositivo de peaje válidos de un proveedor de servicios de peaje, los vehículos de cero emisiones obtienen un descuento de entre el 30 y el 100 %. El importe del descuento puede variar entre proyectos de peaje. Para más información sobre este descuento en un proyecto concreto, visite [las webs de las empresas de peaje](https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/) y busque el proyecto.\n\nEn los paquetes de transporte urbano con tarifas diferenciadas por criterios ambientales, es decir, con clases de tarifa propias según el combustible y/o las características del motor del vehículo, la tarifa fijada para vehículos de cero emisiones se aplica tenga o no un contrato de usuario y un dispositivo de peaje válidos. Aun así, obtiene el descuento del 20 % por dispositivo de peaje para vehículos del grupo de tarifa 1 con contrato de usuario y dispositivo de peaje válidos. Un contrato de usuario y un dispositivo de peaje válidos también pueden permitir que los vehículos de la clase de tarifa de cero emisiones soliciten una exención.\n\nLas variaciones locales se indican en las webs de las empresas de peaje.\n\n[Firme un contrato con un proveedor de servicios de peaje.](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/)"
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Empresa de peaje",
+      "role": "Información sobre las tarifas. Las webs de las empresas de peaje indican el importe del descuento para vehículos de cero emisiones en un proyecto concreto y las variaciones locales."
+    },
+    {
+      "name": "Proveedor de servicios de peaje",
+      "role": "Registra la clase de emisiones Euro o el tipo de combustible de vehículos extranjeros si tiene contrato de dispositivo de peaje. Los propietarios de coches M1 con matrícula extranjera y dispositivo de peaje deben contactar con su proveedor para estar en el grupo de tarifa 1."
+    },
+    {
+      "role": "Registra la clase de emisiones Euro o el tipo de combustible de vehículos extranjeros si no tiene contrato de dispositivo de peaje."
+    }
+  ]
+}

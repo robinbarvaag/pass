@@ -1,0 +1,57 @@
+{
+  "slug": "kontakt-z-dostawca-uslug",
+  "title": "Kontakt z dostawcą usług opłat drogowych",
+  "lead": null,
+  "sections": [
+    {
+      "heading": null,
+      "body": "Tylko dostawcy usług opłat drogowych mają uprawnienia do zawierania umów użytkownika i wydawania transponderów do użytku w AutoPASS Samvirke.\n\nSkontaktuj się z jednym z poniższych dostawców usług opłat drogowych, aby zawrzeć umowę z dostawcą usług AutoPASS i otrzymać transponder albo jeśli masz pytania dotyczące swojej umowy."
+    },
+    {
+      "heading": "Zatwierdzeni dostawcy usług opłat drogowych",
+      "body": "- [Flyt](https://flytpass.no/)\n- [AutoSync](https://autosync.no/)\n- [SkyttelPASS](https://skyttelpass.no/)\n- [Tolltickets](https://www.tolltickets.com/en/)\n- [ØresundPay](https://oresundpay.com/no)\n- [BroBizz](https://brobizz.com/) Wydaje transpondery wyłącznie klientom biznesowym\n- [Ayvens Norge AS](https://www.ayvens.com/nb-no/min-bil/ayvens-bombrikke/) Wydaje transpondery także w imieniu NF Fleet Norge AS. Dotyczy tylko samochodów z umową leasingu i/lub umową administracyjną.\n\nWszystkie firmy są zatwierdzonymi dostawcami EETS i oferują umowy użytkownika oraz transpondery, z których można korzystać także w innych krajach Europy, w których opłaty za korzystanie z dróg publicznych pobiera się elektronicznie. Na stronie internetowej każdej firmy sprawdź, gdzie można używać transpondera."
+    },
+    {
+      "heading": "Jeśli nie masz umowy z dostawcą usług opłat drogowych AutoPASS lub masz pytania dotyczące zwolnień z opłat, skontaktuj się z operatorem opłat drogowych:",
+      "body": "- [Bompengeselskap Nord](https://bpsnord.no/)\n- [Ferde](https://ferde.no/)\n- [Fjellinjen](https://www.fjellinjen.no/)\n- [Vegfinans](https://www.vegfinans.no/)\n- [Vegamot](https://www.vegamot.no/Forside.aspx)"
+    }
+  ],
+  "contacts": [
+    {
+      "role": "Zatwierdzony dostawca usług opłat drogowych: zawrzyj umowę z dostawcą usług AutoPASS i otrzymaj transponder albo zadaj pytanie dotyczące swojej umowy."
+    },
+    {
+      "role": "Zatwierdzony dostawca usług opłat drogowych: zawrzyj umowę z dostawcą usług AutoPASS i otrzymaj transponder albo zadaj pytanie dotyczące swojej umowy."
+    },
+    {
+      "role": "Zatwierdzony dostawca usług opłat drogowych: zawrzyj umowę z dostawcą usług AutoPASS i otrzymaj transponder albo zadaj pytanie dotyczące swojej umowy."
+    },
+    {
+      "role": "Zatwierdzony dostawca usług opłat drogowych: zawrzyj umowę z dostawcą usług AutoPASS i otrzymaj transponder albo zadaj pytanie dotyczące swojej umowy."
+    },
+    {
+      "role": "Zatwierdzony dostawca usług opłat drogowych: zawrzyj umowę z dostawcą usług AutoPASS i otrzymaj transponder albo zadaj pytanie dotyczące swojej umowy."
+    },
+    {
+      "role": "Zatwierdzony dostawca usług opłat drogowych: zawrzyj umowę z dostawcą usług AutoPASS i otrzymaj transponder albo zadaj pytanie dotyczące swojej umowy. Wydaje transpondery wyłącznie klientom biznesowym."
+    },
+    {
+      "role": "Zatwierdzony dostawca usług opłat drogowych: zawrzyj umowę z dostawcą usług AutoPASS i otrzymaj transponder albo zadaj pytanie dotyczące swojej umowy. Wydaje transpondery także w imieniu NF Fleet Norge AS. Dotyczy tylko samochodów z umową leasingu i/lub umową administracyjną."
+    },
+    {
+      "role": "Operator opłat drogowych: skontaktuj się, jeśli nie masz umowy z dostawcą usług opłat drogowych AutoPASS lub masz pytania dotyczące zwolnień z opłat."
+    },
+    {
+      "role": "Operator opłat drogowych: skontaktuj się, jeśli nie masz umowy z dostawcą usług opłat drogowych AutoPASS lub masz pytania dotyczące zwolnień z opłat."
+    },
+    {
+      "role": "Operator opłat drogowych: skontaktuj się, jeśli nie masz umowy z dostawcą usług opłat drogowych AutoPASS lub masz pytania dotyczące zwolnień z opłat."
+    },
+    {
+      "role": "Operator opłat drogowych: skontaktuj się, jeśli nie masz umowy z dostawcą usług opłat drogowych AutoPASS lub masz pytania dotyczące zwolnień z opłat."
+    },
+    {
+      "role": "Operator opłat drogowych: skontaktuj się, jeśli nie masz umowy z dostawcą usług opłat drogowych AutoPASS lub masz pytania dotyczące zwolnień z opłat."
+    }
+  ]
+}

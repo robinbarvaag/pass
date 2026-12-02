@@ -36,4 +36,10 @@ describe("demo-routing.json (generated from Bring)", () => {
   it("routes Svalbard to its own outcome", () => {
     expect(bps("9170")).toEqual({ kind: "none", reason: "svalbard" });
   });
+
+  it("offers at least one issuer for heavy vehicles, as the seed marks SkyttelPASS", () => {
+    const r = resolveActor({ task: "brikke", heavyVehicle: true }, data);
+    expect(r).toMatchObject({ kind: "choose", reason: "heavyVehicleTagRequired" });
+    expect(r.kind === "choose" ? r.actors : []).toEqual(["skyttelpass"]);
+  });
 });

@@ -26,6 +26,8 @@ describe("Illustration", () => {
         "tunge",
         "klage",
         "kontakt",
+        "tur",
+        "eierskifte",
       ]),
     );
     for (const name of ILLUSTRATION_NAMES) {
@@ -65,6 +67,22 @@ describe("Illustration", () => {
     );
     const img = screen.getByRole("img", { name: "Faktura som stikker opp av en konvolutt" });
     expect(img.getAttribute("aria-hidden")).toBeNull();
+    await expectNoAxeViolations(container);
+  });
+
+  it.each([
+    ["tur", "Vei fra start til mål som går under en bomstasjon, med mynter ved veien"],
+    ["eierskifte", "Bil sett forfra og bilnøkkelen som går fra én hånd til en annen"],
+  ] as const)("%s is a named image with its bokmål title and passes axe", async (name, label) => {
+    const { container } = render(
+      <figure>
+        <Illustration name={name} title={ILLUSTRATION_TITLES[name]} surface="sand" />
+        <Illustration name={name} surface="navy" />
+      </figure>,
+    );
+    expect(screen.getByRole("img", { name: label }).getAttribute("data-name")).toBe(name);
+    // The untitled copy stays decorative.
+    expect(screen.getAllByRole("img")).toHaveLength(1);
     await expectNoAxeViolations(container);
   });
 

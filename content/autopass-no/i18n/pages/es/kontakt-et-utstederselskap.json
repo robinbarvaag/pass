@@ -1,0 +1,57 @@
+{
+  "slug": "contactar-con-un-proveedor",
+  "title": "Contactar con un proveedor de servicios de peaje",
+  "lead": null,
+  "sections": [
+    {
+      "heading": null,
+      "body": "Solo los proveedores de servicios de peaje están autorizados para firmar contratos de usuario y emitir dispositivos de peaje para su uso en AutoPASS Samvirke.\n\nPóngase en contacto con uno de los siguientes proveedores de servicios de peaje para firmar un contrato con un proveedor de servicios de peaje de AutoPASS y obtener un dispositivo de peaje, o si tiene preguntas sobre su contrato."
+    },
+    {
+      "heading": "Proveedores de servicios de peaje autorizados",
+      "body": "- [Flyt](https://flytpass.no/)\n- [AutoSync](https://autosync.no/)\n- [SkyttelPASS](https://skyttelpass.no/)\n- [Tolltickets](https://www.tolltickets.com/en/)\n- [ØresundPay](https://oresundpay.com/no)\n- [BroBizz](https://brobizz.com/) Emite dispositivos de peaje solo a clientes empresariales\n- [Ayvens Norge AS](https://www.ayvens.com/nb-no/min-bil/ayvens-bombrikke/) También emite dispositivos de peaje en nombre de NF Fleet Norge AS. Solo para coches con contrato de leasing y/o de administración.\n\nTodas las empresas son proveedores EETS autorizados y ofrecen contratos de usuario y dispositivos de peaje que también pueden usarse en otros lugares de Europa donde los peajes de las vías públicas se cobran de forma electrónica. Consulte la web de cada empresa para saber dónde puede usarse el dispositivo de peaje."
+    },
+    {
+      "heading": "Si no tiene contrato con un proveedor de servicios de peaje de AutoPASS o tiene preguntas sobre exenciones, póngase en contacto con una empresa de peaje:",
+      "body": "- [Bompengeselskap Nord](https://bpsnord.no/)\n- [Ferde](https://ferde.no/)\n- [Fjellinjen](https://www.fjellinjen.no/)\n- [Vegfinans](https://www.vegfinans.no/)\n- [Vegamot](https://www.vegamot.no/Forside.aspx)"
+    }
+  ],
+  "contacts": [
+    {
+      "role": "Proveedor de servicios de peaje autorizado: firme un contrato con un proveedor de servicios de peaje de AutoPASS y obtenga un dispositivo de peaje, o haga preguntas sobre su contrato."
+    },
+    {
+      "role": "Proveedor de servicios de peaje autorizado: firme un contrato con un proveedor de servicios de peaje de AutoPASS y obtenga un dispositivo de peaje, o haga preguntas sobre su contrato."
+    },
+    {
+      "role": "Proveedor de servicios de peaje autorizado: firme un contrato con un proveedor de servicios de peaje de AutoPASS y obtenga un dispositivo de peaje, o haga preguntas sobre su contrato."
+    },
+    {
+      "role": "Proveedor de servicios de peaje autorizado: firme un contrato con un proveedor de servicios de peaje de AutoPASS y obtenga un dispositivo de peaje, o haga preguntas sobre su contrato."
+    },
+    {
+      "role": "Proveedor de servicios de peaje autorizado: firme un contrato con un proveedor de servicios de peaje de AutoPASS y obtenga un dispositivo de peaje, o haga preguntas sobre su contrato."
+    },
+    {
+      "role": "Proveedor de servicios de peaje autorizado: firme un contrato con un proveedor de servicios de peaje de AutoPASS y obtenga un dispositivo de peaje, o haga preguntas sobre su contrato. Emite dispositivos de peaje solo a clientes empresariales."
+    },
+    {
+      "role": "Proveedor de servicios de peaje autorizado: firme un contrato con un proveedor de servicios de peaje de AutoPASS y obtenga un dispositivo de peaje, o haga preguntas sobre su contrato. También emite en nombre de NF Fleet Norge AS. Solo para coches con contrato de leasing y/o de administración."
+    },
+    {
+      "role": "Empresa de peaje: póngase en contacto con ella si no tiene contrato con un proveedor de servicios de peaje de AutoPASS o tiene preguntas sobre exenciones."
+    },
+    {
+      "role": "Empresa de peaje: póngase en contacto con ella si no tiene contrato con un proveedor de servicios de peaje de AutoPASS o tiene preguntas sobre exenciones."
+    },
+    {
+      "role": "Empresa de peaje: póngase en contacto con ella si no tiene contrato con un proveedor de servicios de peaje de AutoPASS o tiene preguntas sobre exenciones."
+    },
+    {
+      "role": "Empresa de peaje: póngase en contacto con ella si no tiene contrato con un proveedor de servicios de peaje de AutoPASS o tiene preguntas sobre exenciones."
+    },
+    {
+      "role": "Empresa de peaje: póngase en contacto con ella si no tiene contrato con un proveedor de servicios de peaje de AutoPASS o tiene preguntas sobre exenciones."
+    }
+  ]
+}

@@ -20,6 +20,8 @@ export const ILLUSTRATION_TITLES: Record<IllustrationName, string> = {
   tunge: "Lastebil med brikke i frontruten",
   klage: "Snakkeboble med hake og et svar",
   kontakt: "To personer som snakker sammen, en med hodesett og en med telefon",
+  tur: "Vei fra start til mål som går under en bomstasjon, med mynter ved veien",
+  eierskifte: "Bil sett forfra og bilnøkkelen som går fra én hånd til en annen",
 };
 
 /** The flat behind the motif (Egenart, move 6). Navy turns the line white. */

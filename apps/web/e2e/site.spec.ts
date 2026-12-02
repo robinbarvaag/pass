@@ -140,7 +140,16 @@ test.describe("language switcher", () => {
   });
 
   test("an untranslated page falls back to the language's home page", async ({ page }) => {
-    // «Betaling» exists in nb and en only.
+    // «Foreign vehicles» has an English source and no bokmål version.
+    await page.goto("/en/foreign-vehicles");
+    await expect(languages(page).getByRole("link", { name: "Norsk" })).toHaveAttribute("href", "/");
+    await expect(languages(page).getByRole("link", { name: "Polski" })).toHaveAttribute(
+      "href",
+      "/pl/pojazdy-zagraniczne",
+    );
+  });
+
+  test("a reference page links its version in every language", async ({ page }) => {
     await page.goto("/betaling");
     await expect(languages(page).getByRole("link", { name: "English" })).toHaveAttribute(
       "href",
@@ -148,7 +157,7 @@ test.describe("language switcher", () => {
     );
     await expect(languages(page).getByRole("link", { name: "Polski" })).toHaveAttribute(
       "href",
-      "/pl",
+      "/pl/platnosc",
     );
   });
 });

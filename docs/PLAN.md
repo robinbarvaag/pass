@@ -391,7 +391,7 @@ pass/
 │  └─ BOOTSTRAP.md                           bootstrap-runbook (kontoer og lisenser, ikke avvik)
 ├─ docs/
 │  ├─ PLAN.md  tender/{ssa-b-bilag-1-7.md, malgrupper.png, requirements.yaml}
-│  ├─ adr/  design/DESIGN.md  concept/  api/openapi.yaml  ops/RUNBOOK.md
+│  ├─ adr/  design/DESIGN.md  concept/  api.md (OpenAPI på /api/v1/openapi.json)  ops/RUNBOOK.md
 ├─ inspo/  sources.json  README.md  <kategori>/*.webp   (_raw/ gitignored)
 ├─ .claude/{settings.json, skills/}   skills-lock.json
 ├─ AGENTS.md  CLAUDE.md  README.md
@@ -516,7 +516,7 @@ pass/
 ### 3.9 API-er og integrasjoner (K19, K24, K25, K35)
 
 - **Innhold:** Sanity Content Lake (GROQ/HTTP), autentisert med tokens og roller.
-- **Domene-API (eget, offentlig og skrivebeskyttet):** `/api/v1/tasks`, `/api/v1/actors` og `/api/v1/route?task=…&postnr=…`, beskrevet i `docs/api/openapi.yaml`.
+- **Domene-API (eget, offentlig og skrivebeskyttet):** `/api/v1/tasks`, `/api/v1/actors`, `/api/v1/route?task=…&postnummer=…` og `/api/v1/toll-estimate` (opsjon). OpenAPI 3.1-dokumentet bygges fra koden og serveres på `/api/v1/openapi.json`. Se [api.md](api.md). Parameterne har samme navn som i veiviserne (`postnummer`, ikke `postnr`).
 - **Integrasjoner. Koblingene er en del av leveransen (K25):**
 
   | Integrasjon | Kobling ved lansering | Adapter |
@@ -592,6 +592,9 @@ pass/
 - **ui-sdk som valgfri beta-avhengighet bare for dokumenterte utvidelser, med DS React som fallback**
 
 **ADR-liste:**
+
+> Prototypen (docs/adr) avviker fra nummereringen under: 0001 samler 0001–0003 (monorepo og stack), 0002 er innholdsmodellen og seeden (del av 0005), 0003 er `resolveActor` (0011), 0015 er CSP uten nonce, 0016 er bompengekalkulatorens egen motor og 0017 er assistenten i søkefeltet. Listen under er planen for tilbudet.
+
 - 0001 Bun + Turborepo
 - 0002 Next 16 + Cache Components
 - 0003 Sanity embedded i Next

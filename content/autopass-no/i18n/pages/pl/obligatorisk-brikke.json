@@ -1,0 +1,24 @@
+{
+  "slug": "obowiazkowy-transponder",
+  "title": "Obowiązkowy transponder dla pojazdów ciężkich",
+  "lead": "Zanim zaczniesz jeździć po Norwegii pojazdem o dopuszczalnej masie całkowitej powyżej 3500 kg, musisz zdobyć transponder i zawrzeć umowę z dostawcą usług opłat drogowych.",
+  "sections": [
+    {
+      "heading": "Jak zawrzeć umowę i zdobyć transponder?",
+      "body": "Masz dwie możliwości:\n\n- Transponder AutoPASS możesz otrzymać pocztą, jeśli zawrzesz przez internet umowę użytkownika z [dostawcą usług opłat drogowych](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/).\n- Po wjeździe do Norwegii możesz odebrać transponder AutoPASS w punktach celnych na granicy i na promach kursujących przez granicę. Gdy jesteś na granicy i masz już transponder, zawrzyj umowę ze SkyttelPASS przez poniższy link. Transponder jest ważny dopiero po zawarciu umowy użytkownika ze SkyttelPASS.\n\nKontakt ze SkyttelPASS:\n\n- Strona internetowa: [SkyttelPASS, obowiązkowy transponder](https://tolltag.skyttelpass.no/no)\n- Telefon: +47 55 30 00 30\n- E-mail: tolltag@skyttelpass.no"
+    },
+    {
+      "heading": "O obowiązkowym transponderze dla pojazdów ciężkich",
+      "body": "Wszystkie norweskie i zagraniczne pojazdy silnikowe o dopuszczalnej masie całkowitej powyżej 3500 kg, zarejestrowane na firmę, państwo, okręg lub gminę albo w inny sposób wykorzystywane w działalności gospodarczej, muszą podczas każdej jazdy po drogach publicznych mieć ważny transponder powiązany z ważną umową użytkownika na płatności za opłaty drogowe w Norwegii. Transponder muszą mieć także pojazdy zarejestrowane na osoby prywatne, które są wykorzystywane w działalności gospodarczej. Przykładem jest transport na potrzeby własnego gospodarstwa rolnego, na rzecz pracodawcy lub transport, za który można otrzymać zapłatę. Za zawarcie umowy użytkownika i zamontowanie transpondera odpowiada właściciel pojazdu, leasingobiorca lub kierowca.\n\nTransponder nie jest obowiązkowy w kamperach i innych pojazdach zarejestrowanych na osoby prywatne i używanych wyłącznie do celów prywatnych. Obowiązek nie dotyczy ciągników ani maszyn samobieżnych. Nie dotyczy też pojazdów powiązanych z dowództwami wojskowymi NATO, zagranicznymi siłami NATO i siłami uczestniczącymi w Partnerstwie dla Pokoju ani pojazdów przystosowanych do celów wojskowych, które są własnością norweskich sił zbrojnych.\n\nUmowa użytkownika transpondera wiąże numer transpondera z numerem rejestracyjnym pojazdu. Jeśli transponder ma zostać przeniesiony do innego pojazdu, trzeba zmienić umowę użytkownika. Podczas kontroli nakładana jest opłata karna, jeśli numer transpondera jest powiązany z innym numerem rejestracyjnym lub umowa użytkownika jest nieważna.\n\nObowiązek posiadania transpondera wynika z art. 13, 31 i 31a norweskiej ustawy o ruchu drogowym (vegtrafikkloven) z 18 czerwca 1965 r. nr 4 oraz z [rozporządzenia w sprawie stosowania elektronicznych urządzeń płatniczych w pojazdach silnikowych powyżej 3,5 tony](https://lovdata.no/dokument/SF/forskrift/2014-10-10-1276) (Lovdata, po norwesku)."
+    }
+  ],
+  "contacts": [
+    {
+      "role": "Po wjeździe do Norwegii możesz odebrać transponder AutoPASS w punktach celnych na granicy i na promach kursujących przez granicę, a następnie musisz zawrzeć umowę ze SkyttelPASS. Transponder jest ważny dopiero po zawarciu umowy użytkownika ze SkyttelPASS."
+    },
+    {
+      "name": "Dostawca usług opłat drogowych",
+      "role": "Transponder AutoPASS możesz otrzymać pocztą, jeśli zawrzesz przez internet umowę użytkownika z dostawcą usług opłat drogowych."
+    }
+  ]
+}

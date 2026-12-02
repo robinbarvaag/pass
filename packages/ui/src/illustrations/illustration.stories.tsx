@@ -20,6 +20,8 @@ const USAGE: Record<IllustrationName, string> = {
   tunge: "Tunge kjøretøy og næringsliv.",
   klage: "Klage på passering eller faktura.",
   kontakt: "Kontakt og kundeservice.",
+  tur: "Bompengekalkulatoren: hva koster turen fra A til B.",
+  eierskifte: "Eierskifte: når bilen får ny eier.",
 };
 
 const SURFACES: { surface: IllustrationSurface | undefined; label: string }[] = [

@@ -1,0 +1,25 @@
+{
+  "slug": "pago",
+  "title": "Pago",
+  "lead": null,
+  "sections": [
+    {
+      "heading": null,
+      "body": "La red pública de carreteras de Noruega se financia en parte con peajes. La tarifa que se le cobra al pasar por un punto de peaje depende del tipo de vehículo, de la hora del día y de otros factores. Elija una categoría para obtener más información.\n\n[Vehículos extranjeros](https://www.autopass.no/en/user/foreign-vehicles-2/)\n\n[Vehículos pesados (más de 3,5 toneladas)](https://www.autopass.no/no/kunde/obligatoriskbrikke/)"
+    },
+    {
+      "heading": "Pago para vehículos noruegos",
+      "body": "### Con dispositivo de peaje\n\nUn contrato con un proveedor de servicios de peaje de AutoPASS le da acceso a descuentos y a límites mensuales de pasos por peaje de pago. Con contrato de usuario y dispositivo de peaje, recibe la factura del proveedor de servicios de peaje con el que firmó el contrato. Sus pasos por peaje se registran automáticamente en su contrato.\n\nSi tiene preguntas sobre su contrato, su factura o cualquier otro aspecto de su relación como cliente, póngase en contacto con el [proveedor de servicios de peaje](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/) con el que tiene contrato.\n\n### Sin dispositivo de peaje\n\nEl pago de los pasos por peaje está regulado por ley mediante el reglamento de pago. Si conduce sin contrato de dispositivo de peaje, se fotografía la matrícula del coche. Recibirá por correo postal una factura por el importe ordinario del peaje, sin recargo, de [la empresa de peaje propietaria del punto de peaje por el que ha pasado.](https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/)"
+    }
+  ],
+  "contacts": [
+    {
+      "name": "El proveedor de servicios de peaje con el que tiene contrato",
+      "role": "Le envía la factura si tiene contrato de usuario y dispositivo de peaje. Póngase en contacto con él si tiene preguntas sobre su contrato, su factura o su relación como cliente."
+    },
+    {
+      "name": "La empresa de peaje propietaria del punto de peaje por el que ha pasado",
+      "role": "Envía por correo postal una factura por el importe ordinario del peaje, sin recargo, cuando conduce sin contrato de dispositivo de peaje."
+    }
+  ]
+}

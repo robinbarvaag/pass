@@ -1,0 +1,731 @@
+# Kravmatrise for prototypen (PLAN T-02). Kilde: docs/PLAN.md §2.1 (K01–K43) og §2.2 (S, G, B).
+#
+# Felter per krav:
+#   id, type (M/E), option (true for opsjonskravene K40–K43), text (kort), answer (B, S, Ref, Org, P;
+#   flere betyr «+» i planen), answerNote (tillegg i planen, f.eks. «+spike»), plan (Plan-§),
+#   status (done / partial / todo / out-of-scope), note, evidence[] ({path} eller {command}).
+# S, G og B har i stedet line (linje i Bilag 1), text, response, plan, related, status, note, evidence.
+#
+# status følger apps/web/src/roadmap/data.ts der den dekker kravet («out» = out-of-scope,
+# «in-progress» = partial). out-of-scope betyr at kravet besvares med tekst, pris, referanse eller
+# egen organisasjon i det ekte tilbudet, eller at prototypen hopper over det (PLAN, «Omfang»).
+#
+# Sjekk: bun run --cwd tooling/scripts requirements (kjøres også av `bun run check` via testen).
+
+version: 1
+updated: "2026-12-02"
+sources:
+  plan: docs/PLAN.md
+  roadmap: apps/web/src/roadmap/data.ts
+
+requirements:
+  - id: K01
+    type: M
+    text: Fullstendig leveranse. Prisene dekker alt. Det som ikke er beskrevet, er utenfor.
+    answer: [S, P]
+    plan: ["11", "12"]
+    status: out-of-scope
+    note: Tilbudstekst og pris. Skrives ikke i dette repoet.
+    evidence: []
+
+  - id: K02
+    type: M
+    text: Profilen viser at BPS-ene er ansvarlige.
+    answer: [B, S]
+    plan: ["4.4", "6.2"]
+    status: done
+    note: «Drevet av de regionale bompengeselskapene», BPS-logoene med lik vekt i bunnen og selskapets farge på Aktørkortet.
+    evidence:
+      - path: packages/ui/src/frame/endorsement-bar.tsx
+      - path: packages/ui/src/frame/bps-footer-strip.tsx
+      - path: packages/ui/src/frame/bps-companies.ts
+      - path: packages/ui/src/patterns/actor-card.tsx
+      - path: apps/web/public/brand/bps
+
+  - id: K03
+    type: M
+    text: Dagens AutoPASS-logo ligger til grunn.
+    answer: [B]
+    plan: ["4.4", "12.3"]
+    status: done
+    note: Navy fra logoen i temaet, ekte logo i toppen. Rettigheter til logoen er en forutsetning i tilbudet.
+    evidence:
+      - path: apps/web/public/brand/autopass-logo.svg
+      - path: packages/ui/src/frame/brand-mark.tsx
+      - path: packages/tokens/designsystemet.config.json
+      - path: packages/tokens/test/contrast.test.ts
+
+  - id: K04
+    type: M
+    text: Farger, fonter, illustrasjoner, prinsipper og profilhåndbok.
+    answer: [B]
+    plan: ["4.4–4.6", "10.3"]
+    status: done
+    note: Levende profilhåndbok i Storybook med konsept, grunnmur, egenart og skjermer. Tolv illustrasjoner i «Offset-strek».
+    evidence:
+      - path: apps/handbook/src/grunnmur/01-farger.mdx
+      - path: apps/handbook/src/grunnmur/02-typografi.mdx
+      - path: apps/handbook/src/konsept/02-signal-profilen.mdx
+      - path: packages/ui/src/illustrations/illustration.tsx
+      - path: packages/ui/src/illustrations/motifs.tsx
+      - path: packages/ui/test/illustrations.test.tsx
+      - path: packages/tokens/src/signal-profile.css
+      - command: cd apps/handbook && bunx storybook build -o storybook-static
+
+  - id: K05
+    type: M
+    text: BPS kan bestille videreutvikling av profilen.
+    answer: [B, S]
+    plan: ["4.5–4.7", "3.11"]
+    status: partial
+    note: Temakonfigurasjon i git og levende håndbok. Figma-kildefiler i kundens Figma-org gjenstår.
+    evidence:
+      - path: packages/tokens/designsystemet.config.json
+      - path: apps/handbook/.storybook/main.ts
+
+  - id: K06
+    type: M
+    text: Digdir DS som grunnlag, avvik begrunnet. Temakonfig, kildekode og dokumentasjon leveres.
+    answer: [B, S]
+    plan: ["4"]
+    status: done
+    note: Tre nivåer i @autopass/ui (core, mønstre, utvidelser) og et avviksregister (DSA).
+    evidence:
+      - path: docs/adr/0004-designsystem-og-ui-sdk.md
+      - path: packages/ui/src/core/index.ts
+      - path: packages/ui/docs/avvik/DSA-001-site-navigation.md
+      - path: packages/ui/docs/avvik/DSA-003-region-map.md
+      - path: apps/handbook/src/avvik/01-register.mdx
+      - path: packages/tokens/designsystemet.config.json
+
+  - id: K07
+    type: E
+    text: Referanse på profil og metode (maks 2 s.), ikke konsept.
+    answer: [Ref, S]
+    plan: ["11", "W-02"]
+    status: out-of-scope
+    note: Referanse og metodetekst i tilbudet.
+    evidence: []
+
+  - id: K08
+    type: E
+    text: Kobling til AutoPASS og selvstendig profil.
+    answer: [S]
+    plan: ["4.4", "W-08"]
+    status: out-of-scope
+    note: Merkearkitektur som tilbudstekst. Prototypen viser profilen (K02–K04), men teksten skrives ikke her.
+    evidence: []
+
+  - id: K09
+    type: M
+    text: Brukerorientert, handlingsstier, ikke tjenesteplattform. Kunden skriver tekst. Ingen brukerdata.
+    answer: [B, S]
+    plan: ["1.2", "6"]
+    status: done
+    note: Veiviserne holder svarene i adressen og lagrer ingenting. Alle reiser virker uten JavaScript.
+    evidence:
+      - path: apps/web/src/flows/state.ts
+      - path: apps/web/test/state.test.ts
+      - path: apps/web/e2e/journeys.spec.ts
+      - path: apps/web/playwright.config.ts
+        note: Prosjektet no-js-390 kjører alle reiser uten JavaScript.
+
+  - id: K10
+    type: M
+    text: Tilgjengelighetserklæring ved lansering, bistand med sjekk.
+    answer: [B, S]
+    plan: ["3.3", "3.12", "10.3"]
+    status: done
+    note: Erklæringen finnes på alle fem språk. es, de og pl er KI-oversatt, ikke kvalitetssikret.
+    evidence:
+      - path: tooling/scripts/sanity/statement.ts
+      - path: tooling/scripts/sanity/statement.test.ts
+      - path: tooling/scripts/apply-statement.ts
+      - path: apps/web/e2e/site.spec.ts
+
+  - id: K11
+    type: M
+    text: Erklæringen oppdateres årlig, vi retter feil.
+    answer: [S, P]
+    plan: ["3.14", "10.5"]
+    status: out-of-scope
+    note: Årshjul i SSA-V og pris.
+    evidence: []
+
+  - id: K12
+    type: M
+    text: Redaksjonelle roller. Vi har ansvar for teknisk drift og sikkerhet.
+    answer: [B, S]
+    plan: ["3.14", "5.8"]
+    status: partial
+    note: Studio skiller på Sanity-roller (Vision bare for admin, oversettelse krever skriverolle). Drifts- og supportmodellen er tilbudstekst.
+    evidence:
+      - path: packages/cms/src/studio.ts
+      - path: packages/cms/src/studio-user.ts
+
+  - id: K13
+    type: E
+    text: "Referanse: trygghet og troverdighet (maks 2 s.)."
+    answer: [Ref]
+    plan: ["11"]
+    status: out-of-scope
+    note: Referanseprosjekt.
+    evidence: []
+
+  - id: K14
+    type: E
+    text: "Referanse: IA, navigasjon, brukerreiser, veiledning (maks 2 s.)."
+    answer: [Ref]
+    plan: ["11"]
+    status: out-of-scope
+    note: Referanseprosjekt.
+    evidence: []
+
+  - id: K15
+    type: M
+    text: Frontend og backend.
+    answer: [B]
+    plan: ["3"]
+    status: done
+    note: Next.js 16 med route handlers og Sanity Studio på /studio i samme app.
+    evidence:
+      - path: apps/web/next.config.ts
+      - path: apps/web/src/app/api
+      - path: "apps/web/src/app/(studio)/studio/[[...tool]]/page.tsx"
+      - path: docs/adr/0001-monorepo-og-stack.md
+
+  - id: K16
+    type: M
+    text: Kunden godkjenner språk, arkitektur og rammeverk før start.
+    answer: [S]
+    plan: ["3.13", "10.3", "10.6"]
+    status: partial
+    note: ADR-er for stack, innholdsmodell, ruting, CSP, kalkulator og assistent finnes. Resten av ADR-pakken i PLAN §3.13 og selve godkjenningen gjenstår.
+    evidence:
+      - path: docs/adr/0001-monorepo-og-stack.md
+      - path: docs/adr/0002-innholdsmodell-og-seed.md
+      - path: docs/adr/0003-rutingmotor-resolveactor.md
+      - path: docs/adr/0004-designsystem-og-ui-sdk.md
+      - path: docs/adr/0015-csp-uten-nonce.md
+      - path: docs/adr/0016-bompengekalkulator-egen-motor.md
+      - path: docs/adr/0017-assistent-i-sokefeltet.md
+
+  - id: K17
+    type: M
+    text: Hele løsningen som IaC.
+    answer: [B, S]
+    plan: ["3.11"]
+    status: out-of-scope
+    note: Formelt krav vi hopper over i prototypen (roadmap). Ingen infra/tofu eller Sanity Blueprints.
+    evidence: []
+
+  - id: K18
+    type: M
+    text: Kunden eier kode, IaC og dokumentasjon.
+    answer: [S, Org]
+    plan: ["3.11"]
+    status: out-of-scope
+    note: Kontoer og eierskap i kundens navn fra u1. Gjelder ikke den private prototypen.
+    evidence: []
+
+  - id: K19
+    type: M
+    text: Åpne, dokumenterte API-er, headless.
+    answer: [B]
+    plan: ["3.9"]
+    status: done
+    note: >-
+      Offentlig, skrivebeskyttet lese-API under /api/v1 (tasks, actors, route, toll-estimate) med
+      OpenAPI 3.1 på /api/v1/openapi.json, bygd fra de samme konstantene som valideringen. Innhold
+      også via GROQ (defineQuery). Bak passordsperren så lenge nettstedet er privat; rate limiting
+      legges i WAF-en (PLAN §5.8).
+    evidence:
+      - path: docs/api.md
+      - path: apps/web/src/app/api/v1/route/route.ts
+      - path: apps/web/src/lib/public-api/routing.ts
+      - path: apps/web/src/lib/public-api/openapi.ts
+      - path: apps/web/test/public-api.test.ts
+      - path: apps/web/test/public-api-openapi.test.ts
+      - path: apps/web/e2e/public-api.spec.ts
+      - path: packages/cms/src/queries/index.ts
+      - path: packages/cms/src/client.ts
+
+  - id: K20
+    type: M
+    text: Sanntids forhåndsvisning.
+    answer: [B]
+    plan: ["5.6"]
+    status: done
+    note: Presentation og Visual Editing i Studio.
+    evidence:
+      - path: packages/cms/src/studio.ts
+      - path: packages/cms/src/presentation/resolve.ts
+      - path: packages/cms/src/live.ts
+      - path: apps/web/src/app/api/draft-mode/enable/route.ts
+
+  - id: K21
+    type: M
+    text: CMS og maler WCAG 2.1 AA.
+    answer: [B, S]
+    plan: ["5.9", "10.3"]
+    status: partial
+    note: Nettstedet er testet med axe (wcag2a, wcag2aa, wcag21a, wcag21aa), tastatur og 320 px. Studio er ikke revidert, og Studio-axe i CI gjenstår.
+    evidence:
+      - path: apps/web/e2e/support.ts
+      - path: apps/web/e2e/home.spec.ts
+      - path: packages/ui/test/a11y.ts
+      - command: bun run e2e
+
+  - id: K22
+    type: M
+    text: Høy sikkerhet, innebygd personvern.
+    answer: [B, S]
+    plan: ["3.8"]
+    status: done
+    note: Ingen sporing og ingen informasjonskapsler for besøkende. CSP og sikkerhetsheadere, security.txt og passordsperre. Søket viser aldri et fødselsnummer tilbake. Skript tillater inline foreløpig (ADR 0015).
+    evidence:
+      - path: apps/web/next.config.ts
+      - path: apps/web/src/proxy.ts
+      - path: apps/web/src/lib/search-guard.ts
+      - path: apps/web/test/search-guard.test.ts
+      - path: apps/web/public/.well-known/security.txt
+      - path: apps/web/e2e/search.spec.ts
+      - path: docs/adr/0015-csp-uten-nonce.md
+
+  - id: K23
+    type: M
+    text: Nettside og grensesnitt responsivt.
+    answer: [B]
+    plan: ["6", "5.9"]
+    status: partial
+    note: Nettstedet testes på 390, 820 og 1440 px og reflow på 320 px. Studio på 820 px er ikke testet.
+    evidence:
+      - path: apps/web/playwright.config.ts
+      - path: apps/web/e2e/assistant.spec.ts
+        note: Reflow ved 320 px.
+      - command: bun run e2e
+
+  - id: K24
+    type: M
+    text: CMS-API med sikker autentisering.
+    answer: [B]
+    plan: ["3.9", "5.8"]
+    status: partial
+    note: Lesetokenet er et Viewer-token, og /api/translate sjekker redaktørens token og rolle mot Sanity. Robot-tokens via Blueprints og SSO gjenstår.
+    evidence:
+      - path: packages/cms/src/token.ts
+      - path: packages/cms/src/studio-user.ts
+      - path: apps/web/src/app/api/translate/route.ts
+
+  - id: K25
+    type: M
+    text: Integrasjonsgrensesnitt og koblingen mot dem.
+    answer: [B, S]
+    plan: ["3.9"]
+    status: partial
+    note: Overlevering til selskapene via lenker. Kartdata og bomstasjoner er hentet én gang, ikke koblet løpende. Plausible og adaptere gjenstår.
+    evidence:
+      - path: content/autopass-no/actors.json
+      - path: tooling/scripts/region-map-data.ts
+      - path: packages/core/fixtures/region-map.json
+      - path: tooling/scripts/toll-data.ts
+
+  - id: K26
+    type: M
+    text: Minst 5 språk fra lansering.
+    answer: [B]
+    plan: ["5.4", "10.3"]
+    status: partial
+    note: Grensesnitt, veivisere, oppgaver, meny, regler og svindelvarsel på nb, en, es, de og pl. Alle referansesidene finnes på alle fem språk (bare «Utenlandske kjøretøy» mangler på nb, fordi kilden er engelsk). en, es, de og pl er KI-oversatt, ikke kvalitetssikret.
+    evidence:
+      - path: packages/cms/src/languages.ts
+      - path: packages/cms/src/queries/index.ts
+      - path: content/autopass-no/i18n
+      - path: apps/web/src/lib/i18n.ts
+      - path: apps/web/e2e/i18n.spec.ts
+
+  - id: K27
+    type: E
+    text: Skalerbar oversettelse, nye språk uten kode, ordnivå, KI, pris, konsistent opplevelse.
+    answer: [B, S, P]
+    plan: ["5.4", "5.5", "W-03"]
+    status: partial
+    note: Handlingen «Oversett» i Studio, strukturbevarende oversetter og ordliste. Oversettelsessenteret og overstyringer på ordnivå gjenstår.
+    evidence:
+      - path: packages/translate/src/translate.ts
+      - path: packages/translate/src/glossary.ts
+      - path: packages/translate/test/roundtrip.test.ts
+      - path: packages/cms/src/actions/translate.tsx
+      - path: apps/web/src/app/api/translate/route.ts
+      - path: content/autopass-no/i18n/glossary.json
+      - path: docs/oversettelse/ordliste.md
+
+  - id: K28
+    type: M
+    text: Publisert senest uke 19 2027, etter kontraktsignering.
+    answer: [S]
+    plan: ["10.3"]
+    status: out-of-scope
+    note: Fremdriftsplan i Bilag 3.
+    evidence: []
+
+  - id: K29
+    type: M
+    text: 8 ukers godkjenningsperiode.
+    answer: [S, P]
+    plan: ["10.3", "11"]
+    status: out-of-scope
+    note: Tilbudstekst og pris.
+    evidence: []
+
+  - id: K30
+    type: E
+    text: "Bilag 3: detaljert plan."
+    answer: [S]
+    plan: ["10.3", "10.4"]
+    status: out-of-scope
+    note: Tilbudstekst.
+    evidence: []
+
+  - id: K31
+    type: M
+    text: Postnummer og/eller kart → riktig BPS.
+    answer: [B]
+    plan: ["6.6"]
+    status: done
+    note: Postnummerflyten og kartet. All ruting går via resolveActor, testet med over 50 gyldne tilfeller på eksempeldata.
+    evidence:
+      - path: packages/core/src/routing/resolve-actor.ts
+      - path: packages/core/test/routing/resolve-actor.test.ts
+      - path: packages/core/test/routing/demo-fixture.test.ts
+      - path: packages/core/fixtures/demo-routing.json
+      - path: tooling/scripts/bring-postcodes.ts
+      - path: "apps/web/src/app/(site)/[locale]/bompengeselskap-kart/page.tsx"
+      - path: packages/ui/src/extensions/region-map/region-map.tsx
+      - path: apps/web/e2e/postcode.spec.ts
+      - command: bun run --cwd packages/core test
+
+  - id: K32
+    type: E
+    text: "Flyt: enkel, få steg, færre feilvalg, alle enheter."
+    answer: [B, S]
+    plan: ["6.6", "W-04"]
+    status: done
+    note: J1 (faktura) gir selskap på to steg og J8 på tre. Testet på 390, 820, 1440 og uten JavaScript.
+    evidence:
+      - path: apps/web/src/flows/flow.tsx
+      - path: apps/web/e2e/postcode.spec.ts
+      - path: apps/web/e2e/journeys.spec.ts
+      - path: apps/web/playwright.config.ts
+
+  - id: K33
+    type: M
+    text: Opplæring 2 dager, 5 administratorer + 8 publiserere.
+    answer: [S, P]
+    plan: ["10.3"]
+    status: out-of-scope
+    note: Tilbudstekst og pris.
+    evidence: []
+
+  - id: K34
+    type: M
+    text: Videreutvikling til timepris, fastpris på forespørsel.
+    answer: [S, P]
+    plan: ["10.5", "11.2"]
+    status: out-of-scope
+    note: Tilbudstekst og pris.
+    evidence: []
+
+  - id: K35
+    type: M
+    text: Fleksibel for fremtidig selvbetjening.
+    answer: [B, S]
+    plan: ["3.9"]
+    status: done
+    note: Aktør- og overleveringsmodellen i rutingmotoren (handoff per formål).
+    evidence:
+      - path: packages/core/src/routing/types.ts
+      - path: packages/cms/src/schema/documents/actor.ts
+
+  - id: K36
+    type: E
+    text: Prosess for videreutvikling.
+    answer: [S]
+    plan: ["10.5", "W-05"]
+    status: out-of-scope
+    note: Tilbudstekst.
+    evidence: []
+
+  - id: K37
+    type: M
+    text: Alle endepunkter med tilgang til å endre kode i MDM/UEM.
+    answer: [Org, S]
+    plan: ["12.1", "W-07"]
+    status: out-of-scope
+    note: Egen organisasjon (MDM-gaten D-01 faller bort i prototypen).
+    evidence: []
+
+  - id: K38
+    type: M
+    text: "Kundens informasjon og personopplysninger: ingen bruk til egne formål, lagres i Norge/EU/EØS."
+    answer: [B, S]
+    plan: ["3.7", "3.8"]
+    status: out-of-scope
+    note: Formelt krav vi hopper over i prototypen (roadmap). Prototypen lagrer ingen bilistdata, men assistenten kaller Anthropic API og ikke en EU-deployment (ADR 0017).
+    evidence: []
+
+  - id: K39
+    type: M
+    text: Endringshåndtering med rollback.
+    answer: [B, S]
+    plan: ["3.12"]
+    status: done
+    note: CI i GitHub Actions med Biome, typecheck, tester, bygg og e2e. Actions er låst til commit-SHA og oppdateres av Dependabot. Instant Rollback og manuell promotering ligger i Vercel og er ikke beskrevet som kode her.
+    evidence:
+      - path: .github/workflows/ci.yml
+      - path: .github/dependabot.yml
+
+  - id: K40
+    type: M
+    option: true
+    text: Bompengekalkulator, ingen bruk av eksisterende API-er.
+    answer: [B]
+    plan: ["6.8"]
+    status: done
+    note: Egen motor med bomstasjoner fra NVDB og ferdig utregnede eksempelruter. Valhalla og ekte prisdata gjenstår (ADR 0016).
+    evidence:
+      - path: packages/toll-engine/src/quote.ts
+      - path: packages/toll-engine/src/match.ts
+      - path: packages/toll-engine/test/golden.test.ts
+      - path: packages/toll-engine/fixtures/stations.json
+      - path: packages/toll-engine/fixtures/routes.json
+      - path: tooling/scripts/toll-data.ts
+      - path: "apps/web/src/app/(site)/[locale]/bompengekalkulator/page.tsx"
+      - path: apps/web/e2e/calculator.spec.ts
+        note: «the calculator talks to no one but our own server».
+      - path: docs/adr/0016-bompengekalkulator-egen-motor.md
+      - command: bun run --cwd packages/toll-engine test
+
+  - id: K41
+    type: E
+    option: true
+    text: Intuitiv kalkulator.
+    answer: [S]
+    answerNote: +spike
+    plan: ["6.8", "W-09"]
+    status: done
+    note: Én skjerm, regel-chips, «Slik regnet vi» og «Spar med avtale».
+    evidence:
+      - path: packages/ui/src/calculator/toll-calculator-form.tsx
+      - path: packages/ui/src/calculator/how-we-calculated.tsx
+      - path: packages/ui/test/calculator.test.tsx
+      - path: apps/web/e2e/calculator.spec.ts
+
+  - id: K42
+    type: M
+    option: true
+    text: Chatbot forankret i innholdet, spørsmål med naturlig språk.
+    answer: [B]
+    plan: ["6.9"]
+    status: partial
+    note: Bygget, med oppfølgingsspørsmål, kilder, verktøy og maskering. Trenger API-nøkkel lokalt og en kjøring av testsettet. Modellen går ikke i EU ennå (ADR 0017).
+    evidence:
+      - path: packages/assistant/src/run.ts
+      - path: packages/assistant/src/retrieval.ts
+      - path: packages/assistant/src/tools.ts
+      - path: packages/assistant/src/mask.ts
+      - path: packages/assistant/src/contacts.ts
+      - path: packages/assistant/eval/questions.json
+      - path: apps/web/src/app/api/assistant/route.ts
+      - path: apps/web/e2e/assistant.spec.ts
+      - path: docs/adr/0017-assistent-i-sokefeltet.md
+      - command: bun run --cwd packages/assistant test
+
+  - id: K43
+    type: E
+    option: true
+    text: Brukervennlige, handlingsorienterte svar.
+    answer: [S]
+    answerNote: +demo
+    plan: ["6.9", "W-09"]
+    status: done
+    note: Svarene viser kort for selskap, veiviser og bompengeestimat. Ingen chatboble.
+    evidence:
+      - path: packages/ui/src/assistant/action-cards.tsx
+      - path: packages/ui/src/assistant/assistant-panel.tsx
+      - path: packages/ui/test/assistant.test.tsx
+
+scope:
+  - id: S01
+    line: 62
+    text: Profil + profilhåndbok basert på Digdir DS.
+    response: Profilsporet u2–9, inkludert typografi og illustrasjoner.
+    plan: ["4", "10.3"]
+    related: [K04, K05, K06]
+    status: done
+    note: Profilen «Signal» og håndboken i Storybook. Figma-kildefiler gjenstår (K05).
+    evidence:
+      - path: apps/handbook
+      - path: packages/tokens/designsystemet.config.json
+
+  - id: S02
+    line: 63
+    text: Fornyelse av autopass.no.
+    response: Rett vei.
+    plan: ["1.2", "6"]
+    related: [K09, K15]
+    status: partial
+    note: Forside, veivisere, søk, referansesider, kalkulator og assistent finnes. Målgruppesider gjenstår.
+    evidence:
+      - path: "apps/web/src/app/(site)/[locale]/page.tsx"
+      - path: "apps/web/src/app/(site)/[locale]/[slug]/page.tsx"
+      - path: apps/web/src/flows/flow.tsx
+
+  - id: S03
+    line: 64
+    text: Postnummervelger.
+    response: PLAN §6.6.
+    plan: ["6.6"]
+    related: [K31, K32]
+    status: done
+    evidence:
+      - path: packages/core/src/routing/resolve-actor.ts
+      - path: packages/ui/src/patterns/postcode-field.tsx
+      - path: apps/web/e2e/postcode.spec.ts
+
+  - id: S04
+    line: 65
+    text: Vedlikehold, drift og support, inkl. lisens for publiseringsverktøy (SSA-V).
+    response: Drifts- og supportmodell + lisensliste.
+    plan: ["3.14", "11.2"]
+    related: [K12]
+    status: out-of-scope
+    note: Tjeneste i SSA-V.
+    evidence: []
+
+  - id: S05
+    line: 66
+    text: Opplæring.
+    response: K33.
+    plan: ["10.3"]
+    related: [K33]
+    status: out-of-scope
+    note: Tjeneste i leveransen.
+    evidence: []
+
+  - id: S06
+    line: 67
+    text: Sikkerhetsoppdateringer, inkl. halvårlig «helsesjekk» (SSA-V).
+    response: Patch-kadens + innhold i helsesjekken.
+    plan: ["3.14"]
+    related: [K39]
+    status: partial
+    note: Dependabot oppdaterer GitHub Actions. Patch-kadens og helsesjekk er tjenester i SSA-V.
+    evidence:
+      - path: .github/dependabot.yml
+
+  - id: S07
+    line: 68
+    text: Videreutvikling.
+    response: K34/K36.
+    plan: ["10.5"]
+    related: [K34, K36]
+    status: out-of-scope
+    note: Tjeneste i SSA-V.
+    evidence: []
+
+  - id: S08
+    line: 69
+    text: "Opsjon: bompengekalkulator."
+    response: K40/K41.
+    plan: ["6.8"]
+    related: [K40, K41]
+    status: done
+    evidence:
+      - path: packages/toll-engine
+      - path: docs/adr/0016-bompengekalkulator-egen-motor.md
+
+  - id: S09
+    line: 70
+    text: "Opsjon: chatbot/AI-assistent."
+    response: K42/K43.
+    plan: ["6.9"]
+    related: [K42, K43]
+    status: partial
+    note: Som K42.
+    evidence:
+      - path: packages/assistant
+      - path: docs/adr/0017-assistent-i-sokefeltet.md
+
+goals:
+  - id: G1
+    line: 52
+    text: Forstå plikter og rettigheter.
+    response: rule-dokumenter, DutyRightPair, målgruppesider.
+    plan: ["5.3", "6"]
+    related: []
+    status: partial
+    note: rule-dokumenter og DutyRightPair finnes. Målgruppesider gjenstår.
+    evidence:
+      - path: packages/cms/src/schema/documents/rule.ts
+      - path: packages/ui/src/flow/duty-right-pair.tsx
+
+  - id: G2
+    line: 53
+    text: Finne aktøren de skal kontakte.
+    response: resolveActor + Aktørkort.
+    plan: ["6.4"]
+    related: [K31, K35]
+    status: done
+    evidence:
+      - path: packages/core/src/routing/resolve-actor.ts
+      - path: packages/ui/src/patterns/actor-card.tsx
+      - path: apps/web/e2e/journeys.spec.ts
+
+  - id: G3
+    line: 54
+    text: Løse oppgaver.
+    response: Handlingsstier og overlevering.
+    plan: ["6.5"]
+    related: [K09]
+    status: done
+    evidence:
+      - path: apps/web/src/flows/flow.tsx
+      - path: packages/ui/src/patterns/handoff-notice.tsx
+      - path: apps/web/e2e/journeys.spec.ts
+
+benefits:
+  - id: B1
+    line: 56
+    text: Økt kundevennlighet.
+    response: Løsningsgrad, «Fikk du svar?».
+    plan: ["6.11"]
+    related: []
+    status: partial
+    note: FeedbackPrompt finnes i @autopass/ui, men brukes ikke på nettstedet. Ingen måling, fordi prototypen ikke sporer.
+    evidence:
+      - path: packages/ui/src/frame/feedback-prompt.tsx
+
+  - id: B2
+    line: 57
+    text: Økt effektivitet i drift.
+    response: «Feil selskap?»-rate, feilrettede henvendelser per BPS.
+    plan: ["6.11"]
+    related: []
+    status: partial
+    note: «Feil selskap?» finnes på Aktørkortet. Raten måles ikke.
+    evidence:
+      - path: packages/ui/src/patterns/actor-card.tsx
+      - path: apps/web/src/flows/outcome.tsx
+
+  - id: B3
+    line: 58
+    text: Økte inntekter.
+    response: Konvertering «Spar med avtale» → utstedervalg.
+    plan: ["6.11"]
+    related: []
+    status: partial
+    note: «Spar med avtale» vises i fakturaveiviseren og i kalkulatoren. Konverteringen måles ikke.
+    evidence:
+      - path: apps/web/src/flows/flow.tsx
+      - path: apps/web/src/calculator/strings.ts

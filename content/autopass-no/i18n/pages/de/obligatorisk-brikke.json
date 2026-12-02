@@ -1,0 +1,24 @@
+{
+  "slug": "mautbox-pflicht",
+  "title": "Mautbox-Pflicht für schwere Fahrzeuge",
+  "lead": "Bevor Sie in Norwegen mit einem Fahrzeug mit einem zulässigen Gesamtgewicht über 3.500 kg fahren, müssen Sie sich eine Mautbox besorgen und einen Vertrag mit einem Mautdienstanbieter abschließen.",
+  "sections": [
+    {
+      "heading": "Wie schließe ich einen Vertrag ab und bekomme eine Mautbox?",
+      "body": "Sie haben zwei Möglichkeiten:\n\n- Sie können eine AutoPASS-Mautbox per Post erhalten, indem Sie online einen Nutzervertrag mit einem [Mautdienstanbieter](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/) abschließen.\n- Bei der Einreise nach Norwegen können Sie eine AutoPASS-Mautbox an Zollstellen entlang der Grenze und auf grenzüberschreitenden Fähren abholen. Wenn Sie an der Grenze sind und die Mautbox erhalten haben, müssen Sie über den Link unten einen Vertrag mit SkyttelPASS abschließen. Die Mautbox ist erst gültig, wenn Sie einen Nutzervertrag mit SkyttelPASS abgeschlossen haben.\n\nSo erreichen Sie SkyttelPASS:\n\n- Website: [SkyttelPASS Mautbox-Pflicht](https://tolltag.skyttelpass.no/no)\n- Telefon: +47 55 30 00 30\n- E-Mail: tolltag@skyttelpass.no"
+    },
+    {
+      "heading": "Über die Mautbox-Pflicht für schwere Fahrzeuge",
+      "body": "Alle norwegischen und ausländischen Kraftfahrzeuge mit einem zulässigen Gesamtgewicht über 3.500 kg, die auf ein Unternehmen, den Staat, eine Provinz oder eine Gemeinde zugelassen sind oder auf andere Weise gewerblich genutzt werden, müssen bei jeder Fahrt auf öffentlichen Straßen mit einer gültigen Mautbox ausgestattet sein, die mit einem gültigen Nutzervertrag für die Bezahlung der Maut in Norwegen verknüpft ist. Auch Fahrzeuge, die auf Privatpersonen zugelassen sind und gewerblich genutzt werden, müssen eine Mautbox haben. Beispiele sind Transporte für den eigenen landwirtschaftlichen Betrieb, im Auftrag eines Arbeitgebers oder Transporte, für die eine Bezahlung möglich ist. Für den Abschluss des Nutzervertrags und den Einbau der Mautbox ist der Halter des Fahrzeugs, der Leasingnehmer oder der Fahrer verantwortlich.\n\nFür Wohnmobile und andere Fahrzeuge, die auf Privatpersonen zugelassen sind und nur privat genutzt werden, ist eine Mautbox keine Pflicht. Die Pflicht gilt nicht für Traktoren und motorisierte Arbeitsmaschinen. Ebenso gilt sie nicht für Fahrzeuge, die zu militärischen Hauptquartieren der NATO, zu ausländischen NATO-Streitkräften oder zu Streitkräften der Partnerschaft für den Frieden gehören, und auch nicht für militärisch angepasste Fahrzeuge im Eigentum der norwegischen Streitkräfte.\n\nDer Nutzervertrag für die Mautbox verknüpft die Nummer der Mautbox mit dem Kennzeichen des Fahrzeugs. Wird die Mautbox in ein anderes Fahrzeug umgesetzt, muss der Nutzervertrag geändert werden. Bei einer Kontrolle wird eine Gebühr fällig, wenn die Nummer der Mautbox mit einem anderen Kennzeichen verknüpft ist oder der Nutzervertrag nicht gültig ist.\n\nDie Mautbox-Pflicht beruht auf den §§ 13, 31 und 31a des norwegischen Straßenverkehrsgesetzes (vegtrafikkloven) vom 18. Juni 1965 Nr. 4 und auf der [Verordnung über die Nutzung elektronischer Zahlungseinheiten in Kraftfahrzeugen über 3,5 Tonnen](https://lovdata.no/dokument/SF/forskrift/2014-10-10-1276) (Lovdata, auf Norwegisch)."
+    }
+  ],
+  "contacts": [
+    {
+      "role": "Bei der Einreise nach Norwegen können Sie eine AutoPASS-Mautbox an Zollstellen an der Grenze und auf grenzüberschreitenden Fähren abholen und müssen dann einen Vertrag mit SkyttelPASS abschließen. Die Mautbox gilt erst mit einem Nutzervertrag bei SkyttelPASS."
+    },
+    {
+      "name": "Mautdienstanbieter",
+      "role": "Sie können eine AutoPASS-Mautbox per Post erhalten, indem Sie online einen Nutzervertrag mit einem Mautdienstanbieter abschließen."
+    }
+  ]
+}

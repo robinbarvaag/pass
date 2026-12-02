@@ -1,0 +1,29 @@
+{
+  "slug": "rabatt-mit-mautbox",
+  "title": "Rabatt mit Mautbox",
+  "lead": null,
+  "sections": [
+    {
+      "heading": null,
+      "body": "Mit einem Nutzervertrag und einer im Fahrzeug eingebauten Mautbox erhalten Sie an allen automatischen Mautstationen in Norwegen, die mit AutoPASS gekennzeichnet sind, einen Rabatt.\n\nUm eine Mautbox zu erhalten und einen Nutzervertrag abzuschließen, müssen Sie sich [an einen Mautdienstanbieter wenden](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/)."
+    },
+    {
+      "heading": "Welchen Mautdienstanbieter soll ich wählen?",
+      "body": "Sie können mit jedem zugelassenen Mautdienstanbieter, der Nutzervertrag und Mautbox anbietet, einen Vertrag abschließen. Der Vertrag gilt in ganz Norwegen."
+    },
+    {
+      "heading": "Wenn Sie keine Mautbox haben",
+      "body": "Wenn Sie keine Mautbox haben, erheben die Mautgesellschaften die Maut. Fragen zu den Tarifen und Rabatten im jeweiligen Mautprojekt beantwortet weiterhin die Mautgesellschaft. Das gilt auch für Fragen zu Rechnungen für Durchfahrten, die nicht mit einem Nutzervertrag verknüpft sind.\n\n[Unternehmen mit Zulassung zur Ausgabe von Mautboxen in AutoPASS Samvirke](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/)"
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Mautdienstanbieter",
+      "role": "Mautbox erhalten und Nutzervertrag abschließen."
+    },
+    {
+      "name": "Die Mautgesellschaften",
+      "role": "Erheben die Maut, wenn Sie keine Mautbox haben. Beantworten Fragen zu den Tarifen und Rabatten im jeweiligen Mautprojekt und zu Rechnungen für Durchfahrten, die nicht mit einem Nutzervertrag verknüpft sind."
+    }
+  ]
+}

@@ -216,6 +216,21 @@ describe("document translations", () => {
     }
   });
 
+  it("has every nb reference page in every language", () => {
+    const nbPages = ofType("page").filter((p) => p._id.startsWith("page-nb-"));
+    expect(nbPages.length).toBeGreaterThanOrEqual(9);
+    for (const page of nbPages) {
+      const versions = versionsOf(page._id);
+      expect({ id: page._id, langs: Object.keys(versions).sort() }).toEqual({
+        id: page._id,
+        langs: [...ALL_LOCALES].sort(),
+      });
+      for (const [lang, id] of Object.entries(versions)) {
+        expect({ id, lang: byId.get(id)?.language }).toEqual({ id, lang });
+      }
+    }
+  });
+
   it("links each language version once, with the language as key and existing targets", () => {
     for (const m of ofType("translation.metadata") as unknown as (SeedDoc & Metadata)[]) {
       const langs = m.translations.map((t) => t.language);
@@ -252,7 +267,7 @@ describe("document translations", () => {
 
   it("marks every translated page as a machine-made draft", () => {
     const translated = ofType("page").filter((p) => !isSourcePage(p));
-    expect(translated).toHaveLength(21);
+    expect(translated).toHaveLength(39);
     for (const page of translated) {
       expect((page.source as { editorNote?: string }).editorNote).toMatch(/KI-oversatt/);
     }

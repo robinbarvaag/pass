@@ -22,6 +22,8 @@ Bun-workspaces, Turborepo, Biome, TypeScript 6, Vitest, Next.js 16 (cacheCompone
 - `bun run --cwd packages/assistant eval`: assistentens eval mot `/api/assistant` på :3000. Krever `ANTHROPIC_API_KEY` (ellers 501) og koster API-kall.
 - Tester for nettstedet ligger i `apps/web/test` (Vitest, kjøres av `bun run check`).
 - `bun run e2e`: Playwright + axe mot nettstedet (`apps/web/e2e`, 390/820/1440 og uten JS). Bruker serveren på :3000 (eller starter `bun run dev`), `E2E_BASE_URL` for en annen. Kjøres med Node, ikke Bun, og er ikke med i `check`. Første gang: `bunx playwright install chromium`. Start dev-serveren på nytt etter `bun install`.
+- `bun run --cwd tooling/scripts requirements`: sjekker kravmatrisen `docs/tender/requirements.yaml` (alle id-er, gyldige verdier, at bevis-stiene finnes). Testen i `bun run check` krever også at statusen stemmer med `apps/web/src/roadmap/data.ts`, så endre de to sammen.
+- Offentlig API: `/api/v1/{tasks,actors,route,toll-estimate}`, OpenAPI 3.1 på `/api/v1/openapi.json`. Dokumentasjon i [docs/api.md](docs/api.md). OpenAPI-dokumentet bygges fra de samme konstantene som valideringen; endre dem i `apps/web/src/lib/public-api`, ikke i en egen fil.
 - Etter produksjonsdeploy: `bun run --cwd apps/web studio:register` (registrerer Studio og deployer skjemaet). Ikke `sanity deploy` uten `--external`.
 
 ## CI
@@ -31,7 +33,8 @@ Bun-workspaces, Turborepo, Biome, TypeScript 6, Vitest, Next.js 16 (cacheCompone
 - Sikkerhetsheaderne (CSP, HSTS, Permissions-Policy) ligger i `apps/web/next.config.ts` (ADR 0015). `/.well-known/security.txt` har en plassholderadresse som kunden må bytte ut.
 
 ## Struktur
-- `apps/web`: nettsted + Studio. UI bare fra `@autopass/ui`, Sanity bare via `@autopass/cms`.
+- `apps/web`: nettsted + Studio. UI bare fra `@autopass/ui`, Sanity bare via `@autopass/cms`. Det offentlige API-et ligger i `src/app/api/v1` (handlere) og `src/lib/public-api` (logikk).
+- `docs/adr`: arkitekturbeslutninger. `docs/tender/requirements.yaml`: kravmatrisen.
 - `apps/handbook`: Storybook. `bunx storybook build -o storybook-static` må gå gjennom.
 - `packages/core`: ren TS. Får ikke importere react, next, sanity eller ui. Ruting, søk (også «fra X til Y») og fixtures (demo-ruting, kartdata).
 - `packages/toll-engine`: bompengekalkulatorens motor, bare med egne data (aldri eksisterende bompenge-API-er).

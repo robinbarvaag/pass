@@ -50,6 +50,85 @@
         "**/.storybook/**"
       ],
       "linter": { "rules": { "style": { "noDefaultExport": "off" } } }
+    },
+    // Package boundaries (AGENTS.md «Struktur», PLAN §3.4).
+    {
+      "includes": ["packages/core/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["react", "react/**", "react-dom", "react-dom/**", "next", "next/**"],
+                    "message": "packages/core er ren TS: ingen react eller next."
+                  },
+                  {
+                    "group": [
+                      "sanity",
+                      "sanity/**",
+                      "@sanity/**",
+                      "@autopass/cms",
+                      "@autopass/cms/**"
+                    ],
+                    "message": "packages/core er ren TS: ingen sanity eller cms."
+                  },
+                  {
+                    "group": ["@autopass/ui", "@autopass/ui/**"],
+                    "message": "packages/core får ikke importere ui."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/cms/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@autopass/ui", "@autopass/ui/**"],
+                    "message": "packages/cms får ikke importere @autopass/ui."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/ui/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["next", "next/**", "sanity", "sanity/**", "@sanity/**"],
+                    "message": "packages/ui får ikke importere next eller sanity."
+                  },
+                  {
+                    "group": ["@autopass/cms", "@autopass/cms/**"],
+                    "message": "packages/ui får ikke importere @autopass/cms."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
     }
   ]
 }

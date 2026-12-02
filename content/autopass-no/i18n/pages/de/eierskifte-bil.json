@@ -1,0 +1,21 @@
+{
+  "slug": "halterwechsel",
+  "title": "Halterwechsel beim Auto: Nutzervertrag aktualisieren",
+  "lead": null,
+  "sections": [
+    {
+      "heading": "Mit Nutzervertrag (Mautbox)",
+      "body": "### Für Verkäufer\n\nWenn Sie ein Fahrzeug mit Mautbox und Nutzervertrag bei einem Mautdienstanbieter verkaufen, denken Sie daran:\n\n- den Nutzervertrag zu kündigen\n- die Mautbox aus dem verkauften Auto zu entfernen\n\nSonst werden Ihnen die Durchfahrten des neuen Halters berechnet, bis die Kündigung registriert ist. Ab dem Tag, an dem Sie Ihren Nutzervertrag kündigen, dauert es in der Regel ein bis fünf Werktage, bis die Kündigung in AutoPASS Samvirke registriert ist und Ihnen keine Durchfahrten mehr berechnet werden.\n\n### Für Käufer\n\nWenn Sie ein Fahrzeug kaufen, sollten Sie sich vergewissern, dass der Verkäufer seinen Nutzervertrag gekündigt hat, bevor Sie das Fahrzeug übernehmen. Andernfalls kann der Verkäufer Zeit, Ort und andere Informationen zu den Durchfahrten im Nutzervertrag sehen, bis die Kündigung registriert ist. Sie können erst dann einen neuen Nutzervertrag bei demselben Mautdienstanbieter wie der Verkäufer abschließen, wenn der Verkäufer seinen Vertrag gekündigt hat."
+    },
+    {
+      "heading": "Ohne Nutzervertrag (keine Mautbox)",
+      "body": "Ein Halterwechsel wird im norwegischen Fahrzeugregister eingetragen, sobald alle Beteiligten die Verkaufsmeldung unterschrieben haben. Bis zur Eintragung ist also der Verkäufer verantwortlich, danach der Käufer, sobald er als Halter eingetragen ist. Der Käufer bezahlt daher alle Durchfahrten ab dem Zeitpunkt, an dem er als Halter eingetragen ist."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Mautdienstanbieter",
+      "role": "Der Verkäufer muss den Nutzervertrag kündigen. Der Käufer kann erst dann einen neuen Nutzervertrag bei demselben Mautdienstanbieter wie der Verkäufer abschließen, wenn der Verkäufer seinen Vertrag gekündigt hat."
+    }
+  ]
+}

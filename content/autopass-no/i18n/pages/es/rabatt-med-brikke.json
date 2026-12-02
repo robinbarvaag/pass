@@ -1,0 +1,29 @@
+{
+  "slug": "descuento-con-dispositivo",
+  "title": "Descuento con dispositivo de peaje",
+  "lead": null,
+  "sections": [
+    {
+      "heading": null,
+      "body": "Con un contrato de usuario y un dispositivo de peaje instalado en su vehículo, obtiene un descuento en todos los puntos de peaje automáticos de Noruega señalizados con AutoPASS.\n\nPara obtener un dispositivo de peaje y firmar un contrato de usuario, debe [ponerse en contacto con un proveedor de servicios de peaje](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/)."
+    },
+    {
+      "heading": "¿Qué proveedor de servicios de peaje elijo?",
+      "body": "Puede firmar un contrato con cualquier proveedor de servicios de peaje autorizado que ofrezca contrato de usuario y dispositivo de peaje. El contrato es válido en toda Noruega."
+    },
+    {
+      "heading": "Si no tiene dispositivo de peaje",
+      "body": "Si no tiene dispositivo de peaje, las empresas de peaje le cobran los peajes. Las preguntas sobre las tarifas y los descuentos de cada proyecto de peaje las sigue atendiendo la empresa de peaje. Lo mismo ocurre con las preguntas sobre facturas de pasos por peaje que no están vinculados a un contrato de usuario.\n\n[Empresas autorizadas para emitir dispositivos de peaje en AutoPASS Samvirke](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/)"
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Proveedor de servicios de peaje",
+      "role": "Obtenga un dispositivo de peaje y firme un contrato de usuario."
+    },
+    {
+      "name": "Las empresas de peaje",
+      "role": "Cobran los peajes si no tiene dispositivo de peaje. Atienden las preguntas sobre las tarifas y los descuentos de cada proyecto de peaje y sobre facturas de pasos por peaje que no están vinculados a un contrato de usuario."
+    }
+  ]
+}

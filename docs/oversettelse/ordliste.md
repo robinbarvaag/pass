@@ -78,11 +78,11 @@ Korte, små bokstaver, ASCII og unike per språk (`packages/cms/src/schema/slug.
 | Klage | klagerett | right-to-complain | derecho-de-reclamacion | beschwerderecht | prawo-do-reklamacji |
 | Utenlandske kjøretøy | (bare en) | foreign-vehicles | vehiculos-extranjeros | auslaendische-fahrzeuge | pojazdy-zagraniczne |
 | Tilgjengelighetserklæring | tilgjengelighetserklaering | accessibility-statement | declaracion-de-accesibilidad | erklaerung-zur-barrierefreiheit | deklaracja-dostepnosci |
-| Betaling | betaling | payment | | | |
-| Eierskifte bil | eierskifte-bil | change-of-ownership | | | |
-| Kontakt et utstederselskap | kontakt-et-utstederselskap | contact-a-toll-service-provider | | | |
-| Obligatorisk brikke | obligatorisk-brikke | mandatory-toll-tag | | | |
-| Rabatt med brikke | rabatt-med-brikke | toll-tag-discount | | | |
-| Takster og rabatter | takster-og-rabatter | rates-and-discounts | | | |
+| Betaling | betaling | payment | pago | zahlung | platnosc |
+| Eierskifte bil | eierskifte-bil | change-of-ownership | cambio-de-titularidad | halterwechsel | zmiana-wlasciciela |
+| Kontakt et utstederselskap | kontakt-et-utstederselskap | contact-a-toll-service-provider | contactar-con-un-proveedor | mautdienstanbieter-kontaktieren | kontakt-z-dostawca-uslug |
+| Obligatorisk brikke | obligatorisk-brikke | mandatory-toll-tag | dispositivo-de-peaje-obligatorio | mautbox-pflicht | obowiazkowy-transponder |
+| Rabatt med brikke | rabatt-med-brikke | toll-tag-discount | descuento-con-dispositivo | rabatt-mit-mautbox | znizka-z-transponderem |
+| Takster og rabatter | takster-og-rabatter | rates-and-discounts | tarifas-y-descuentos | tarife-und-rabatte | stawki-i-znizki |
 
-Tom celle: siden finnes ikke på språket ennå. Lenker til den åpner bokmålsversjonen, merket med `lang="nb"`.
+Alle referansesidene finnes på alle fem språk, unntatt «Utenlandske kjøretøy», som bare har en engelsk kilde. Mangler en side på et språk, går språkvelgeren til forsiden på det språket, og lenker til siden åpner bokmålsversjonen, merket med `lang="nb"`.

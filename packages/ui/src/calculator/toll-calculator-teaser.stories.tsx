@@ -19,7 +19,7 @@ const meta = {
       { href: "#flesland", label: "Bergen lufthavn Flesland – Bergen sentrum" },
       { href: "#gardermoen", label: "Oslo sentrum – Oslo lufthavn Gardermoen" },
     ],
-    illustration: <Illustration name="bomstasjon" surface="sand" />,
+    illustration: <Illustration name="tur" surface="sand" />,
   },
 } satisfies Meta<typeof TollCalculatorTeaser>;
 

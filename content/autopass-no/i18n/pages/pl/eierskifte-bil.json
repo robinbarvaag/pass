@@ -1,0 +1,21 @@
+{
+  "slug": "zmiana-wlasciciela",
+  "title": "Zmiana właściciela samochodu: zaktualizuj umowę użytkownika",
+  "lead": null,
+  "sections": [
+    {
+      "heading": "Z umową użytkownika (transponder)",
+      "body": "### Sprzedający\n\nJeśli sprzedajesz pojazd, który ma transponder i umowę użytkownika z dostawcą usług opłat drogowych, pamiętaj, aby:\n\n- wypowiedzieć umowę użytkownika\n- zdjąć transponder ze sprzedawanego samochodu\n\nW przeciwnym razie opłaty za przejazdy nowego właściciela będą naliczane tobie, dopóki wypowiedzenie nie zostanie zarejestrowane. Od dnia wypowiedzenia umowy użytkownika zwykle mija od jednego do pięciu dni roboczych, zanim wypowiedzenie zostanie zarejestrowane w AutoPASS Samvirke i opłaty za przejazdy przestaną być naliczane.\n\n### Kupujący\n\nJeśli kupujesz pojazd, przed jego przejęciem upewnij się, że sprzedający wypowiedział umowę użytkownika. Jeśli tego nie zrobił, sprzedający może widzieć czas, miejsce i inne informacje o przejazdach w umowie użytkownika, dopóki wypowiedzenie nie zostanie zarejestrowane. Nie możesz zawrzeć nowej umowy użytkownika z tym samym dostawcą usług co sprzedający, dopóki sprzedający nie wypowie swojej umowy."
+    },
+    {
+      "heading": "Bez umowy użytkownika (bez transpondera)",
+      "body": "Zmiana właściciela samochodu jest rejestrowana w norweskim rejestrze pojazdów, gdy wszystkie strony podpiszą zgłoszenie sprzedaży. Oznacza to, że do czasu rejestracji odpowiada sprzedający, a od chwili zarejestrowania kupującego jako właściciela odpowiada kupujący. Kupujący płaci więc za wszystkie przejazdy od chwili, gdy zostanie zarejestrowany jako właściciel."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Dostawca usług opłat drogowych",
+      "role": "Sprzedający musi wypowiedzieć umowę użytkownika. Kupujący nie może zawrzeć nowej umowy użytkownika z tym samym dostawcą usług co sprzedający, dopóki sprzedający nie wypowie swojej umowy."
+    }
+  ]
+}

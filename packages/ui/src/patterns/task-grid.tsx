@@ -16,7 +16,7 @@ export type Task = {
   lang?: string;
 };
 
-/** The spot illustration that belongs with each task icon. Eierskifte (`car`) has none yet. */
+/** The spot illustration that belongs with each task icon. */
 export const TASK_ILLUSTRATIONS: Partial<Record<PrikkenIconName, IllustrationName>> = {
   receipt: "faktura",
   "map-pin": "postnummer",
@@ -27,6 +27,7 @@ export const TASK_ILLUSTRATIONS: Partial<Record<PrikkenIconName, IllustrationNam
   globe: "utland",
   truck: "tunge",
   toll: "bomstasjon",
+  car: "eierskifte",
 };
 
 export type TaskGridProps = {

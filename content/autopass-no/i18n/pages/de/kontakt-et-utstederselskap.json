@@ -1,0 +1,57 @@
+{
+  "slug": "mautdienstanbieter-kontaktieren",
+  "title": "Einen Mautdienstanbieter kontaktieren",
+  "lead": null,
+  "sections": [
+    {
+      "heading": null,
+      "body": "Nur Mautdienstanbieter dürfen Nutzerverträge abschließen und Mautboxen für die Nutzung in AutoPASS Samvirke ausgeben.\n\nWenden Sie sich an einen der folgenden Mautdienstanbieter, um einen Vertrag mit einem AutoPASS-Mautdienstanbieter abzuschließen und eine Mautbox zu erhalten, oder wenn Sie Fragen zu Ihrem Vertrag haben."
+    },
+    {
+      "heading": "Zugelassene Mautdienstanbieter",
+      "body": "- [Flyt](https://flytpass.no/)\n- [AutoSync](https://autosync.no/)\n- [SkyttelPASS](https://skyttelpass.no/)\n- [Tolltickets](https://www.tolltickets.com/en/)\n- [ØresundPay](https://oresundpay.com/no)\n- [BroBizz](https://brobizz.com/) Gibt Mautboxen nur an Geschäftskunden aus\n- [Ayvens Norge AS](https://www.ayvens.com/nb-no/min-bil/ayvens-bombrikke/) Gibt Mautboxen auch im Auftrag von NF Fleet Norge AS aus. Nur für Autos mit Leasing- und/oder Verwaltungsvertrag.\n\nAlle Unternehmen sind zugelassene EETS-Anbieter und bieten Nutzerverträge und Mautboxen an, die auch anderswo in Europa verwendet werden können, wo auf öffentlichen Straßen elektronisch Maut erhoben wird. Auf der Website des jeweiligen Unternehmens sehen Sie, wo die Mautbox verwendet werden kann."
+    },
+    {
+      "heading": "Wenn Sie keinen Vertrag mit einem AutoPASS-Mautdienstanbieter haben oder Fragen zu Befreiungen haben, wenden Sie sich an eine Mautgesellschaft:",
+      "body": "- [Bompengeselskap Nord](https://bpsnord.no/)\n- [Ferde](https://ferde.no/)\n- [Fjellinjen](https://www.fjellinjen.no/)\n- [Vegfinans](https://www.vegfinans.no/)\n- [Vegamot](https://www.vegamot.no/Forside.aspx)"
+    }
+  ],
+  "contacts": [
+    {
+      "role": "Zugelassener Mautdienstanbieter: Vertrag mit einem AutoPASS-Mautdienstanbieter abschließen und eine Mautbox erhalten oder Fragen zu Ihrem Vertrag stellen."
+    },
+    {
+      "role": "Zugelassener Mautdienstanbieter: Vertrag mit einem AutoPASS-Mautdienstanbieter abschließen und eine Mautbox erhalten oder Fragen zu Ihrem Vertrag stellen."
+    },
+    {
+      "role": "Zugelassener Mautdienstanbieter: Vertrag mit einem AutoPASS-Mautdienstanbieter abschließen und eine Mautbox erhalten oder Fragen zu Ihrem Vertrag stellen."
+    },
+    {
+      "role": "Zugelassener Mautdienstanbieter: Vertrag mit einem AutoPASS-Mautdienstanbieter abschließen und eine Mautbox erhalten oder Fragen zu Ihrem Vertrag stellen."
+    },
+    {
+      "role": "Zugelassener Mautdienstanbieter: Vertrag mit einem AutoPASS-Mautdienstanbieter abschließen und eine Mautbox erhalten oder Fragen zu Ihrem Vertrag stellen."
+    },
+    {
+      "role": "Zugelassener Mautdienstanbieter: Vertrag mit einem AutoPASS-Mautdienstanbieter abschließen und eine Mautbox erhalten oder Fragen zu Ihrem Vertrag stellen. Gibt Mautboxen nur an Geschäftskunden aus."
+    },
+    {
+      "role": "Zugelassener Mautdienstanbieter: Vertrag mit einem AutoPASS-Mautdienstanbieter abschließen und eine Mautbox erhalten oder Fragen zu Ihrem Vertrag stellen. Gibt Mautboxen auch im Auftrag von NF Fleet Norge AS aus. Nur für Autos mit Leasing- und/oder Verwaltungsvertrag."
+    },
+    {
+      "role": "Mautgesellschaft: Wenden Sie sich an sie, wenn Sie keinen Vertrag mit einem AutoPASS-Mautdienstanbieter haben oder Fragen zu Befreiungen haben."
+    },
+    {
+      "role": "Mautgesellschaft: Wenden Sie sich an sie, wenn Sie keinen Vertrag mit einem AutoPASS-Mautdienstanbieter haben oder Fragen zu Befreiungen haben."
+    },
+    {
+      "role": "Mautgesellschaft: Wenden Sie sich an sie, wenn Sie keinen Vertrag mit einem AutoPASS-Mautdienstanbieter haben oder Fragen zu Befreiungen haben."
+    },
+    {
+      "role": "Mautgesellschaft: Wenden Sie sich an sie, wenn Sie keinen Vertrag mit einem AutoPASS-Mautdienstanbieter haben oder Fragen zu Befreiungen haben."
+    },
+    {
+      "role": "Mautgesellschaft: Wenden Sie sich an sie, wenn Sie keinen Vertrag mit einem AutoPASS-Mautdienstanbieter haben oder Fragen zu Befreiungen haben."
+    }
+  ]
+}

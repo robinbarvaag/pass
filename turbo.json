@@ -20,6 +20,10 @@
     "dev": { "cache": false, "persistent": true },
     "typecheck": { "dependsOn": ["^typecheck", "^build"] },
     "test": { "dependsOn": ["^build"] },
-    "@autopass/tokens#test": { "dependsOn": ["build"] }
+    "@autopass/tokens#test": { "dependsOn": ["build"] },
+    "@autopass/scripts#test": {
+      "dependsOn": ["^build"],
+      "cache": false
+    }
   }
 }

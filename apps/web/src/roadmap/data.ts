@@ -120,7 +120,7 @@ export const SECTIONS: RoadmapSection[] = [
         id: "T-17",
         what: "Oversettelse i Studio",
         status: "partial",
-        note: "Handlingen «Oversett» og ordlisten (seedet som glossaryTerm, speilet i docs/oversettelse/ordliste.md) finnes. Oversettelsessenteret gjenstår.",
+        note: "Handlingen «Oversett» og ordlisten (seedet som glossaryTerm, speilet i docs/oversettelse/ordliste.md) finnes. I Studio henger hver side sammen med oversettelsene sine (translation.metadata), og alle referansesidene har nå alle fem språk. Oversettelsessenteret gjenstår.",
       },
       {
         id: "T-19",
@@ -132,7 +132,7 @@ export const SECTIONS: RoadmapSection[] = [
         id: "T-02 / T-03",
         what: "Kravmatrise som fil og ADR-er",
         status: "partial",
-        note: "ADR 0004 finnes. requirements.yaml og ADR 0001–0003 gjenstår.",
+        note: "docs/tender/requirements.yaml har alle krav (K01–K43, S, G og B) med status og bevis, og «bun run check» sjekker at stiene finnes og at statusen stemmer med denne siden. ADR 0001–0004 og 0015–0017 finnes. env.ts med zod i packages/config og ADR 0013 (TypeScript-versjon) gjenstår.",
       },
     ],
   },
@@ -158,7 +158,7 @@ export const SECTIONS: RoadmapSection[] = [
         id: "K04",
         what: "Farger, fonter, illustrasjoner og profilhåndbok",
         status: "done",
-        note: "Storybook med konsept, grunnmur, egenart og skjermer.",
+        note: "Storybook med konsept, grunnmur, egenart og skjermer. Tolv illustrasjoner i «Offset-strek», blant dem «tur» til kalkulatoren og «eierskifte» til bil-oppgaven.",
       },
       {
         id: "K05",
@@ -187,8 +187,8 @@ export const SECTIONS: RoadmapSection[] = [
       {
         id: "K19",
         what: "Åpne API-er, headless",
-        status: "partial",
-        note: "Innhold via GROQ. Et offentlig lese-API med OpenAPI gjenstår.",
+        status: "done",
+        note: "Offentlig lese-API under /api/v1: oppgaver, selskap, ruting via resolveActor og bompengeestimat. OpenAPI 3.1 på /api/v1/openapi.json, beskrevet i docs/api.md. Innhold også via GROQ. Ligger bak passordsperren så lenge nettstedet er privat; rate limiting hører hjemme i WAF-en.",
       },
       {
         id: "K20",
@@ -224,7 +224,7 @@ export const SECTIONS: RoadmapSection[] = [
         id: "K26 / K27",
         what: "Fem språk og skalerbar oversettelse",
         status: "partial",
-        note: 'Grensesnitt, veivisere, oppgaver, meny, regler og svindelvarsel på fem språk, med egne adresser per språk (/en/invoice, /de/rechnung). Alt på en, es, de og pl er KI-oversatt, ikke kvalitetssikret. Seks referansesider finnes bare på norsk og engelsk; på es, de og pl vises de på bokmål, merket lang="nb".',
+        note: "Grensesnitt, veivisere, oppgaver, meny, regler og svindelvarsel på fem språk, med egne adresser per språk (/en/invoice, /de/rechnung). Alle referansesidene finnes på alle fem språk. Alt på en, es, de og pl er KI-oversatt, ikke kvalitetssikret. «Utenlandske kjøretøy» har bare en engelsk kilde, så den mangler på bokmål. Kvalitetssikring og oversettelsessenteret gjenstår.",
       },
       {
         id: "K31 / K32",
@@ -280,7 +280,8 @@ export const SECTIONS: RoadmapSection[] = [
   {
     id: "neste",
     title: "Neste steg",
-    intro: "Det vi tar etter denne runden.",
+    intro:
+      "Det vi tar etter denne runden. Punktene som begynner med «Trenger deg» venter på en avgjørelse eller noe bare du kan gi; resten er større byggeoppgaver.",
     items: [
       {
         id: "1",
@@ -290,39 +291,69 @@ export const SECTIONS: RoadmapSection[] = [
       },
       {
         id: "2",
-        what: "Kvalitetssikre oversettelsene",
-        status: "todo",
-        note: "Grensesnitt og innhold på engelsk, spansk, tysk og polsk er KI-oversatt, ikke kvalitetssikret. En fagperson per språk går gjennom ordlisten først, så tekstene.",
+        what: "Referansesidene på spansk, tysk og polsk",
+        status: "done",
+        note: "Betaling, eierskifte, kontakt et utstederselskap, obligatorisk brikke, rabatt med brikke og takster og rabatter har egne adresser på alle fem språk (/es/pago, /de/mautbox-pflicht, /pl/stawki-i-znizki). KI-oversatt, ikke kvalitetssikret.",
       },
       {
         id: "3",
-        what: "Resten av referansesidene på spansk, tysk og polsk",
-        status: "todo",
-        note: "Betaling, eierskifte, kontakt et utstederselskap, obligatorisk brikke, rabatt med brikke og takster og rabatter.",
-      },
-      {
-        id: "4",
-        what: "Assistenten med ekte svar",
-        status: "todo",
-        note: "Legg ANTHROPIC_API_KEY i .env.local, kjør testsettet og se på svarene.",
-      },
-      {
-        id: "5",
-        what: "Svindelvarselet på mobil",
-        status: "todo",
-        note: "Tar rundt 220 px øverst på hver side. Skal det bli én linje, eller bare stå på forsiden og fakturasidene?",
-      },
-      {
-        id: "6",
         what: "Statuskode 404 for ukjente sider",
         status: "done",
         note: "Proxy sjekker adressen mot de publiserte sidene og viser en forhåndsrendret 404-side på riktig språk, med status 404 og noindex.",
+      },
+      {
+        id: "4",
+        what: "Kvalitetssikre oversettelsene",
+        status: "todo",
+        note: "Trenger deg: en morsmålsbruker per språk. Grensesnitt og innhold på engelsk, spansk, tysk og polsk er KI-oversatt, ikke kvalitetssikret. Ordlisten først, så tekstene.",
+      },
+      {
+        id: "5",
+        what: "Assistenten med ekte svar",
+        status: "todo",
+        note: "Trenger deg: legg ANTHROPIC_API_KEY i .env.local, så kjører vi testsettet og ser på svarene.",
+      },
+      {
+        id: "6",
+        what: "Svindelvarselet på mobil",
+        status: "todo",
+        note: "Trenger deg: varselet tar rundt 220 px øverst på hver side. Skal det bli én linje, eller bare stå på forsiden og fakturasidene?",
       },
       {
         id: "7",
         what: "Dypere lenker til selskapene",
         status: "todo",
         note: "Faktura og klage hos selskapene lenker til forsiden deres fordi kildene ikke har dypere lenker.",
+      },
+      {
+        id: "8",
+        what: "Veiviser-bygger i Studio (T-16)",
+        status: "todo",
+        note: "Stegene i veiviserne ligger i koden. En bygger der redaktører setter dem sammen i Studio, er nedprioritert.",
+      },
+      {
+        id: "9",
+        what: "Oversettelsessenteret (T-17, K27)",
+        status: "todo",
+        note: "Oversikt i Studio over hva som mangler eller er utdatert per språk, og overstyringer på ordnivå.",
+      },
+      {
+        id: "10",
+        what: "WCAG-revisjon av Studio (K21)",
+        status: "todo",
+        note: "Nettstedet er testet med axe; Studio er ikke revidert. Axe-test av Studio i CI krever innlogging.",
+      },
+      {
+        id: "11",
+        what: "Valhalla og ekte prisdata i kalkulatoren (K40)",
+        status: "todo",
+        note: "Kalkulatoren regner bare på ferdig utregnede eksempelruter. Fri rute krever egen Valhalla-tjeneste i EU, og prisene er eksempeldata.",
+      },
+      {
+        id: "12",
+        what: "Infrastruktur som kode og dataresidens (K17, K38)",
+        status: "todo",
+        note: "OpenTofu for GitHub, Vercel og Sanity, og en assistentmodell som kjører i EU. Hoppet over i prototypen.",
       },
     ],
   },

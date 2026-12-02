@@ -62,7 +62,8 @@ const data = routingDataSchema.parse({
     bpsnord: { kind: "bps", name: "Bompengeselskap Nord" },
     flyt: { kind: "issuer", name: "Flyt" },
     autosync: { kind: "issuer", name: "AutoSync" },
-    skyttelpass: { kind: "issuer", name: "SkyttelPASS" },
+    // Same flag as the seed's actor-skyttelpass (tooling/scripts/sanity/build-seed.ts).
+    skyttelpass: { kind: "issuer", name: "SkyttelPASS", supportsHeavyVehicles: true },
     tolltickets: { kind: "issuer", name: "Tolltickets" },
     oresundpay: { kind: "issuer", name: "ØresundPay" },
     brobizz: { kind: "issuer", name: "BroBizz" },

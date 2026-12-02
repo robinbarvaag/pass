@@ -57,6 +57,11 @@ function Signal({
 const BUBBLE =
   "M40 36h100a12 12 0 0 1 12 12v68a12 12 0 0 1-12 12H82l-30 26v-26H40a12 12 0 0 1-12-12V48a12 12 0 0 1 12-12z";
 const PIN = "M100 18c-21 0-37 16-37 36 0 27 37 64 37 64s37-37 37-64c0-20-16-36-37-36z";
+const TRIP_PIN = "M120 26c-10 0-18 8-18 18 0 13 18 30 18 30s18-17 18-30c0-10-8-18-18-18z";
+// The Prikken «car» icon scaled ×6: windscreen over a body with headlights and two tyres.
+const CAR_CABIN = "M29 125l7.8-23.4a9.6 9.6 0 0 1 9-6.6h32.4a9.6 9.6 0 0 1 9 6.6L95 125";
+// An open hand, palm up, reaching in from the right.
+const HAND = "M172 168h-40a12 12 0 0 1 0-24h16c-4-8-4-14 1-16 4-2 8 2 12 8l6 8h5z";
 
 export const MOTIFS = {
   // A car passes under a toll gantry; the reader talks to the tag (canvas: Egenart move 3).
@@ -271,6 +276,63 @@ export const MOTIFS = {
         <rect x="154" y="82" width="12" height="22" rx="3" data-fill="signal" />
         <path d="M14 168h172" />
         <Signal x={110} y={36} />
+      </Ink>
+    </>
+  ),
+
+  // A trip from A to B: the road passes under a toll gantry on its way to the pin.
+  tur: (
+    <>
+      <Offset>
+        <path data-fill="sand" d="M8 184c4-54 42-90 98-104-22 34-46 60-54 104z" />
+        <path data-fill="road" d="M115 76h6c3 40 0 74 47 108H52c8-60 52-74 63-108z" />
+        <rect data-fill="signal" x="50" y="94" width="126" height="12" />
+        <path data-fill="sun" d={TRIP_PIN} />
+        <path data-fill="sun" d="M12 142v26a18 6 0 0 0 36 0v-26a18 6 0 0 0-36 0z" />
+      </Offset>
+      <Ink>
+        <path d="M14 76h88M140 76h46" strokeWidth={2} />
+        <path d="M115 76c-11 34-55 48-63 108M121 76c3 40 0 74 47 108" />
+        <path d="M118 84c-4 34-34 54-8 86" strokeDasharray="6 9" />
+        <circle cx="110" cy="176" r="6" data-fill="paper" />
+        <path d="M60 106v36M166 106v36" />
+        <rect x="50" y="94" width="126" height="12" />
+        <rect x="108" y="106" width="16" height="8" strokeWidth={2} />
+        <path d={TRIP_PIN} data-fill="paper" />
+        <circle cx="120" cy="44" r="6" />
+        <ellipse cx="30" cy="142" rx="18" ry="6" data-fill="paper" />
+        <path d="M12 142v26a18 6 0 0 0 36 0v-26" />
+        <path d="M12 151a18 6 0 0 0 36 0M12 160a18 6 0 0 0 36 0" strokeWidth={2} />
+        <Signal />
+      </Ink>
+    </>
+  ),
+
+  // Change of owner: the car from the front (the Prikken «car» icon) and its key dropping into
+  // the new owner's hand.
+  eierskifte: (
+    <>
+      <Offset>
+        <path data-fill="ice" d={`${CAR_CABIN}z`} />
+        <rect data-fill="sun" x="14" y="125" width="96" height="36" rx="12" />
+        <circle data-fill="signal" cx="134" cy="78" r="13" />
+        <path data-fill="ice" d={HAND} />
+      </Offset>
+      <Ink>
+        <path d={CAR_CABIN} />
+        <rect x="70" y="101" width="7" height="9" rx="1.5" data-fill="signal" strokeWidth={1.5} />
+        <rect x="14" y="125" width="96" height="36" rx="12" />
+        <path d="M32 143h9M83 143h9" />
+        <rect x="23" y="161" width="12" height="15" rx="3" fill="currentColor" />
+        <rect x="89" y="161" width="12" height="15" rx="3" fill="currentColor" />
+        <path d="M8 176h184" />
+        <circle cx="134" cy="78" r="13" data-fill="paper" />
+        <circle cx="134" cy="78" r="4.5" />
+        <path d="M127 95h14M134 95v38M134 116h10M134 125h7" />
+        <path d={HAND} data-fill="paper" />
+        <path d="M126 156h16" strokeWidth={2} />
+        <rect x="172" y="134" width="20" height="38" rx="4" data-fill="sun" />
+        <Signal />
       </Ink>
     </>
   ),

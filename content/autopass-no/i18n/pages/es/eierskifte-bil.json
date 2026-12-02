@@ -1,0 +1,21 @@
+{
+  "slug": "cambio-de-titularidad",
+  "title": "Cambio de titularidad del coche: actualice su contrato de usuario",
+  "lead": null,
+  "sections": [
+    {
+      "heading": "Con contrato de usuario (dispositivo de peaje)",
+      "body": "### Si vende\n\nCuando venda un vehículo que tenga dispositivo de peaje y contrato de usuario con un proveedor de servicios de peaje, recuerde:\n\n- Cancelar el contrato de usuario\n- Retirar el dispositivo de peaje del coche que vende\n\nSi no lo hace, se le cobrarán los pasos por peaje del nuevo propietario hasta que se registre la cancelación. Desde el día en que cancela su contrato de usuario, normalmente pasan de uno a cinco días laborables hasta que la cancelación queda registrada en AutoPASS Samvirke y se le dejan de cobrar los pasos por peaje.\n\n### Si compra\n\nCuando compre un vehículo, asegúrese de que el vendedor ha cancelado su contrato de usuario antes de hacerse cargo del vehículo. Si no lo ha hecho, el vendedor puede ver la hora, el lugar y otra información de los pasos por peaje en el contrato de usuario hasta que se registre la cancelación. No podrá firmar un nuevo contrato de usuario con el mismo proveedor de servicios de peaje que el vendedor hasta que el vendedor haya cancelado su contrato."
+    },
+    {
+      "heading": "Sin contrato de usuario (sin dispositivo de peaje)",
+      "body": "El cambio de titularidad de un coche se registra en el Registro Noruego de Vehículos cuando todas las partes han firmado la notificación de venta. Esto significa que el vendedor es responsable hasta que se registra el cambio, y el comprador es responsable una vez que figura como propietario. Por tanto, el comprador paga todos los pasos por peaje desde el momento en que figura como propietario."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Proveedor de servicios de peaje",
+      "role": "El vendedor debe cancelar el contrato de usuario. El comprador no puede firmar un nuevo contrato de usuario con el mismo proveedor de servicios de peaje que el vendedor hasta que este haya cancelado su contrato."
+    }
+  ]
+}

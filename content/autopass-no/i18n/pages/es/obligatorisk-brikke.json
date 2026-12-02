@@ -1,0 +1,24 @@
+{
+  "slug": "dispositivo-de-peaje-obligatorio",
+  "title": "Dispositivo de peaje obligatorio para vehículos pesados",
+  "lead": "Antes de circular por Noruega con un vehículo de más de 3500 kg de masa máxima autorizada, debe obtener un dispositivo de peaje y firmar un contrato con un proveedor de servicios de peaje.",
+  "sections": [
+    {
+      "heading": "¿Cómo firmo un contrato y obtengo un dispositivo de peaje?",
+      "body": "Tiene dos opciones:\n\n- Puede recibir un dispositivo de peaje AutoPASS por correo postal si firma un contrato de usuario en línea con un [proveedor de servicios de peaje](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/).\n- Al entrar en Noruega, puede recoger un dispositivo de peaje AutoPASS en los puestos de aduana de la frontera y en los ferris que cruzan la frontera. Cuando esté en la frontera y haya recibido el dispositivo de peaje, debe firmar un contrato con SkyttelPASS a través del enlace de abajo. El dispositivo de peaje no es válido hasta que haya firmado un contrato de usuario con SkyttelPASS.\n\nPuede ponerse en contacto con SkyttelPASS:\n\n- Web: [SkyttelPASS, dispositivo de peaje obligatorio](https://tolltag.skyttelpass.no/no)\n- Teléfono: +47 55 30 00 30\n- Correo electrónico: tolltag@skyttelpass.no"
+    },
+    {
+      "heading": "Sobre el dispositivo de peaje obligatorio para vehículos pesados",
+      "body": "Todos los vehículos de motor noruegos y extranjeros con una masa máxima autorizada de más de 3500 kg que estén registrados a nombre de una empresa, del Estado, de una provincia o de un municipio, o que se utilicen de otro modo en una actividad comercial, deben llevar, siempre que circulen por vías públicas, un dispositivo de peaje válido vinculado a un contrato de usuario válido para pagar los peajes en Noruega. Los vehículos registrados a nombre de particulares que se utilicen en una actividad comercial también deben llevar dispositivo de peaje. Por ejemplo, el transporte para la propia explotación agrícola, el transporte por cuenta de un empleador o el transporte por el que se puede cobrar. El propietario del vehículo, el arrendatario o el conductor es responsable de firmar el contrato de usuario y de instalar el dispositivo de peaje.\n\nEl dispositivo de peaje no es obligatorio para autocaravanas y otros vehículos registrados a nombre de particulares que se utilicen solo para fines privados. La obligación no se aplica a tractores ni a maquinaria automotriz. Tampoco se aplica a vehículos vinculados a cuarteles generales militares de la OTAN, a fuerzas extranjeras de la OTAN y a fuerzas que participan en la Asociación para la Paz, ni a vehículos adaptados para uso militar que sean propiedad de las Fuerzas Armadas noruegas.\n\nEl contrato de usuario del dispositivo de peaje vincula el número del dispositivo con la matrícula del vehículo. Si el dispositivo se traslada a otro vehículo, hay que modificar el contrato de usuario. En un control se impone una sanción si el número del dispositivo está vinculado a otra matrícula o si el contrato de usuario no es válido.\n\nLa obligación de llevar dispositivo de peaje se basa en los artículos 13, 31 y 31a de la Ley de Tráfico noruega (vegtrafikkloven) de 18 de junio de 1965 n.º 4 y en el [Reglamento sobre el uso de unidades de pago electrónico en vehículos de motor de más de 3,5 toneladas](https://lovdata.no/dokument/SF/forskrift/2014-10-10-1276) (Lovdata, en noruego)."
+    }
+  ],
+  "contacts": [
+    {
+      "role": "Al entrar en Noruega, puede recoger un dispositivo de peaje AutoPASS en los puestos de aduana de la frontera y en los ferris que cruzan la frontera, y después debe firmar un contrato con SkyttelPASS. El dispositivo no es válido hasta que haya firmado un contrato de usuario con SkyttelPASS."
+    },
+    {
+      "name": "Proveedor de servicios de peaje",
+      "role": "Puede recibir un dispositivo de peaje AutoPASS por correo postal si firma un contrato de usuario en línea con un proveedor de servicios de peaje."
+    }
+  ]
+}

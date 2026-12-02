@@ -8,6 +8,8 @@
     "seed-sanity.ts",
     "apply-statement.ts",
     "toll-data.ts",
-    "region-map-data.ts"
+    "region-map-data.ts",
+    "requirements-check.ts",
+    "requirements.test.ts"
   ]
 }

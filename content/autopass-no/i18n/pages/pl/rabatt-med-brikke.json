@@ -1,0 +1,29 @@
+{
+  "slug": "znizka-z-transponderem",
+  "title": "Zniżka z transponderem",
+  "lead": null,
+  "sections": [
+    {
+      "heading": null,
+      "body": "Jeśli masz umowę użytkownika i transponder zamontowany w pojeździe, otrzymujesz zniżkę we wszystkich automatycznych punktach poboru opłat w Norwegii oznaczonych logo AutoPASS.\n\nAby otrzymać transponder i zawrzeć umowę użytkownika, [skontaktuj się z dostawcą usług opłat drogowych](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/)."
+    },
+    {
+      "heading": "Którego dostawcę usług wybrać?",
+      "body": "Możesz zawrzeć umowę z dowolnym zatwierdzonym dostawcą usług opłat drogowych, który oferuje umowę użytkownika i transponder. Umowa obowiązuje w całej Norwegii."
+    },
+    {
+      "heading": "Jeśli nie masz transpondera",
+      "body": "Jeśli nie masz transpondera, opłaty drogowe pobierają operatorzy opłat drogowych. Pytania o stawki i zniżki w poszczególnych projektach drogowych finansowanych z opłat nadal obsługuje operator opłat drogowych. To samo dotyczy pytań o faktury za przejazdy, które nie są powiązane z umową użytkownika.\n\n[Firmy uprawnione do wydawania transponderów w AutoPASS Samvirke](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/)"
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Dostawca usług opłat drogowych",
+      "role": "Otrzymaj transponder i zawrzyj umowę użytkownika."
+    },
+    {
+      "name": "Operatorzy opłat drogowych",
+      "role": "Pobierają opłaty drogowe, jeśli nie masz transpondera. Odpowiadają na pytania o stawki i zniżki w poszczególnych projektach drogowych finansowanych z opłat oraz o faktury za przejazdy niepowiązane z umową użytkownika."
+    }
+  ]
+}
