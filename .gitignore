@@ -12,6 +12,8 @@ Thumbs.db
 inspo/_raw/
 
 .playwright-mcp/
+test-results/
+playwright-report/
 *.tsbuildinfo
 next-env.d.ts
 

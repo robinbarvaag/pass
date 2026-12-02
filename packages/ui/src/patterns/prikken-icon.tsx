@@ -74,6 +74,23 @@ const PATHS = {
   ),
 } satisfies Record<string, ReactNode>;
 
+// Duotone: one filled shape per icon, drawn under the stroke in the tone colour (ui.css) and
+// offset down-right like the illustrations' «Offset-strek» (a misregistered print).
+// The tone is decoration only; the stroke alone still carries the shape (WCAG 1.4.11).
+const TONES = {
+  receipt: <path d="M5 3h9l4 4v14H5z" />,
+  tag: <path d="M3 19 6 7h12l3 12z" />,
+  wheelchair: <circle cx="9.5" cy="15.1" r="5" />,
+  toll: <path d="M9 21l2-7h4l2 7z" />,
+  "map-pin": <path d="M11 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z" />,
+  globe: <circle cx="11" cy="13" r="8" />,
+  scale: <path d="M4 6h13v10H9l-5 4z" />,
+  chat: <path d="M4 6h13v10H9l-5 4z" />,
+  car: <circle cx="11" cy="12" r="6.5" />,
+  truck: <path d="M3 7h10v9H3z" />,
+  coins: <path d="M4 7v8c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V7c0-1.4-2.7-2.5-6-2.5S4 5.6 4 7z" />,
+} satisfies Record<keyof typeof PATHS, ReactNode>;
+
 export type PrikkenIconName = keyof typeof PATHS;
 
 export const PRIKKEN_ICON_NAMES = Object.keys(PATHS) as PrikkenIconName[];
@@ -87,9 +104,14 @@ export type PrikkenIconProps = {
   /** Accessible name. Omit when the icon is decorative (next to visible text). */
   title?: string;
   size?: number | string;
+  /**
+   * `duotone` (default) has a tinted fill under the stroke; tone colour: `--pass-prikken-tone`.
+   * Use `line` in running text and at 16 px, where the tone only muddies the shape.
+   */
+  variant?: "duotone" | "line";
 };
 
-export function PrikkenIcon({ name, title, size = "1em" }: PrikkenIconProps) {
+export function PrikkenIcon({ name, title, size = "1em", variant = "duotone" }: PrikkenIconProps) {
   return (
     <svg
       className="pass-prikken"
@@ -106,6 +128,11 @@ export function PrikkenIcon({ name, title, size = "1em" }: PrikkenIconProps) {
       aria-hidden={title ? undefined : true}
       focusable="false"
     >
+      {variant === "duotone" && (
+        <g className="pass-prikken__tone" transform="translate(1 1)" stroke="none">
+          {TONES[name]}
+        </g>
+      )}
       {PATHS[name]}
       <circle className="pass-prikken__dot" cx="20.5" cy="3.5" r="1.8" stroke="none" />
     </svg>

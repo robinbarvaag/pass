@@ -38,8 +38,32 @@
   /* ---------- TaskTile (egenart: Prikken in a square, arcs roll out on hover/focus) ---------- */
 
   .pass-task-grid {
-    /* Canvas HjemDesktop2: 300 px tiles, so three across in the 1240 px column. */
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    --pass-task-gap: var(--ds-size-4);
+    /* Four, two or one across, never three: eight tasks then always fill whole rows instead of
+       leaving a hole in the last one. Each step is a width switch without media queries:
+       (threshold - 100%) * 999 is hugely positive below the threshold and negative above it.
+       The 1px slack keeps rounding from pushing the last column to the next row. */
+    --pass-task-4: calc((100% - 3 * var(--pass-task-gap)) / 4 - 1px);
+    --pass-task-2: max(
+      var(--pass-task-4),
+      min(calc((100% - var(--pass-task-gap)) / 2 - 1px), calc((60rem - 100%) * 999))
+    );
+    --pass-task-1: max(var(--pass-task-2), min(100%, calc((30rem - 100%) * 999)));
+    grid-template-columns: repeat(auto-fill, minmax(var(--pass-task-1), 1fr));
+    gap: var(--pass-task-gap);
+
+    /* The tile picks its layout from its own width, not the viewport. */
+    & > li {
+      container-type: inline-size;
+    }
+  }
+
+  /* Narrow tile (the four-across grid): icon on top, so icon, title and hint share one left
+     edge. Wide tile (one or two across): icon in its own column beside the text. */
+  @container (inline-size < 20rem) {
+    .pass-task-tile.ds-card {
+      flex-direction: column;
+    }
   }
 
   .pass-task-tile.ds-card {
@@ -147,9 +171,14 @@
     translate: 0 0;
   }
 
-  /* ---------- Hero (S1) ---------- */
+  /* ---------- Hero (S1) ----------
+     One DOM, two canvases. Wide (HjemDesktop2): white, text left, signal fan right. Narrow
+     (Hjem): a navy band with light text, the search and the contact button, no picture. */
 
   .pass-hero {
+    /* Focus ring around the search pill; light on the navy band. */
+    --pass-search-focus: var(--ds-color-focus-outer);
+    position: relative;
     display: grid;
     /* minmax(0, 1fr): a long field or word may not widen the column past the viewport. */
     grid-template-columns: minmax(0, 1fr);
@@ -159,10 +188,22 @@
   }
 
   .pass-hero__text {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--ds-size-5);
     min-inline-size: 0;
+  }
+
+  /* The logo's arcs, faint in the band's top-right corner (narrow only). */
+  .pass-hero__arcs {
+    display: none;
+  }
+
+  /* «Hvem skal jeg kontakte?»: a light pill on the navy band (narrow only; the header has it
+     on wide screens). */
+  .pass-hero__contact {
+    display: none;
   }
 
   .pass-hero__heading {
@@ -291,6 +332,120 @@
     }
   }
 
+  @media (max-width: 55.99rem) {
+    .pass-hero {
+      --pass-search-focus: var(--ds-color-accent-base-contrast-default);
+      isolation: isolate;
+      overflow: hidden;
+      margin-block: var(--ds-size-3) var(--ds-size-8);
+      padding: var(--ds-size-8) var(--ds-size-5) var(--ds-size-6);
+      border-radius: var(--ds-border-radius-xl);
+      background: var(--ds-color-accent-base-default);
+      color: var(--ds-color-accent-base-contrast-default);
+
+      & .pass-hero__eyebrow {
+        color: var(--ds-color-accent-base-contrast-subtle);
+      }
+
+      & .pass-hero__heading {
+        font-size: var(--ds-heading-xl-font-size);
+        line-height: 1.02;
+      }
+
+      & .pass-hero__intro {
+        font-size: var(--ds-body-md-font-size);
+      }
+
+      & .pass-hero__heading,
+      & .pass-hero__intro,
+      & .pass-search-ask label {
+        color: var(--ds-color-accent-base-contrast-default);
+      }
+
+      & .pass-search-ask [data-field="description"] {
+        color: var(--ds-color-accent-base-contrast-subtle);
+      }
+
+      & .pass-search-ask[data-variant="pill"] .pass-search-ask__row {
+        --pass-search-border: var(--ds-color-accent-base-contrast-default);
+      }
+    }
+
+    .pass-hero__text {
+      gap: var(--ds-size-4);
+    }
+
+    /* Physical top/right: the logo corner does not flip in RTL. */
+    .pass-hero__arcs {
+      display: block;
+      position: absolute;
+      z-index: -1;
+      top: calc(var(--ds-size-15) * -1);
+      right: calc(var(--ds-size-15) * -1);
+      inline-size: min(75%, 19rem);
+      aspect-ratio: 1;
+      color: var(--ds-color-accent-base-contrast-default);
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    /* No picture in the band: the task comes first (P1). */
+    .pass-hero__visual {
+      display: none;
+    }
+
+    .pass-hero__contact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--ds-size-3);
+      min-block-size: var(--ds-size-14);
+      margin-block-start: var(--ds-size-2);
+      padding: var(--ds-size-3) var(--ds-size-5) var(--ds-size-3) var(--ds-size-6);
+      border-radius: var(--ds-border-radius-full);
+      background: var(--ds-color-accent-base-contrast-default);
+      color: var(--ds-color-accent-base-default);
+      text-decoration: none;
+
+      &:hover {
+        background: var(--ds-color-accent-surface-tinted);
+      }
+
+      &:focus-visible {
+        outline: var(--ds-border-width-focus) solid var(--ds-color-accent-base-contrast-default);
+        outline-offset: var(--ds-border-width-focus);
+      }
+    }
+
+    .pass-hero__contact-text {
+      display: grid;
+      gap: var(--ds-size-1);
+      min-inline-size: 0;
+      overflow-wrap: break-word;
+    }
+
+    .pass-hero__contact-label {
+      font-size: var(--ds-body-lg-font-size);
+      font-weight: 700;
+      line-height: 1.2;
+
+      .pass-hero__contact:hover & {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+    }
+
+    .pass-hero__contact-description {
+      color: var(--ds-color-accent-text-subtle);
+      font-size: var(--ds-body-sm-font-size);
+    }
+
+    .pass-hero__contact-arrow {
+      flex: none;
+      font-size: var(--ds-size-6);
+    }
+  }
+
   /* ---------- AudienceDoors ---------- */
 
   .pass-doors {
@@ -317,12 +472,17 @@
     }
   }
 
+  /* Icon, label and arrow sit on the label's line in every door, so the labels line up across
+     the row however long the hint is. The hint runs under the label, never under the icon. */
   .pass-door.ds-card {
     --dsc-card-background--hover: var(--ds-color-accent-background-tinted);
 
-    display: flex;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
     align-items: center;
-    gap: var(--ds-size-3);
+    column-gap: var(--ds-size-3);
+    row-gap: var(--ds-size-1);
     padding: var(--ds-size-4);
     border-color: var(--ds-color-accent-border-subtle);
     border-width: var(--ds-border-width-default);
@@ -339,31 +499,32 @@
   }
 
   .pass-door__icon {
-    flex: none;
+    grid-area: 1 / 1;
     display: inline-grid;
     place-items: center;
     font-size: var(--ds-size-7);
     color: var(--ds-color-accent-base-default);
   }
 
+  /* No box of its own: label and hint are placed straight in the door's grid. */
   .pass-door__text {
-    display: grid;
-    gap: var(--ds-size-1);
-    flex: 1;
-    min-inline-size: 0;
+    display: contents;
   }
 
   .pass-door__label {
+    grid-area: 1 / 2;
     font-weight: 700;
   }
 
   .pass-door__hint {
+    grid-area: 2 / 2;
+    align-self: start;
     color: var(--ds-color-neutral-text-subtle);
     font-size: var(--ds-body-sm-font-size);
   }
 
   .pass-door__arrow {
-    flex: none;
+    grid-area: 1 / 3;
     font-size: var(--ds-size-6);
     transition: translate 200ms;
   }
@@ -375,6 +536,8 @@
   /* ---------- SearchAskField ---------- */
 
   .pass-search-ask {
+    /* The pill hides the button text when the field itself is narrow, wherever it is placed. */
+    container-type: inline-size;
     max-inline-size: 36rem;
 
     & label {
@@ -395,6 +558,69 @@
 
     & > button {
       flex: none;
+    }
+  }
+
+  /* Pill (canvas HjemDesktop2): the field and the button share one rounded border. The focus
+     ring goes around the whole pill, so it is never hidden behind the button. */
+  .pass-search-ask[data-variant="pill"] .pass-search-ask__row {
+    --pass-search-border: var(--ds-color-accent-base-default);
+    align-items: center;
+    min-block-size: var(--ds-size-15);
+    padding-block: var(--ds-size-1);
+    padding-inline: var(--ds-size-5) var(--ds-size-2);
+    border: calc(var(--ds-border-width-default) * 2) solid var(--pass-search-border);
+    border-radius: var(--ds-border-radius-full);
+    background: var(--ds-color-neutral-background-default);
+
+    &:hover {
+      --pass-search-border: var(--ds-color-accent-base-hover);
+    }
+
+    &:has(> input:focus-visible) {
+      outline: var(--ds-border-width-focus) solid
+        var(--pass-search-focus, var(--ds-color-focus-outer));
+      outline-offset: var(--ds-border-width-focus);
+    }
+
+    & > input {
+      align-self: stretch;
+      padding-inline: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      font-size: max(1rem, var(--ds-body-lg-font-size));
+      /* The long example is cut with «…» in a narrow pill, not mid-word. */
+      text-overflow: ellipsis;
+
+      &:hover,
+      &:focus-visible {
+        outline: none;
+        box-shadow: none;
+      }
+    }
+
+    & > button {
+      min-block-size: var(--ds-size-11);
+      padding-inline: var(--ds-size-5);
+      border-radius: var(--ds-border-radius-full);
+    }
+  }
+
+  /* Narrow pill (canvas Hjem): a round magnifier button; «Søk» stays as its name. */
+  @container (max-width: 24rem) {
+    .pass-search-ask[data-variant="pill"] .pass-search-ask__submit {
+      inline-size: var(--ds-size-11);
+      padding: 0;
+    }
+
+    .pass-search-ask[data-variant="pill"] .pass-search-ask__submit-text {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
   }
 

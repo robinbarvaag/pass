@@ -122,6 +122,16 @@ describe("PrikkenIcon gallery", () => {
     expect(svg?.querySelectorAll(".pass-prikken__dot")).toHaveLength(1);
   });
 
+  it.each(PRIKKEN_ICON_NAMES)("%s is duotone by default and bare stroke as line", (name) => {
+    const line = render(<PrikkenIcon name={name} variant="line" />);
+    expect(line.container.querySelector(".pass-prikken__tone")).toBeNull();
+    const duo = render(<PrikkenIcon name={name} />);
+    const tone = duo.container.querySelector(".pass-prikken__tone");
+    expect(tone?.childElementCount).toBe(1);
+    // The tone sits under the stroke: first child, before the paths and the dot.
+    expect(duo.container.querySelector("svg")?.firstElementChild).toBe(tone);
+  });
+
   it("lights up inside a link without changing its accessible name", async () => {
     const { container } = render(
       <a href="/faktura">

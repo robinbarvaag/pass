@@ -281,6 +281,168 @@
     font-weight: var(--ds-font-weight-semibold);
   }
 
+  /* Road: the text, then the «Rett vei» line running in flat and up through the arcs into the
+     dot. The lane is CSS so it can stretch; the climb is drawn in the mark's 0–100 box, where the
+     flat road sits at y 88. */
+  .pass-signal-steps[data-variant="road"] {
+    --pass-steps-mark: var(--ds-size-18);
+    --pass-steps-band: var(--ds-color-accent-surface-tinted);
+    --pass-steps-dash: var(--ds-color-accent-base-default);
+    --pass-steps-gantry: var(--ds-color-accent-border-subtle);
+    --pass-steps-lit: var(--ds-color-accent-base-default);
+    --pass-steps-core: var(--ds-color-neutral-background-default);
+    --pass-steps-band-width: var(--ds-size-3);
+    --pass-steps-dash-width: 2px;
+    --pass-steps-dash-length: var(--ds-size-2);
+
+    gap: var(--ds-size-4);
+
+    & .pass-signal-steps__text {
+      flex: 0 1 auto;
+      min-inline-size: 0;
+      overflow-wrap: break-word;
+    }
+  }
+
+  .pass-signal-steps__road {
+    flex: 1 1 var(--ds-size-8);
+    display: flex;
+    align-items: flex-end;
+    min-inline-size: calc(var(--pass-steps-mark) + var(--ds-size-8));
+    block-size: var(--pass-steps-mark);
+  }
+
+  .pass-signal-steps__lane {
+    flex: 1 1 auto;
+    block-size: var(--pass-steps-band-width);
+    /* Centred on y 88 of the mark. */
+    margin-block-end: calc(var(--pass-steps-mark) * 0.12 - var(--pass-steps-band-width) / 2);
+    background:
+      repeating-linear-gradient(
+        to right,
+        var(--pass-steps-dash) 0 var(--pass-steps-dash-length),
+        transparent var(--pass-steps-dash-length) calc(var(--pass-steps-dash-length) * 2)
+      )
+      center / 100% var(--pass-steps-dash-width) no-repeat,
+      var(--pass-steps-band);
+    /* The road comes from somewhere: it fades in from the text. */
+    mask-image: linear-gradient(to right, transparent, #000 var(--ds-size-10));
+
+    &:dir(rtl) {
+      mask-image: linear-gradient(to left, transparent, #000 var(--ds-size-10));
+    }
+  }
+
+  .pass-signal-steps__mark {
+    flex: none;
+    inline-size: var(--pass-steps-mark);
+    block-size: var(--pass-steps-mark);
+    overflow: visible;
+
+    &:dir(rtl) {
+      scale: -1 1;
+    }
+  }
+
+  .pass-signal-steps__band,
+  .pass-signal-steps__dash {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .pass-signal-steps__band {
+    stroke: var(--pass-steps-band);
+    stroke-width: var(--pass-steps-band-width);
+  }
+
+  .pass-signal-steps__dash {
+    stroke: var(--pass-steps-dash);
+    stroke-width: var(--pass-steps-dash-width);
+    stroke-dasharray: var(--pass-steps-dash-length) var(--pass-steps-dash-length);
+  }
+
+  /* The arcs are gantries over the road: drawn on top, lit once passed. */
+  .pass-signal-steps__gantries path {
+    stroke: var(--pass-steps-gantry);
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke 300ms;
+
+    &[data-lit] {
+      stroke: var(--pass-steps-lit);
+    }
+  }
+
+  .pass-signal-steps__dot {
+    fill: var(--pass-steps-lit);
+  }
+
+  /* «You»: a ring on the road just past the last gantry. */
+  .pass-signal-steps__you {
+    fill: var(--pass-steps-core);
+    stroke: var(--pass-steps-lit);
+    stroke-width: 3.5;
+  }
+
+  /* Full signal on the logo's navy card (.pass-outcome__signal): white road and arcs. */
+  .pass-outcome__signal .pass-signal-steps[data-variant="road"] {
+    --pass-steps-band: color-mix(
+      in srgb,
+      var(--ds-color-accent-base-contrast-default) 16%,
+      transparent
+    );
+    --pass-steps-dash: var(--ds-color-accent-base-contrast-default);
+    --pass-steps-gantry: var(--ds-color-accent-base-contrast-subtle);
+    --pass-steps-lit: var(--ds-color-accent-base-contrast-default);
+    --pass-steps-core: var(--ds-color-accent-base-default);
+  }
+
+  /* Arriving: the dashes run into the dot and the gantries light from the outside in. */
+  @media (prefers-reduced-motion: no-preference) {
+    .pass-signal-steps[data-variant="road"] .pass-signal-steps__dash {
+      animation: pass-steps-drive 1.2s ease-out both;
+    }
+
+    .pass-signal-steps[data-variant="road"][data-done] .pass-signal-steps__gantries path {
+      animation: pass-steps-gantry 360ms ease-out both;
+
+      &:nth-child(3) {
+        animation-delay: 300ms;
+      }
+
+      &:nth-child(2) {
+        animation-delay: 450ms;
+      }
+
+      &:nth-child(1) {
+        animation-delay: 600ms;
+      }
+    }
+  }
+
+  @keyframes pass-steps-drive {
+    from {
+      stroke-dashoffset: calc(var(--pass-steps-dash-length) * 6);
+    }
+  }
+
+  @keyframes pass-steps-gantry {
+    from {
+      stroke: var(--pass-steps-gantry);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .pass-signal-steps__dot,
+    .pass-signal-steps__gantries path[data-lit] {
+      fill: CanvasText;
+      stroke: CanvasText;
+    }
+
+    .pass-signal-steps__gantries path[data-lit] {
+      fill: none;
+    }
+  }
+
   /* Signal fan: images masked as the logo's outer arc (a quarter disc anchored top-right). */
   .pass-signal-mask {
     aspect-ratio: 1;
@@ -302,6 +464,12 @@
 
   :is(a, button, [data-active]):is(:hover, :focus-visible, [data-active]) .pass-prikken__dot {
     fill: var(--ds-color-signal-base-default);
+  }
+
+  /* Duotone: signal ice under the stroke. surface-tinted vanishes at 32 px, so this is the
+     strongest surface step; the navy stroke keeps its contrast on it. Override per surface. */
+  .pass-prikken__tone {
+    fill: var(--pass-prikken-tone, var(--ds-color-signal-surface-active));
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -456,6 +624,7 @@
      it may wrap rather than push the menu button off screen. */
   @media (min-width: 48rem) {
     .pass-nav__actions {
+      gap: var(--ds-size-5);
       white-space: nowrap;
     }
   }

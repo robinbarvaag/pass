@@ -470,12 +470,15 @@
     gap: var(--ds-size-4);
   }
 
+  /* Hanging icon: the icon has a column of its own, and eyebrow, heading and every rule start on
+     the same edge beside it. */
   .pass-duty-right__card {
     --dsc-card-border-color: transparent;
     --dsc-card-padding: var(--ds-size-5);
     display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
     align-content: start;
-    gap: var(--ds-size-5);
+    gap: var(--ds-size-5) var(--ds-size-3);
     color: var(--ds-color-accent-text-default);
 
     &[data-kind="duty"] {
@@ -488,9 +491,7 @@
   }
 
   .pass-duty-right__head {
-    display: flex;
-    gap: var(--ds-size-3);
-    align-items: flex-start;
+    display: contents;
 
     & h2,
     & h3 {
@@ -499,13 +500,13 @@
   }
 
   .pass-duty-right__icon {
-    flex: none;
     inline-size: var(--ds-size-8);
     block-size: var(--ds-size-8);
     color: var(--ds-color-accent-base-default);
   }
 
   .pass-duty-right__list {
+    grid-column: 2;
     display: grid;
     gap: var(--ds-size-4);
     margin: 0;
