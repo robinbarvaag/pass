@@ -4,6 +4,7 @@ import {
   type AudienceDoor,
   bpsCompanies,
   type FooterLinkGroup,
+  Illustration,
   type InvoiceSender,
   type NavGroup,
   PrikkenIcon,
@@ -89,14 +90,26 @@ export const footerGroups: FooterLinkGroup[] = [
 
 export const languageHrefs = { nb: "/", en: "/en", es: "/es", de: "/de", pl: "/pl" };
 
-/** The eight home tasks in the seeded order (HOME_TASKS). */
+/**
+ * The eight home tasks in the seeded order (HOME_TASKS), most common first. The first two are
+ * the top tasks (TaskGrid featured={2}) and carry their spot illustration, as on the home page.
+ */
 export const homeTasks: Task[] = [
+  {
+    id: "faktura",
+    href: "/faktura",
+    title: "Jeg har fått en faktura",
+    description: "Finn ut hvem som sendte den, og hva du kan gjøre.",
+    icon: <PrikkenIcon name="receipt" />,
+    illustration: <Illustration name="faktura" />,
+  },
   {
     id: "finn-bps",
     href: "/finn-bompengeselskap",
     title: "Finn ditt bompengeselskap",
     description: "Skriv postnummeret ditt, så viser vi hvilket selskap som hjelper deg.",
     icon: <PrikkenIcon name="map-pin" />,
+    illustration: <Illustration name="postnummer" />,
   },
   {
     id: "fritak",
@@ -104,13 +117,6 @@ export const homeTasks: Task[] = [
     title: "Søk fritak",
     description: "For forflytningshemmede, utrykning, kollektivtrafikk og andre.",
     icon: <PrikkenIcon name="wheelchair" />,
-  },
-  {
-    id: "faktura",
-    href: "/faktura",
-    title: "Jeg har fått en faktura",
-    description: "Finn ut hvem som sendte den, og hva du kan gjøre.",
-    icon: <PrikkenIcon name="receipt" />,
   },
   {
     id: "klage",

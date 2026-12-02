@@ -73,7 +73,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Oppgaveflisene er forsidens viktigste dør (P1 «Oppgaven først»). Hver flis er én lenke med et Prikken-ikon i en hvit firkant, tittel med brukerens ord og en kort forklaring. Når du peker på flisen eller gir den fokus, ruller signalbuene ut fra hjørnet (egenart 5). Ved redusert bevegelse vises bare tilstanden. Bruk på forsiden og målgruppesider; maks åtte fliser.",
+          "Oppgaveflisene er forsidens viktigste dør (P1 «Oppgaven først»). Hver flis er én lenke med et Prikken-ikon i en hvit firkant, tittel med brukerens ord og en kort forklaring. Når du peker på flisen eller gir den fokus, ruller signalbuene ut fra hjørnet (egenart 5). Ved redusert bevegelse vises bare tilstanden. Bruk på forsiden og målgruppesider; maks åtte fliser.\n\n**Rutenett:** fire, to eller én i bredden, aldri tre, så åtte fliser alltid fyller hele rader. I fire kolonner står ikonet over tittelen, slik at ikon, tittel og tekst har én venstrekant.\n\n**Toppoppgaver** (`featured`): de første oppgavene får bred flis på signal-is med spot-illustrasjonen i stedet for ikonet. Rekkefølgen bestemmer, så legg de vanligste først (P2). Forsiden bruker to: de deler første rad, og de seks andre står tre i bredden. `TASK_ILLUSTRATIONS` gir illustrasjonen til hvert ikon; eierskifte har ingen ennå.",
       },
     },
   },

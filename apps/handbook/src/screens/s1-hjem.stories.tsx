@@ -44,7 +44,7 @@ function HomeScreen({ notice = false }: HomeScreenProps) {
           <h2 id="s1-oppgaver" className="ds-sr-only">
             Oppgaver
           </h2>
-          <TaskGrid tasks={homeTasks} headingLevel={3} />
+          <TaskGrid tasks={homeTasks} headingLevel={3} featured={2} />
         </section>
 
         <WhoDoesWhat
@@ -91,7 +91,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "S1 Hjem (KONSEPT §6, canvas HjemDesktop2 og Hjem): spørsmålet «Hva skal du gjøre?» først, med «Søk eller spør» som pille. Søket er et vanlig GET-skjema til søkesiden, og postnummeret har sin egen vei gjennom oppgaven «Finn ditt bompengeselskap». På desktop er helten hvit med signalvifta til høyre; på mobil er den et navy bånd uten bilde, med en stor «Hvem skal jeg kontakte?»-knapp. Under kommer oppgavene med brukerens egne ord og Prikken-ikoner, «Hvem gjør hva?» på sand med en skrå Rett vei-linje fra «Du» til de to svarene «Med avtale» og «Uten avtale» (loddrett på mobil), to fakta på flatene signal-is og navy, og dørene for de fire målgruppene. Bunnen viser de fem bompengeselskapene med lik vekt. Siden er satt sammen av de samme komponentene som apps/web bruker; innholdet her er eksempeldata, i appen kommer overskrift, ingress, oppgaver og rabattregelen fra Sanity.",
+          "S1 Hjem (KONSEPT §6, canvas HjemDesktop2 og Hjem): spørsmålet «Hva skal du gjøre?» først, med «Søk eller spør» som pille. Søket er et vanlig GET-skjema til søkesiden, og postnummeret har sin egen vei gjennom oppgaven «Finn ditt bompengeselskap». På desktop er helten hvit med signalvifta til høyre; på mobil er den et navy bånd uten bilde, med en stor «Hvem skal jeg kontakte?»-knapp. Under kommer oppgavene med brukerens egne ord, vanligste først: de to første («Jeg har fått en faktura» og «Finn ditt bompengeselskap») er toppoppgaver med bred flis og spot-illustrasjon, resten har Prikken-ikoner. Så kommer «Hvem gjør hva?» på sand med en skrå Rett vei-linje fra «Du» til de to svarene «Med avtale» og «Uten avtale» (loddrett på mobil), to fakta på flatene signal-is og navy, og dørene for de fire målgruppene. Bunnen viser de fem bompengeselskapene med lik vekt. Siden er satt sammen av de samme komponentene som apps/web bruker; innholdet her er eksempeldata, i appen kommer overskrift, ingress, oppgaver og rabattregelen fra Sanity.",
       },
     },
   },
