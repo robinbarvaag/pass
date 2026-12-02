@@ -205,8 +205,8 @@ export const SECTIONS: RoadmapSection[] = [
       {
         id: "K22",
         what: "Høy sikkerhet og innebygd personvern",
-        status: "in-progress",
-        note: "Ingen sporing og ingen informasjonskapsler. CSP og security.txt legges inn nå.",
+        status: "done",
+        note: "Ingen sporing og ingen informasjonskapsler. CSP, security.txt og passordsperre. Skript tillater inline foreløpig (ADR 0015).",
       },
       {
         id: "K23",
@@ -241,8 +241,8 @@ export const SECTIONS: RoadmapSection[] = [
       {
         id: "K39",
         what: "Endringshåndtering med tilbakerulling",
-        status: "in-progress",
-        note: "Git og tester. CI i GitHub Actions legges inn nå.",
+        status: "done",
+        note: "CI i GitHub Actions med sjekker, bygg og e2e. Krever tre Sanity-hemmeligheter i GitHub.",
       },
       {
         id: "K17 / K38",
@@ -284,21 +284,21 @@ export const SECTIONS: RoadmapSection[] = [
     items: [
       {
         id: "1",
-        what: "Riktig «Ditt kort» i hver veiviser",
-        status: "in-progress",
-        note: "Knapp, «Dette trenger du» og avtaleboksen tilpasset postnummer, fritak, faktura, klage og kontakt.",
+        what: "Veiviserne på alle fem språk",
+        status: "todo",
+        note: "Oppgavene har bare norske adresser, så /en/faktura og lignende finnes ikke ennå.",
       },
       {
         id: "2",
-        what: "Visuell finpuss av alle sidetyper",
-        status: "in-progress",
-        note: "Rytme, typografi og kort på 320 til 1440 px.",
-      },
-      {
-        id: "3",
         what: "Assistenten med ekte svar",
         status: "todo",
         note: "Legg ANTHROPIC_API_KEY i .env.local, kjør testsettet og se på svarene.",
+      },
+      {
+        id: "3",
+        what: "Svindelvarselet på mobil",
+        status: "todo",
+        note: "Tar rundt 220 px øverst på hver side. Skal det bli én linje, eller bare stå på forsiden og fakturasidene?",
       },
       {
         id: "4",
@@ -308,9 +308,9 @@ export const SECTIONS: RoadmapSection[] = [
       },
       {
         id: "5",
-        what: "Innhold på fem språk",
+        what: "Dypere lenker til selskapene",
         status: "todo",
-        note: "Kjør «Oversett» på resten av innholdet og kvalitetssikre.",
+        note: "Faktura og klage hos selskapene lenker til forsiden deres fordi kildene ikke har dypere lenker.",
       },
     ],
   },
