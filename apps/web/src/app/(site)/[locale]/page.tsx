@@ -14,6 +14,7 @@ import {
   isPrikkenIconName,
   PrikkenIcon,
   SearchAskField,
+  TASK_ILLUSTRATIONS,
   TaskGrid,
   TollCalculatorTeaser,
   WhoDoesWhat,
@@ -93,6 +94,8 @@ async function Home({ locale, ...opts }: { locale: string } & DynamicFetchOption
     const engineTask = stegaClean(task.engineTask);
     if (engineTask) taskHref.set(engineTask, href);
     const lang = differs(task.language);
+    // Spot illustration for the top tasks; TaskGrid only shows it on featured tiles.
+    const spot = isPrikkenIconName(icon) ? TASK_ILLUSTRATIONS[icon] : undefined;
     return [
       {
         id: task._id,
@@ -101,6 +104,7 @@ async function Home({ locale, ...opts }: { locale: string } & DynamicFetchOption
         ...(lang ? { lang } : {}),
         ...(task.description ? { description: task.description } : {}),
         ...(isPrikkenIconName(icon) ? { icon: <PrikkenIcon name={icon} /> } : {}),
+        ...(spot ? { illustration: <Illustration name={spot} /> } : {}),
       },
     ];
   });
@@ -168,7 +172,7 @@ async function Home({ locale, ...opts }: { locale: string } & DynamicFetchOption
           <h2 id="home-tasks" className="ds-sr-only">
             {s.tasksHeading}
           </h2>
-          <TaskGrid tasks={tasks} headingLevel={3} />
+          <TaskGrid tasks={tasks} headingLevel={3} featured={2} />
         </section>
 
         <WhoDoesWhat
