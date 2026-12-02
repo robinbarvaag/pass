@@ -81,6 +81,7 @@ const meta = {
   component: SiteNavigation,
   args: {
     groups,
+    search: { href: "/sok", label: "Søk" },
     actions: (
       <Button asChild data-size="sm">
         <a href="/hvem-skal-jeg-kontakte">Hvem skal jeg kontakte?</a>
@@ -92,7 +93,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Hovedmenyen (S7) er gruppert etter oppgaver, ikke etter hvem som eier innholdet. På desktop åpner hver gruppe et panel med lenker og korte hint; på mobil ligger alt i en skuff. «Hvem skal jeg kontakte?» står alltid synlig, fordi det er den vanligste grunnen til å komme hit. Avvik DSA-001: Designsystemet har ingen nettstedsnavigasjon, så oppførselen kommer fra ui-sdk og stilen bare fra --ds-*-tokens.",
+          "Hovedmenyen (S7) er gruppert etter oppgaver, ikke etter hvem som eier innholdet. På desktop åpner hver gruppe et panel med lenker og korte hint; under 1280 px ligger gruppene i en skuff bak «Meny»-pillen. «Søk» og «Hvem skal jeg kontakte?» står alltid synlig, fordi det er de vanligste grunnene til å komme hit, og fordi de virker uten JavaScript. Legg klassen `pass-header-bar` på raden som holder logoen og menyen: da står logo og meny på én rad, og på mobil får handlingene sin egen rad under, i stedet for å brytes ord for ord ved siden av logoen. Avvik DSA-001: Designsystemet har ingen nettstedsnavigasjon, så oppførselen kommer fra ui-sdk og stilen bare fra --ds-*-tokens.",
       },
     },
   },

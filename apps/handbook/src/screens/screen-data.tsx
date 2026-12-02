@@ -8,6 +8,7 @@ import {
   type NavGroup,
   PrikkenIcon,
   type Task,
+  type WhoDoesWhatRole,
 } from "@autopass/ui";
 
 /** Logos served by Storybook from docs/concept/brand at /brand. */
@@ -145,6 +146,29 @@ export const homeTasks: Task[] = [
     title: "Utenlandsk bilist",
     description: "Kjøretøy registrert i utlandet: avtale eller Epass24.",
     icon: <PrikkenIcon name="globe" />,
+  },
+];
+
+/** The S1 hero's contact button (the kontakt task's title and description). */
+export const homeContact = {
+  href: "/kontakt",
+  label: "Hvem skal jeg kontakte?",
+  description: "Vi finner riktig selskap ut fra hva saken gjelder.",
+};
+
+/** «Hvem gjør hva?» on S1: the two conditions from canvas HjemDesktop2. */
+export const whoForkRoles: WhoDoesWhatRole[] = [
+  {
+    id: "utsteder",
+    condition: "Med avtale",
+    title: "Utstederen din",
+    who: "f.eks. Flyt eller SkyttelPASS",
+  },
+  {
+    id: "bompengeselskap",
+    condition: "Uten avtale",
+    title: "Bompengeselskapet som eier bomstasjonen",
+    emphasis: true,
   },
 ];
 

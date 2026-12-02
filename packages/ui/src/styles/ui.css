@@ -2,7 +2,9 @@
    Import after @digdir/designsystemet-css and a theme file (@autopass/tokens/dist/signal.css).
    Every file wraps its rules in @layer pass-ext, so the order below is the cascade order:
    base patterns first, then the Signal egenart, illustrations, Flyt/Utfall and finally the
-   frame patterns (frame.css restyles TaskTile and must come last). */
+   frame patterns (frame.css restyles TaskTile and must come last). profile.css holds the
+   zero-specificity profile defaults (pill buttons, navy headings) and goes first. */
+@import "./profile.css";
 @import "./patterns.css";
 @import "./signal.css";
 @import "./illustrations.css";

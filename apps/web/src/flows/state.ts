@@ -2,6 +2,7 @@
 // nothing is stored (P4, P5). walk() replays the answers through resolveActor one question at a
 // time, which gives the trail for the step counter and the back links.
 import {
+  type NoneReason,
   type Question,
   type RouteContext,
   type RouteResult,
@@ -147,6 +148,23 @@ export function walk(task: TaskId, params: FlowParams, data: RoutingData): Walk 
     steps.push({ question: result.question, param, value: raw });
     ctx = next;
   }
+}
+
+/** Engine «none» reasons that are a wrong postcode, not a dead end: ask again with the reason. */
+const POSTCODE_ERRORS = ["invalidPostcode", "unknownPostcode", "poBox"] as const;
+export type PostcodeError = (typeof POSTCODE_ERRORS)[number];
+
+export function isPostcodeError(reason: NoneReason): reason is PostcodeError {
+  return (POSTCODE_ERRORS as readonly NoneReason[]).includes(reason);
+}
+
+/**
+ * The step comes back with an error message: an answer was missing or not accepted. The page
+ * title then starts with «Feil:» (errorTitle in strings.ts), so it is heard first (WCAG 3.3.1).
+ */
+export function hasInputError(w: Walk): boolean {
+  if (w.invalid) return true;
+  return w.result.kind === "none" && isPostcodeError(w.result.reason);
 }
 
 export function stepNumbers(w: Walk): { current: number; total: number } {

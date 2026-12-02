@@ -16,7 +16,10 @@ Bun-workspaces, Turborepo, Biome, TypeScript 6, Vitest, Next.js 16 (cacheCompone
 - `bun run format`: Biome med skriving.
 - `bun run dev`: nettsted på http://localhost:3000, Studio på http://localhost:3000/studio.
 - `bun run typegen`: henter skjema og genererer `packages/cms/sanity.types.ts`. Kjør etter endring i skjema eller spørringer.
-- `bun run seed:sanity`: tørrkjøring av innholdet i `content/autopass-no`. `--apply` skriver til Sanity (createOrReplace på faste id-er).
+- `bun run seed:sanity`: tørrkjøring av innholdet i `content/autopass-no`. `--apply` skriver til Sanity (createOrReplace på faste id-er). Datasettet kan ha oversettelser fra Studio: ikke kjør `--apply` uten å vite at det er trygt.
+- `bun run --cwd tooling/scripts statement:apply`: tørrkjøring for tilgjengelighetserklæringen (K10). `--apply` oppretter manglende dokumenter og lenken i bunnmenyen; trygt å kjøre flere ganger.
+- Tester for nettstedet ligger i `apps/web/test` (Vitest, kjøres av `bun run check`).
+- `bun run e2e`: Playwright + axe mot nettstedet (`apps/web/e2e`, 390/820/1440 og uten JS). Bruker serveren på :3000 (eller starter `bun run dev`), `E2E_BASE_URL` for en annen. Kjøres med Node, ikke Bun, og er ikke med i `check`. Første gang: `bunx playwright install chromium`. Start dev-serveren på nytt etter `bun install`.
 - Etter produksjonsdeploy: `bun run --cwd apps/web studio:register` (registrerer Studio og deployer skjemaet). Ikke `sanity deploy` uten `--external`.
 
 ## Struktur

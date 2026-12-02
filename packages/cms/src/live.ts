@@ -25,6 +25,9 @@ export const CONTENT_TAG = "sanity-content";
 // cacheLife itself but does not create the boundary. Draft mode bypasses 'use cache'.
 export const cachedSanity: StrictDefinedFetchType = async (options) => {
   "use cache";
+  // Locally, Sanity's webhook cannot reach /api/revalidate. The shortest cacheLife wins, so
+  // published changes show up within seconds in dev instead of after a restart.
+  if (process.env.NODE_ENV === "development") cacheLife("seconds");
   return sanityFetch({ ...options, tags: [...(options.tags ?? []), CONTENT_TAG] });
 };
 

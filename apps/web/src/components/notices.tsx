@@ -1,7 +1,7 @@
 import { type DynamicFetchOptions, getNotices } from "@autopass/cms/live";
 import { NoticeBanner, type NoticeTone } from "@autopass/ui";
 import { stegaClean } from "next-sanity";
-import { t } from "@/lib/i18n";
+import { fallbackLang, noticeToneLabels } from "@/lib/i18n";
 import { RichText } from "./portable-text";
 
 // NoticeBanner speaks the tone in text (WCAG 1.4.1); it has no success tone, so that reads as info.
@@ -32,12 +32,15 @@ export async function Notices({
   });
   if (!notices.length) return null;
 
+  // A notice is written in the page language (document i18n), also where the chrome around it
+  // falls back to nb (es, de, pl), so it names its own language there (WCAG 3.1.2).
+  const lang = fallbackLang(locale) ? locale : undefined;
   return notices.map((notice) => (
-    <div key={notice._id} className="site-notice">
+    <div key={notice._id} className="site-notice" lang={lang}>
       <div className="site-container">
         <NoticeBanner
           tone={TONE[stegaClean(notice.tone) ?? "info"] ?? "info"}
-          labels={t(locale).noticeTone}
+          labels={noticeToneLabels(locale)}
         >
           <RichText value={notice.body} locale={locale} />
         </NoticeBanner>

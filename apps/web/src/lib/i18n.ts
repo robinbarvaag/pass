@@ -25,12 +25,17 @@ const nb = {
   footerNav: "Bunnmeny",
   companiesHeading: "Drevet av de regionale bompengeselskapene",
   languages: "Språk / Language",
-  noticeTone: { info: "Informasjon:", warning: "Advarsel:", danger: "Viktig:" },
+  search: "Søk",
   homePage: {
     eyebrow: "Bompenger i Norge",
-    postcodeLabel: "Finn ditt bompengeselskap",
-    postcodeDescription: "Skriv postnummeret der du bor, fire siffer. Vi lagrer det ikke.",
-    postcodeSubmit: "Finn selskap",
+    search: {
+      label: "Søk eller spør",
+      description: "Ikke skriv personopplysninger, som fødselsnummer, i søket.",
+      placeholder: "F.eks. «faktura uten brikke» eller «leiebil»",
+      submit: "Søk",
+    },
+    contactLabel: "Hvem skal jeg kontakte?",
+    contactDescription: "Svar på et par spørsmål, så vet du det",
     whoEyebrow: "Hvem gjør hva?",
     whoStart: "Du",
     whoWhen: "Kontakt dem når:",
@@ -38,18 +43,11 @@ const nb = {
     whoIntro:
       "Har du brikke og avtale, er det utstederen din. Uten avtale kommer fakturaen i posten fra bompengeselskapet som eier bomstasjonen.",
     whoAction: "Finn ut hvem du skal kontakte",
+    withAgreement: "Med avtale",
+    withoutAgreement: "Uten avtale",
     issuerTitle: "Utstederen din",
-    issuerWho: "For eksempel Flyt eller SkyttelPASS",
-    issuerSummary: "Sender fakturaen når du har brikke og avtale, og svarer på spørsmål om den.",
-    issuerWhen: "du har brikke og avtale.",
-    bpsTitle: "Bompengeselskapet",
-    bpsWho: "Fjellinjen, Vegfinans, Ferde, Vegamot eller Bompengeselskap Nord",
-    bpsSummary: "Eier bomstasjonen og sender fakturaen i posten når du ikke har avtale.",
-    bpsWhen: "du ikke har avtale, eller vil søke fritak.",
-    schemeTitle: "AutoPASS",
-    schemeWho: "Samarbeidet mellom bompengeselskapene",
-    schemeSummary:
-      "Samler informasjonen her. AutoPASS sender aldri SMS eller e-post med betalingskrav.",
+    issuerExample: "f.eks. Flyt eller SkyttelPASS",
+    bpsOwner: "Bompengeselskapet som eier bomstasjonen",
     passingEyebrow: "Slik virker det",
     passingFact: "Dette skjer når du passerer en bomstasjon",
     passingText:
@@ -98,12 +96,17 @@ const en: Strings = {
   footerPrivacy: "We use no cookies and do not store who you are.",
   footerNav: "Footer menu",
   companiesHeading: "Run by the regional toll road companies",
-  noticeTone: { info: "Information:", warning: "Warning:", danger: "Important:" },
+  search: "Search",
   homePage: {
     eyebrow: "Road tolls in Norway",
-    postcodeLabel: "Find your toll road company",
-    postcodeDescription: "Enter the postcode where you live, four digits. We do not store it.",
-    postcodeSubmit: "Find company",
+    search: {
+      label: "Search or ask",
+      description: "Do not enter personal data, such as your national identity number.",
+      placeholder: "E.g. “invoice without a tag” or “rental car”",
+      submit: "Search",
+    },
+    contactLabel: "Who should I contact?",
+    contactDescription: "Answer a couple of questions and you will know",
     whoEyebrow: "Who does what?",
     whoStart: "You",
     whoWhen: "Contact them when:",
@@ -111,19 +114,11 @@ const en: Strings = {
     whoIntro:
       "With a tag and an agreement, it is your issuer. Without an agreement, the invoice comes by post from the toll road company that owns the toll station.",
     whoAction: "Find out who to contact",
+    withAgreement: "With an agreement",
+    withoutAgreement: "Without an agreement",
     issuerTitle: "Your issuer",
-    issuerWho: "For example Flyt or SkyttelPASS",
-    issuerSummary:
-      "Sends the invoice when you have a tag and an agreement, and answers questions about it.",
-    issuerWhen: "you have a tag and an agreement.",
-    bpsTitle: "The toll road company",
-    bpsWho: "Fjellinjen, Vegfinans, Ferde, Vegamot or Bompengeselskap Nord",
-    bpsSummary: "Owns the toll station and sends the invoice by post when you have no agreement.",
-    bpsWhen: "you have no agreement, or want to apply for an exemption.",
-    schemeTitle: "AutoPASS",
-    schemeWho: "The partnership of the toll road companies",
-    schemeSummary:
-      "Brings the information together here. AutoPASS never sends text messages or emails demanding payment.",
+    issuerExample: "e.g. Flyt or SkyttelPASS",
+    bpsOwner: "The toll road company that owns the toll station",
     passingEyebrow: "How it works",
     passingFact: "What happens when you pass a toll station",
     passingText:
@@ -156,6 +151,70 @@ export function t(locale: string): Strings {
  */
 export function fallbackLang(locale: string): string | undefined {
   return isLocale(locale) && STRINGS[locale] ? undefined : BASE_LANGUAGE;
+}
+
+// Short texts written in every language, so they never fall back to nb inside text in another
+// language: a notice is always in the page language (document i18n), and so is the 404.
+
+type NoticeToneLabels = { info: string; warning: string; danger: string };
+
+const NOTICE_TONE: Record<Locale, NoticeToneLabels> = {
+  nb: { info: "Informasjon:", warning: "Advarsel:", danger: "Viktig:" },
+  en: { info: "Information:", warning: "Warning:", danger: "Important:" },
+  es: { info: "Información:", warning: "Advertencia:", danger: "Importante:" },
+  de: { info: "Information:", warning: "Warnung:", danger: "Wichtig:" },
+  pl: { info: "Informacja:", warning: "Ostrzeżenie:", danger: "Ważne:" },
+};
+
+/** Spoken tone before a notice (NoticeBanner labels), in the page language. */
+export function noticeToneLabels(locale: string): NoticeToneLabels {
+  return NOTICE_TONE[isLocale(locale) ? locale : BASE_LANGUAGE];
+}
+
+export type NotFoundText = {
+  title: string;
+  body: string;
+  /** Link to the home page; `homeRest` completes the sentence after it. */
+  home: string;
+  homeRest: string;
+};
+
+const NOT_FOUND: Record<Locale, NotFoundText> = {
+  nb: {
+    title: "Vi fant ikke siden",
+    body: "Siden kan være flyttet etter at autopass.no ble fornyet.",
+    home: "Gå til forsiden",
+    homeRest: " og velg hva du skal gjøre.",
+  },
+  en: {
+    title: "We could not find the page",
+    body: "The page may have moved when autopass.no was renewed.",
+    home: "Go to the front page",
+    homeRest: " and choose what you want to do.",
+  },
+  es: {
+    title: "No encontramos la página",
+    body: "Es posible que la página se haya movido al renovarse autopass.no.",
+    home: "Vaya a la página de inicio",
+    homeRest: " y elija lo que quiere hacer.",
+  },
+  de: {
+    title: "Wir haben die Seite nicht gefunden",
+    body: "Die Seite wurde möglicherweise verschoben, als autopass.no erneuert wurde.",
+    home: "Gehen Sie zur Startseite",
+    homeRest: " und wählen Sie, was Sie tun möchten.",
+  },
+  pl: {
+    title: "Nie znaleźliśmy strony",
+    body: "Strona mogła zostać przeniesiona po odnowieniu autopass.no.",
+    home: "Przejdź do strony głównej",
+    homeRest: " i wybierz, co chcesz zrobić.",
+  },
+};
+
+/** 404 text in the locale; nb for anything that is not a locale. */
+export function notFoundText(locale: string): NotFoundText {
+  return NOT_FOUND[isLocale(locale) ? locale : BASE_LANGUAGE];
 }
 
 export function localePath(locale: string, path = ""): string {

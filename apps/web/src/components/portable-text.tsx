@@ -3,8 +3,8 @@ import { Alert, Heading, Link, Paragraph } from "@autopass/ui";
 import NextLink from "next/link";
 import { PortableText, type PortableTextComponents, stegaClean } from "next-sanity";
 import type { ReactNode } from "react";
-import { t } from "@/lib/i18n";
-import { hrefFor } from "@/lib/links";
+import { fallbackLang, t } from "@/lib/i18n";
+import { anchorSlug, hrefFor, withAnchor } from "@/lib/links";
 
 type Body = NonNullable<NonNullable<PAGE_QUERY_RESULT>["body"]>;
 type ActorListBlock = Extract<Body[number], { _type: "actorList" }>;
@@ -15,24 +15,6 @@ const TONE_COLOR = {
   danger: "danger",
   success: "success",
 } as const;
-
-export function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[æ]/g, "ae")
-    .replace(/[ø]/g, "o")
-    .replace(/[å]/g, "a")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
-
-function withAnchor(href: string | null, anchor: string | null | undefined): string {
-  const clean = stegaClean(anchor);
-  if (!href) return "/";
-  return clean ? `${href}#${slugify(clean)}` : href;
-}
 
 function textOf(children: ReactNode): string {
   if (typeof children === "string") return children;
@@ -46,7 +28,7 @@ function components(locale: string): PortableTextComponents {
     block: {
       normal: ({ children }) => <Paragraph>{children}</Paragraph>,
       h2: ({ children }) => (
-        <Heading level={2} data-size="md" id={slugify(stegaClean(textOf(children)))}>
+        <Heading level={2} data-size="md" id={anchorSlug(stegaClean(textOf(children)))}>
           {children}
         </Heading>
       ),
@@ -74,7 +56,10 @@ function components(locale: string): PortableTextComponents {
         return (
           <Link href={href}>
             {children}
-            <span className="ds-sr-only"> ({s.leaving(name)})</span>
+            <span className="ds-sr-only" lang={fallbackLang(locale)}>
+              {" "}
+              ({s.leaving(name)})
+            </span>
           </Link>
         );
       },

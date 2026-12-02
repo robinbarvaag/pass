@@ -28,6 +28,7 @@
     "inspo": "bun run --cwd tooling/scripts inspo",
     "seed:sanity": "bun tooling/scripts/seed-sanity.ts",
     "typegen": "bun run --cwd apps/web typegen:sanity",
+    "e2e": "bun run --cwd apps/web e2e",
     "translate:try": "bun packages/translate/scripts/try.ts"
   },
   "overrides": {

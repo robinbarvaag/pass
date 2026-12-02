@@ -47,8 +47,11 @@ export type WhoDoesWhatProps = {
    * «list»: the roles as full cards stacked along a vertical road.
    * «fork»: the road from «Du» splits in a Y, one branch and one short card per condition,
    * usually two («Med avtale», «Uten avtale»). In narrow space the branches turn off a lane.
+   * «diagonal» (S1, canvas HjemDesktop2): one road falls diagonally from «Du» in the top corner
+   * to the far corner, and the short cards sit on it in steps, the last (usually the navy one)
+   * at the end. In narrow space it is the same lane with exits as «fork».
    */
-  layout?: "list" | "fork";
+  layout?: "list" | "fork" | "diagonal";
   headingLevel?: 2 | 3;
   tone?: Extract<SurfaceTone, "sand" | "signal-is" | "plain">;
   labels?: Partial<WhoDoesWhatLabels>;
@@ -92,8 +95,8 @@ export function WhoDoesWhat({
           ) : null}
         </div>
 
-        {layout === "fork" ? (
-          <ForkRoad roles={roles} start={t.start} />
+        {layout === "fork" || layout === "diagonal" ? (
+          <ForkRoad roles={roles} start={t.start} diagonal={layout === "diagonal"} />
         ) : (
           <div className="pass-wdw__road">
             <p className="pass-wdw__start">{t.start}</p>
@@ -139,13 +142,23 @@ export function WhoDoesWhat({
 // row above the cards, so the branch ends line up with the card centres however tall the text
 // gets. Narrow: the road runs down a lane and turns off into each card like an exit. The road
 // is decoration; the cards are a list and the condition is written in each.
-function ForkRoad({ roles, start }: { roles: WhoDoesWhatRole[]; start: string }) {
-  const branches = forkBranches(roles.length);
+// Diagonal: the same markup, but wide it draws one road from corner to corner behind the cards,
+// and each card steps further along it (`--pass-wdw-at`, 0–1 of the free width).
+function ForkRoad({
+  roles,
+  start,
+  diagonal = false,
+}: {
+  roles: WhoDoesWhatRole[];
+  start: string;
+  diagonal?: boolean;
+}) {
+  const branches = diagonal ? [DIAGONAL] : forkBranches(roles.length);
   return (
     <div className="pass-wdw__fork">
       <div
         className="pass-wdw__road"
-        data-layout="fork"
+        data-layout={diagonal ? "diagonal" : "fork"}
         style={{ "--pass-wdw-branches": roles.length } as CSSProperties}
       >
         <p className="pass-wdw__start">{start}</p>
@@ -164,8 +177,16 @@ function ForkRoad({ roles, start }: { roles: WhoDoesWhatRole[]; start: string })
           ))}
         </svg>
         <ul className="pass-wdw__roles">
-          {roles.map((role) => (
-            <li key={role.id} className="pass-wdw__item">
+          {roles.map((role, index) => (
+            <li
+              key={role.id}
+              className="pass-wdw__item"
+              style={
+                diagonal
+                  ? ({ "--pass-wdw-at": stepAt(index, roles.length) } as CSSProperties)
+                  : undefined
+              }
+            >
               <svg
                 className="pass-wdw__exit"
                 viewBox="0 0 12 12"
@@ -216,6 +237,17 @@ function forkBranches(count: number): string[] {
     const x = round(((i + 0.5) * 100) / n);
     return `M50 0 L50 30 C50 70, ${x} 55, ${x} 100`;
   });
+}
+
+/**
+ * The diagonal road in a 0–100 box stretched over «Du» and the cards (canvas HjemDesktop2):
+ * level out of «Du» in the top corner, down through the middle, and out to the far corner.
+ */
+const DIAGONAL = "M4 8 C22 8, 28 50, 50 50 S 78 94, 98 90";
+
+/** How far along the free width card `index` of `count` sits: evenly stepped, the last at the end. */
+function stepAt(index: number, count: number): number {
+  return round((index + 1) / Math.max(1, count));
 }
 
 function round(value: number): number {

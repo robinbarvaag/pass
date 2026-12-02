@@ -8,6 +8,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "node ./node_modules/@playwright/test/cli.js test",
     "typegen:sanity": "sanity schema extract --force && sanity typegen generate",
     "studio:register": "sanity deploy --external --url https://REPLACE_HOST/studio --schema-required --yes"
   },
@@ -26,11 +28,14 @@
   },
   "devDependencies": {
     "@autopass/config": "workspace:*",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
     "@digdir/designsystemet-css": "1.24.1",
     "@next/env": "16.4.6",
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }

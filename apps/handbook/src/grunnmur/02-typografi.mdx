@@ -42,16 +42,26 @@ Størrelsene kommer fra DS-tokenene `--ds-heading-*` og `--ds-body-*`, og skaler
     <tr><th scope="col">Bruk</th><th scope="col">Størrelse</th><th scope="col">Vekt</th></tr>
   </thead>
   <tbody>
-    <tr><td>Hero, «Hva skal du gjøre?»</td><td><code>heading-2xl</code> desktop, <code>heading-xl</code> mobil</td><td>Fet (800)</td></tr>
-    <tr><td>Sidetittel og spørsmål</td><td><code>heading-lg</code> eller <code>heading-md</code></td><td>Fet (700)</td></tr>
-    <tr><td>Kort- og seksjonstitler</td><td><code>heading-sm</code> til <code>heading-2xs</code></td><td>Halvfet (600)</td></tr>
+    <tr><td>Hero, «Hva skal du gjøre?»</td><td><code>heading-2xl</code> desktop, <code>heading-xl</code> mobil</td><td>Ekstra fet (800)</td></tr>
+    <tr><td>Sidetittel og spørsmål</td><td><code>heading-lg</code> (800) eller <code>heading-md</code> (700)</td><td>Fet</td></tr>
+    <tr><td>Kort- og seksjonstitler</td><td><code>heading-sm</code> til <code>heading-2xs</code></td><td>Fet (700)</td></tr>
     <tr><td>Brødtekst</td><td><code>body-md</code> (18 px)</td><td>Normal (400)</td></tr>
     <tr><td>Hjelpetekst og metadata</td><td><code>body-sm</code></td><td>Normal (400)</td></tr>
     <tr><td>Etiketter og tall</td><td><code>body-sm</code>, sperret 0,12–0,24 em</td><td>Tynn (300) eller normal (400)</td></tr>
   </tbody>
 </table>
 
-Temaets overskriftsvekt (`--ds-heading-*-font-weight`) er i dag 500. Profilen vil ha fetere overskrifter, som i skissene. Det løses i temaet, ikke komponent for komponent.
+Designsystemet-CLI-en skriver alltid overskriftsvekt 500. Profilen vil ha fetere overskrifter, som i skissene, så `packages/tokens/src/signal-profile.css` overstyrer `--ds-heading-*-font-weight` i temaet. Det løses i temaet, ikke komponent for komponent.
+
+## Navy overskrifter
+
+Overskrifter er logo-navy på alle lyse flater. Brødteksten er nøytral.
+
+- **Lys flate** (hvit, nøytral, sand, signal-is, kveldssol): `Heading` får `--ds-color-accent-text-default` (#1c2855). Kontrasten er minst 7,9:1 (kveldssol) og 11,5:1 eller mer på hvite, nøytrale og tonede flater.
+- **Navy flate** (`Surface tone="navy"`, `.pass-on-navy`, navy `FactCard`, full signal i `OutcomeHeader`, kort svar): overskriften arver den lyse kontrastfargen fra flaten.
+- **Varsel (`Alert`)** beholder fargen fra Designsystemet.
+- Regelen ligger i `packages/ui/src/styles/profile.css` med null spesifisitet (`:where`). En komponent som setter egen overskriftsfarge, vinner alltid.
+- En ny mørk flate setter `--pass-heading-ink: currentcolor`, så arver overskriftene flatens tekstfarge. I mørk modus er accent-tekst lys, så regelen virker der også.
 
 ## Linjelengde og linjeavstand
 

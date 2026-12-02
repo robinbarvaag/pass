@@ -6,6 +6,7 @@
   "sideEffects": false,
   "exports": {
     "./routing": "./src/routing/index.ts",
+    "./search": "./src/search/index.ts",
     "./fixtures/demo-routing.json": "./fixtures/demo-routing.json"
   },
   "scripts": {

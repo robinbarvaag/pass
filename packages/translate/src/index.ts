@@ -15,6 +15,15 @@ export {
 export { BUILTIN_KEEP, buildGlossary, type GlossaryInput } from "./glossary";
 export { getAtPath, pathToString } from "./path";
 export { languageName } from "./prompt";
+export {
+  type Collected,
+  type CollectOptions,
+  collectReferenced,
+  publishedId,
+  referencedIds,
+  scopeUnits,
+  unscopeTranslations,
+} from "./refs";
 export { toSlug } from "./slug";
 export {
   chunkUnits,

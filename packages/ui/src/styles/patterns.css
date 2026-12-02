@@ -530,7 +530,26 @@
     }
   }
 
+  /* «Meny» is an outlined pill, like the canvas header (Hjem, Kort, Faktura). */
+  .pass-nav__menu-button {
+    gap: var(--ds-size-2);
+    padding-inline: var(--ds-size-4);
+    border: var(--ds-border-width-focus) solid var(--ds-color-accent-base-default);
+    border-radius: var(--ds-border-radius-full);
+    color: var(--ds-color-accent-text-default);
+    font-weight: var(--ds-font-weight-semibold);
+
+    &:hover {
+      background: var(--ds-color-accent-surface-hover);
+    }
+  }
+
   .pass-nav [data-slot="navigation-menu-trigger"] {
+    /* Tighter than the theme's body size, so five groups, «Søk» and the contact pill fit on one
+       row beside the logo at 1440 (canvas HjemDesktop2: 15–16 px nav links). */
+    padding-inline: var(--ds-size-2);
+    font-size: var(--ds-body-sm-font-size);
+
     & svg {
       transition: rotate 150ms;
     }
@@ -616,34 +635,74 @@
 
   .pass-nav__actions {
     display: flex;
-    gap: var(--ds-size-2);
+    flex-wrap: wrap;
+    gap: var(--ds-size-2) var(--ds-size-4);
     align-items: center;
   }
 
-  /* From tablet width a toolbar link like «Hvem skal jeg kontakte?» stays on one line; on phones
-     it may wrap rather than push the menu button off screen. */
+  /* «Søk» with a magnifier: a quiet text link in the bar, underlined on hover. */
+  .pass-nav__search {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ds-size-1);
+    min-block-size: var(--ds-size-10);
+    border-radius: var(--ds-border-radius-full);
+    color: var(--ds-color-accent-text-default);
+    font-weight: var(--ds-font-weight-medium);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
+      outline-offset: var(--ds-border-width-focus);
+    }
+
+    & svg {
+      font-size: 1.3em;
+    }
+  }
+
+  /* From tablet width a toolbar link like «Hvem skal jeg kontakte?» stays on one line. */
   @media (min-width: 48rem) {
     .pass-nav__actions {
-      gap: var(--ds-size-5);
+      flex-wrap: nowrap;
       white-space: nowrap;
     }
   }
 
-  /* Phones: smaller and tighter, so the link takes at most two short lines next to «Meny». */
-  @media (max-width: 29.99rem) {
-    .pass-nav {
-      gap: var(--ds-size-1);
-    }
+  /* The header bar (canvas Hjem, HjemDesktop2): logo at the start, menu and actions at the end,
+     on one row. On phones the actions get their own row under the logo and «Meny», so a long
+     action like «Hvem skal jeg kontakte?» never wraps word by word beside the logo. The app puts
+     this class on the element that holds the logo and SiteNavigation. */
+  .pass-header-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ds-size-2) var(--ds-size-4);
+    padding-block: var(--ds-size-2);
+  }
 
-    .pass-nav__actions {
-      max-inline-size: 9rem;
-      font-size: var(--ds-body-sm-font-size);
-      line-height: var(--ds-line-height-sm);
-      text-align: end;
-    }
+  @media (max-width: 47.99rem) {
+    .pass-header-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
 
-    .pass-nav__menu-button {
-      padding-inline: var(--ds-size-2);
+      & .pass-nav {
+        display: contents;
+      }
+
+      & .pass-nav__menu-button {
+        grid-area: 1 / 2;
+      }
+
+      & .pass-nav__actions {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
     }
   }
 
@@ -699,13 +758,15 @@
     }
   }
 
-  @media (min-width: 64rem) {
+  /* The five groups, «Søk» and the contact pill need about 1200 px beside the logo; below that
+     the groups live in the drawer, so the bar never wraps or scrolls sideways. */
+  @media (min-width: 80rem) {
     .pass-nav__menu-button {
       display: none;
     }
   }
 
-  @media (max-width: 63.99rem) {
+  @media (max-width: 79.99rem) {
     .pass-nav__desktop {
       display: none;
     }

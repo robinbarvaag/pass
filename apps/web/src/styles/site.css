@@ -47,13 +47,9 @@
     border-block-end: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
     background: var(--ds-color-neutral-background-default);
 
+    /* The row itself is the .pass-header-bar pattern (@autopass/ui): logo and menu on one row,
+       the actions on their own row on phones. */
     & .site-container {
-      display: flex;
-      /* With larger text spacing at 320 px the menu drops below the logo instead of overflowing. */
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--ds-size-4);
       min-block-size: var(--ds-size-16);
     }
   }
@@ -105,12 +101,21 @@
 
   .site-article {
     display: grid;
+    /* minmax(0, …): a long compound word («Tilgjengelighetserklæring») must not widen the column
+       past the viewport at 320 px (WCAG 1.4.10). */
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--ds-size-6);
     max-inline-size: 44rem;
     padding-block: var(--ds-size-10);
 
     & h1 {
       margin: 0;
+    }
+
+    & h1,
+    & h2 {
+      overflow-wrap: break-word;
+      hyphens: auto;
     }
   }
 

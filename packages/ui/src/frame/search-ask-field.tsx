@@ -1,9 +1,10 @@
 import { Button, Field, FieldDescription, Input, Label } from "@digdir/designsystemet-react";
 import { MagnifyingGlassIcon } from "@navikt/aksel-icons";
-import { useId } from "react";
+import { type ReactNode, useId } from "react";
 
 export type SearchAskFieldLabels = {
   label: string;
+  /** The privacy hint under the field. */
   description: string;
   placeholder: string;
   submit: string;
@@ -17,10 +18,18 @@ const nb: SearchAskFieldLabels = {
 };
 
 export type SearchAskFieldProps = {
+  /** Where the GET form goes, e.g. «/sok» or «/en/sok». The query is sent as `name`. */
   action?: string;
   name?: string;
   defaultValue?: string;
   labels?: Partial<SearchAskFieldLabels>;
+  /**
+   * «pill» (canvas HjemDesktop2/Hjem): one rounded field with the button inside it. In narrow
+   * spaces the button shows only the magnifier and keeps «Søk» as its name.
+   */
+  variant?: "default" | "pill";
+  /** Replaces the privacy hint, e.g. with a link to the privacy statement. Keep the message. */
+  hint?: ReactNode;
 };
 
 // A plain GET form, so search works without JavaScript (P5). DS Search is deprecated; DS
@@ -31,6 +40,8 @@ export function SearchAskField({
   name = "q",
   defaultValue,
   labels,
+  variant = "default",
+  hint,
 }: SearchAskFieldProps) {
   const t = { ...nb, ...labels };
   const id = useId();
@@ -38,7 +49,7 @@ export function SearchAskField({
   const descriptionId = `${id}-description`;
 
   return (
-    <search className="pass-search-ask">
+    <search className="pass-search-ask" data-variant={variant}>
       <form method="get" action={action}>
         <Field>
           <Label htmlFor={inputId}>{t.label}</Label>
@@ -53,12 +64,12 @@ export function SearchAskField({
               enterKeyHint="search"
               aria-describedby={descriptionId}
             />
-            <Button type="submit">
+            <Button type="submit" className="pass-search-ask__submit">
               <MagnifyingGlassIcon aria-hidden />
-              {t.submit}
+              <span className="pass-search-ask__submit-text">{t.submit}</span>
             </Button>
           </div>
-          <FieldDescription id={descriptionId}>{t.description}</FieldDescription>
+          <FieldDescription id={descriptionId}>{hint ?? t.description}</FieldDescription>
         </Field>
       </form>
     </search>

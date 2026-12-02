@@ -77,6 +77,32 @@ describe("Hero", () => {
     await expectNoAxeViolations(container);
   });
 
+  it("has one h1, decorative arcs and the contact link in the same DOM for both widths", async () => {
+    const { container } = render(
+      <Hero
+        contact={{
+          href: "/kontakt",
+          label: "Hvem skal jeg kontakte?",
+          description: "Svar på et par spørsmål",
+        }}
+      >
+        <SearchAskField variant="pill" action="/en/sok" />
+      </Hero>,
+    );
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(container.querySelector(".pass-hero__arcs")?.getAttribute("aria-hidden")).toBe("true");
+    const contact = screen.getByRole("link", { name: /Hvem skal jeg kontakte\?/ });
+    expect(contact.getAttribute("href")).toBe("/kontakt");
+    expect(contact.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
+    expect(container.querySelector("search form")?.getAttribute("action")).toBe("/en/sok");
+    await expectNoAxeViolations(container);
+  });
+
+  it("leaves out the contact link when none is given", () => {
+    const { container } = render(<Hero />);
+    expect(container.querySelector(".pass-hero__contact")).toBeNull();
+  });
+
   it("exposes given media to assistive technology", () => {
     const { container } = render(
       <Hero media={<img src="/vei.jpg" alt="Vei langs en fjord" />} heading="Hei" />,
@@ -131,6 +157,24 @@ describe("SearchAskField", () => {
     expect(doc.querySelector(`label[for="${input?.id}"]`)?.textContent).toBe("Søk eller spør");
     const hint = doc.getElementById(input?.getAttribute("aria-describedby") ?? "");
     expect(hint?.textContent).toContain("personopplysninger");
+  });
+
+  it("puts the button inside the pill and keeps «Søk» as its name", async () => {
+    const { container } = render(
+      <SearchAskField variant="pill" hint="Ikke skriv fødselsnummer her." />,
+    );
+    expect(container.querySelector("search")?.dataset.variant).toBe("pill");
+    const row = container.querySelector(".pass-search-ask__row");
+    expect(row?.querySelector('input[type="search"]')).not.toBeNull();
+    expect(row?.querySelector('button[type="submit"]')).not.toBeNull();
+    expect(screen.getByRole("button", { name: "Søk" })).toBeTruthy();
+    const input = screen.getByRole("searchbox", { name: "Søk eller spør" });
+    const hintIds = input.getAttribute("aria-describedby")?.split(" ") ?? [];
+    expect(hintIds.map((id) => document.getElementById(id)?.textContent)).toContain(
+      "Ikke skriv fødselsnummer her.",
+    );
+    expect(input.getAttribute("placeholder")).toBe("F.eks. «faktura uten brikke» eller «leiebil»");
+    await expectNoAxeViolations(container);
   });
 });
 

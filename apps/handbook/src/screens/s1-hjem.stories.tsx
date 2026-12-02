@@ -4,14 +4,13 @@ import {
   Hero,
   Illustration,
   NoticeBanner,
-  PostcodeField,
-  PrikkenIcon,
+  SearchAskField,
   TaskGrid,
   WhoDoesWhat,
 } from "@autopass/ui";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ScreenFrame } from "./screen-chrome";
-import { audienceDoors, homeTasks } from "./screen-data";
+import { audienceDoors, homeContact, homeTasks, whoForkRoles } from "./screen-data";
 
 type HomeScreenProps = {
   /** The «AutoPASS sender aldri SMS…» notice that Sanity places on the home page. */
@@ -23,14 +22,8 @@ function HomeScreen({ notice = false }: HomeScreenProps) {
   return (
     <ScreenFrame>
       <div className="hb-screen__container">
-        <Hero intro="Velg det som passer best. Vi finner riktig bompengeselskap eller utsteder for deg.">
-          <PostcodeField
-            action="/finn-bompengeselskap"
-            name="postnummer"
-            label="Finn ditt bompengeselskap"
-            description="Skriv postnummeret der du bor, fire siffer. Vi lagrer det ikke."
-            submitLabel="Finn selskap"
-          />
+        <Hero contact={homeContact}>
+          <SearchAskField variant="pill" action="/sok" />
         </Hero>
       </div>
 
@@ -58,34 +51,8 @@ function HomeScreen({ notice = false }: HomeScreenProps) {
           heading="Avtalen din bestemmer hvem du kontakter"
           intro="Har du brikke og avtale, er det utstederen din. Uten avtale kommer fakturaen i posten fra bompengeselskapet som eier bomstasjonen."
           action={{ href: "/kontakt", label: "Finn ut hvem du skal kontakte" }}
-          roles={[
-            {
-              id: "utsteder",
-              title: "Utstederen din",
-              who: "For eksempel Flyt eller SkyttelPASS",
-              summary:
-                "Sender fakturaen når du har brikke og avtale, og svarer på spørsmål om den.",
-              when: "du har brikke og avtale.",
-              mark: <PrikkenIcon name="tag" />,
-            },
-            {
-              id: "bompengeselskap",
-              title: "Bompengeselskapet",
-              who: "Fjellinjen, Vegfinans, Ferde, Vegamot eller Bompengeselskap Nord",
-              summary: "Eier bomstasjonen og sender fakturaen i posten når du ikke har avtale.",
-              when: "du ikke har avtale, eller vil søke fritak.",
-              mark: <PrikkenIcon name="toll" />,
-              emphasis: true,
-            },
-            {
-              id: "autopass",
-              title: "AutoPASS",
-              who: "Samarbeidet mellom bompengeselskapene",
-              summary:
-                "Samler informasjonen her. AutoPASS sender aldri SMS eller e-post med betalingskrav.",
-              mark: <PrikkenIcon name="chat" />,
-            },
-          ]}
+          layout="diagonal"
+          roles={whoForkRoles}
         />
 
         <div className="hb-screen__facts">
@@ -124,7 +91,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "S1 Hjem (KONSEPT §6, canvas HjemDesktop2 og Hjem): spørsmålet «Hva skal du gjøre?» først, med postnummer som snarvei rett inn i Finn ditt bompengeselskap. Under kommer oppgavene med brukerens egne ord og Prikken-ikoner, «Hvem gjør hva?» på sand med Rett vei-linjen fra «Du» til prikken, to fakta på flatene signal-is og navy, og dørene for de fire målgruppene. Bunnen viser de fem bompengeselskapene med lik vekt. Siden er satt sammen av de samme komponentene som apps/web bruker; innholdet her er eksempeldata, i appen kommer overskrift, ingress, oppgaver og rabattregelen fra Sanity.",
+          "S1 Hjem (KONSEPT §6, canvas HjemDesktop2 og Hjem): spørsmålet «Hva skal du gjøre?» først, med «Søk eller spør» som pille. Søket er et vanlig GET-skjema til søkesiden, og postnummeret har sin egen vei gjennom oppgaven «Finn ditt bompengeselskap». På desktop er helten hvit med signalvifta til høyre; på mobil er den et navy bånd uten bilde, med en stor «Hvem skal jeg kontakte?»-knapp. Under kommer oppgavene med brukerens egne ord og Prikken-ikoner, «Hvem gjør hva?» på sand med en skrå Rett vei-linje fra «Du» til de to svarene «Med avtale» og «Uten avtale» (loddrett på mobil), to fakta på flatene signal-is og navy, og dørene for de fire målgruppene. Bunnen viser de fem bompengeselskapene med lik vekt. Siden er satt sammen av de samme komponentene som apps/web bruker; innholdet her er eksempeldata, i appen kommer overskrift, ingress, oppgaver og rabattregelen fra Sanity.",
       },
     },
   },

@@ -25,6 +25,7 @@ import { Suspense } from "react";
 import { Notices } from "@/components/notices";
 import { RichText } from "@/components/portable-text";
 import { TaskFlow } from "@/flows/flow";
+import { flowMetadataTitle } from "@/flows/metadata";
 import { isEngineTask } from "@/flows/state";
 import { formatDate, localePath, t } from "@/lib/i18n";
 
@@ -60,11 +61,20 @@ async function load(params: Params, opts: DynamicFetchOptions) {
   return { page, task };
 }
 
+// «Feil: » before the title when a wizard step comes back with an input error (WCAG 3.3.1). Only
+// wizard tasks await searchParams, so reference pages stay static.
 export async function generateMetadata({
   params,
+  searchParams,
 }: PageProps<"/[locale]/[slug]">): Promise<Metadata> {
-  const { page, task } = await load(await params, PUBLISHED);
-  const title = page?.title ?? task?.title;
+  const p = await params;
+  const { page, task } = await load(p, PUBLISHED);
+  const title = await flowMetadataTitle({
+    title: page?.title ?? task?.title,
+    task: page ? null : task,
+    locale: p.locale,
+    searchParams,
+  });
   const description = page?.lead ?? task?.intro;
   return { ...(title ? { title } : {}), ...(description ? { description } : {}) };
 }

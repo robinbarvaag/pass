@@ -12,8 +12,8 @@ import {
   Hero,
   Illustration,
   isPrikkenIconName,
-  PostcodeField,
   PrikkenIcon,
+  SearchAskField,
   TaskGrid,
   WhoDoesWhat,
 } from "@autopass/ui";
@@ -21,16 +21,17 @@ import { draftMode } from "next/headers";
 import { stegaClean } from "next-sanity";
 import { Suspense } from "react";
 import { Notices } from "@/components/notices";
-import { PARAM, SUBMITTED_PARAM } from "@/flows/state";
-import { fallbackLang, t } from "@/lib/i18n";
+import { fallbackLang, localePath, t } from "@/lib/i18n";
+import { chromeLang, langMark } from "@/lib/lang";
 import { hrefFor } from "@/lib/links";
 
 // Home notices (e.g. the fraud warning) must arrive as plain HTML, not streamed into a hidden
 // <Suspense> boundary that needs a script to show (P5). So the route blocks, like [slug].
 export const instant = false;
 
-// S1 Hjem (KONSEPT §6, canvas HjemDesktop2 + Hjem): the question first, a postcode shortcut,
-// the tasks in the user's words, then «Hvem gjør hva», two facts and the audience doors.
+// S1 Hjem (KONSEPT §6, canvas HjemDesktop2 + Hjem): the question first with «Søk eller spør»
+// (the postcode route is the «Finn ditt bompengeselskap» tile), the tasks in the user's words,
+// then «Hvem gjør hva», two facts and the audience doors.
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const [{ locale }, { isEnabled }] = await Promise.all([params, draftMode()]);
   if (isEnabled) {
@@ -65,12 +66,9 @@ async function Home({ locale, ...opts }: { locale: string } & DynamicFetchOption
   // Interface strings fall back to nb for es/de/pl, and Sanity text to nb when untranslated.
   // Mark each part whose language differs from what surrounds it (WCAG 3.1.2).
   const uiLang = fallbackLang(locale);
-  const around = uiLang ?? locale;
+  const around = chromeLang(locale);
   /** The language a Sanity text is in, when it differs from the text around it. */
-  const differs = (value: unknown): string | undefined => {
-    const lang = stegaClean(value);
-    return typeof lang === "string" && lang !== around ? lang : undefined;
-  };
+  const differs = (value: unknown) => langMark(value, around);
   const inLang = (text: string, lang: string | undefined) =>
     lang ? <span lang={lang}>{text}</span> : text;
 
@@ -94,8 +92,9 @@ async function Home({ locale, ...opts }: { locale: string } & DynamicFetchOption
     ];
   });
 
-  const finnBps = taskHref.get("finn-bps");
+  const contactTask = data?.tasks?.find((task) => stegaClean(task.engineTask) === "kontakt");
   const contactHref = taskHref.get("kontakt") ?? nbHref("kontakt");
+  const contactLang = differs(contactTask?.language);
   const brikkeHref = taskHref.get("brikke") ?? nbHref("brikke-og-avtale");
 
   // TODO(K12): audience pages do not exist yet, so each door opens the task that serves it best.
@@ -127,18 +126,25 @@ async function Home({ locale, ...opts }: { locale: string } & DynamicFetchOption
           eyebrow={h.eyebrow}
           heading={inLang(data?.heading ?? "Hva skal du gjøre?", headingLang)}
           {...(data?.intro ? { intro: inLang(data.intro, headingLang) } : {})}
+          // The kontakt task's own title and description from Sanity, when it is on the home page.
+          contact={
+            contactTask?.title
+              ? {
+                  href: contactHref,
+                  label: inLang(contactTask.title, contactLang),
+                  description: contactTask.description
+                    ? inLang(contactTask.description, contactLang)
+                    : h.contactDescription,
+                }
+              : { href: contactHref, label: h.contactLabel, description: h.contactDescription }
+          }
         >
-          {finnBps ? (
-            <PostcodeField
-              action={finnBps}
-              name={PARAM.postcode}
-              // An empty submit opens the step with «four digits» as the error, not a blank form.
-              carry={{ [SUBMITTED_PARAM]: PARAM.postcode }}
-              label={h.postcodeLabel}
-              description={h.postcodeDescription}
-              submitLabel={h.postcodeSubmit}
-            />
-          ) : null}
+          <SearchAskField
+            variant="pill"
+            action={localePath(locale, "/sok")}
+            name="q"
+            labels={h.search}
+          />
         </Hero>
       </div>
 
@@ -157,30 +163,19 @@ async function Home({ locale, ...opts }: { locale: string } & DynamicFetchOption
           intro={h.whoIntro}
           action={{ href: contactHref, label: h.whoAction }}
           labels={{ eyebrow: h.whoEyebrow, start: h.whoStart, when: h.whoWhen }}
+          layout="diagonal"
           roles={[
             {
               id: "utsteder",
+              condition: h.withAgreement,
               title: h.issuerTitle,
-              who: h.issuerWho,
-              summary: h.issuerSummary,
-              when: h.issuerWhen,
-              mark: <PrikkenIcon name="tag" />,
+              who: h.issuerExample,
             },
             {
               id: "bompengeselskap",
-              title: h.bpsTitle,
-              who: h.bpsWho,
-              summary: h.bpsSummary,
-              when: h.bpsWhen,
-              mark: <PrikkenIcon name="toll" />,
+              condition: h.withoutAgreement,
+              title: h.bpsOwner,
               emphasis: true,
-            },
-            {
-              id: "autopass",
-              title: h.schemeTitle,
-              who: h.schemeWho,
-              summary: h.schemeSummary,
-              mark: <PrikkenIcon name="chat" />,
             },
           ]}
         />

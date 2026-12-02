@@ -1037,7 +1037,7 @@
     container-type: inline-size;
   }
 
-  .pass-wdw__road[data-layout="fork"] {
+  .pass-wdw__road:is([data-layout="fork"], [data-layout="diagonal"]) {
     --pass-wdw-arrive: var(--ds-size-6);
 
     /* The lane is drawn per card instead, so the trunk can stop at the last exit. */
@@ -1077,7 +1077,7 @@
   }
 
   /* Narrow: the trunk runs through every card but the last, where its exit ends the road. */
-  .pass-wdw__road[data-layout="fork"] .pass-wdw__item::before {
+  .pass-wdw__road:is([data-layout="fork"], [data-layout="diagonal"]) .pass-wdw__item::before {
     inset-block: calc(var(--ds-size-4) * -1) 0;
     inset-inline-start: calc((var(--pass-wdw-lane) + var(--pass-wdw-gap)) * -1);
     inline-size: var(--pass-wdw-lane);
@@ -1093,7 +1093,8 @@
       var(--pass-road-band);
   }
 
-  .pass-wdw__road[data-layout="fork"] .pass-wdw__item:last-child::before {
+  .pass-wdw__road:is([data-layout="fork"], [data-layout="diagonal"])
+    .pass-wdw__item:last-child::before {
     display: none;
   }
 
@@ -1214,6 +1215,49 @@
         padding-block-start: calc(var(--pass-wdw-arrive) / 2 + var(--ds-size-3));
         text-align: center;
         justify-items: center;
+      }
+    }
+  }
+
+  /* Diagonal, wide (canvas HjemDesktop2): «Du» in the top corner, one road falling diagonally
+     behind the cards to the far corner, and the cards stepping along it. Each card's start
+     margin is its share (--pass-wdw-at) of the width the card leaves free, so the last card
+     ends flush with the far edge whatever the container width. */
+  @container (min-width: 30rem) {
+    .pass-wdw__road[data-layout="diagonal"] {
+      --pass-wdw-stop-width: min(100%, 16rem);
+
+      gap: var(--ds-size-5);
+      padding-inline-start: 0;
+
+      & .pass-wdw__start {
+        z-index: 1;
+        margin-inline-start: 0;
+      }
+
+      & .pass-wdw__fork-road {
+        display: block;
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+      }
+
+      & .pass-wdw__roles {
+        gap: var(--ds-size-5);
+      }
+
+      & .pass-wdw__item {
+        inline-size: var(--pass-wdw-stop-width);
+        margin-inline-start: calc((100% - var(--pass-wdw-stop-width)) * var(--pass-wdw-at, 1));
+
+        &::before {
+          display: none;
+        }
+      }
+
+      & :is(.pass-wdw__exit, .pass-wdw__arrive) {
+        display: none;
       }
     }
   }

@@ -288,6 +288,20 @@ const en: FlowStrings = {
 
 const STRINGS: Partial<Record<Locale, FlowStrings>> = { nb, en };
 
+// The page title cannot carry lang, so the error prefix exists in every language.
+const ERROR_PREFIX: Record<Locale, string> = {
+  nb: "Feil",
+  en: "Error",
+  es: "Error",
+  de: "Fehler",
+  pl: "Błąd",
+};
+
+/** Title of a step that came back with an error: «Feil: Finn bompengeselskap» (WCAG 3.3.1). */
+export function errorTitle(title: string, locale: string): string {
+  return `${ERROR_PREFIX[isLocale(locale) ? locale : BASE_LANGUAGE]}: ${title}`;
+}
+
 /** Strings for the locale, and the language they are actually written in. */
 export function flowStrings(locale: string): { s: FlowStrings; lang: Locale } {
   const own = isLocale(locale) ? STRINGS[locale] : undefined;

@@ -1,30 +1,51 @@
 import { defineQuery } from "groq";
 
+export * from "./search";
+
 // i18n is resolved here (locale → nb), so components never see internationalized arrays.
 // $lang is always one of LOCALES.
 
+// "<field>Lang" is the language a field-i18n text is written in: $lang, or "nb" when it fell back.
+// The site marks a fallback with lang="nb" (WCAG 3.1.2), as HOME_QUERY does with headingLang.
 export const SETTINGS_QUERY = defineQuery(`*[_id == "settings"][0]{
   siteName,
   "officialLine": coalesce(officialLine[language == $lang][0].value, officialLine[language == "nb"][0].value),
+  "officialLineLang": select(defined(officialLine[language == $lang][0].value) => $lang, "nb"),
   "fraudLinkLabel": coalesce(fraudLinkLabel[language == $lang][0].value, fraudLinkLabel[language == "nb"][0].value),
+  "fraudLinkLabelLang": select(defined(fraudLinkLabel[language == $lang][0].value) => $lang, "nb"),
   fraudLinkHref,
   "privacyLine": coalesce(privacyLine[language == $lang][0].value, privacyLine[language == "nb"][0].value),
+  "privacyLineLang": select(defined(privacyLine[language == $lang][0].value) => $lang, "nb"),
   accessibilityStatementUrl
 }`);
 
 // A link target (page or task), flattened so typegen gives plain strings. hrefFor() in the app
 // turns it into a URL.
+// A page target follows its translation (document i18n, translation.metadata) into $lang when one
+// is published, so a link to the nb page opens the English page on /en. Otherwise it stays on the
+// page it points to, in that page's language.
+const PAGE_IN_LANG = `*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->`;
+
 const TARGET = `{
   _type,
-  "language": select(_type == "page" => language, _type == "task" => select(
-    defined(slug[language == $lang][0].value) => $lang, "nb"
-  )),
+  "language": select(
+    _type == "page" => select(defined(${PAGE_IN_LANG}slug.current) => $lang, language),
+    _type == "task" => select(defined(slug[language == $lang][0].value) => $lang, "nb")
+  ),
   "title": select(
-    _type == "page" => title,
+    _type == "page" => coalesce(${PAGE_IN_LANG}title, title),
     _type == "task" => coalesce(title[language == $lang][0].value, title[language == "nb"][0].value)
   ),
+  // The language the title is written in (målform for pages), for lang on a link label.
+  "titleLang": select(
+    _type == "page" => select(
+      defined(${PAGE_IN_LANG}title) => coalesce(${PAGE_IN_LANG}textLang, $lang),
+      coalesce(textLang, language)
+    ),
+    _type == "task" => select(defined(title[language == $lang][0].value) => $lang, "nb")
+  ),
   "slug": select(
-    _type == "page" => slug.current,
+    _type == "page" => coalesce(${PAGE_IN_LANG}slug.current, slug.current),
     _type == "task" => coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value)
   )
 }`;
@@ -32,7 +53,9 @@ const TARGET = `{
 const LINK = `{
   _key, externalUrl,
   "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),
+  "labelLang": select(defined(label[language == $lang][0].value) => $lang, "nb"),
   "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value),
+  "descriptionLang": select(defined(description[language == $lang][0].value) => $lang, "nb"),
   "target": target->${TARGET}
 }`;
 
@@ -40,12 +63,14 @@ export const NAVIGATION_QUERY = defineQuery(`*[_id == "navigation"][0]{
   "primary": primary[]{
     _key, groupId,
     "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),
+    "labelLang": select(defined(label[language == $lang][0].value) => $lang, "nb"),
     "links": links[]${LINK}
   },
   "toolbar": toolbar[]${LINK},
   "footer": footer[]{
     _key, groupId,
     "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),
+    "labelLang": select(defined(label[language == $lang][0].value) => $lang, "nb"),
     "links": links[]${LINK}
   }
 }`);
@@ -134,6 +159,23 @@ export const TASK_QUERY =
 
 export const SLUGS_QUERY = defineQuery(`{
   "pages": *[_type == "page" && defined(slug.current)]{ "slug": slug.current, "lang": language },
+  "tasks": *[_type == "task"]{ "slugs": slug[defined(value)]{ "slug": value, "lang": language } }
+}`);
+
+/**
+ * Every published URL with its versions in the other languages, for the language switcher.
+ * Pages are grouped by their translation.metadata (document i18n); a task has one slug per
+ * language (field i18n). A version whose document is not published has no slug and is skipped.
+ */
+export const LANGUAGE_VERSIONS_QUERY = defineQuery(`{
+  "pages": *[_type == "page" && defined(slug.current) && defined(language)]{
+    "slug": slug.current,
+    "lang": language,
+    "versions": *[_type == "translation.metadata" && references(^._id)][0].translations[]{
+      "lang": language,
+      "slug": value->slug.current
+    }
+  },
   "tasks": *[_type == "task"]{ "slugs": slug[defined(value)]{ "slug": value, "lang": language } }
 }`);
 

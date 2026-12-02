@@ -69,7 +69,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Den sandfargede «Hvem gjør hva»-seksjonen fra forsiden. Den forklarer de tre rollene, AutoPASS-ordningen, utstederen og bompengeselskapet, side om side, bundet sammen av Rett vei-linjen fra «Du» til prikken. Seksjonen svarer på «hvem skal jeg kontakte?» før brukeren må spørre, og sender videre til veiviseren. Ett kort kan løftes fram i navy som det svaret flest leter etter. Den har to oppsett: «list» med fulle kort langs en loddrett vei, og «fork» (forsiden) der veien fra «Du» deler seg i en Y med én gren og ett kort per vilkår, og hver gren ender i sin egen prikk. Gaffelen viser det som faktisk skjer: du går ikke innom alle rollene, avtalen avgjør hvilken vei du tar. Veien er pynt; kortene er en liste, og vilkåret («Med avtale», «Uten avtale») står i teksten, så fargen aldri bærer meningen alene. Selve rutingen skjer alltid i `resolveActor`; denne seksjonen bare forklarer.",
+          "Den sandfargede «Hvem gjør hva»-seksjonen fra forsiden. Den forklarer de tre rollene, AutoPASS-ordningen, utstederen og bompengeselskapet, side om side, bundet sammen av Rett vei-linjen fra «Du» til prikken. Seksjonen svarer på «hvem skal jeg kontakte?» før brukeren må spørre, og sender videre til veiviseren. Ett kort kan løftes fram i navy som det svaret flest leter etter. Den har tre oppsett: «list» med fulle kort langs en loddrett vei, «diagonal» (forsiden) der én vei faller skrått fra «Du» og kortene står trinnvis langs den, og «fork» der veien fra «Du» deler seg i en Y med én gren og ett kort per vilkår, og hver gren ender i sin egen prikk. Gaffelen viser det som faktisk skjer: du går ikke innom alle rollene, avtalen avgjør hvilken vei du tar. Veien er pynt; kortene er en liste, og vilkåret («Med avtale», «Uten avtale») står i teksten, så fargen aldri bærer meningen alene. Selve rutingen skjer alltid i `resolveActor`; denne seksjonen bare forklarer.",
       },
     },
   },
@@ -80,15 +80,35 @@ type Story = StoryObj<typeof meta>;
 
 export const Standard: Story = {};
 
+export const Diagonal: Story = {
+  name: "Skrå vei (forsiden)",
+  args: { layout: "diagonal", roles: forkRoles },
+  globals: { viewport: { value: "desktop", isRotated: false } },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Oppsettet fra forsiden (lerretet HjemDesktop2): «Du» øverst i hjørnet, og én vei som faller skrått bak kortene til motsatt hjørne. Kortene står trinnvis langs veien, og det navy kortet «Uten avtale» står sist, ved enden. Når det er smalt, blir det samme loddrette fil med avkjøringer som gaffelen.",
+      },
+    },
+  },
+};
+
+export const DiagonalMobil: Story = {
+  name: "Skrå vei på mobil",
+  args: { layout: "diagonal", roles: forkRoles },
+  globals: { viewport: { value: "mobil", isRotated: false } },
+};
+
 export const Gaffel: Story = {
-  name: "Gaffel (forsiden)",
+  name: "Gaffel",
   args: { layout: "fork", roles: forkRoles },
   globals: { viewport: { value: "desktop", isRotated: false } },
   parameters: {
     docs: {
       description: {
         story:
-          "Oppsettet fra forsiden: «Du» øverst, veien deler seg, og hver gren lander midt på sitt kort. Delingen tegnes i en egen rad over kortene, så grenene treffer kortene uansett hvor mye tekst de har.",
+          "Gaffelen: «Du» øverst, veien deler seg, og hver gren lander midt på sitt kort. Delingen tegnes i en egen rad over kortene, så grenene treffer kortene uansett hvor mye tekst de har.",
       },
     },
   },

@@ -1,0 +1,45 @@
+/* Profil «Signal»: visual rules the concept canvas uses everywhere (KONSEPT §5, «Flater» and
+   «Ordbildet»). Only --ds-* tokens. Every selector here is wrapped in :where() so it has zero
+   specificity: any component rule in pass-ext that sets its own radius or heading colour wins,
+   whatever the import order. Import this file first in ui.css.
+   Avvik: docs/concept/KONSEPT.md §5. */
+@layer pass-ext {
+  /* ---------- Pille-knapper ----------
+     Primary and secondary actions are fully rounded in the canvas (HjemDesktop2, Kort, Postnr,
+     Faktura). Only the Designsystemet button token changes; the theme radius stays 12 px for
+     cards, fields and tiles. Outline and box-shadow follow border-radius, so the focus ring
+     stays a pill too. Icon-only buttons become circles. */
+  :where(.ds-button) {
+    --dsc-button-border-radius: var(--ds-border-radius-full);
+  }
+
+  /* DS Search/Suggestion joins the submit button to the input and squares its inner corners.
+     Keep the theme radius there so the joined field stays one shape. */
+  :where(.ds-search, .ds-suggestion) > :where(.ds-button) {
+    --dsc-button-border-radius: var(--ds-border-radius-default);
+  }
+
+  /* ---------- Navy overskrifter ----------
+     On light surfaces headings are logo navy (accent text #1c2855: 14.2:1 on white, 12.6:1 on
+     sand, 12.3:1 on signal-is, 11.5:1 on neutral tinted tiles, 7.9:1 on kveldssol); body text
+     stays neutral.
+     The colour is resolved on the heading itself (var() fallback, not a :root value), so it
+     follows data-color-scheme islands: in dark mode accent text is light.
+     Dark contexts set --pass-heading-ink to currentcolor, and `color: currentcolor` on the
+     heading inherits the surrounding contrast colour. */
+  :where(.ds-heading) {
+    color: var(--pass-heading-ink, var(--ds-color-accent-text-default));
+  }
+
+  :where(
+    .pass-on-navy,
+    .pass-fact[data-tone="navy"],
+    .pass-outcome__signal,
+    .pass-short-answer,
+    .pass-official-bar,
+    .pass-illu[data-surface="navy"],
+    .ds-alert
+  ) {
+    --pass-heading-ink: currentcolor;
+  }
+}

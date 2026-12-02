@@ -7,7 +7,9 @@ import { LanguageSwitcher, type LanguageSwitcherProps } from "./language-switche
 export type FooterLinkGroup = {
   id: string;
   heading: string;
-  links: { href: string; label: string }[];
+  /** Language of `heading` when it differs from the page (WCAG 3.1.2). */
+  lang?: string;
+  links: { href: string; label: string; lang?: string }[];
 };
 
 export type SiteFooterLabels = {
@@ -26,6 +28,11 @@ export type SiteFooterProps = {
   groups?: FooterLinkGroup[];
   privacy?: ReactNode;
   language?: LanguageSwitcherProps;
+  /**
+   * A ready-made language switcher, shown instead of `language`. For apps that work out the
+   * links on their own (e.g. from the current URL in a client component).
+   */
+  languageSwitcher?: ReactNode;
   companies?: BpsCompany[];
   labels?: Partial<SiteFooterLabels>;
 };
@@ -36,6 +43,7 @@ export function SiteFooter({
   groups = [],
   privacy = "Vi bruker ikke informasjonskapsler og lagrer ikke hvem du er.",
   language,
+  languageSwitcher,
   companies,
   labels,
 }: SiteFooterProps) {
@@ -51,11 +59,15 @@ export function SiteFooter({
             <nav aria-label={t.navigation} className="pass-footer__nav">
               {groups.map((group) => (
                 <div key={group.id} className="pass-footer__group">
-                  <h2 className="pass-footer__group-heading">{group.heading}</h2>
+                  <h2 className="pass-footer__group-heading" lang={group.lang}>
+                    {group.heading}
+                  </h2>
                   <ul>
                     {group.links.map((link) => (
                       <li key={link.href}>
-                        <a href={link.href}>{link.label}</a>
+                        <a href={link.href} lang={link.lang}>
+                          {link.label}
+                        </a>
                       </li>
                     ))}
                   </ul>
@@ -68,7 +80,7 @@ export function SiteFooter({
           <Paragraph data-size="sm" className="pass-footer__privacy">
             {privacy}
           </Paragraph>
-          {language ? <LanguageSwitcher {...language} /> : null}
+          {languageSwitcher ?? (language ? <LanguageSwitcher {...language} /> : null)}
         </div>
       </div>
     </footer>

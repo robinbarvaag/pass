@@ -21,7 +21,7 @@ export function ScreenFrame({ currentHref, children }: ScreenFrameProps) {
       <header>
         <OfficialBar link={{ href: "/svindel", label: "Slik kjenner du igjen svindel" }} />
         <div className="hb-screen__header">
-          <div className="hb-screen__container hb-screen__header-row">
+          <div className="hb-screen__container hb-screen__header-row pass-header-bar">
             <a href="/" className="hb-screen__logo">
               <img src={brand.autopass} alt="" width={28} height={45} />
               {/* Ordbildet as on the site: bold «auto», thin spaced «PASS». */}
@@ -35,8 +35,9 @@ export function ScreenFrame({ currentHref, children }: ScreenFrameProps) {
               groups={navGroups}
               label="Hovedmeny"
               {...(currentHref ? { currentHref } : {})}
+              search={{ href: "/sok", label: "Søk" }}
               actions={
-                <a href="/kontakt" className="ds-link">
+                <a href="/kontakt" className="ds-button" data-size="sm">
                   Hvem skal jeg kontakte?
                 </a>
               }

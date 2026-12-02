@@ -776,29 +776,35 @@ export type AllSanitySchemaTypes =
 
 // Source: ../../packages/cms/src/queries/index.ts
 // Variable: SETTINGS_QUERY
-// Query: *[_id == "settings"][0]{  siteName,  "officialLine": coalesce(officialLine[language == $lang][0].value, officialLine[language == "nb"][0].value),  "fraudLinkLabel": coalesce(fraudLinkLabel[language == $lang][0].value, fraudLinkLabel[language == "nb"][0].value),  fraudLinkHref,  "privacyLine": coalesce(privacyLine[language == $lang][0].value, privacyLine[language == "nb"][0].value),  accessibilityStatementUrl}
+// Query: *[_id == "settings"][0]{  siteName,  "officialLine": coalesce(officialLine[language == $lang][0].value, officialLine[language == "nb"][0].value),  "officialLineLang": select(defined(officialLine[language == $lang][0].value) => $lang, "nb"),  "fraudLinkLabel": coalesce(fraudLinkLabel[language == $lang][0].value, fraudLinkLabel[language == "nb"][0].value),  "fraudLinkLabelLang": select(defined(fraudLinkLabel[language == $lang][0].value) => $lang, "nb"),  fraudLinkHref,  "privacyLine": coalesce(privacyLine[language == $lang][0].value, privacyLine[language == "nb"][0].value),  "privacyLineLang": select(defined(privacyLine[language == $lang][0].value) => $lang, "nb"),  accessibilityStatementUrl}
 export type SETTINGS_QUERY_RESULT =
   | {
       siteName: null;
       officialLine: null;
+      officialLineLang: "nb";
       fraudLinkLabel: null;
+      fraudLinkLabelLang: "nb";
       fraudLinkHref: null;
       privacyLine: null;
+      privacyLineLang: "nb";
       accessibilityStatementUrl: null;
     }
   | {
       siteName: string | null;
       officialLine: string | null;
+      officialLineLang: "nb" | unknown;
       fraudLinkLabel: string | null;
+      fraudLinkLabelLang: "nb" | unknown;
       fraudLinkHref: string | null;
       privacyLine: string | null;
+      privacyLineLang: "nb" | unknown;
       accessibilityStatementUrl: string | null;
     }
   | null;
 
 // Source: ../../packages/cms/src/queries/index.ts
 // Variable: NAVIGATION_QUERY
-// Query: *[_id == "navigation"][0]{  "primary": primary[]{    _key, groupId,    "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),    "links": links[]{  _key, externalUrl,  "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),  "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value),  "target": target->{  _type,  "language": select(_type == "page" => language, _type == "task" => select(    defined(slug[language == $lang][0].value) => $lang, "nb"  )),  "title": select(    _type == "page" => title,    _type == "task" => coalesce(title[language == $lang][0].value, title[language == "nb"][0].value)  ),  "slug": select(    _type == "page" => slug.current,    _type == "task" => coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value)  )}}  },  "toolbar": toolbar[]{  _key, externalUrl,  "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),  "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value),  "target": target->{  _type,  "language": select(_type == "page" => language, _type == "task" => select(    defined(slug[language == $lang][0].value) => $lang, "nb"  )),  "title": select(    _type == "page" => title,    _type == "task" => coalesce(title[language == $lang][0].value, title[language == "nb"][0].value)  ),  "slug": select(    _type == "page" => slug.current,    _type == "task" => coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value)  )}},  "footer": footer[]{    _key, groupId,    "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),    "links": links[]{  _key, externalUrl,  "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),  "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value),  "target": target->{  _type,  "language": select(_type == "page" => language, _type == "task" => select(    defined(slug[language == $lang][0].value) => $lang, "nb"  )),  "title": select(    _type == "page" => title,    _type == "task" => coalesce(title[language == $lang][0].value, title[language == "nb"][0].value)  ),  "slug": select(    _type == "page" => slug.current,    _type == "task" => coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value)  )}}  }}
+// Query: *[_id == "navigation"][0]{  "primary": primary[]{    _key, groupId,    "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),    "labelLang": select(defined(label[language == $lang][0].value) => $lang, "nb"),    "links": links[]{  _key, externalUrl,  "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),  "labelLang": select(defined(label[language == $lang][0].value) => $lang, "nb"),  "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value),  "descriptionLang": select(defined(description[language == $lang][0].value) => $lang, "nb"),  "target": target->{  _type,  "language": select(    _type == "page" => select(defined(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->slug.current) => $lang, language),    _type == "task" => select(defined(slug[language == $lang][0].value) => $lang, "nb")  ),  "title": select(    _type == "page" => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->title, title),    _type == "task" => coalesce(title[language == $lang][0].value, title[language == "nb"][0].value)  ),  // The language the title is written in (målform for pages), for lang on a link label.  "titleLang": select(    _type == "page" => select(      defined(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->title) => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->textLang, $lang),      coalesce(textLang, language)    ),    _type == "task" => select(defined(title[language == $lang][0].value) => $lang, "nb")  ),  "slug": select(    _type == "page" => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->slug.current, slug.current),    _type == "task" => coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value)  )}}  },  "toolbar": toolbar[]{  _key, externalUrl,  "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),  "labelLang": select(defined(label[language == $lang][0].value) => $lang, "nb"),  "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value),  "descriptionLang": select(defined(description[language == $lang][0].value) => $lang, "nb"),  "target": target->{  _type,  "language": select(    _type == "page" => select(defined(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->slug.current) => $lang, language),    _type == "task" => select(defined(slug[language == $lang][0].value) => $lang, "nb")  ),  "title": select(    _type == "page" => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->title, title),    _type == "task" => coalesce(title[language == $lang][0].value, title[language == "nb"][0].value)  ),  // The language the title is written in (målform for pages), for lang on a link label.  "titleLang": select(    _type == "page" => select(      defined(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->title) => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->textLang, $lang),      coalesce(textLang, language)    ),    _type == "task" => select(defined(title[language == $lang][0].value) => $lang, "nb")  ),  "slug": select(    _type == "page" => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->slug.current, slug.current),    _type == "task" => coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value)  )}},  "footer": footer[]{    _key, groupId,    "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),    "labelLang": select(defined(label[language == $lang][0].value) => $lang, "nb"),    "links": links[]{  _key, externalUrl,  "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),  "labelLang": select(defined(label[language == $lang][0].value) => $lang, "nb"),  "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value),  "descriptionLang": select(defined(description[language == $lang][0].value) => $lang, "nb"),  "target": target->{  _type,  "language": select(    _type == "page" => select(defined(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->slug.current) => $lang, language),    _type == "task" => select(defined(slug[language == $lang][0].value) => $lang, "nb")  ),  "title": select(    _type == "page" => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->title, title),    _type == "task" => coalesce(title[language == $lang][0].value, title[language == "nb"][0].value)  ),  // The language the title is written in (målform for pages), for lang on a link label.  "titleLang": select(    _type == "page" => select(      defined(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->title) => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->textLang, $lang),      coalesce(textLang, language)    ),    _type == "task" => select(defined(title[language == $lang][0].value) => $lang, "nb")  ),  "slug": select(    _type == "page" => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->slug.current, slug.current),    _type == "task" => coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value)  )}}  }}
 export type NAVIGATION_QUERY_RESULT =
   | {
       primary: null;
@@ -810,22 +816,27 @@ export type NAVIGATION_QUERY_RESULT =
         _key: string;
         groupId: string | null;
         label: string | null;
+        labelLang: "nb" | unknown;
         links: Array<{
           _key: string;
           externalUrl: string | null;
           label: string | null;
+          labelLang: "nb" | unknown;
           description: string | null;
+          descriptionLang: "nb" | unknown;
           target:
             | {
                 _type: "page";
-                language: string | null;
+                language: string | null | unknown;
                 title: string | null;
+                titleLang: string | "nb" | "nn" | null | unknown;
                 slug: string | null;
               }
             | {
                 _type: "task";
                 language: "nb" | unknown;
                 title: string | null;
+                titleLang: "nb" | unknown;
                 slug: string | null;
               }
             | null;
@@ -835,18 +846,22 @@ export type NAVIGATION_QUERY_RESULT =
         _key: string;
         externalUrl: string | null;
         label: string | null;
+        labelLang: "nb" | unknown;
         description: string | null;
+        descriptionLang: "nb" | unknown;
         target:
           | {
               _type: "page";
-              language: string | null;
+              language: string | null | unknown;
               title: string | null;
+              titleLang: string | "nb" | "nn" | null | unknown;
               slug: string | null;
             }
           | {
               _type: "task";
               language: "nb" | unknown;
               title: string | null;
+              titleLang: "nb" | unknown;
               slug: string | null;
             }
           | null;
@@ -855,22 +870,27 @@ export type NAVIGATION_QUERY_RESULT =
         _key: string;
         groupId: string | null;
         label: string | null;
+        labelLang: "nb" | unknown;
         links: Array<{
           _key: string;
           externalUrl: string | null;
           label: string | null;
+          labelLang: "nb" | unknown;
           description: string | null;
+          descriptionLang: "nb" | unknown;
           target:
             | {
                 _type: "page";
-                language: string | null;
+                language: string | null | unknown;
                 title: string | null;
+                titleLang: string | "nb" | "nn" | null | unknown;
                 slug: string | null;
               }
             | {
                 _type: "task";
                 language: "nb" | unknown;
                 title: string | null;
+                titleLang: "nb" | unknown;
                 slug: string | null;
               }
             | null;
@@ -998,7 +1018,7 @@ export type HOME_QUERY_RESULT =
 
 // Source: ../../packages/cms/src/queries/index.ts
 // Variable: PAGE_QUERY
-// Query: *[_type == "page" && language == $lang && slug.current == $slug][0]{  _id, title, lead, textLang, reviewedAt,  "slug": slug.current,  body[]{  ...,  _type == "block" => {    markDefs[]{      ...,      _type == "internalLink" => {        "target": reference->{  _type,  "language": select(_type == "page" => language, _type == "task" => select(    defined(slug[language == $lang][0].value) => $lang, "nb"  )),  "title": select(    _type == "page" => title,    _type == "task" => coalesce(title[language == $lang][0].value, title[language == "nb"][0].value)  ),  "slug": select(    _type == "page" => slug.current,    _type == "task" => coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value)  )}      },      _type == "handoffLink" => {        "actor": actor->{ name, url, colorKey }      }    }  },  _type == "actorList" => {    "items": select(      kind == "selected" => actors[]->{  _id, actorId, name, kind, colorKey, url, phone, email,  "note": coalesce(note[language == $lang][0].value, note[language == "nb"][0].value),  "logo": logo{ alt, "url": asset->url }},      *[_type == "actor" && kind == ^.kind] | order(name asc){  _id, actorId, name, kind, colorKey, url, phone, email,  "note": coalesce(note[language == $lang][0].value, note[language == "nb"][0].value),  "logo": logo{ alt, "url": asset->url }}    )  }},  "contacts": contacts[]{    _key, name, role, url, phone, email, group, resolver,    "actor": actor->{  _id, actorId, name, kind, colorKey, url, phone, email,  "note": coalesce(note[language == $lang][0].value, note[language == "nb"][0].value),  "logo": logo{ alt, "url": asset->url }}  },  faqs,  "tasks": tasks[]->{  _id,  "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value),  "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value),  "slug": coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value),  "language": select(defined(slug[language == $lang][0].value) => $lang, "nb"),  icon,  engineTask},  "source": source{ url, lastUpdated }}
+// Query: *[_type == "page" && language == $lang && slug.current == $slug][0]{  _id, title, lead, textLang, reviewedAt,  "slug": slug.current,  body[]{  ...,  _type == "block" => {    markDefs[]{      ...,      _type == "internalLink" => {        "target": reference->{  _type,  "language": select(    _type == "page" => select(defined(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->slug.current) => $lang, language),    _type == "task" => select(defined(slug[language == $lang][0].value) => $lang, "nb")  ),  "title": select(    _type == "page" => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->title, title),    _type == "task" => coalesce(title[language == $lang][0].value, title[language == "nb"][0].value)  ),  // The language the title is written in (målform for pages), for lang on a link label.  "titleLang": select(    _type == "page" => select(      defined(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->title) => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->textLang, $lang),      coalesce(textLang, language)    ),    _type == "task" => select(defined(title[language == $lang][0].value) => $lang, "nb")  ),  "slug": select(    _type == "page" => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->slug.current, slug.current),    _type == "task" => coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value)  )}      },      _type == "handoffLink" => {        "actor": actor->{ name, url, colorKey }      }    }  },  _type == "actorList" => {    "items": select(      kind == "selected" => actors[]->{  _id, actorId, name, kind, colorKey, url, phone, email,  "note": coalesce(note[language == $lang][0].value, note[language == "nb"][0].value),  "logo": logo{ alt, "url": asset->url }},      *[_type == "actor" && kind == ^.kind] | order(name asc){  _id, actorId, name, kind, colorKey, url, phone, email,  "note": coalesce(note[language == $lang][0].value, note[language == "nb"][0].value),  "logo": logo{ alt, "url": asset->url }}    )  }},  "contacts": contacts[]{    _key, name, role, url, phone, email, group, resolver,    "actor": actor->{  _id, actorId, name, kind, colorKey, url, phone, email,  "note": coalesce(note[language == $lang][0].value, note[language == "nb"][0].value),  "logo": logo{ alt, "url": asset->url }}  },  faqs,  "tasks": tasks[]->{  _id,  "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value),  "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value),  "slug": coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value),  "language": select(defined(slug[language == $lang][0].value) => $lang, "nb"),  icon,  engineTask},  "source": source{ url, lastUpdated }}
 export type PAGE_QUERY_RESULT = {
   _id: string;
   title: string | null;
@@ -1081,14 +1101,16 @@ export type PAGE_QUERY_RESULT = {
               target:
                 | {
                     _type: "page";
-                    language: string | null;
+                    language: string | null | unknown;
                     title: string | null;
+                    titleLang: string | "nb" | "nn" | null | unknown;
                     slug: string | null;
                   }
                 | {
                     _type: "task";
                     language: "nb" | unknown;
                     title: string | null;
+                    titleLang: "nb" | unknown;
                     slug: string | null;
                   }
                 | null;
@@ -1239,6 +1261,26 @@ export type SLUGS_QUERY_RESULT = {
 };
 
 // Source: ../../packages/cms/src/queries/index.ts
+// Variable: LANGUAGE_VERSIONS_QUERY
+// Query: {  "pages": *[_type == "page" && defined(slug.current) && defined(language)]{    "slug": slug.current,    "lang": language,    "versions": *[_type == "translation.metadata" && references(^._id)][0].translations[]{      "lang": language,      "slug": value->slug.current    }  },  "tasks": *[_type == "task"]{ "slugs": slug[defined(value)]{ "slug": value, "lang": language } }}
+export type LANGUAGE_VERSIONS_QUERY_RESULT = {
+  pages: Array<{
+    slug: string;
+    lang: string;
+    versions: Array<{
+      lang: string | null;
+      slug: string | null;
+    }> | null;
+  }>;
+  tasks: Array<{
+    slugs: Array<{
+      slug: string | null;
+      lang: string | null;
+    }> | null;
+  }>;
+};
+
+// Source: ../../packages/cms/src/queries/index.ts
 // Variable: ACTORS_QUERY
 // Query: *[_type == "actor"] | order(name asc){  _id, actorId, name, kind, colorKey, url, phone, email,  "note": coalesce(note[language == $lang][0].value, note[language == "nb"][0].value),  "logo": logo{ alt, "url": asset->url }}
 export type ACTORS_QUERY_RESULT = Array<{
@@ -1354,6 +1396,64 @@ export type ACTOR_BY_ID_QUERY_RESULT = {
   }> | null;
 } | null;
 
+// Source: ../../packages/cms/src/queries/search.ts
+// Variable: SEARCH_QUERY
+// Query: {  "tasks": *[_type == "task" && defined(slug)] | order(orderRank asc){    _id, icon, engineTask,    "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value),    "titleLang": select(defined(title[language == $lang][0].value) => $lang, "nb"),    "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value),    "intro": coalesce(intro[language == $lang][0].value, intro[language == "nb"][0].value),    "synonyms": synonyms[language in [$lang, "nb"]].value,    "slug": coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value),    "language": select(defined(slug[language == $lang][0].value) => $lang, "nb")  },  "pages": *[_type == "page" && language in [$lang, "nb"] && defined(slug.current)] | order(title asc){    _id, title, lead, language, textLang,    "slug": slug.current,    "headings": body[_type == "block" && style in ["h2", "h3", "h4"]].children[].text,    "questions": faqs[].question,    "text": pt::text(body[_type == "block"]),    "translations": *[_type == "translation.metadata" && references(^._id)][0].translations[].value._ref  },  "rules": *[_type == "rule"] | order(_id asc){    _id,    "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value),    "titleLang": select(defined(title[language == $lang][0].value) => $lang, "nb"),    "text": coalesce(text[language == $lang][0].value, text[language == "nb"][0].value),    "sourcePage": sourcePage._ref,    "taskIds": tasks[]._ref  },  "fritakTypes": *[_type == "fritakType" && defined(fritakId)] | order(orderRank asc){    _id, fritakId,    "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value),    "titleLang": select(defined(title[language == $lang][0].value) => $lang, "nb"),    "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value)  }}
+export type SEARCH_QUERY_RESULT = {
+  tasks: Array<{
+    _id: string;
+    icon:
+      | "car"
+      | "chat"
+      | "coins"
+      | "globe"
+      | "map-pin"
+      | "receipt"
+      | "scale"
+      | "tag"
+      | "toll"
+      | "truck"
+      | "wheelchair"
+      | null;
+    engineTask:
+      "brikke" | "faktura" | "finn-bps" | "fritak" | "klage" | "kontakt" | null;
+    title: string | null;
+    titleLang: "nb" | unknown;
+    description: string | null;
+    intro: string | null;
+    synonyms: Array<string | null> | null;
+    slug: string | null;
+    language: "nb" | unknown;
+  }>;
+  pages: Array<{
+    _id: string;
+    title: string | null;
+    lead: string | null;
+    language: string | null;
+    textLang: "nb" | "nn" | null;
+    slug: string;
+    headings: Array<string | null> | null;
+    questions: Array<string | null> | null;
+    text: string;
+    translations: Array<string | null> | null;
+  }>;
+  rules: Array<{
+    _id: string;
+    title: string | null;
+    titleLang: "nb" | unknown;
+    text: string | null;
+    sourcePage: string | null;
+    taskIds: Array<string> | null;
+  }>;
+  fritakTypes: Array<{
+    _id: string;
+    fritakId: string;
+    title: string | null;
+    titleLang: "nb" | unknown;
+    description: string | null;
+  }>;
+};
+
 // Source: ../../packages/cms/src/translation.ts
 // Variable: TRANSLATION_GLOSSARY_QUERY
 // Query: {  "terms": *[_type == "glossaryTerm"]{    keep,    note,    "source": term[language == "nb"][0].value,    "target": term[language == $lang][0].value  },  "names": *[_type == "actor" && defined(name)].name}
@@ -1370,16 +1470,18 @@ export type TRANSLATION_GLOSSARY_QUERY_RESULT = {
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '*[_id == "settings"][0]{\n  siteName,\n  "officialLine": coalesce(officialLine[language == $lang][0].value, officialLine[language == "nb"][0].value),\n  "fraudLinkLabel": coalesce(fraudLinkLabel[language == $lang][0].value, fraudLinkLabel[language == "nb"][0].value),\n  fraudLinkHref,\n  "privacyLine": coalesce(privacyLine[language == $lang][0].value, privacyLine[language == "nb"][0].value),\n  accessibilityStatementUrl\n}': SETTINGS_QUERY_RESULT;
-    '*[_id == "navigation"][0]{\n  "primary": primary[]{\n    _key, groupId,\n    "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),\n    "links": links[]{\n  _key, externalUrl,\n  "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),\n  "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value),\n  "target": target->{\n  _type,\n  "language": select(_type == "page" => language, _type == "task" => select(\n    defined(slug[language == $lang][0].value) => $lang, "nb"\n  )),\n  "title": select(\n    _type == "page" => title,\n    _type == "task" => coalesce(title[language == $lang][0].value, title[language == "nb"][0].value)\n  ),\n  "slug": select(\n    _type == "page" => slug.current,\n    _type == "task" => coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value)\n  )\n}\n}\n  },\n  "toolbar": toolbar[]{\n  _key, externalUrl,\n  "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),\n  "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value),\n  "target": target->{\n  _type,\n  "language": select(_type == "page" => language, _type == "task" => select(\n    defined(slug[language == $lang][0].value) => $lang, "nb"\n  )),\n  "title": select(\n    _type == "page" => title,\n    _type == "task" => coalesce(title[language == $lang][0].value, title[language == "nb"][0].value)\n  ),\n  "slug": select(\n    _type == "page" => slug.current,\n    _type == "task" => coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value)\n  )\n}\n},\n  "footer": footer[]{\n    _key, groupId,\n    "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),\n    "links": links[]{\n  _key, externalUrl,\n  "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),\n  "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value),\n  "target": target->{\n  _type,\n  "language": select(_type == "page" => language, _type == "task" => select(\n    defined(slug[language == $lang][0].value) => $lang, "nb"\n  )),\n  "title": select(\n    _type == "page" => title,\n    _type == "task" => coalesce(title[language == $lang][0].value, title[language == "nb"][0].value)\n  ),\n  "slug": select(\n    _type == "page" => slug.current,\n    _type == "task" => coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value)\n  )\n}\n}\n  }\n}': NAVIGATION_QUERY_RESULT;
+    '*[_id == "settings"][0]{\n  siteName,\n  "officialLine": coalesce(officialLine[language == $lang][0].value, officialLine[language == "nb"][0].value),\n  "officialLineLang": select(defined(officialLine[language == $lang][0].value) => $lang, "nb"),\n  "fraudLinkLabel": coalesce(fraudLinkLabel[language == $lang][0].value, fraudLinkLabel[language == "nb"][0].value),\n  "fraudLinkLabelLang": select(defined(fraudLinkLabel[language == $lang][0].value) => $lang, "nb"),\n  fraudLinkHref,\n  "privacyLine": coalesce(privacyLine[language == $lang][0].value, privacyLine[language == "nb"][0].value),\n  "privacyLineLang": select(defined(privacyLine[language == $lang][0].value) => $lang, "nb"),\n  accessibilityStatementUrl\n}': SETTINGS_QUERY_RESULT;
+    '*[_id == "navigation"][0]{\n  "primary": primary[]{\n    _key, groupId,\n    "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),\n    "labelLang": select(defined(label[language == $lang][0].value) => $lang, "nb"),\n    "links": links[]{\n  _key, externalUrl,\n  "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),\n  "labelLang": select(defined(label[language == $lang][0].value) => $lang, "nb"),\n  "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value),\n  "descriptionLang": select(defined(description[language == $lang][0].value) => $lang, "nb"),\n  "target": target->{\n  _type,\n  "language": select(\n    _type == "page" => select(defined(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->slug.current) => $lang, language),\n    _type == "task" => select(defined(slug[language == $lang][0].value) => $lang, "nb")\n  ),\n  "title": select(\n    _type == "page" => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->title, title),\n    _type == "task" => coalesce(title[language == $lang][0].value, title[language == "nb"][0].value)\n  ),\n  // The language the title is written in (m\xE5lform for pages), for lang on a link label.\n  "titleLang": select(\n    _type == "page" => select(\n      defined(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->title) => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->textLang, $lang),\n      coalesce(textLang, language)\n    ),\n    _type == "task" => select(defined(title[language == $lang][0].value) => $lang, "nb")\n  ),\n  "slug": select(\n    _type == "page" => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->slug.current, slug.current),\n    _type == "task" => coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value)\n  )\n}\n}\n  },\n  "toolbar": toolbar[]{\n  _key, externalUrl,\n  "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),\n  "labelLang": select(defined(label[language == $lang][0].value) => $lang, "nb"),\n  "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value),\n  "descriptionLang": select(defined(description[language == $lang][0].value) => $lang, "nb"),\n  "target": target->{\n  _type,\n  "language": select(\n    _type == "page" => select(defined(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->slug.current) => $lang, language),\n    _type == "task" => select(defined(slug[language == $lang][0].value) => $lang, "nb")\n  ),\n  "title": select(\n    _type == "page" => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->title, title),\n    _type == "task" => coalesce(title[language == $lang][0].value, title[language == "nb"][0].value)\n  ),\n  // The language the title is written in (m\xE5lform for pages), for lang on a link label.\n  "titleLang": select(\n    _type == "page" => select(\n      defined(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->title) => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->textLang, $lang),\n      coalesce(textLang, language)\n    ),\n    _type == "task" => select(defined(title[language == $lang][0].value) => $lang, "nb")\n  ),\n  "slug": select(\n    _type == "page" => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->slug.current, slug.current),\n    _type == "task" => coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value)\n  )\n}\n},\n  "footer": footer[]{\n    _key, groupId,\n    "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),\n    "labelLang": select(defined(label[language == $lang][0].value) => $lang, "nb"),\n    "links": links[]{\n  _key, externalUrl,\n  "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),\n  "labelLang": select(defined(label[language == $lang][0].value) => $lang, "nb"),\n  "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value),\n  "descriptionLang": select(defined(description[language == $lang][0].value) => $lang, "nb"),\n  "target": target->{\n  _type,\n  "language": select(\n    _type == "page" => select(defined(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->slug.current) => $lang, language),\n    _type == "task" => select(defined(slug[language == $lang][0].value) => $lang, "nb")\n  ),\n  "title": select(\n    _type == "page" => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->title, title),\n    _type == "task" => coalesce(title[language == $lang][0].value, title[language == "nb"][0].value)\n  ),\n  // The language the title is written in (m\xE5lform for pages), for lang on a link label.\n  "titleLang": select(\n    _type == "page" => select(\n      defined(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->title) => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->textLang, $lang),\n      coalesce(textLang, language)\n    ),\n    _type == "task" => select(defined(title[language == $lang][0].value) => $lang, "nb")\n  ),\n  "slug": select(\n    _type == "page" => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->slug.current, slug.current),\n    _type == "task" => coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value)\n  )\n}\n}\n  }\n}': NAVIGATION_QUERY_RESULT;
     '*[_type == "notice" && language == $lang]\n  | order(_createdAt desc){ _id, tone, placement, body, validFrom, validTo, "taskIds": tasks[]._ref }': NOTICES_QUERY_RESULT;
     '*[_id == "home"][0]{\n  "heading": coalesce(heading[language == $lang][0].value, heading[language == "nb"][0].value),\n  "intro": coalesce(intro[language == $lang][0].value, intro[language == "nb"][0].value),\n  // The language heading and intro are written in, so a nb fallback is marked lang="nb" (WCAG 3.1.2).\n  "headingLang": select(defined(heading[language == $lang][0].value) => $lang, "nb"),\n  "tasks": tasks[]->{\n  _id,\n  "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value),\n  "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value),\n  "slug": coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value),\n  "language": select(defined(slug[language == $lang][0].value) => $lang, "nb"),\n  icon,\n  engineTask\n},\n  "discount": *[_type == "rule" && _id == "rule-brikkerabatt-20"][0]{\n    _id, source,\n    "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value)\n  }\n}': HOME_QUERY_RESULT;
-    '*[_type == "page" && language == $lang && slug.current == $slug][0]{\n  _id, title, lead, textLang, reviewedAt,\n  "slug": slug.current,\n  body[]{\n  ...,\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "internalLink" => {\n        "target": reference->{\n  _type,\n  "language": select(_type == "page" => language, _type == "task" => select(\n    defined(slug[language == $lang][0].value) => $lang, "nb"\n  )),\n  "title": select(\n    _type == "page" => title,\n    _type == "task" => coalesce(title[language == $lang][0].value, title[language == "nb"][0].value)\n  ),\n  "slug": select(\n    _type == "page" => slug.current,\n    _type == "task" => coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value)\n  )\n}\n      },\n      _type == "handoffLink" => {\n        "actor": actor->{ name, url, colorKey }\n      }\n    }\n  },\n  _type == "actorList" => {\n    "items": select(\n      kind == "selected" => actors[]->{\n  _id, actorId, name, kind, colorKey, url, phone, email,\n  "note": coalesce(note[language == $lang][0].value, note[language == "nb"][0].value),\n  "logo": logo{ alt, "url": asset->url }\n},\n      *[_type == "actor" && kind == ^.kind] | order(name asc){\n  _id, actorId, name, kind, colorKey, url, phone, email,\n  "note": coalesce(note[language == $lang][0].value, note[language == "nb"][0].value),\n  "logo": logo{ alt, "url": asset->url }\n}\n    )\n  }\n},\n  "contacts": contacts[]{\n    _key, name, role, url, phone, email, group, resolver,\n    "actor": actor->{\n  _id, actorId, name, kind, colorKey, url, phone, email,\n  "note": coalesce(note[language == $lang][0].value, note[language == "nb"][0].value),\n  "logo": logo{ alt, "url": asset->url }\n}\n  },\n  faqs,\n  "tasks": tasks[]->{\n  _id,\n  "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value),\n  "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value),\n  "slug": coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value),\n  "language": select(defined(slug[language == $lang][0].value) => $lang, "nb"),\n  icon,\n  engineTask\n},\n  "source": source{ url, lastUpdated }\n}': PAGE_QUERY_RESULT;
+    '*[_type == "page" && language == $lang && slug.current == $slug][0]{\n  _id, title, lead, textLang, reviewedAt,\n  "slug": slug.current,\n  body[]{\n  ...,\n  _type == "block" => {\n    markDefs[]{\n      ...,\n      _type == "internalLink" => {\n        "target": reference->{\n  _type,\n  "language": select(\n    _type == "page" => select(defined(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->slug.current) => $lang, language),\n    _type == "task" => select(defined(slug[language == $lang][0].value) => $lang, "nb")\n  ),\n  "title": select(\n    _type == "page" => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->title, title),\n    _type == "task" => coalesce(title[language == $lang][0].value, title[language == "nb"][0].value)\n  ),\n  // The language the title is written in (m\xE5lform for pages), for lang on a link label.\n  "titleLang": select(\n    _type == "page" => select(\n      defined(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->title) => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->textLang, $lang),\n      coalesce(textLang, language)\n    ),\n    _type == "task" => select(defined(title[language == $lang][0].value) => $lang, "nb")\n  ),\n  "slug": select(\n    _type == "page" => coalesce(*[_type == "translation.metadata" && references(^._id)][0].translations[language == $lang][0].value->slug.current, slug.current),\n    _type == "task" => coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value)\n  )\n}\n      },\n      _type == "handoffLink" => {\n        "actor": actor->{ name, url, colorKey }\n      }\n    }\n  },\n  _type == "actorList" => {\n    "items": select(\n      kind == "selected" => actors[]->{\n  _id, actorId, name, kind, colorKey, url, phone, email,\n  "note": coalesce(note[language == $lang][0].value, note[language == "nb"][0].value),\n  "logo": logo{ alt, "url": asset->url }\n},\n      *[_type == "actor" && kind == ^.kind] | order(name asc){\n  _id, actorId, name, kind, colorKey, url, phone, email,\n  "note": coalesce(note[language == $lang][0].value, note[language == "nb"][0].value),\n  "logo": logo{ alt, "url": asset->url }\n}\n    )\n  }\n},\n  "contacts": contacts[]{\n    _key, name, role, url, phone, email, group, resolver,\n    "actor": actor->{\n  _id, actorId, name, kind, colorKey, url, phone, email,\n  "note": coalesce(note[language == $lang][0].value, note[language == "nb"][0].value),\n  "logo": logo{ alt, "url": asset->url }\n}\n  },\n  faqs,\n  "tasks": tasks[]->{\n  _id,\n  "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value),\n  "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value),\n  "slug": coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value),\n  "language": select(defined(slug[language == $lang][0].value) => $lang, "nb"),\n  icon,\n  engineTask\n},\n  "source": source{ url, lastUpdated }\n}': PAGE_QUERY_RESULT;
     '*[_type == "task" && count(slug[language == $lang && value == $slug]) > 0][0]{\n  _id, icon, engineTask,\n  "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value),\n  "intro": coalesce(intro[language == $lang][0].value, intro[language == "nb"][0].value),\n  "pages": *[_type == "page" && language == $lang && ^._id in tasks[]._ref] | order(title asc){\n    _id, title, lead, "slug": slug.current\n  },\n  "rules": *[_type == "rule" && ^._id in tasks[]._ref]{\n    _id, kind, source,\n    "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value),\n    "text": coalesce(text[language == $lang][0].value, text[language == "nb"][0].value)\n  }\n}': TASK_QUERY_RESULT;
     '{\n  "pages": *[_type == "page" && defined(slug.current)]{ "slug": slug.current, "lang": language },\n  "tasks": *[_type == "task"]{ "slugs": slug[defined(value)]{ "slug": value, "lang": language } }\n}': SLUGS_QUERY_RESULT;
+    '{\n  "pages": *[_type == "page" && defined(slug.current) && defined(language)]{\n    "slug": slug.current,\n    "lang": language,\n    "versions": *[_type == "translation.metadata" && references(^._id)][0].translations[]{\n      "lang": language,\n      "slug": value->slug.current\n    }\n  },\n  "tasks": *[_type == "task"]{ "slugs": slug[defined(value)]{ "slug": value, "lang": language } }\n}': LANGUAGE_VERSIONS_QUERY_RESULT;
     '*[_type == "actor"] | order(name asc){\n  _id, actorId, name, kind, colorKey, url, phone, email,\n  "note": coalesce(note[language == $lang][0].value, note[language == "nb"][0].value),\n  "logo": logo{ alt, "url": asset->url }\n}': ACTORS_QUERY_RESULT;
     '{\n  "actors": *[_type == "actor" && defined(actorId)] | order(name asc){\n    actorId, name, kind, colorKey, url,\n    "note": coalesce(note[language == $lang][0].value, note[language == "nb"][0].value),\n    "logo": logo{ alt, "url": asset->url },\n    "agreementUrl": coalesce(\n      handoffs[purpose == "avtale"][0].url[language == $lang][0].value,\n      handoffs[purpose == "avtale"][0].url[language == "nb"][0].value\n    )\n  },\n  "fritakTypes": *[_type == "fritakType" && defined(fritakId)] | order(orderRank asc){\n    fritakId, basis,\n    "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value),\n    "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value),\n    "projects": projects[]{ _key, name, "owner": actor->actorId }\n  },\n  "tasks": *[_type == "task" && defined(engineTask)]{\n    engineTask,\n    "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value),\n    "slug": coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value),\n    "language": select(defined(slug[language == $lang][0].value) => $lang, "nb")\n  }\n}': FLOW_QUERY_RESULT;
     '*[_type == "actor" && actorId == $actorId][0]{\n  _id, actorId, name, kind, colorKey, url, phone, email, reviewedAt,\n  "note": coalesce(note[language == $lang][0].value, note[language == "nb"][0].value),\n  "openingHours": coalesce(openingHours[language == $lang][0].value, openingHours[language == "nb"][0].value),\n  "logo": logo{ alt, "url": asset->url },\n  "handoffs": handoffs[]{\n    _key, purpose,\n    "fritakId": fritakType->fritakId,\n    "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),\n    "url": coalesce(url[language == $lang][0].value, url[language == "nb"][0].value),\n    "whatYouNeed": whatYouNeed[]{\n      _key,\n      "text": coalesce(text[language == $lang][0].value, text[language == "nb"][0].value)\n    }\n  }\n}': ACTOR_BY_ID_QUERY_RESULT;
+    '{\n  "tasks": *[_type == "task" && defined(slug)] | order(orderRank asc){\n    _id, icon, engineTask,\n    "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value),\n    "titleLang": select(defined(title[language == $lang][0].value) => $lang, "nb"),\n    "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value),\n    "intro": coalesce(intro[language == $lang][0].value, intro[language == "nb"][0].value),\n    "synonyms": synonyms[language in [$lang, "nb"]].value,\n    "slug": coalesce(slug[language == $lang][0].value, slug[language == "nb"][0].value),\n    "language": select(defined(slug[language == $lang][0].value) => $lang, "nb")\n  },\n  "pages": *[_type == "page" && language in [$lang, "nb"] && defined(slug.current)] | order(title asc){\n    _id, title, lead, language, textLang,\n    "slug": slug.current,\n    "headings": body[_type == "block" && style in ["h2", "h3", "h4"]].children[].text,\n    "questions": faqs[].question,\n    "text": pt::text(body[_type == "block"]),\n    "translations": *[_type == "translation.metadata" && references(^._id)][0].translations[].value._ref\n  },\n  "rules": *[_type == "rule"] | order(_id asc){\n    _id,\n    "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value),\n    "titleLang": select(defined(title[language == $lang][0].value) => $lang, "nb"),\n    "text": coalesce(text[language == $lang][0].value, text[language == "nb"][0].value),\n    "sourcePage": sourcePage._ref,\n    "taskIds": tasks[]._ref\n  },\n  "fritakTypes": *[_type == "fritakType" && defined(fritakId)] | order(orderRank asc){\n    _id, fritakId,\n    "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value),\n    "titleLang": select(defined(title[language == $lang][0].value) => $lang, "nb"),\n    "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value)\n  }\n}': SEARCH_QUERY_RESULT;
     '{\n  "terms": *[_type == "glossaryTerm"]{\n    keep,\n    note,\n    "source": term[language == "nb"][0].value,\n    "target": term[language == $lang][0].value\n  },\n  "names": *[_type == "actor" && defined(name)].name\n}': TRANSLATION_GLOSSARY_QUERY_RESULT;
   }
 }

@@ -39,6 +39,26 @@ describe("SiteNavigation (DSA-001)", () => {
     await expectNoAxeViolations(container);
   });
 
+  it("shows the search link with its name first among the actions, outside the drawer", async () => {
+    const { container } = render(
+      <SiteNavigation
+        groups={groups}
+        search={{ href: "/sok", label: "Søk" }}
+        actions={<a href="/kontakt">Hvem skal jeg kontakte?</a>}
+      />,
+    );
+    const links = within(container.querySelector(".pass-nav__actions") as HTMLElement).getAllByRole(
+      "link",
+    );
+    expect(links.map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
+      ["Søk", "/sok"],
+      ["Hvem skal jeg kontakte?", "/kontakt"],
+    ]);
+    // The magnifier is decoration; the word carries the name.
+    expect(links[0]?.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
+    await expectNoAxeViolations(container);
+  });
+
   it("opens the mobile menu as a dialog with every group, and Escape returns focus", async () => {
     const user = userEvent.setup();
     render(<SiteNavigation groups={groups} />);

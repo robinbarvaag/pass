@@ -17,6 +17,7 @@ import {
   backHref,
   carryOf,
   hrefWith,
+  isPostcodeError,
   PARAM,
   readParams,
   SUBMITTED_PARAM,
@@ -91,11 +92,7 @@ export async function TaskFlow({
   if (result.kind === "ask") return <AskPage env={env} w={w} question={result.question} />;
   if (result.kind === "choose") return <ChoosePage env={env} w={w} />;
   if (result.kind === "none") {
-    if (
-      result.reason === "invalidPostcode" ||
-      result.reason === "unknownPostcode" ||
-      result.reason === "poBox"
-    ) {
+    if (isPostcodeError(result.reason)) {
       // Not a dead end: ask for the postcode again, with the reason as the error.
       const pc = w.steps.at(-1)?.value ?? "";
       const rewound: Walk = {

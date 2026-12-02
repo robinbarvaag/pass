@@ -20,3 +20,8 @@ next-env.d.ts
 # Anbudsdokumenter (lokale, ikke i git)
 *.docx
 storybook-static/
+
+# Playwright (apps/web/e2e)
+playwright-report/
+test-results/
+blob-report/

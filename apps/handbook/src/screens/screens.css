@@ -31,12 +31,8 @@
   border-block-end: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
 }
 
+/* The row itself is the .pass-header-bar pattern from @autopass/ui, as in apps/web. */
 .hb-screen__header-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ds-size-4);
   min-block-size: var(--ds-size-16);
 }
 

@@ -1,0 +1,98 @@
+/* «Søk eller spør» (/sok). Only --ds-* tokens (ADR 0004). Same layer as site.css. */
+@layer pass-site {
+  .site-search {
+    display: grid;
+    /* minmax(0, 1fr): long compound words in a tile must not widen the column on phones. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-size-8);
+    padding-block: var(--ds-size-10) var(--ds-size-12);
+
+    & h1,
+    & h2,
+    & h3,
+    & p {
+      margin: 0;
+    }
+
+    & section {
+      display: grid;
+      gap: var(--ds-size-4);
+    }
+  }
+
+  .site-search__header {
+    display: grid;
+    gap: var(--ds-size-5);
+    max-inline-size: 44rem;
+  }
+
+  /* Field and button on one line; the button drops below the field when there is no room. */
+  .site-search__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-size-2);
+
+    & > input {
+      flex: 1 1 16rem;
+      min-inline-size: 0;
+    }
+
+    & > button {
+      flex: 0 0 auto;
+    }
+  }
+
+  .site-search__privacy {
+    color: var(--ds-color-neutral-text-subtle);
+  }
+
+  .site-search__postcode {
+    max-inline-size: 44rem;
+
+    & .ds-card__block {
+      display: grid;
+      gap: var(--ds-size-3);
+      justify-items: start;
+    }
+  }
+
+  .site-search__count {
+    max-inline-size: 44rem;
+  }
+
+  .site-search__list {
+    display: grid;
+    gap: var(--ds-size-5);
+    max-inline-size: 44rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & > li {
+      display: grid;
+      gap: var(--ds-size-1);
+      padding-block-end: var(--ds-size-5);
+      border-block-end: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
+      overflow-wrap: anywhere;
+    }
+  }
+
+  /* The kind is a word, not a colour, so it reads the same without colour vision. */
+  .site-search__kind {
+    font-size: var(--ds-body-sm-font-size);
+    color: var(--ds-color-neutral-text-subtle);
+  }
+
+  .site-search__contact {
+    max-inline-size: 44rem;
+    padding: var(--ds-size-5);
+    border-radius: var(--ds-border-radius-lg);
+    background: var(--ds-color-accent-surface-tinted);
+  }
+
+  @media (max-width: 30rem) {
+    .site-search__row > button {
+      inline-size: 100%;
+    }
+  }
+}

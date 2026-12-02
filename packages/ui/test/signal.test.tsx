@@ -299,4 +299,30 @@ describe("WhoDoesWhat", () => {
     expect(screen.getByText("Du")).toBeTruthy();
     await expectNoAxeViolations(container);
   });
+
+  it("lays the diagonal road as one decorative path, stepping the cards along it", async () => {
+    const { container } = render(
+      <WhoDoesWhat
+        layout="diagonal"
+        heading="Avtalen din bestemmer hvem du kontakter"
+        roles={[
+          { id: "utsteder", condition: "Med avtale", title: "Utstederen din" },
+          { id: "bps", condition: "Uten avtale", title: "Bompengeselskapet", emphasis: true },
+        ]}
+      />,
+    );
+    const road = container.querySelector(".pass-wdw__road");
+    expect(road?.getAttribute("data-layout")).toBe("diagonal");
+    expect(container.querySelectorAll(".pass-wdw__fork-road .pass-wdw__fork-dash")).toHaveLength(1);
+    expect(container.querySelector(".pass-wdw__fork-road")?.getAttribute("aria-hidden")).toBe(
+      "true",
+    );
+    const items = [...container.querySelectorAll<HTMLElement>(".pass-wdw__item")];
+    expect(items.map((li) => li.style.getPropertyValue("--pass-wdw-at"))).toEqual(["0.5", "1"]);
+    expect(items.map((li) => li.querySelector("strong")?.textContent)).toEqual([
+      "Med avtale",
+      "Uten avtale",
+    ]);
+    await expectNoAxeViolations(container);
+  });
 });

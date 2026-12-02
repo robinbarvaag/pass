@@ -1,11 +1,13 @@
 import { stegaClean } from "next-sanity";
 import { localePath } from "./i18n";
+import { langOf } from "./lang";
 
 export type LinkTarget = {
   _type?: string | null;
-  // Typegen cannot type select() on a parameter, so this arrives as unknown.
+  // Typegen cannot type select() on a parameter, so these arrive as unknown.
   language?: unknown;
   title?: string | null;
+  titleLang?: unknown;
   slug?: string | null;
 } | null;
 
@@ -17,18 +19,56 @@ export function hrefFor(target: LinkTarget | undefined): string | null {
   return localePath(typeof language === "string" ? language : "nb", slug);
 }
 
+/** Heading text → anchor id, the same way headings in rich text get their ids. */
+export function anchorSlug(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/æ/g, "ae")
+    .replace(/ø/g, "o")
+    .replace(/\p{M}/gu, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/** hrefFor() plus an optional anchor (a heading's text); the home page when there is no target. */
+export function withAnchor(href: string | null, anchor: string | null | undefined): string {
+  if (!href) return "/";
+  const clean = stegaClean(anchor);
+  const id = clean ? anchorSlug(clean) : "";
+  return id ? `${href}#${id}` : href;
+}
+
 type RawLink = {
   externalUrl?: string | null;
   label?: string | null;
+  labelLang?: unknown;
   description?: string | null;
+  descriptionLang?: unknown;
   target?: LinkTarget;
 };
 
-export type ResolvedLink = { href: string; label: string; description?: string };
+export type ResolvedLink = {
+  href: string;
+  label: string;
+  /** The language the label is written in, when the query says (nb when it fell back). */
+  labelLang?: string;
+  description?: string;
+  descriptionLang?: string;
+};
 
 export function resolveLink(link: RawLink): ResolvedLink | null {
   const href = stegaClean(link.externalUrl) ?? hrefFor(link.target);
+  // An own label wins; otherwise the target's title, in the target's language.
   const label = link.label ?? link.target?.title;
   if (!href || !label) return null;
-  return { href, label, ...(link.description ? { description: link.description } : {}) };
+  const labelLang = langOf(link.label ? link.labelLang : link.target?.titleLang);
+  const descriptionLang = link.description ? langOf(link.descriptionLang) : undefined;
+  return {
+    href,
+    label,
+    ...(labelLang ? { labelLang } : {}),
+    ...(link.description ? { description: link.description } : {}),
+    ...(descriptionLang ? { descriptionLang } : {}),
+  };
 }

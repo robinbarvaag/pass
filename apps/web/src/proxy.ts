@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { personalSearchRedirect } from "./lib/search-guard";
 import { isAuthorized, unauthorizedResponse } from "./lib/site-gate";
 
 const PREFIXED = new Set(["en", "es", "de", "pl"]);
@@ -34,6 +35,15 @@ export default async function proxy(request: NextRequest) {
   }
 
   if (skipsLocaleRouting(pathname)) return NextResponse.next();
+
+  // Personal data in a search leaves the URL before any rendering (see search-guard.ts).
+  const stopped = personalSearchRedirect(pathname, request.nextUrl.searchParams);
+  if (stopped) {
+    const url = request.nextUrl.clone();
+    url.pathname = stopped.pathname;
+    url.search = stopped.search;
+    return NextResponse.redirect(url, 303);
+  }
 
   // nb lives at the root: /faktura is served by /nb/faktura. Other languages are prefixed.
   const first = pathname.split("/")[1] ?? "";

@@ -37,11 +37,19 @@ Temaet har **grunnradius 12 px** (`--ds-border-radius-default`). Det gir myke, m
   <RadiusScale />
 </Unstyled>
 
-- **12 px:** kort, Aktørkort, felt og knapper.
+- **12 px:** kort, Aktørkort, felt, oppgavekort og andre flater.
 - **8 px:** små flater inne i kort, som «Hvorfor»-boksen og ikonflater.
 - **20 px:** store flater og illustrasjonsrammer.
-- **Pille (`full`):** bare for knapper og merkelapper. Bilder får signalvifta, aldri pille.
+- **Pille (`full`):** knapper og merkelapper. Bilder får signalvifta, aldri pille.
 - **Signalvifta** (`0 0 0 100%`) er en egen form og er ikke en radius-token. Den brukes bare på bilder.
+
+### Pilleknapper
+
+Alle knapper er piller, slik som i skissene: primær, sekundær, lenker med knappestil (`Button asChild`) og ikonknapper, som blir runde. Profilen setter bare komponenttokenet `--dsc-button-border-radius` til `--ds-border-radius-full` (`packages/ui/src/styles/profile.css`). Grunnradiusen i temaet er fortsatt 12 px, så kort, felt og fliser beholder sine hjørner.
+
+- Fokusringen følger hjørnene, så den er også en pille.
+- I Designsystemets `Search` er knappen limt til feltet. Der beholder knappen temaradiusen, så feltet og knappen blir én form.
+- Et søke- eller postnummerfelt med pilleknapp ved siden av styles i sitt eget mønster (for eksempel en pilleformet beholder med knappen inni). Profilregelen har null spesifisitet, så mønsteret vinner.
 
 ## Skygger
 
