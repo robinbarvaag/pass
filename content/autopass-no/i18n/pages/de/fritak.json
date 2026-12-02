@@ -1,0 +1,36 @@
+{
+  "slug": "befreiungen",
+  "title": "Befreiungen",
+  "lead": "Radfahrer, Fußgänger und Mitfahrende in allen Fahrzeugarten zahlen grundsätzlich keine Maut.",
+  "sections": [
+    {
+      "heading": null,
+      "body": "Folgende Fahrzeuge und Personen können eine Befreiung von der Maut beantragen:\n\n- Einsatzfahrzeuge mit und ohne Kennzeichnung im Dienst\n- Öffentlicher Linienverkehr (außer bei einigen Projekten, die eine Fähre ersetzen)\n- NATO-Fahrzeuge im Manöver\n- Fahrzeuge des NATO-Hauptquartiers JWC in Jåttå. Die Befreiung kann für jeweils bis zu zwei Jahre gewährt werden\n- Diplomatenfahrzeuge in Oslopakke 3\n- In Mautringen um Städte zusätzlich Menschen mit eingeschränkter Mobilität (mit Parkausweis der Gemeinde)\n- Landwirtschaftliche Fahrzeuge (Traktoren), wenn eine oder mehrere Mautstationen einen Hof oder ein landwirtschaftliches Grundstück teilen.\n\nDas vom Storting (dem norwegischen Parlament) gebilligte Erhebungsmodell und Entscheidungen des Verkehrsministeriums können weitere besondere Befreiungen enthalten.\n\nFür alle Befreiungen brauchen Sie einen Nutzervertrag mit einem Mautdienstanbieter über die Nutzung einer Mautbox.\n\nDie Mautgesellschaft, die eine Befreiung gewährt, trägt sie im Preissystem von AutoPASS ein. So zahlen Sie an den Mautstationen, für die Ihnen eine Befreiung gewährt wurde, den richtigen Preis.\n\nMotorräder und Mopeds zahlen an automatischen Mautstationen keine Maut.\n\nIn besonderen Fällen kann es zusätzlich zu den oben genannten nationalen Regelungen örtliche Befreiungen geben. [Wenden Sie sich an eine Mautgesellschaft](https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/), um mehr zu erfahren."
+    },
+    {
+      "heading": "Menschen mit eingeschränkter Mobilität",
+      "body": "Menschen mit eingeschränkter Mobilität und einem gültigen Parkausweis der Gemeinde können Mautringe um Städte kostenlos passieren. Die Regelung gilt in folgenden Mautprojekten (Mautgesellschaft in Klammern).\n\n- Askøypakka (Ferde)\n- Bypakke Bergen (Ferde)\n- Bypakke Bodø (Bompengeselskap Nord)\n- Bypakke Grenland (Vegfinans)\n- Bypakke Nedre Glomma (Vegfinans)\n- Bypakke Nord-Jæren (Ferde)\n- Bypakke Tenk Tromsø (Bompengeselskap Nord)\n- Bypakke Ålesund (Vegamot)\n- Førdepakka (Ferde)\n- Haugalandspakka (Ferde)\n- Miljøpakka Trondheim (Vegamot)\n- Oslopakke 3 (Fjellinjen)\n- Samferdselspakke Kristiansand (Ferde)\n- Vegpakke Harstad (Bompengeselskap Nord)\n- Nordhordalandspakka (Ferde)\n\nUm bei einer Mautgesellschaft eine Befreiung zu beantragen, müssen Sie einen gültigen Parkausweis und einen Nutzervertrag mit einem Mautdienstanbieter über die Nutzung einer Mautbox vorlegen. Der Parkausweis muss mindestens zwei Jahre gültig sein.\n\nParkausweis und Vertrag mit dem Mautdienstanbieter müssen auf denselben Namen lauten. Ausnahme: Erziehungsberechtigte können den Nutzervertrag abschließen, wenn der Parkausweis für ein Kind unter 18 Jahren ausgestellt ist.\n\nDie Mautbox ist an ein Auto gebunden und kann nicht ohne Vertragsänderung in ein anderes Auto umgesetzt werden. Der Vertrag kann nicht so geändert werden, dass die Befreiung für mehrere Fahrzeuge gilt. Hat die berechtigte Person mehrere Fahrzeuge, muss sie das Fahrzeug wählen, für das die Befreiung am sinnvollsten ist.\n\nDie Befreiung gilt nicht für Einrichtungen."
+    },
+    {
+      "heading": "Mehr dazu",
+      "body": "- [Lovdata: Verordnung über Parkausweise für Menschen mit eingeschränkter Mobilität (auf Norwegisch)](https://lovdata.no/dokument/SF/forskrift/2016-03-18-264)"
+    }
+  ],
+  "contacts": [
+    {
+      "role": "Mautgesellschaft, die Anträge auf Befreiung für Menschen mit eingeschränkter Mobilität bearbeitet in: Bypakke Bodø, Bypakke Tenk Tromsø, Vegpakke Harstad."
+    },
+    {
+      "role": "Mautgesellschaft, die Anträge auf Befreiung für Menschen mit eingeschränkter Mobilität bearbeitet in: Askøypakka, Bypakke Bergen, Bypakke Nord-Jæren, Førdepakka, Haugalandspakka, Samferdselspakke Kristiansand, Nordhordalandspakka."
+    },
+    {
+      "role": "Mautgesellschaft, die Anträge auf Befreiung für Menschen mit eingeschränkter Mobilität bearbeitet in: Oslopakke 3."
+    },
+    {
+      "role": "Mautgesellschaft, die Anträge auf Befreiung für Menschen mit eingeschränkter Mobilität bearbeitet in: Bypakke Grenland, Bypakke Nedre Glomma."
+    },
+    {
+      "role": "Mautgesellschaft, die Anträge auf Befreiung für Menschen mit eingeschränkter Mobilität bearbeitet in: Bypakke Ålesund, Miljøpakka Trondheim."
+    }
+  ]
+}

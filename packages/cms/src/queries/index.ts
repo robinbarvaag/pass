@@ -111,6 +111,13 @@ export const HOME_QUERY = defineQuery(`*[_id == "home"][0]{
   // The language heading and intro are written in, so a nb fallback is marked lang="nb" (WCAG 3.1.2).
   "headingLang": select(defined(heading[language == $lang][0].value) => $lang, "nb"),
   "tasks": tasks[]->${TASK_CARD},
+  // Fixed links on the home page (audience doors, «Slik fungerer bompenger»), resolved into $lang
+  // like menu links, so /en links to /en/heavy-vehicles and not to the nb slug.
+  "fixedLinks": {
+    "tunge": *[_type == "task" && _id == "task-tunge"][0]${TARGET},
+    "utenlandsk": *[_type == "task" && _id == "task-utenlandsk"][0]${TARGET},
+    "about": *[_type == "page" && _id == "page-nb-om-bompengeordningen"][0]${TARGET}
+  },
   "discount": *[_type == "rule" && _id == "rule-brikkerabatt-20"][0]{
     _id, source,
     "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value)
@@ -163,13 +170,17 @@ export const TASK_QUERY =
   _id, icon, engineTask,
   "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value),
   "intro": coalesce(intro[language == $lang][0].value, intro[language == "nb"][0].value),
+  "titleLang": select(defined(title[language == $lang][0].value) => $lang, "nb"),
+  "introLang": select(defined(intro[language == $lang][0].value) => $lang, "nb"),
   "pages": *[_type == "page" && language == $lang && ^._id in tasks[]._ref] | order(title asc){
     _id, title, lead, "slug": slug.current
   },
   "rules": *[_type == "rule" && ^._id in tasks[]._ref]{
     _id, kind, source,
     "title": coalesce(title[language == $lang][0].value, title[language == "nb"][0].value),
-    "text": coalesce(text[language == $lang][0].value, text[language == "nb"][0].value)
+    "text": coalesce(text[language == $lang][0].value, text[language == "nb"][0].value),
+    "titleLang": select(defined(title[language == $lang][0].value) => $lang, "nb"),
+    "textLang": select(defined(text[language == $lang][0].value) => $lang, "nb")
   }
 }`);
 

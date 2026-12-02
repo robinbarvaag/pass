@@ -1,0 +1,36 @@
+{
+  "slug": "exenciones",
+  "title": "Exenciones",
+  "lead": "Por regla general, los ciclistas, los peatones y los pasajeros de cualquier tipo de vehículo no pagan peajes.",
+  "sections": [
+    {
+      "heading": null,
+      "body": "Pueden solicitar la exención de peajes:\n\n- Vehículos de emergencia, con o sin distintivos, en servicio\n- Transporte público regular (salvo en algunos proyectos que sustituyen a un ferri)\n- Vehículos de la OTAN en maniobras\n- Vehículos propiedad del cuartel general de la OTAN JWC en Jåttå. La exención puede concederse por un máximo de dos años cada vez\n- Vehículos diplomáticos en Oslopakke 3\n- En los anillos de peaje alrededor de las ciudades, también las personas con movilidad reducida (con tarjeta de estacionamiento del municipio)\n- Vehículos agrícolas (tractores) cuando uno o varios puntos de peaje dividen en dos una granja o una finca agrícola.\n\nEl plan de cobro aprobado por el Storting (el Parlamento noruego) y las decisiones del Ministerio de Transportes pueden incluir otras exenciones especiales además de las anteriores.\n\nPara todas las exenciones debe tener un contrato de usuario con un proveedor de servicios de peaje para usar un dispositivo de peaje.\n\nLa empresa de peaje que concede la exención la registra en el sistema de precios de AutoPASS. Así se le cobra el precio correcto en los puntos de peaje donde se le ha concedido la exención.\n\nLas motocicletas y los ciclomotores no pagan peaje al pasar por puntos de peaje automáticos.\n\nEn casos especiales puede haber exenciones locales además de las nacionales indicadas. [Póngase en contacto con una empresa de peaje](https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/) para más información."
+    },
+    {
+      "heading": "Personas con movilidad reducida",
+      "body": "Las personas con movilidad reducida que tienen una tarjeta de estacionamiento válida del municipio pueden pasar gratis por los anillos de peaje alrededor de las ciudades. Esto se aplica en los siguientes proyectos de peaje (empresa de peaje entre paréntesis).\n\n- Askøypakka (Ferde)\n- Bypakke Bergen (Ferde)\n- Bypakke Bodø (Bompengeselskap Nord)\n- Bypakke Grenland (Vegfinans)\n- Bypakke Nedre Glomma (Vegfinans)\n- Bypakke Nord-Jæren (Ferde)\n- Bypakke Tenk Tromsø (Bompengeselskap Nord)\n- Bypakke Ålesund (Vegamot)\n- Førdepakka (Ferde)\n- Haugalandspakka (Ferde)\n- Miljøpakka Trondheim (Vegamot)\n- Oslopakke 3 (Fjellinjen)\n- Samferdselspakke Kristiansand (Ferde)\n- Vegpakke Harstad (Bompengeselskap Nord)\n- Nordhordalandspakka (Ferde)\n\nPara solicitar una exención a una empresa de peaje, debe presentar una tarjeta de estacionamiento válida y un contrato de usuario con un proveedor de servicios de peaje para usar un dispositivo de peaje. La tarjeta debe ser válida durante al menos dos años.\n\nLa tarjeta de estacionamiento y el contrato con el proveedor deben estar a nombre de la misma persona. La excepción es que el padre, la madre o el tutor puede firmar el contrato de usuario cuando la tarjeta se ha concedido a un menor de 18 años.\n\nEl dispositivo de peaje está vinculado a un solo coche y no puede pasarse a otro sin modificar el contrato. El contrato no puede modificarse para que el titular de la exención la use en varios vehículos. Si el titular tiene varios vehículos, debe elegir aquel al que resulte más práctico vincular la exención.\n\nLa exención no se aplica a instituciones."
+    },
+    {
+      "heading": "Más información",
+      "body": "- [Lovdata: Reglamento sobre tarjetas de estacionamiento para personas con movilidad reducida (en noruego)](https://lovdata.no/dokument/SF/forskrift/2016-03-18-264)"
+    }
+  ],
+  "contacts": [
+    {
+      "role": "Empresa de peaje que tramita las solicitudes de exención para personas con movilidad reducida en: Bypakke Bodø, Bypakke Tenk Tromsø, Vegpakke Harstad."
+    },
+    {
+      "role": "Empresa de peaje que tramita las solicitudes de exención para personas con movilidad reducida en: Askøypakka, Bypakke Bergen, Bypakke Nord-Jæren, Førdepakka, Haugalandspakka, Samferdselspakke Kristiansand, Nordhordalandspakka."
+    },
+    {
+      "role": "Empresa de peaje que tramita las solicitudes de exención para personas con movilidad reducida en: Oslopakke 3."
+    },
+    {
+      "role": "Empresa de peaje que tramita las solicitudes de exención para personas con movilidad reducida en: Bypakke Grenland, Bypakke Nedre Glomma."
+    },
+    {
+      "role": "Empresa de peaje que tramita las solicitudes de exención para personas con movilidad reducida en: Bypakke Ålesund, Miljøpakka Trondheim."
+    }
+  ]
+}

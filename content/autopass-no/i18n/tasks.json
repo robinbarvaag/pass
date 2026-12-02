@@ -1,0 +1,477 @@
+{
+  "about": "Oppgavene på en, es, de og pl. nb står i TASKS i tooling/scripts/sanity/build-seed.ts. URL-delene er korte, ASCII og unike per språk. KI-oversatt, ikke kvalitetssikret.",
+  "tasks": {
+    "finn-bps": {
+      "en": {
+        "slug": "find-toll-company",
+        "title": "Find your toll company",
+        "description": "Enter your postcode and we will show you which company can help you.",
+        "synonyms": [
+          "toll company",
+          "postcode",
+          "where I live",
+          "toll road company",
+          "Fjellinjen",
+          "Ferde",
+          "Vegfinans",
+          "Vegamot",
+          "Bompengeselskap Nord"
+        ]
+      },
+      "es": {
+        "slug": "buscar-empresa-de-peaje",
+        "title": "Encuentre su empresa de peaje",
+        "description": "Escriba su código postal y le mostraremos qué empresa puede ayudarle.",
+        "synonyms": [
+          "empresa de peaje",
+          "código postal",
+          "donde vivo",
+          "peaje",
+          "Fjellinjen",
+          "Ferde",
+          "Vegfinans",
+          "Vegamot"
+        ]
+      },
+      "de": {
+        "slug": "mautgesellschaft-finden",
+        "title": "Ihre Mautgesellschaft finden",
+        "description": "Geben Sie Ihre Postleitzahl ein. Wir zeigen Ihnen, welche Gesellschaft Ihnen hilft.",
+        "synonyms": [
+          "Mautgesellschaft",
+          "Postleitzahl",
+          "Wohnort",
+          "Maut",
+          "Fjellinjen",
+          "Ferde",
+          "Vegfinans",
+          "Vegamot"
+        ]
+      },
+      "pl": {
+        "slug": "znajdz-operatora",
+        "title": "Znajdź swojego operatora opłat drogowych",
+        "description": "Wpisz kod pocztowy, a pokażemy, która firma może ci pomóc.",
+        "synonyms": [
+          "operator opłat drogowych",
+          "kod pocztowy",
+          "miejsce zamieszkania",
+          "opłaty drogowe",
+          "Fjellinjen",
+          "Ferde",
+          "Vegfinans",
+          "Vegamot"
+        ]
+      }
+    },
+    "fritak": {
+      "en": {
+        "slug": "apply-for-exemption",
+        "title": "Apply for an exemption",
+        "description": "For people with impaired mobility, emergency vehicles, public transport and others.",
+        "synonyms": [
+          "exemption",
+          "free passage",
+          "disabled",
+          "parking permit",
+          "wheelchair",
+          "emergency vehicle",
+          "bus"
+        ]
+      },
+      "es": {
+        "slug": "solicitar-exencion",
+        "title": "Solicitar una exención",
+        "description": "Para personas con movilidad reducida, vehículos de emergencia, transporte público y otros.",
+        "synonyms": [
+          "exención",
+          "paso gratuito",
+          "discapacidad",
+          "movilidad reducida",
+          "tarjeta de estacionamiento",
+          "vehículo de emergencia",
+          "autobús"
+        ]
+      },
+      "de": {
+        "slug": "befreiung-beantragen",
+        "title": "Befreiung beantragen",
+        "description": "Für Menschen mit eingeschränkter Mobilität, Einsatzfahrzeuge, öffentlichen Verkehr und andere.",
+        "synonyms": [
+          "Befreiung",
+          "Mautbefreiung",
+          "gebührenfrei",
+          "Behinderung",
+          "Parkausweis",
+          "Einsatzfahrzeug",
+          "Bus"
+        ]
+      },
+      "pl": {
+        "slug": "wniosek-o-zwolnienie",
+        "title": "Złóż wniosek o zwolnienie z opłat",
+        "description": "Dla osób z niepełnosprawnością ruchową, pojazdów uprzywilejowanych, transportu publicznego i innych.",
+        "synonyms": [
+          "zwolnienie",
+          "zwolnienie z opłat",
+          "niepełnosprawność",
+          "karta parkingowa",
+          "pojazd uprzywilejowany",
+          "autobus"
+        ]
+      }
+    },
+    "faktura": {
+      "en": {
+        "slug": "invoice",
+        "title": "I have received an invoice",
+        "description": "Find out who sent it and what you can do.",
+        "synonyms": ["invoice", "bill", "toll bill", "payment", "pay", "who sent the invoice"]
+      },
+      "es": {
+        "slug": "factura",
+        "title": "He recibido una factura",
+        "description": "Averigüe quién la envió y qué puede hacer.",
+        "synonyms": ["factura", "pago", "pagar", "recibo", "multa", "quién envió la factura"]
+      },
+      "de": {
+        "slug": "rechnung",
+        "title": "Ich habe eine Rechnung bekommen",
+        "description": "Finden Sie heraus, wer sie geschickt hat und was Sie tun können.",
+        "synonyms": [
+          "Rechnung",
+          "Mautrechnung",
+          "Zahlung",
+          "bezahlen",
+          "Zahlungsaufforderung",
+          "wer hat die Rechnung geschickt"
+        ]
+      },
+      "pl": {
+        "slug": "faktura",
+        "title": "Mam fakturę",
+        "description": "Sprawdź, kto ją wysłał i co możesz zrobić.",
+        "synonyms": [
+          "faktura",
+          "rachunek",
+          "płatność",
+          "zapłać",
+          "wezwanie do zapłaty",
+          "kto wysłał fakturę"
+        ]
+      }
+    },
+    "klage": {
+      "en": {
+        "slug": "complain",
+        "title": "Complain about a toll passage or invoice",
+        "description": "How to complain, and who handles the complaint.",
+        "synonyms": ["complaint", "appeal", "dispute", "wrong invoice", "error", "objection"]
+      },
+      "es": {
+        "slug": "reclamar",
+        "title": "Reclamar un paso por peaje o una factura",
+        "description": "Cómo reclamar y quién tramita la reclamación.",
+        "synonyms": ["reclamación", "recurso", "queja", "factura incorrecta", "error", "impugnar"]
+      },
+      "de": {
+        "slug": "beschwerde",
+        "title": "Beschwerde über eine Durchfahrt oder Rechnung",
+        "description": "So legen Sie Beschwerde ein, und wer sie bearbeitet.",
+        "synonyms": [
+          "Beschwerde",
+          "Einspruch",
+          "Widerspruch",
+          "falsche Rechnung",
+          "Fehler",
+          "Reklamation"
+        ]
+      },
+      "pl": {
+        "slug": "reklamacja",
+        "title": "Złóż reklamację przejazdu lub faktury",
+        "description": "Jak złożyć reklamację i kto ją rozpatruje.",
+        "synonyms": ["reklamacja", "odwołanie", "skarga", "błędna faktura", "błąd", "sprzeciw"]
+      }
+    },
+    "kontakt": {
+      "en": {
+        "slug": "contact",
+        "title": "Who should I contact?",
+        "description": "We find the right company based on what your question is about.",
+        "synonyms": ["contact", "customer service", "phone", "email", "help", "question"]
+      },
+      "es": {
+        "slug": "contacto",
+        "title": "¿A quién debo contactar?",
+        "description": "Encontramos la empresa adecuada según el motivo de su consulta.",
+        "synonyms": [
+          "contacto",
+          "atención al cliente",
+          "teléfono",
+          "correo electrónico",
+          "ayuda",
+          "pregunta"
+        ]
+      },
+      "de": {
+        "slug": "kontakt",
+        "title": "An wen wende ich mich?",
+        "description": "Wir finden die richtige Gesellschaft, je nachdem, worum es geht.",
+        "synonyms": ["Kontakt", "Kundenservice", "Telefon", "E-Mail", "Hilfe", "Frage"]
+      },
+      "pl": {
+        "slug": "kontakt",
+        "title": "Z kim się skontaktować?",
+        "description": "Znajdziemy właściwą firmę na podstawie tego, czego dotyczy sprawa.",
+        "synonyms": ["kontakt", "obsługa klienta", "telefon", "e-mail", "pomoc", "pytanie"]
+      }
+    },
+    "brikke": {
+      "en": {
+        "slug": "tag-and-agreement",
+        "title": "Get a toll tag and agreement",
+        "description": "Get a discount and all your invoices from one toll service provider.",
+        "synonyms": [
+          "toll tag",
+          "tag",
+          "OBU",
+          "AutoPASS tag",
+          "agreement",
+          "user agreement",
+          "discount",
+          "toll service provider"
+        ]
+      },
+      "es": {
+        "slug": "dispositivo-y-contrato",
+        "title": "Consiga un dispositivo de peaje y un contrato",
+        "description": "Obtenga descuento y todas sus facturas de un solo proveedor.",
+        "synonyms": [
+          "dispositivo de peaje",
+          "tag",
+          "telepeaje",
+          "OBU",
+          "contrato",
+          "descuento",
+          "proveedor de servicios de peaje"
+        ]
+      },
+      "de": {
+        "slug": "mautbox-und-vertrag",
+        "title": "Mautbox und Vertrag besorgen",
+        "description": "Erhalten Sie Rabatt und alle Rechnungen gesammelt von einem Anbieter.",
+        "synonyms": [
+          "Mautbox",
+          "OBU",
+          "Transponder",
+          "AutoPASS-Box",
+          "Vertrag",
+          "Nutzervertrag",
+          "Rabatt",
+          "Mautdienstanbieter"
+        ]
+      },
+      "pl": {
+        "slug": "transponder-i-umowa",
+        "title": "Zdobądź transponder i umowę",
+        "description": "Uzyskaj zniżkę i wszystkie faktury od jednego dostawcy.",
+        "synonyms": [
+          "transponder",
+          "urządzenie pokładowe",
+          "OBU",
+          "umowa",
+          "umowa użytkownika",
+          "zniżka",
+          "dostawca usług opłat drogowych"
+        ]
+      }
+    },
+    "eierskifte": {
+      "en": {
+        "slug": "bought-or-sold-a-car",
+        "title": "I have bought or sold a car",
+        "description": "What to do with the toll tag and the agreement.",
+        "synonyms": [
+          "change of ownership",
+          "sold car",
+          "bought car",
+          "new owner",
+          "cancel agreement",
+          "move tag"
+        ]
+      },
+      "es": {
+        "slug": "compra-o-venta-de-coche",
+        "title": "He comprado o vendido un coche",
+        "description": "Qué hacer con el dispositivo de peaje y el contrato.",
+        "synonyms": [
+          "cambio de titularidad",
+          "venta de coche",
+          "compra de coche",
+          "nuevo propietario",
+          "cancelar contrato"
+        ]
+      },
+      "de": {
+        "slug": "auto-gekauft-oder-verkauft",
+        "title": "Auto gekauft oder verkauft",
+        "description": "Was Sie mit der Mautbox und dem Vertrag tun müssen.",
+        "synonyms": [
+          "Halterwechsel",
+          "Eigentümerwechsel",
+          "Auto verkauft",
+          "Auto gekauft",
+          "neuer Besitzer",
+          "Vertrag kündigen"
+        ]
+      },
+      "pl": {
+        "slug": "kupno-lub-sprzedaz-auta",
+        "title": "Kupno lub sprzedaż samochodu",
+        "description": "Co zrobić z transponderem i umową.",
+        "synonyms": [
+          "zmiana właściciela",
+          "sprzedaż samochodu",
+          "kupno samochodu",
+          "nowy właściciel",
+          "wypowiedzenie umowy"
+        ]
+      }
+    },
+    "utenlandsk": {
+      "en": {
+        "slug": "foreign-driver",
+        "title": "Foreign driver",
+        "description": "Vehicle registered abroad: an agreement or Epass24.",
+        "synonyms": [
+          "foreign vehicle",
+          "foreign plates",
+          "tourist",
+          "Epass24",
+          "abroad",
+          "lookup fee"
+        ]
+      },
+      "es": {
+        "slug": "conductor-extranjero",
+        "title": "Conductor extranjero",
+        "description": "Vehículo matriculado en el extranjero: contrato o Epass24.",
+        "synonyms": [
+          "vehículo extranjero",
+          "matrícula extranjera",
+          "turista",
+          "Epass24",
+          "extranjero",
+          "tasa de consulta"
+        ]
+      },
+      "de": {
+        "slug": "fahrer-aus-dem-ausland",
+        "title": "Fahrer aus dem Ausland",
+        "description": "Im Ausland zugelassenes Fahrzeug: Vertrag oder Epass24.",
+        "synonyms": [
+          "ausländisches Fahrzeug",
+          "ausländisches Kennzeichen",
+          "Tourist",
+          "Epass24",
+          "Ausland",
+          "Halterabfragegebühr"
+        ]
+      },
+      "pl": {
+        "slug": "kierowca-z-zagranicy",
+        "title": "Kierowca z zagranicy",
+        "description": "Pojazd zarejestrowany za granicą: umowa albo Epass24.",
+        "synonyms": [
+          "pojazd zagraniczny",
+          "zagraniczne tablice",
+          "turysta",
+          "Epass24",
+          "za granicą",
+          "opłata za ustalenie właściciela"
+        ]
+      }
+    },
+    "tunge": {
+      "en": {
+        "slug": "heavy-vehicles",
+        "title": "Heavy vehicles over 3.5 tonnes",
+        "description": "A toll tag is mandatory for commercial vehicles.",
+        "synonyms": [
+          "heavy vehicle",
+          "lorry",
+          "truck",
+          "commercial vehicle",
+          "mandatory tag",
+          "3500 kg"
+        ]
+      },
+      "es": {
+        "slug": "vehiculos-pesados",
+        "title": "Vehículos pesados de más de 3,5 toneladas",
+        "description": "El dispositivo de peaje es obligatorio para vehículos comerciales.",
+        "synonyms": [
+          "vehículo pesado",
+          "camión",
+          "vehículo comercial",
+          "dispositivo obligatorio",
+          "3500 kg"
+        ]
+      },
+      "de": {
+        "slug": "schwere-fahrzeuge",
+        "title": "Schwere Fahrzeuge über 3,5 Tonnen",
+        "description": "Für Nutzfahrzeuge ist eine Mautbox Pflicht.",
+        "synonyms": ["schweres Fahrzeug", "Lkw", "Nutzfahrzeug", "Mautbox-Pflicht", "3500 kg"]
+      },
+      "pl": {
+        "slug": "pojazdy-ciezkie",
+        "title": "Pojazdy ciężkie powyżej 3,5 tony",
+        "description": "Transponder jest obowiązkowy dla pojazdów używanych w działalności gospodarczej.",
+        "synonyms": [
+          "pojazd ciężki",
+          "ciężarówka",
+          "TIR",
+          "pojazd firmowy",
+          "obowiązkowy transponder",
+          "3500 kg"
+        ]
+      }
+    },
+    "priser": {
+      "en": {
+        "slug": "prices",
+        "title": "Prices and discounts",
+        "description": "Rate groups, toll tag discount and zero-emission vehicles.",
+        "synonyms": [
+          "price",
+          "rate",
+          "cost",
+          "discount",
+          "electric car",
+          "zero emission",
+          "rate group"
+        ]
+      },
+      "es": {
+        "slug": "precios",
+        "title": "Precios y descuentos",
+        "description": "Grupos de tarifa, descuento con dispositivo y vehículos de cero emisiones.",
+        "synonyms": ["precio", "tarifa", "coste", "descuento", "coche eléctrico", "cero emisiones"]
+      },
+      "de": {
+        "slug": "preise",
+        "title": "Preise und Rabatte",
+        "description": "Tarifgruppen, Rabatt mit Mautbox und emissionsfreie Fahrzeuge.",
+        "synonyms": ["Preis", "Tarif", "Kosten", "Rabatt", "Elektroauto", "emissionsfrei"]
+      },
+      "pl": {
+        "slug": "ceny",
+        "title": "Ceny i zniżki",
+        "description": "Grupy taryfowe, zniżka z transponderem i pojazdy zeroemisyjne.",
+        "synonyms": ["cena", "stawka", "koszt", "zniżka", "samochód elektryczny", "zeroemisyjny"]
+      }
+    }
+  }
+}

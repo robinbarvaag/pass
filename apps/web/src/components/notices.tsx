@@ -32,8 +32,8 @@ export async function Notices({
   });
   if (!notices.length) return null;
 
-  // A notice is written in the page language (document i18n), also where the chrome around it
-  // falls back to nb (es, de, pl), so it names its own language there (WCAG 3.1.2).
+  // A notice is written in the page language (document i18n). The chrome around it is in that
+  // language too for every site locale; only an unknown locale (nb chrome) needs a mark (WCAG 3.1.2).
   const lang = fallbackLang(locale) ? locale : undefined;
   return notices.map((notice) => (
     <div key={notice._id} className="site-notice" lang={lang}>

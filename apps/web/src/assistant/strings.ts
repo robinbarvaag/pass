@@ -1,6 +1,9 @@
+import { BASE_LANGUAGE, isLocale, type Locale } from "@autopass/cms/languages";
 import type { AssistantLabels } from "@autopass/ui";
+import { plPlural } from "@/lib/plural";
 
-// Interface strings for the assistant panel in the five site languages. nb is the source.
+// Interface strings for the assistant panel in the five site languages. nb is the source; en, es,
+// de and pl are AI translations, not yet reviewed (glossary: docs/oversettelse/ordliste.md).
 // Client-safe: the labels hold functions, so the client component imports them itself.
 
 const kroner = (lang: string) => (v: number) => `${new Intl.NumberFormat(lang).format(v)} kr`;
@@ -106,7 +109,6 @@ const en: AssistantLabels = {
 };
 
 const es: AssistantLabels = {
-  ...en,
   heading: "Pregunte al asistente",
   aiTag: "IA",
   aiNotice: "Respuestas creadas con IA. Compruebe lo importante con la empresa.",
@@ -117,7 +119,7 @@ const es: AssistantLabels = {
   inputLabel: "¿Qué quiere preguntar?",
   followUpLabel: "Haga otra pregunta",
   inputDescription: "No escriba datos personales.",
-  placeholder: "P. ej. «¿Y si tengo un dispositivo de pago?»",
+  placeholder: "P. ej. «¿Y si tengo un dispositivo de peaje?»",
   send: "Preguntar",
   stop: "Detener",
   reset: "Nueva conversación",
@@ -151,14 +153,13 @@ const es: AssistantLabels = {
   withAgreement: "con dispositivo y contrato",
   withoutAgreement: "Sin contrato",
   savings: (kr) => `Ahorre ${kr} con contrato`,
-  passages: (n) => (n === 1 ? "1 peaje" : `${n} peajes`),
-  incomplete: "Algunos peajes no tienen tarifa y no se han incluido.",
+  passages: (n) => (n === 1 ? "1 estación de peaje" : `${n} estaciones de peaje`),
+  incomplete: "Algunas estaciones de peaje no tienen tarifa y no se han incluido.",
   tollAction: "Ver el cálculo completo",
   kroner: kroner("es"),
 };
 
 const de: AssistantLabels = {
-  ...en,
   heading: "Fragen Sie den Assistenten",
   aiTag: "KI",
   aiNotice: "Antworten mit KI erstellt. Prüfen Sie Wichtiges bei der Gesellschaft.",
@@ -169,7 +170,7 @@ const de: AssistantLabels = {
   inputLabel: "Was möchten Sie fragen?",
   followUpLabel: "Stellen Sie eine Folgefrage",
   inputDescription: "Geben Sie keine personenbezogenen Daten ein.",
-  placeholder: "Z. B. „Und wenn ich ein Mautgerät habe?“",
+  placeholder: "Z. B. „Und wenn ich eine Mautbox habe?“",
   send: "Fragen",
   stop: "Stopp",
   reset: "Neues Gespräch",
@@ -200,9 +201,9 @@ const de: AssistantLabels = {
   flowAction: "Wegweiser starten",
   flowPrefilled: "Bereits ausgefüllt",
   tollEyebrow: "Schätzung",
-  withAgreement: "mit Mautgerät und Vertrag",
+  withAgreement: "mit Mautbox und Vertrag",
   withoutAgreement: "Ohne Vertrag",
-  savings: (kr) => `${kr} sparen mit Vertrag`,
+  savings: (kr) => `Mit Vertrag ${kr} sparen`,
   passages: (n) => (n === 1 ? "1 Mautstation" : `${n} Mautstationen`),
   incomplete: "Einige Mautstationen haben keinen Tarif und sind nicht eingerechnet.",
   tollAction: "Ganze Berechnung ansehen",
@@ -210,7 +211,6 @@ const de: AssistantLabels = {
 };
 
 const pl: AssistantLabels = {
-  ...en,
   heading: "Zapytaj asystenta",
   aiTag: "AI",
   aiNotice: "Odpowiedzi tworzy AI. Ważne sprawy sprawdź w firmie.",
@@ -221,7 +221,7 @@ const pl: AssistantLabels = {
   inputLabel: "O co chcesz zapytać?",
   followUpLabel: "Zadaj pytanie uzupełniające",
   inputDescription: "Nie wpisuj danych osobowych.",
-  placeholder: "Np. „A jeśli mam urządzenie?”",
+  placeholder: "Np. „A jeśli mam transponder?”",
   send: "Zapytaj",
   stop: "Zatrzymaj",
   reset: "Nowa rozmowa",
@@ -232,18 +232,18 @@ const pl: AssistantLabels = {
   stopped: "Zatrzymano odpowiedź.",
   ready: "Odpowiedź gotowa.",
   readyWithCards: (n) =>
-    `Odpowiedź gotowa, z ${n === 1 ? "jedną kartą działania" : `kartami działania: ${n}`}.`,
+    `Odpowiedź gotowa, z ${n === 1 ? "jedną kartą działania" : `${n} kartami działania`}.`,
   masked: (n) =>
     n === 1
       ? "Przed wysłaniem pytania usunęliśmy jedną daną osobową."
-      : `Przed wysłaniem pytania usunęliśmy dane osobowe: ${n}.`,
+      : `Przed wysłaniem pytania usunęliśmy ${plPlural(n, "daną osobową", "dane osobowe", "danych osobowych")}.`,
   removedContacts:
     "Usunęliśmy dane kontaktowe, których nie ma w naszych źródłach. Skorzystaj z karty lub źródeł.",
   sources: "Źródła",
   inLanguage: () => "po norwesku",
   sourceLabel: (n, title) => `Źródło ${n}: ${title}`,
   cards: "Co możesz teraz zrobić",
-  actorEyebrow: "Ta firma może ci pomóc",
+  actorEyebrow: "Ta firma może Ci pomóc",
   why: "Dlaczego",
   wrongCompany: "Niewłaściwa firma?",
   leaving: (d) => `Opuszczasz autopass.no i przechodzisz do ${d}.`,
@@ -252,19 +252,20 @@ const pl: AssistantLabels = {
   flowAction: "Uruchom przewodnik",
   flowPrefilled: "Już wypełniliśmy",
   tollEyebrow: "Szacunek",
-  withAgreement: "z urządzeniem i umową",
+  withAgreement: "z transponderem i umową",
   withoutAgreement: "Bez umowy",
   savings: (kr) => `Zaoszczędź ${kr} z umową`,
-  passages: (n) => (n === 1 ? "1 bramka" : `bramki: ${n}`),
+  passages: (n) => plPlural(n, "bramka", "bramki", "bramek"),
   incomplete: "Niektóre bramki nie mają stawki i nie zostały wliczone.",
   tollAction: "Zobacz pełne wyliczenie",
   kroner: kroner("pl"),
 };
 
-const LABELS: Record<string, AssistantLabels> = { nb, en, es, de, pl };
+/** Every locale has its own assistant labels: TypeScript requires all five and every key. */
+export const ASSISTANT_LABELS: Record<Locale, AssistantLabels> = { nb, en, es, de, pl };
 
 export function assistantLabels(locale: string): AssistantLabels {
-  return LABELS[locale] ?? nb;
+  return ASSISTANT_LABELS[isLocale(locale) ? locale : BASE_LANGUAGE];
 }
 
 /** The skip link above the results when the assistant starts on its own. */
@@ -274,4 +275,4 @@ export const SEE_ANSWER: Record<string, string> = {
   es: "Ver la respuesta del asistente",
   de: "Antwort des Assistenten ansehen",
   pl: "Zobacz odpowiedź asystenta",
-};
+} satisfies Record<Locale, string>;

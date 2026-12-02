@@ -1,0 +1,36 @@
+{
+  "slug": "o-systemie-oplat-drogowych",
+  "title": "O systemie opłat drogowych w Norwegii",
+  "lead": null,
+  "sections": [
+    {
+      "heading": null,
+      "body": "AutoPASS to wspólna nazwa wszystkich rozwiązań technicznych służących do poboru opłat drogowych na drogach publicznych w Norwegii. System składa się z kilku części należących do różnych podmiotów, czyli partnerów, którzy zajmują się systemem opłat drogowych w kraju.\n\nMinisterstwo Transportu powierzyło Statens vegvesen (Norweskiej Administracji Dróg Publicznych) zarządzanie systemem AutoPASS, nadzór nad działającymi w nim podmiotami i rozstrzyganie sporów między nimi. Obejmuje to również koordynację w AutoPASS Samvirke oraz obsługę i zarządzanie centralnym systemem technicznym, który rejestruje przejazdy i pobiera opłaty.\n\nRelacje między operatorami opłat drogowych a Statens vegvesen reguluje umowa o opłatach drogowych oraz wytyczne Ministerstwa Transportu. Działalność dostawców usług opłat drogowych jest uregulowana rozporządzeniem, a aby działać, muszą oni zawrzeć umowę ze wszystkimi operatorami opłat drogowych w Norwegii."
+    },
+    {
+      "heading": "Główny cel",
+      "body": "Głównym celem finansowania z opłat drogowych jest pokrycie kosztów planowania i budowy dróg publicznych, aby szybciej rozbudowywać infrastrukturę drogową. Na określonych warunkach opłaty mogą też być przeznaczone na inwestycje w stałą infrastrukturę transportu szynowego, w tym tramwaje i metro. W ramach planu kompleksowego i skoordynowanego systemu transportu w obszarze miejskim opłaty mogą także finansować funkcjonowanie transportu publicznego oraz budowę ciągów pieszych i ścieżek rowerowych.\n\nW niektórych obszarach miejskich stawki mogą być ustalane tak, aby służyły szczególnym celom. Mogą się wtedy różnić w zależności od masy lub właściwości ekologicznych pojazdu, wpływać na wybór środka transportu albo zależeć od pory dnia. Więcej informacji znajdziesz w Krajowym Planie Transportowym (NTP) 2018–2029 i w § 27 ustawy o drogach."
+    },
+    {
+      "heading": "Jak działa system opłat drogowych",
+      "body": "### 1. Decyzja o finansowaniu z opłat drogowych\n\n- Najpierw zainteresowane gminy muszą podjąć lokalną decyzję polityczną.\n- Sprawę opłat drogowych, czyli projekt wniosku do Stortingu (norweskiego parlamentu), przygotowuje inwestor odpowiedzialny za budowę odcinka drogi, np. Statens vegvesen lub Nye Veier AS w przypadku dróg krajowych albo okręg w przypadku dróg okręgowych.\n- Statens vegvesen za pośrednictwem Vegdirektoratet (Norweskiej Dyrekcji Dróg Publicznych) sprawdza jakość wniosku, zanim rozpatrzy go Ministerstwo Transportu, a rząd przedstawi go Stortingowi.\n- Storting przyjmuje wniosek.\n\n### 2. Pobór opłat\n\n- W Norwegii działa pięciu operatorów opłat drogowych należących do okręgów.\n- Operatorzy opłat drogowych odpowiadają za finansowanie projektów drogowych z opłat, za budowę i obsługę punktów poboru opłat oraz za pobieranie opłat od klientów bez umowy użytkownika.\n- Operatorzy kończą pobór opłat, gdy kredyty zostaną spłacone albo gdy upłynie zatwierdzony okres poboru.\n- Dostawcy usług opłat drogowych to firmy komercyjne, które w imieniu operatorów pobierają opłaty od użytkowników systemu AutoPASS.\n- Dostawcy usług opłat drogowych odpowiadają za zawieranie umów użytkownika, wysyłanie transponderów do użytkowników oraz obsługę i fakturowanie swoich klientów z umową.\n\n### 3. System poboru\n\n- Przejazdy są rejestrowane na podstawie transpondera pojazdu, a w przypadku osób bez umowy użytkownika na podstawie zdjęcia tablicy rejestracyjnej.\n- Przejazdy są przekazywane dostawcy usług, który wystawia faktury użytkownikom z umową. Operatorzy opłat drogowych wystawiają faktury użytkownikom bez umowy."
+    },
+    {
+      "heading": "Fakty",
+      "body": "- Wszystkie punkty poboru opłat w Norwegii są automatyczne.\n- Istnieje kilka rodzajów projektów finansowanych z opłat:\n  - na odcinkach dróg\n  - projekty zastępujące przeprawy promowe\n  - w ramach miejskich pakietów transportowych\n\n- W miastach punktów poboru opłat jest niewiele, ale są powszechne na drogach poza miastami i między nimi.\n- Opłaty mogą być pobierane po budowie, w jej trakcie lub przed budową (pobór późniejszy, równoległy i wcześniejszy).\n- Transpondery od zatwierdzonych dostawców można używać we wszystkich automatycznych punktach poboru opłat oraz do płacenia za bilety na niektórych trasach promowych w Norwegii. Na stronie [autopassferje.no](https://autopassferje.no/) sprawdzisz, których tras to dotyczy.\n  Na promach są dwa sposoby płatności AutoPASS: transponderem AutoPASS albo kartą promową AutoPASS, w zależności od trasy.\n\nWięcej o wynikach systemu znajdziesz na stronie [Raporty roczne (po norwesku)](https://www.autopass.no/no/bompengebransjen/arsrapporter/)."
+    }
+  ],
+  "contacts": [
+    {
+      "role": "Na zlecenie Ministerstwa Transportu zarządza systemem AutoPASS, nadzoruje działające w nim podmioty i rozstrzyga spory między nimi. Obejmuje to koordynację w AutoPASS Samvirke i obsługę centralnego systemu technicznego."
+    },
+    {
+      "name": "Operatorzy opłat drogowych",
+      "role": "W Norwegii działa pięciu operatorów opłat drogowych należących do okręgów. Odpowiadają za finansowanie projektów drogowych z opłat, za budowę i obsługę punktów poboru opłat oraz za pobieranie opłat od klientów bez umowy użytkownika. Wystawiają faktury użytkownikom bez umowy."
+    },
+    {
+      "name": "Dostawcy usług opłat drogowych",
+      "role": "Firmy komercyjne, które w imieniu operatorów pobierają opłaty od użytkowników systemu AutoPASS. Odpowiadają za zawieranie umów użytkownika, wysyłanie transponderów oraz obsługę i fakturowanie swoich klientów z umową."
+    }
+  ]
+}

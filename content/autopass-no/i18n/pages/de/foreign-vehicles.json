@@ -1,0 +1,32 @@
+{
+  "slug": "auslaendische-fahrzeuge",
+  "title": "Ausländische Fahrzeuge",
+  "lead": null,
+  "sections": [
+    {
+      "heading": "Fahren Sie in Norwegen ein im Ausland zugelassenes Fahrzeug?",
+      "body": "Alle Fahrzeuge müssen in Norwegen Maut zahlen. Beachten Sie, dass für Fahrzeuge über 3.500 kg besondere Regeln gelten. Mehr dazu unter [Mautbox-Pflicht für alle schweren Nutzfahrzeuge](https://www.autopass.no/en/user/compulsory-tag/)."
+    },
+    {
+      "heading": "Halterabfragegebühr",
+      "body": "Als Fahrer können Sie eine Gebühr dafür zahlen müssen, dass die Halterdaten im öffentlichen Fahrzeugregister Ihres Landes abgefragt werden. Die Gebühr deckt nur die tatsächlichen Kosten der Abfrage und wird auf der Rechnung einzeln ausgewiesen.\n\nDerzeit gelten folgende Halterabfragegebühren (Stand: 1. Mai 2025):\n\n- Österreich: 14,00 EUR\n- Deutschland: 5,10 EUR\n- Polen: 47,40 PLN\n- Spanien: 8,67 EUR\n\nSie vermeiden die Halterabfragegebühr, wenn Sie sich bei [Epass24](https://www.epass24.com/customer-support) registrieren oder [einen AutoPASS-Vertrag abschließen](https://www.autopass.no/en/user/contact-a-toll-service-provider/). Ein AutoPASS-Vertrag bringt Rabatte auf die Maut und ist praktischer, wenn Sie oft in Norwegen fahren."
+    },
+    {
+      "heading": "Möglichkeit 1: Nutzervertrag",
+      "body": "Schließen Sie einen Nutzervertrag mit einem [Mautdienstanbieter](https://www.autopass.no/en/user/contact-a-toll-service-provider/) ab und erhalten Sie eine Mautbox per Post.\n\nDie Mautbox wird innen an der Windschutzscheibe angebracht. Sie erhalten 20 % Rabatt auf jede Durchfahrt und [weitere Rabatte](https://www.autopass.no/en/user/rates-and-discounts/). Ihnen wird der richtige Tarif nach den Umweltdaten Ihres Fahrzeugs berechnet (Diesel, Benzin, emissionsfrei usw.).\n\nWenn Sie diese Möglichkeit wählen, nehmen Sie einen der hier aufgeführten Mautdienstanbieter: [https://www.autopass.no/en/user/contact-a-toll-service-provider/](https://www.autopass.no/en/user/contact-a-toll-service-provider/). Der Mautdienstanbieter registriert beim Abschluss des Nutzervertrags auch die Umweltdaten Ihres Autos.\n\nBitte beachten Sie:\nFür leichte Fahrzeuge bis 3.500 kg ist an der norwegischen Grenze keine Mautbox erhältlich. Bestellen Sie sie deshalb rechtzeitig, bevor Sie nach Norwegen fahren."
+    },
+    {
+      "heading": "Möglichkeit 2: Registrierung bei Epass24",
+      "body": "Registrieren Sie Ihr Fahrzeug bei Epass24 und fahren Sie ohne Mautbox.\n\nSie erhalten keine Rabatte, aber in Städten mit Umweltmaut wird Ihnen der richtige Tarif nach den Umweltdaten Ihres Fahrzeugs berechnet.\n\n[Umweltregister – Epass24](https://www.epass24.com/da/faq/environmental-register/)\n\n### Kontakt zu Epass24\n\nWenn Sie Hilfe brauchen, wenden Sie sich an [https://www.epass24.com/customer-support](https://www.epass24.com/customer-support)\nmit Kundenservice in den meisten europäischen Sprachen.\n\nTelefon: +46 8 44 68 00 00\nE-Mail: [en@epass24.com](mailto:en@epass24.com)\n\nWenn Sie glauben, dass die Maut falsch berechnet wurde, legen Sie hier Einspruch ein: [https://www.epass24.com/appeal/](https://www.epass24.com/appeal/)\n\nInformationen in anderen Sprachen:\n\n- [Französisch](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---fransk.pdf)\n- [Polnisch](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---polsk.pdf)\n- [Rumänisch](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---rumensk.pdf)\n- [Spanisch](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---spansk.pdf)\n- [Deutsch](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---tysk.pdf)\n- [Ukrainisch](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---ukrainsk.pdf)"
+    }
+  ],
+  "contacts": [
+    {
+      "role": "Registrieren Sie Ihr Fahrzeug bei Epass24 und fahren Sie ohne Mautbox (keine Rabatte; richtiger Umwelttarif in Städten mit Umweltmaut). So vermeiden Sie die Halterabfragegebühr. Kundenservice in den meisten europäischen Sprachen. Einspruch bei falsch berechneter Maut."
+    },
+    {
+      "name": "Mautdienstanbieter",
+      "role": "Nutzervertrag abschließen und Mautbox per Post erhalten. 20 % Rabatt auf jede Durchfahrt; registriert die Umweltdaten des Autos."
+    }
+  ]
+}

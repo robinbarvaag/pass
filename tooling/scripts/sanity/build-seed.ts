@@ -3,6 +3,14 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { LexoRank } from "lexorank";
+import {
+  type I18nContent,
+  loadI18n,
+  type PageTranslation,
+  TARGET_LOCALES,
+  type TargetLocale,
+  type Translations,
+} from "./i18n-content";
 import { type Block, type ClassifyLink, hrefsIn, type Section, sectionsToBlocks } from "./markdown";
 // statement.ts imports i18n from this file; both only call each other inside functions, so the
 // import cycle is safe.
@@ -57,17 +65,30 @@ export function i18n(kind: keyof typeof I18N_TYPE, value: string, lang = "nb") {
   return [{ _key: lang, _type: I18N_TYPE[kind], language: lang, value }];
 }
 
+/** nb plus every target language that has a value, in LANGS order. */
+export function i18nAll(kind: keyof typeof I18N_TYPE, nb: string, translations: Translations = {}) {
+  return [
+    ...i18n(kind, nb),
+    ...TARGET_LOCALES.flatMap((lang) => {
+      const value = translations[lang];
+      return value ? i18n(kind, value, lang) : [];
+    }),
+  ];
+}
+
 const ref = (id: string, key?: string): Ref => ({
   _type: "reference",
   _ref: id,
   ...(key ? { _key: key } : {}),
 });
 
-const listItems = (texts: string[], prefix: string) =>
-  texts.map((text, n) => ({
+type ListText = { nb: string; translations?: Translations | undefined };
+
+const listItems = (items: ListText[], prefix: string) =>
+  items.map((item, n) => ({
     _key: `${prefix}${n}`,
     _type: "i18nListItem",
-    text: i18n("text", text),
+    text: i18nAll("text", item.nb, item.translations),
   }));
 
 // --- ids -----------------------------------------------------------------------------------
@@ -82,6 +103,9 @@ const PAGE_SLUG_OVERRIDE: Record<string, string> = {
 
 const pageLang = (p: PageJson) => (p.language === "en" ? "en" : "nb");
 const pageId = (p: PageJson) => `page-${pageLang(p)}-${p.slug}`;
+/** Same scheme as the Studio «Oversett» action (translationId): page-<lang>-<rest>. */
+const translatedPageId = (p: PageJson, lang: TargetLocale) => `page-${lang}-${p.slug}`;
+const metadataId = (rest: string) => `translation-metadata-${rest}`;
 
 // --- link classification -------------------------------------------------------------------
 
@@ -210,15 +234,18 @@ const EPASS24_HANDOFFS = [
 /**
  * «Dette trenger du» on Ditt kort, from fritak.json (autopass.no/no/kunde/fritak, nynorsk source
  * in bokmål). Every exemption needs an agreement; the residence-based one also needs the permit.
+ * The keys pick the translations in i18n/fields.json (needs).
  */
-const FRITAK_NEEDS = ["Brukeravtale med en utsteder om bruk av brikke"];
-const FORFLYTNINGSHEMMET_NEEDS = [
-  "Gyldig parkeringstillatelse fra kommunen, gyldig i minst to år",
-  "Brukeravtale med en utsteder om bruk av brikke",
-  "Tillatelsen og avtalen må stå i samme navn",
-];
+const NEEDS_NB = {
+  agreement: "Brukeravtale med en utsteder om bruk av brikke",
+  parkingPermit: "Gyldig parkeringstillatelse fra kommunen, gyldig i minst to år",
+  sameName: "Tillatelsen og avtalen må stå i samme navn",
+} as const;
+type NeedKey = keyof typeof NEEDS_NB;
+const FRITAK_NEEDS: NeedKey[] = ["agreement"];
+const FORFLYTNINGSHEMMET_NEEDS: NeedKey[] = ["parkingPermit", "agreement", "sameName"];
 
-type HandoffSeed = { purpose: string; url: string; fritakId?: string; needs?: string[] };
+type HandoffSeed = { purpose: string; url: string; fritakId?: string; needs?: NeedKey[] };
 
 /** BPS: contact, and the exemption application (the BPS where you live handles it). */
 function bpsHandoffs(url: string): HandoffSeed[] {
@@ -241,7 +268,13 @@ function issuerHandoffs(url: string): HandoffSeed[] {
   ];
 }
 
-function buildActors(actors: ActorJson[], langBySource: Map<string, string>): SeedDoc[] {
+function buildActors(
+  actors: ActorJson[],
+  langBySource: Map<string, string>,
+  tr: I18nContent,
+): SeedDoc[] {
+  const needs = (keys: NeedKey[]) =>
+    keys.map((key) => ({ nb: NEEDS_NB[key], translations: tr.fields.needs[key] }));
   return actors.map((a) => {
     const actorId = actorIdOf(a.id);
     const url = a.url?.value;
@@ -260,7 +293,9 @@ function buildActors(actors: ActorJson[], langBySource: Map<string, string>): Se
       kind: a.kind,
       actorId,
       colorKey: a.kind === "bps" ? actorId : "accent",
-      ...(ISSUER_NOTES[actorId] ? { note: i18n("text", ISSUER_NOTES[actorId]) } : {}),
+      ...(ISSUER_NOTES[actorId]
+        ? { note: i18nAll("text", ISSUER_NOTES[actorId], tr.fields.actorNotes[actorId]) }
+        : {}),
       ...(a.kind === "issuer"
         ? {
             customerTypes: ISSUER_AUDIENCES[actorId] ?? ["privatperson", "bedrift"],
@@ -278,7 +313,7 @@ function buildActors(actors: ActorJson[], langBySource: Map<string, string>): Se
         purpose: h.purpose,
         ...(h.fritakId ? { fritakType: ref(`fritaktype-${h.fritakId}`) } : {}),
         url: i18n("url", h.url),
-        ...(h.needs ? { whatYouNeed: listItems(h.needs, "n") } : {}),
+        ...(h.needs ? { whatYouNeed: listItems(needs(h.needs), "n") } : {}),
       })),
       evidence: a.helpsWith.map((h, n) => ({
         _key: `evidence${n}`,
@@ -403,19 +438,83 @@ const HOME_TASKS = [
   "utenlandsk",
 ];
 
-function buildTasks(): SeedDoc[] {
+/** Words people search with in bokmål (task.synonyms, one per line). Other languages: i18n/tasks.json. */
+const NB_SYNONYMS: Record<string, string[]> = {
+  "finn-bps": [
+    "bompengeselskap",
+    "postnummer",
+    "hvor bor jeg",
+    "bomselskap",
+    "Fjellinjen",
+    "Ferde",
+    "Vegfinans",
+    "Vegamot",
+    "Bompengeselskap Nord",
+  ],
+  fritak: [
+    "fritak",
+    "gratis passering",
+    "forflytningshemmet",
+    "parkeringstillatelse",
+    "HC-kort",
+    "utrykning",
+    "buss",
+  ],
+  faktura: ["faktura", "regning", "bompengeregning", "giro", "betale", "hvem sendte fakturaen"],
+  klage: ["klage", "klagerett", "feil faktura", "feil", "bestride"],
+  kontakt: ["kontakt", "kundeservice", "telefon", "e-post", "hjelp", "spørsmål"],
+  brikke: [
+    "brikke",
+    "bombrikke",
+    "AutoPASS-brikke",
+    "avtale",
+    "brukeravtale",
+    "rabatt",
+    "utsteder",
+  ],
+  eierskifte: ["eierskifte", "solgt bil", "kjøpt bil", "ny eier", "si opp avtale", "flytte brikke"],
+  utenlandsk: [
+    "utenlandsk kjøretøy",
+    "utenlandske skilter",
+    "turist",
+    "Epass24",
+    "utlandet",
+    "oppslagsgebyr",
+  ],
+  tunge: [
+    "tungt kjøretøy",
+    "lastebil",
+    "vogntog",
+    "næringskjøretøy",
+    "obligatorisk brikke",
+    "3500 kg",
+  ],
+  priser: ["pris", "takst", "kostnad", "rabatt", "elbil", "nullutslipp", "takstgruppe"],
+};
+
+function buildTasks(tr: I18nContent): SeedDoc[] {
   const order = ranks(TASKS.length);
-  return TASKS.map((task, n) => ({
-    _id: `task-${task.key}`,
-    _type: "task",
-    title: i18n("string", task.title),
-    description: i18n("text", task.description),
-    slug: i18n("string", task.slug),
-    icon: task.icon,
-    audiences: task.audiences,
-    ...(task.engineTask ? { engineTask: task.engineTask } : {}),
-    orderRank: order[n],
-  }));
+  return TASKS.map((task, n) => {
+    const t = tr.tasks[task.key] ?? {};
+    const pick = (field: "slug" | "title" | "description"): Translations =>
+      Object.fromEntries(TARGET_LOCALES.flatMap((l) => (t[l] ? [[l, t[l][field]]] : [])));
+    const synonyms: Translations = Object.fromEntries(
+      TARGET_LOCALES.flatMap((l) => (t[l]?.synonyms.length ? [[l, t[l].synonyms.join("\n")]] : [])),
+    );
+    const nbSynonyms = NB_SYNONYMS[task.key] ?? [];
+    return {
+      _id: `task-${task.key}`,
+      _type: "task",
+      title: i18nAll("string", task.title, pick("title")),
+      description: i18nAll("text", task.description, pick("description")),
+      slug: i18nAll("string", task.slug, pick("slug")),
+      ...(nbSynonyms.length ? { synonyms: i18nAll("text", nbSynonyms.join("\n"), synonyms) } : {}),
+      icon: task.icon,
+      audiences: task.audiences,
+      ...(task.engineTask ? { engineTask: task.engineTask } : {}),
+      orderRank: order[n],
+    };
+  });
 }
 
 const ACTOR_BY_NAME = new Map<string, string>();
@@ -459,38 +558,117 @@ function contactCard(contact: Contact, n: number) {
 
 const ACTOR_URL = new Map<string, string>();
 
-function buildPages(pages: PageJson[]): { docs: SeedDoc[]; missingLinks: string[] } {
+/** Editor note on every machine-translated page (PLAN: «KI-oversatt, ikke kvalitetssikret»). */
+export const MACHINE_TRANSLATION_NOTE =
+  "KI-oversatt fra kildesiden, ikke kvalitetssikret. Må leses av en fagperson før lansering.";
+
+function buildPages(
+  pages: PageJson[],
+  tr: I18nContent,
+): { docs: SeedDoc[]; missingLinks: string[]; warnings: string[] } {
   const missingLinks: string[] = [];
-  const docs = pages.map((p) => {
+  const warnings: string[] = [];
+  const docs: SeedDoc[] = [];
+  for (const p of pages) {
     const body: Block[] = sectionsToBlocks(p.sections, classifyLink);
     const found = new Set(p.sections.flatMap((s) => hrefsIn(s.body)));
     for (const link of p.links)
       if (!found.has(link.url)) missingLinks.push(`${p.slug}: ${link.url}`);
-    return {
-      _id: pageId(p),
+    const contacts = p.contacts.map(contactCard);
+    const shared = {
       _type: "page",
+      tasks: p.mapsTo.tasks.map((t, n) => ref(`task-${t}`, `t${n}`)),
+      audiences: p.mapsTo.audiences,
+      agreement: p.mapsTo.agreement,
+    };
+    const source = {
+      _type: "sourceInfo",
+      url: p.url,
+      fetchedAt: p.fetchedAt,
+      lastUpdated: p.lastUpdated,
+    };
+    docs.push({
+      _id: pageId(p),
+      ...shared,
       language: pageLang(p),
       ...(pageLang(p) === "nb" ? { textLang: p.language } : {}),
       title: p.title,
       slug: { _type: "slug", current: PAGE_SLUG_OVERRIDE[p.slug] ?? p.slug },
       ...(p.lead ? { lead: p.lead } : {}),
       body,
-      tasks: p.mapsTo.tasks.map((t, n) => ref(`task-${t}`, `t${n}`)),
-      audiences: p.mapsTo.audiences,
-      agreement: p.mapsTo.agreement,
-      contacts: p.contacts.map(contactCard),
+      contacts,
       source: {
-        _type: "sourceInfo",
-        url: p.url,
-        fetchedAt: p.fetchedAt,
-        lastUpdated: p.lastUpdated,
+        ...source,
         ...(typeof p.structured?.noteNorwegianPage === "string"
           ? { editorNote: p.structured.noteNorwegianPage }
           : {}),
       },
-    };
-  });
-  return { docs, missingLinks };
+    });
+
+    const translations = tr.pages.get(p.slug) ?? {};
+    const langs = TARGET_LOCALES.filter((l) => l !== pageLang(p) && translations[l]);
+    for (const lang of langs) {
+      const t = translations[lang] as PageTranslation;
+      const where = `i18n/pages/${lang}/${p.slug}.json`;
+      // The same links as the source, so internal links and handoffs work in every language.
+      const sourceHrefs = [...found].sort();
+      const hrefs = [...new Set(t.sections.flatMap((s) => hrefsIn(s.body)))].sort();
+      if (JSON.stringify(hrefs) !== JSON.stringify(sourceHrefs)) {
+        warnings.push(`${where}: lenkene er ikke de samme som i kildesiden`);
+      }
+      if (t.contacts.length !== contacts.length) {
+        warnings.push(
+          `${where}: ${t.contacts.length} kontakter, kildesiden har ${contacts.length}`,
+        );
+      }
+      docs.push({
+        _id: translatedPageId(p, lang),
+        ...shared,
+        language: lang,
+        title: t.title,
+        slug: { _type: "slug", current: t.slug },
+        ...(t.lead ? { lead: t.lead } : {}),
+        body: sectionsToBlocks(t.sections, classifyLink),
+        contacts: contacts.map((card, n) => {
+          const c = t.contacts[n];
+          if (!c) return card;
+          return { ...card, role: c.role, ...(c.name && "name" in card ? { name: c.name } : {}) };
+        }),
+        source: { ...source, editorNote: MACHINE_TRANSLATION_NOTE },
+      });
+    }
+    if (langs.length) {
+      docs.push(
+        translationMetadata(p.slug, "page", [
+          [pageLang(p), pageId(p)],
+          ...langs.map((l): [string, string] => [l, translatedPageId(p, l)]),
+        ]),
+      );
+    }
+  }
+  return { docs, missingLinks, warnings };
+}
+
+/**
+ * Links the language versions of a document, in the shape @sanity/document-internationalization
+ * writes once they are published (strong references; keys are the language, so a re-run is equal).
+ */
+function translationMetadata(
+  rest: string,
+  schemaType: "page" | "notice",
+  versions: [string, string][],
+): SeedDoc {
+  return {
+    _id: metadataId(rest),
+    _type: "translation.metadata",
+    schemaTypes: [schemaType],
+    translations: versions.map(([language, id]) => ({
+      _key: language,
+      _type: "internationalizedArrayReferenceValue",
+      language,
+      value: ref(id),
+    })),
+  };
 }
 
 const FRITAK_TITLES = [
@@ -503,7 +681,11 @@ const FRITAK_TITLES = [
   { id: "landbruk", title: "Landbrukskjøretøy" },
 ];
 
-function buildFritak(fritak: PageJson, actorIdByName: Map<string, string>): SeedDoc[] {
+function buildFritak(
+  fritak: PageJson,
+  actorIdByName: Map<string, string>,
+  tr: I18nContent,
+): SeedDoc[] {
   const s = fritak.structured as {
     fritakTypes: string[];
     forflyttingshemmaByProject: { project: string; bps: string }[];
@@ -529,16 +711,21 @@ function buildFritak(fritak: PageJson, actorIdByName: Map<string, string>): Seed
             },
           ]
         : [];
+    const t = tr.fields.fritak[f.id];
+    const eligibility = s.forflyttingshemmaRequirements.map((nb, i) => ({
+      nb,
+      translations: t?.eligibility?.[i],
+    }));
     return {
       _id: `fritaktype-${f.id}`,
       _type: "fritakType",
       fritakId: f.id,
-      title: i18n("string", f.title),
+      title: i18nAll("string", f.title, t?.title),
       basis: hc ? "bosted" : "prosjekt",
       // Not confirmed by the toll companies yet, even where the engine has a rule.
       basisVerified: false,
       requiresAgreement: true,
-      ...(hc ? { eligibility: listItems(s.forflyttingshemmaRequirements, "e") } : {}),
+      ...(hc ? { eligibility: listItems(eligibility, "e") } : {}),
       projects,
       sourceText: s.fritakTypes[n] ?? "",
       orderRank: order[n],
@@ -564,14 +751,14 @@ type RuleSeed = {
   validFrom?: string;
 };
 
-function buildRules(byslug: Map<string, PageJson>): SeedDoc[] {
+function buildRules(byslug: Map<string, PageJson>, tr: I18nContent): SeedDoc[] {
   const get = (slug: string) => {
     const page = byslug.get(slug);
     if (!page) throw new Error(`Mangler side ${slug}`);
     return page;
   };
   const takster = get("takster-og-rabatter");
-  const tr = takster.structured as {
+  const ts = takster.structured as {
     rules: string[];
     takstgrupper: { group: string; text: string[] }[];
   };
@@ -592,7 +779,7 @@ function buildRules(byslug: Map<string, PageJson>): SeedDoc[] {
       id: "brikkerabatt-20",
       kind: "rabatt",
       title: "20 prosent brikkerabatt",
-      text: tr.rules[0] ?? "",
+      text: ts.rules[0] ?? "",
       page: takster,
       tasks: ["priser", "brikke"],
     },
@@ -600,7 +787,7 @@ function buildRules(byslug: Map<string, PageJson>): SeedDoc[] {
       id: "nullutslipp-rabatt",
       kind: "rabatt",
       title: "Rabatt for nullutslippskjøretøy",
-      text: tr.rules[1] ?? "",
+      text: ts.rules[1] ?? "",
       page: takster,
       tasks: ["priser"],
     },
@@ -608,7 +795,7 @@ function buildRules(byslug: Map<string, PageJson>): SeedDoc[] {
       id: "miljodifferensierte-takster",
       kind: "takst",
       title: "Miljødifferensierte takster",
-      text: tr.rules[2] ?? "",
+      text: ts.rules[2] ?? "",
       page: takster,
       tasks: ["priser"],
     },
@@ -616,11 +803,11 @@ function buildRules(byslug: Map<string, PageJson>): SeedDoc[] {
       id: "utenlandsk-hoyeste-takst",
       kind: "takst",
       title: "Utenlandske kjøretøy uten registrert euroklasse",
-      text: tr.rules[3] ?? "",
+      text: ts.rules[3] ?? "",
       page: takster,
       tasks: ["priser", "utenlandsk"],
     },
-    ...tr.takstgrupper.map(
+    ...ts.takstgrupper.map(
       (g, n): RuleSeed => ({
         id: `takstgruppe-${n + 1}`,
         kind: "takst",
@@ -707,42 +894,67 @@ function buildRules(byslug: Map<string, PageJson>): SeedDoc[] {
   const NB_TITLE: Record<string, string> = {
     oppslagsgebyr: "Oppslagsgebyr for utenlandske kjøretøy",
   };
-  return rules.map((r) => ({
-    _id: `rule-${r.id}`,
-    _type: "rule",
-    kind: r.kind,
-    title:
-      r.lang && r.lang !== "nb"
-        ? [...i18n("string", NB_TITLE[r.id] ?? r.title), ...i18n("string", r.title, r.lang)]
-        : i18n("string", r.title),
-    text:
-      r.lang && r.lang !== "nb"
-        ? [...i18n("text", NB_TEXT[r.id] ?? r.text), ...i18n("text", r.text, r.lang)]
-        : i18n("text", r.text),
-    source: r.page.url,
-    sourcePage: ref(pageId(r.page)),
-    tasks: r.tasks.map((t, n) => ref(`task-${t}`, `t${n}`)),
-    ...(r.validFrom ? { validFrom: r.validFrom } : {}),
+  return rules.map((r) => {
+    const t = tr.fields.rules[r.id];
+    // A rule written in a source language other than nb keeps the source text for that language.
+    const own = (field: "title" | "text", value: string): Translations =>
+      r.lang && r.lang !== "nb" ? { ...t?.[field], [r.lang]: value } : { ...t?.[field] };
+    return {
+      _id: `rule-${r.id}`,
+      _type: "rule",
+      kind: r.kind,
+      title: i18nAll("string", NB_TITLE[r.id] ?? r.title, own("title", r.title)),
+      text: i18nAll("text", NB_TEXT[r.id] ?? r.text, own("text", r.text)),
+      source: r.page.url,
+      sourcePage: ref(pageId(r.page)),
+      tasks: r.tasks.map((task, n) => ref(`task-${task}`, `t${n}`)),
+      ...(r.validFrom ? { validFrom: r.validFrom } : {}),
+    };
+  });
+}
+
+function noticeBlocks(markdown: string) {
+  return sectionsToBlocks([{ heading: null, body: markdown }], () => null).map((b) => ({
+    ...b,
+    _key: b._key.replace(/^s0b/, "n"),
+    style: "normal" as const,
   }));
 }
 
-function buildNotice(pages: PageJson[]): { doc: SeedDoc; consistent: boolean } {
+/** The fraud notice in nb and every language it is translated into, linked as translations. */
+function buildNotice(pages: PageJson[], tr: I18nContent): { docs: SeedDoc[]; consistent: boolean } {
   const notices = [...new Set(pages.flatMap((p) => (p.siteNotice ? [p.siteNotice] : [])))];
   const text = notices[0] ?? "";
-  const blocks = sectionsToBlocks([{ heading: null, body: text }], () => null).map((b) => ({
-    ...b,
-    _key: b._key.replace(/^s0b/, "n"),
+  const shared = { _type: "notice", tone: "danger", placement: "global" };
+  const nb: SeedDoc = {
+    _id: "notice-svindel-nb",
+    ...shared,
+    language: "nb",
+    title: "Svindelvarsel",
+    body: noticeBlocks(text),
+  };
+  const { title, body } = tr.fields.notice;
+  const langs = TARGET_LOCALES.filter((l) => body[l]);
+  const translated: SeedDoc[] = langs.map((lang) => ({
+    _id: `notice-svindel-${lang}`,
+    ...shared,
+    language: lang,
+    title: title[lang] ?? "Svindelvarsel",
+    body: noticeBlocks(body[lang] ?? ""),
   }));
   return {
-    doc: {
-      _id: "notice-svindel-nb",
-      _type: "notice",
-      language: "nb",
-      title: "Svindelvarsel",
-      tone: "danger",
-      placement: "global",
-      body: blocks.map((b) => ({ ...b, style: "normal" })),
-    },
+    docs: [
+      nb,
+      ...translated,
+      ...(langs.length
+        ? [
+            translationMetadata("svindel", "notice", [
+              ["nb", nb._id],
+              ...translated.map((d): [string, string] => [String(d.language), d._id]),
+            ]),
+          ]
+        : []),
+    ],
     consistent: notices.length <= 1,
   };
 }
@@ -755,24 +967,19 @@ const link = (key: string, target: string): NavLinkSeed => ({
   target: ref(target),
 });
 
-const bilingual = (kind: "string" | "text", nb: string, en: string) => [
-  ...i18n(kind, nb),
-  ...i18n(kind, en, "en"),
-];
-
 /** The calculator is an app page, not a document: navLink.route, with its own label (K40). */
 export const CALCULATOR_NAV_KEY = "bompengekalkulator";
-const calculatorLink = (key: string, withDescription: boolean): NavLinkSeed => ({
+const calculatorLink = (key: string, withDescription: boolean, tr: I18nContent): NavLinkSeed => ({
   _key: key,
   _type: "navLink",
   route: "bompengekalkulator",
-  label: bilingual("string", "Bompengekalkulator", "Toll calculator"),
+  label: i18nAll("string", "Bompengekalkulator", tr.fields.calculator.label),
   ...(withDescription
     ? {
-        description: bilingual(
+        description: i18nAll(
           "text",
           "Se hva turen koster, med og uten brikke og avtale.",
-          "See what a trip costs, with and without a tag and agreement.",
+          tr.fields.calculator.description,
         ),
       }
     : {}),
@@ -780,17 +987,17 @@ const calculatorLink = (key: string, withDescription: boolean): NavLinkSeed => (
 
 /** The region map (K31) is an app page too: «Finn bompengeselskap på kart». */
 export const REGION_MAP_NAV_KEY = "bompengeselskap-kart";
-const regionMapLink = (key: string, withDescription: boolean): NavLinkSeed => ({
+const regionMapLink = (key: string, withDescription: boolean, tr: I18nContent): NavLinkSeed => ({
   _key: key,
   _type: "navLink",
   route: "bompengeselskap-kart",
-  label: bilingual("string", "Bompengeselskap på kart", "Toll companies on a map"),
+  label: i18nAll("string", "Bompengeselskap på kart", tr.fields.regionMap.label),
   ...(withDescription
     ? {
-        description: bilingual(
+        description: i18nAll(
           "text",
           "Se hvilket bompengeselskap som hører til hver kommune.",
-          "See which toll road company covers each municipality.",
+          tr.fields.regionMap.description,
         ),
       }
     : {}),
@@ -809,24 +1016,30 @@ const statementFooterGroup = () => {
   };
 };
 
-/** A menu group; a string is a document id, an object a ready navLink with its own _key. */
-const group = (key: string, groupId: string, label: string, targets: (string | NavLinkSeed)[]) => ({
-  _key: key,
-  _type: "navGroup",
-  groupId,
-  label: i18n("string", label),
-  links: targets.map((t, n) => (typeof t === "string" ? link(`${key}l${n}`, t) : t)),
-});
-
-function buildSingletons(): SeedDoc[] {
+function buildSingletons(tr: I18nContent): SeedDoc[] {
+  /** A menu group; a string is a document id, an object a ready navLink with its own _key. */
+  const group = (
+    key: string,
+    groupId: string,
+    label: string,
+    targets: (string | NavLinkSeed)[],
+  ) => ({
+    _key: key,
+    _type: "navGroup",
+    groupId,
+    label: i18nAll("string", label, tr.fields.navGroups[groupId]),
+    links: targets.map((t, n) => (typeof t === "string" ? link(`${key}l${n}`, t) : t)),
+  });
+  const { home, settings } = tr.fields;
   return [
     {
       _id: "home",
       _type: "home",
-      heading: i18n("string", "Hva skal du gjøre?"),
-      intro: i18n(
+      heading: i18nAll("string", "Hva skal du gjøre?", home.heading),
+      intro: i18nAll(
         "text",
         "Velg det som passer best. Vi finner riktig bompengeselskap eller utsteder for deg.",
+        home.intro,
       ),
       tasks: HOME_TASKS.map((t, n) => ref(`task-${t}`, `t${n}`)),
     },
@@ -848,11 +1061,11 @@ function buildSingletons(): SeedDoc[] {
         group("g2", "fritak-og-rabatter", "Fritak og rabatter", [
           "task-fritak",
           "task-finn-bps",
-          regionMapLink(REGION_MAP_NAV_KEY, true),
+          regionMapLink(REGION_MAP_NAV_KEY, true, tr),
           "page-nb-fritak",
           "page-nb-takster-og-rabatter",
           // «Hva koster turen?» next to the prices (PLAN §6.2), with a line on what it gives.
-          calculatorLink(CALCULATOR_NAV_KEY, true),
+          calculatorLink(CALCULATOR_NAV_KEY, true, tr),
         ]),
         group("g3", "klage", "Klage", ["task-klage", "page-nb-klage"]),
         group("g4", "utenlandsk-bilist", "Utenlandsk bilist", [
@@ -865,8 +1078,8 @@ function buildSingletons(): SeedDoc[] {
         // PLAN §6.2 puts the prices under «Om ordningen»; the calculator is their tool.
         group("f0", "om", "Om ordningen", [
           "page-nb-om-bompengeordningen",
-          calculatorLink(`f0-${CALCULATOR_NAV_KEY}`, false),
-          regionMapLink(`f0-${REGION_MAP_NAV_KEY}`, false),
+          calculatorLink(`f0-${CALCULATOR_NAV_KEY}`, false, tr),
+          regionMapLink(`f0-${REGION_MAP_NAV_KEY}`, false, tr),
         ]),
         statementFooterGroup(),
       ],
@@ -875,15 +1088,44 @@ function buildSingletons(): SeedDoc[] {
       _id: "settings",
       _type: "settings",
       siteName: "autopass.no",
-      officialLine: i18n(
+      officialLine: i18nAll(
         "string",
         "Offisiell informasjon om bompenger fra de regionale bompengeselskapene",
+        settings.officialLine,
       ),
-      fraudLinkLabel: i18n("string", "Slik kjenner du igjen svindel"),
+      fraudLinkLabel: i18nAll("string", "Slik kjenner du igjen svindel", settings.fraudLinkLabel),
       fraudLinkHref: "https://www.vegvesen.no/om-oss/kontakt-oss/nettsvindel/",
-      privacyLine: i18n("string", "Vi bruker ikke informasjonskapsler og sporer deg ikke."),
+      privacyLine: i18nAll(
+        "string",
+        "Vi bruker ikke informasjonskapsler og sporer deg ikke.",
+        settings.privacyLine,
+      ),
     },
   ];
+}
+
+/** ASCII id part from a glossary term: «bompengeselskap» → «bompengeselskap», «Ø» → «o». */
+export function glossaryIdPart(term: string): string {
+  return term
+    .toLowerCase()
+    .replace(/æ/g, "ae")
+    .replace(/ø/g, "o")
+    .replace(/å/g, "a")
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/** The translation glossary (glossaryTerm, field i18n): nb is the term, the rest approved targets. */
+function buildGlossary(tr: I18nContent): SeedDoc[] {
+  return tr.glossary.map((entry) => ({
+    _id: `glossary-${glossaryIdPart(entry.nb)}`,
+    _type: "glossaryTerm",
+    term: entry.keep ? i18n("string", entry.nb) : i18nAll("string", entry.nb, entry),
+    keep: entry.keep === true,
+    ...(entry.note ? { note: entry.note } : {}),
+  }));
 }
 
 // --- entry ---------------------------------------------------------------------------------
@@ -892,6 +1134,7 @@ export type SeedResult = { docs: SeedDoc[]; warnings: string[] };
 
 export function buildSeed(contentDir: string): SeedResult {
   const { pages, actors } = loadContent(contentDir);
+  const tr = loadI18n(contentDir);
   const warnings: string[] = [];
 
   ACTOR_BY_NAME.clear();
@@ -909,19 +1152,24 @@ export function buildSeed(contentDir: string): SeedResult {
   const fritak = bySlug.get("fritak");
   if (!fritak) throw new Error("Mangler fritak.json");
 
-  const { docs: pageDocs, missingLinks } = buildPages(pages);
+  for (const slug of tr.pages.keys()) {
+    if (!bySlug.has(slug)) warnings.push(`Oversettelse uten kildeside: i18n/pages/*/${slug}.json`);
+  }
+  const { docs: pageDocs, missingLinks, warnings: pageWarnings } = buildPages(pages, tr);
   for (const m of missingLinks) warnings.push(`Lenke ikke funnet i brødtekst: ${m}`);
-  const notice = buildNotice(pages);
+  warnings.push(...pageWarnings);
+  const notice = buildNotice(pages, tr);
   if (!notice.consistent) warnings.push("Sidene har ulike svindelvarsler; bruker det første.");
 
   const docs = [
-    ...buildActors(actors, langBySource),
-    ...buildTasks(),
+    ...buildActors(actors, langBySource, tr),
+    ...buildTasks(tr),
     ...pageDocs,
-    ...buildFritak(fritak, ACTOR_BY_NAME),
-    ...buildRules(bySlug),
-    notice.doc,
-    ...buildSingletons(),
+    ...buildFritak(fritak, ACTOR_BY_NAME, tr),
+    ...buildRules(bySlug, tr),
+    ...notice.docs,
+    ...buildSingletons(tr),
+    ...buildGlossary(tr),
   ];
   return { docs, warnings };
 }

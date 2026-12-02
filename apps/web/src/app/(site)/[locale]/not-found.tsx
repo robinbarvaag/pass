@@ -6,8 +6,8 @@ import { useParams } from "next/navigation";
 import { localePath, notFoundText } from "@/lib/i18n";
 
 /**
- * The 404 page body. Also the server HTML for an unknown slug in [slug]/page.tsx, where the
- * prerendered shell is already out when the slug turns out to be unknown.
+ * The 404 page body. Also the server HTML of 404/page.tsx (where proxy.ts sends unknown pages,
+ * status 404) and of the fallback in [slug]/page.tsx (draft mode, status 200 + noindex).
  */
 export function NotFoundView({ locale }: { locale: string }) {
   const text = notFoundText(locale);

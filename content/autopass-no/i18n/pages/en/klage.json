@@ -1,0 +1,29 @@
+{
+  "slug": "right-to-complain",
+  "title": "Complaints",
+  "lead": null,
+  "sections": [
+    {
+      "heading": "Complaints for light vehicles",
+      "body": "A complaint about an error in an invoice must be sent in writing to whoever sent you the invoice. This is either a toll service provider or a toll company. If you have an agreement with a toll service provider, that agreement governs the relationship between you and the company.\n\nSingle passages for vehicles without an agreement are invoiced by the toll company that owns the toll station you passed. Here, the regulations on payment of road tolls govern the relationship between you and the company. Legal disputes between a toll service provider or toll company and a customer about an invoice follow the rules on mediation and civil procedure in the Dispute Act (tvisteloven).\n\nAn application for exemption must be sent to a toll company, which decides whether the exemption can be granted. You can appeal such a decision to Vegdirektoratet (the Norwegian Directorate of Public Roads)."
+    },
+    {
+      "heading": "Complaints about fines for heavy vehicles",
+      "body": "Information about [inspections, fines and complaints about the mandatory toll tag is available on the website of Statens vegvesen (in Norwegian).](https://www.vegvesen.no/kjoretoy/yrkestransport/bombrikke/)"
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Toll service provider or toll company (whoever sent you the invoice)",
+      "role": "Receives written complaints about errors in an invoice."
+    },
+    {
+      "name": "The toll company that owns the toll station",
+      "role": "Invoices single passages for vehicles without an agreement. Decides on applications for exemption."
+    },
+    { "role": "Appeals body for the toll company's decision on exemption." },
+    {
+      "role": "Information about inspections, fines and complaints about the mandatory toll tag (heavy vehicles)."
+    }
+  ]
+}

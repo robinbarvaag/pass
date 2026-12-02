@@ -1,0 +1,36 @@
+{
+  "slug": "zwolnienia-z-oplat",
+  "title": "Zwolnienia z opłat",
+  "lead": "Co do zasady rowerzyści, piesi i pasażerowie wszystkich rodzajów pojazdów nie płacą opłat drogowych.",
+  "sections": [
+    {
+      "heading": null,
+      "body": "O zwolnienie z opłat drogowych mogą się ubiegać:\n\n- Oznakowane i nieoznakowane pojazdy uprzywilejowane w trakcie działań\n- Regularny transport publiczny (z wyjątkiem niektórych projektów zastępujących przeprawy promowe)\n- Pojazdy NATO podczas ćwiczeń\n- Pojazdy należące do dowództwa NATO JWC w Jåttå. Zwolnienie może być przyznane na okres do dwóch lat\n- Pojazdy dyplomatyczne w Oslopakke 3\n- W pierścieniach opłat wokół miast także osoby z niepełnosprawnością ruchową (z kartą parkingową wydaną przez gminę)\n- Pojazdy rolnicze (ciągniki), gdy jeden lub więcej punktów poboru opłat dzieli gospodarstwo lub nieruchomość rolną na dwie części.\n\nZatwierdzony przez Storting (norweski parlament) plan poboru opłat oraz decyzje Ministerstwa Transportu mogą przewidywać dodatkowe, szczególne zwolnienia.\n\nW przypadku wszystkich zwolnień musisz mieć umowę użytkownika z dostawcą usług opłat drogowych na korzystanie z transpondera.\n\nOperator opłat drogowych, który przyznaje zwolnienie, rejestruje je w systemie cen AutoPASS. Dzięki temu płacisz właściwą cenę w punktach poboru opłat, w których przyznano ci zwolnienie.\n\nMotocykle i motorowery nie płacą opłat drogowych na automatycznych punktach poboru opłat.\n\nW szczególnych przypadkach mogą obowiązywać lokalne zwolnienia oprócz wymienionych krajowych. [Skontaktuj się z operatorem opłat drogowych](https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/), aby dowiedzieć się więcej."
+    },
+    {
+      "heading": "Osoby z niepełnosprawnością ruchową",
+      "body": "Osoby z niepełnosprawnością ruchową z ważną kartą parkingową wydaną przez gminę mają prawo do bezpłatnego przejazdu przez pierścienie opłat wokół miast. Dotyczy to następujących projektów (operator opłat drogowych w nawiasie).\n\n- Askøypakka (Ferde)\n- Bypakke Bergen (Ferde)\n- Bypakke Bodø (Bompengeselskap Nord)\n- Bypakke Grenland (Vegfinans)\n- Bypakke Nedre Glomma (Vegfinans)\n- Bypakke Nord-Jæren (Ferde)\n- Bypakke Tenk Tromsø (Bompengeselskap Nord)\n- Bypakke Ålesund (Vegamot)\n- Førdepakka (Ferde)\n- Haugalandspakka (Ferde)\n- Miljøpakka Trondheim (Vegamot)\n- Oslopakke 3 (Fjellinjen)\n- Samferdselspakke Kristiansand (Ferde)\n- Vegpakke Harstad (Bompengeselskap Nord)\n- Nordhordalandspakka (Ferde)\n\nAby złożyć wniosek o zwolnienie u operatora opłat drogowych, musisz przedstawić ważną kartę parkingową i umowę użytkownika z dostawcą usług opłat drogowych na korzystanie z transpondera. Karta parkingowa musi być ważna co najmniej dwa lata.\n\nKarta parkingowa i umowa z dostawcą muszą być wystawione na tę samą osobę. Wyjątek: rodzic lub opiekun może zawrzeć umowę użytkownika, jeśli karta parkingowa została wydana dziecku poniżej 18 lat.\n\nTransponder jest przypisany do jednego samochodu i nie można go przenosić między samochodami bez zmiany umowy. Umowy nie można zmienić tak, aby osoba uprawniona korzystała ze zwolnienia w kilku pojazdach. Jeśli ma ona kilka pojazdów, musi wybrać ten, do którego najlepiej przypisać zwolnienie.\n\nZwolnienie nie dotyczy instytucji."
+    },
+    {
+      "heading": "Przeczytaj także",
+      "body": "- [Lovdata: Rozporządzenie o kartach parkingowych dla osób z niepełnosprawnością ruchową (po norwesku)](https://lovdata.no/dokument/SF/forskrift/2016-03-18-264)"
+    }
+  ],
+  "contacts": [
+    {
+      "role": "Operator opłat drogowych, który rozpatruje wnioski o zwolnienie dla osób z niepełnosprawnością ruchową w: Bypakke Bodø, Bypakke Tenk Tromsø, Vegpakke Harstad."
+    },
+    {
+      "role": "Operator opłat drogowych, który rozpatruje wnioski o zwolnienie dla osób z niepełnosprawnością ruchową w: Askøypakka, Bypakke Bergen, Bypakke Nord-Jæren, Førdepakka, Haugalandspakka, Samferdselspakke Kristiansand, Nordhordalandspakka."
+    },
+    {
+      "role": "Operator opłat drogowych, który rozpatruje wnioski o zwolnienie dla osób z niepełnosprawnością ruchową w: Oslopakke 3."
+    },
+    {
+      "role": "Operator opłat drogowych, który rozpatruje wnioski o zwolnienie dla osób z niepełnosprawnością ruchową w: Bypakke Grenland, Bypakke Nedre Glomma."
+    },
+    {
+      "role": "Operator opłat drogowych, który rozpatruje wnioski o zwolnienie dla osób z niepełnosprawnością ruchową w: Bypakke Ålesund, Miljøpakka Trondheim."
+    }
+  ]
+}

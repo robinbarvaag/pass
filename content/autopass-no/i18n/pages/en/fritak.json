@@ -1,0 +1,36 @@
+{
+  "slug": "exemption-schemes",
+  "title": "Exemptions",
+  "lead": "As a general rule, cyclists, pedestrians and passengers in all types of vehicles are not charged road tolls.",
+  "sections": [
+    {
+      "heading": null,
+      "body": "The following can apply for an exemption from road tolls:\n\n- Uniformed and unmarked emergency vehicles on duty\n- Scheduled public transport (except on some projects that replace ferries)\n- NATO vehicles on exercise\n- Vehicles owned by the NATO headquarters JWC at Jåttå. The exemption can be granted for up to two years at a time\n- Diplomatic vehicles in Oslopakke 3\n- In toll rings around cities, people with impaired mobility (with a parking permit from the municipality)\n- Agricultural vehicles (tractors) when one or more toll stations split a farm or agricultural property in two.\n\nThe collection scheme approved by the Storting (the Norwegian parliament), and decisions by the Ministry of Transport, may include special exemptions beyond those listed above.\n\nFor all exemption schemes, you must have a user agreement with a toll service provider for using a toll tag.\n\nThe toll company that grants an application for exemption registers the exemption in the AutoPASS pricing system. That way you are charged the correct price when you pass toll stations where you have been granted an exemption.\n\nMotorcycles and mopeds are not charged road tolls when passing automatic toll stations.\n\nIn special cases, there may be local exemption schemes in addition to the national schemes above. [Contact a toll company](https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/) for more information."
+    },
+    {
+      "heading": "People with impaired mobility",
+      "body": "People with impaired mobility who have a valid parking permit from the municipality can pass free of charge in the toll rings around cities. The scheme applies in the following toll projects (toll company in brackets).\n\n- Askøypakka (Ferde)\n- Bypakke Bergen (Ferde)\n- Bypakke Bodø (Bompengeselskap Nord)\n- Bypakke Grenland (Vegfinans)\n- Bypakke Nedre Glomma (Vegfinans)\n- Bypakke Nord-Jæren (Ferde)\n- Bypakke Tenk Tromsø (Bompengeselskap Nord)\n- Bypakke Ålesund (Vegamot)\n- Førdepakka (Ferde)\n- Haugalandspakka (Ferde)\n- Miljøpakka Trondheim (Vegamot)\n- Oslopakke 3 (Fjellinjen)\n- Samferdselspakke Kristiansand (Ferde)\n- Vegpakke Harstad (Bompengeselskap Nord)\n- Nordhordalandspakka (Ferde)\n\nTo apply for an exemption from a toll company, you must be able to show a valid parking permit and a user agreement with a toll service provider for using a toll tag. The parking permit must be valid for at least two years.\n\nThe parking permit and the agreement with the toll service provider must be in the same name. The exception is that a parent or guardian can sign the user agreement when the parking permit is issued to a child under 18.\n\nThe toll tag is linked to one car and cannot be moved between cars without changing the agreement. The agreement cannot be changed so that the exemption holder can use the exemption in several vehicles. If the exemption holder has several vehicles, they must choose the vehicle it makes most sense to link the exemption to.\n\nThe exemption does not apply to institutions."
+    },
+    {
+      "heading": "Read more",
+      "body": "- [Lovdata: Regulations on parking permits for people with impaired mobility (in Norwegian)](https://lovdata.no/dokument/SF/forskrift/2016-03-18-264)"
+    }
+  ],
+  "contacts": [
+    {
+      "role": "Toll company that handles applications for exemption for people with impaired mobility in: Bypakke Bodø, Bypakke Tenk Tromsø, Vegpakke Harstad."
+    },
+    {
+      "role": "Toll company that handles applications for exemption for people with impaired mobility in: Askøypakka, Bypakke Bergen, Bypakke Nord-Jæren, Førdepakka, Haugalandspakka, Samferdselspakke Kristiansand, Nordhordalandspakka."
+    },
+    {
+      "role": "Toll company that handles applications for exemption for people with impaired mobility in: Oslopakke 3."
+    },
+    {
+      "role": "Toll company that handles applications for exemption for people with impaired mobility in: Bypakke Grenland, Bypakke Nedre Glomma."
+    },
+    {
+      "role": "Toll company that handles applications for exemption for people with impaired mobility in: Bypakke Ålesund, Miljøpakka Trondheim."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "mandatory-toll-tag",
+  "title": "Mandatory toll tag for heavy vehicles",
+  "lead": "Before you drive in Norway with a vehicle with a permitted total weight over 3,500 kg, you must get a toll tag and sign an agreement with a toll service provider.",
+  "sections": [
+    {
+      "heading": "How do I sign an agreement and get a toll tag?",
+      "body": "You have two options:\n\n- You can get an AutoPASS toll tag by post by signing a user agreement online with a [toll service provider](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/).\n- When you enter Norway, you can pick up an AutoPASS toll tag at customs points along the border and on ferries that cross the border. When you are at the border and have received the toll tag, you must sign an agreement with SkyttelPASS using the link below. The toll tag is not valid until you have signed a user agreement with SkyttelPASS.\n\nYou can contact SkyttelPASS:\n\n- Website: [SkyttelPASS mandatory toll tag](https://tolltag.skyttelpass.no/no)\n- Phone: +47 55 30 00 30\n- Email: tolltag@skyttelpass.no"
+    },
+    {
+      "heading": "About the mandatory toll tag for heavy vehicles",
+      "body": "All Norwegian and foreign motor vehicles with a permitted total weight over 3,500 kg that are registered to a company, the state, a county or a municipality, or are otherwise used commercially, must have a valid toll tag linked to a valid user agreement for paying road tolls in Norway whenever they drive on public roads. Vehicles registered to private individuals that are used commercially must also have a toll tag. Examples are transport for your own farm, transport on behalf of an employer, or transport that can be paid for. The owner of the vehicle, the lessee or the driver is responsible for signing the user agreement and fitting the toll tag.\n\nA toll tag is not mandatory for motorhomes and other vehicles registered to private individuals and used only for private purposes. The requirement does not apply to tractors and motorised equipment. Nor does it apply to vehicles linked to NATO military headquarters, foreign NATO forces and forces taking part in the Partnership for Peace, or to vehicles adapted for military use and owned by the Norwegian Armed Forces.\n\nThe user agreement for the toll tag links the tag number to the vehicle's registration number. If the toll tag is moved to another vehicle, the user agreement must be changed. You will be fined at an inspection if the tag number is linked to a different registration number or if the user agreement is not valid.\n\nThe requirement for a mandatory toll tag is based on sections 13, 31 and 31a of the Road Traffic Act of 18 June 1965 no. 4 and the [Regulations on the use of electronic payment units in motor vehicles over 3.5 tonnes](https://lovdata.no/dokument/SF/forskrift/2014-10-10-1276) (Lovdata, in Norwegian)."
+    }
+  ],
+  "contacts": [
+    {
+      "role": "When you enter Norway, you can pick up an AutoPASS toll tag at customs points along the border and on ferries that cross the border, and must then sign an agreement with SkyttelPASS. The toll tag is not valid until you have signed a user agreement with SkyttelPASS."
+    },
+    {
+      "name": "Toll service provider",
+      "role": "You can get an AutoPASS toll tag by post by signing a user agreement online with a toll service provider."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "toll-tag-discount",
+  "title": "Discount with a toll tag",
+  "lead": null,
+  "sections": [
+    {
+      "heading": null,
+      "body": "With a user agreement and a toll tag installed in your vehicle, you get a discount at all automatic toll stations in Norway marked with AutoPASS.\n\nYou must [contact a toll service provider](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/) to get a toll tag and sign a user agreement."
+    },
+    {
+      "heading": "Which toll service provider should I choose?",
+      "body": "You can sign an agreement with any approved toll service provider that offers a user agreement and toll tag. The agreement applies throughout Norway."
+    },
+    {
+      "heading": "If you do not have a toll tag",
+      "body": "The toll companies collect road tolls if you do not have a toll tag. Questions about the rates and discounts in each toll project are still handled by the toll company. The same applies to questions about invoices for passages that are not linked to a user agreement.\n\n[Companies licensed to issue toll tags in AutoPASS Samvirke](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/)"
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Toll service provider",
+      "role": "Get a toll tag and sign a user agreement."
+    },
+    {
+      "name": "The toll companies",
+      "role": "Collect road tolls if you do not have a toll tag. Handle questions about the rates and discounts in each toll project, and about invoices for passages that are not linked to a user agreement."
+    }
+  ]
+}

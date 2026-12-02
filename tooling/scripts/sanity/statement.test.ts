@@ -8,6 +8,7 @@ import {
   buildTranslationMetadata,
   FOOTER_GROUP_KEY,
   FOOTER_LINK_KEY,
+  missingTranslationEntries,
   navigationPatchOps,
   planNavigationChange,
   STATEMENT_DEPENDENCIES,
@@ -17,7 +18,8 @@ import {
 const CONTENT = path.resolve(import.meta.dirname, "../../../content/autopass-no");
 const seed = buildSeed(CONTENT).docs;
 const pages = buildStatementPages();
-const [nb, en] = pages;
+const [nb, en, es, de, pl] = pages;
+const LANGS = ["nb", "en", "es", "de", "pl"] as const;
 
 const bodyOf = (doc: unknown) => (doc as { body: Block[] }).body;
 const textOf = (doc: unknown) =>
@@ -43,15 +45,32 @@ describe("buildStatementPages", () => {
       reviewedAt: "2026-12-02",
     });
     expect(en).not.toHaveProperty("textLang");
+    expect([es, de, pl].map((p) => p?.language)).toEqual(["es", "de", "pl"]);
+    expect([es, de, pl].map((p) => (p?.slug as { current: string } | undefined)?.current)).toEqual([
+      "declaracion-de-accesibilidad",
+      "erklaerung-zur-barrierefreiheit",
+      "deklaracja-dostepnosci",
+    ]);
     const ids = buildStatementDocs().map((d) => d._id);
     expect(ids.filter((id) => !/^[a-z0-9-]+$/.test(id))).toEqual([]);
     const seedIds = new Set(seed.map((d) => d._id));
     expect(ids.filter((id) => seedIds.has(id))).toEqual([]);
-    const seedSlugs = seed.flatMap((d) =>
-      d._type === "page" ? [(d.slug as { current: string }).current] : [],
-    );
-    expect(seedSlugs).not.toContain("tilgjengelighetserklaering");
-    expect(seedSlugs).not.toContain("accessibility-statement");
+    // Slugs are unique per language: no seeded page or task uses a statement slug.
+    for (const page of pages) {
+      const lang = page.language;
+      const slug = (page.slug as { current: string }).current;
+      const taken = seed.filter(
+        (d) =>
+          (d._type === "page" &&
+            d.language === lang &&
+            (d.slug as { current: string }).current === slug) ||
+          (d._type === "task" &&
+            (d.slug as { language: string; value: string }[]).some(
+              (s) => s.language === lang && s.value === slug,
+            )),
+      );
+      expect(taken).toEqual([]);
+    }
   });
 
   it("keeps titles and leads within the schema limits", () => {
@@ -61,7 +80,8 @@ describe("buildStatementPages", () => {
     }
   });
 
-  it("has the model statement's sections in both languages, without repeated h2s", () => {
+  it("has the model statement's sections in every language, without repeated h2s", () => {
+    expect(pages).toHaveLength(5);
     for (const page of pages) {
       const h2 = bodyOf(page).filter((b) => b.style === "h2");
       expect(h2).toHaveLength(7);
@@ -72,6 +92,16 @@ describe("buildStatementPages", () => {
     expect(textOf(nb)).toContain("delvis i samsvar");
     expect(textOf(nb)).toContain("WCAG 2.1");
     expect(textOf(en)).toContain("partially compliant");
+    expect(textOf(es)).toContain("cumple parcialmente");
+    expect(textOf(de)).toContain("teilweise konform");
+    expect(textOf(pl)).toContain("częściowo zgodna");
+  });
+
+  it("says in every language that es, de and pl are machine translated and not reviewed", () => {
+    expect(textOf(nb)).toMatch(/spansk, tysk og polsk er ikke kvalitetssikret/);
+    expect(textOf(es)).toMatch(/con IA y todavía no se han revisado/);
+    expect(textOf(de)).toMatch(/mit KI erstellt und noch nicht geprüft/);
+    expect(textOf(pl)).toMatch(/przez SI i nie zostały jeszcze sprawdzone/);
   });
 
   it("lists the known issues as bullets", () => {
@@ -120,34 +150,44 @@ describe("buildStatementPages", () => {
 });
 
 describe("buildTranslationMetadata", () => {
-  it("links nb and en the way the document-internationalization plugin does", () => {
+  it("links all five languages the way the document-internationalization plugin does", () => {
     expect(buildTranslationMetadata()).toEqual({
       _id: STATEMENT_IDS.metadata,
       _type: "translation.metadata",
       schemaTypes: ["page"],
-      translations: [
-        {
-          _key: "nb",
-          _type: "internationalizedArrayReferenceValue",
-          language: "nb",
-          value: { _type: "reference", _ref: STATEMENT_IDS.nb },
-        },
-        {
-          _key: "en",
-          _type: "internationalizedArrayReferenceValue",
-          language: "en",
-          value: { _type: "reference", _ref: STATEMENT_IDS.en },
-        },
-      ],
+      translations: LANGS.map((language) => ({
+        _key: language,
+        _type: "internationalizedArrayReferenceValue",
+        language,
+        value: { _type: "reference", _ref: STATEMENT_IDS[language] },
+      })),
     });
   });
 
   it("comes after the pages it references", () => {
     expect(buildStatementDocs().map((d) => d._type)).toEqual([
-      "page",
-      "page",
+      ...LANGS.map(() => "page"),
       "translation.metadata",
     ]);
+  });
+});
+
+describe("missingTranslationEntries", () => {
+  it("adds es, de and pl to metadata an older run wrote with nb and en", () => {
+    const older = { translations: [{ _key: "nb", language: "nb" }, { language: "en" }] };
+    expect(missingTranslationEntries(older).map((t) => t._key)).toEqual(["es", "de", "pl"]);
+    expect(missingTranslationEntries(older)[0]).toEqual({
+      _key: "es",
+      _type: "internationalizedArrayReferenceValue",
+      language: "es",
+      value: { _type: "reference", _ref: STATEMENT_IDS.es },
+    });
+  });
+
+  it("adds nothing when every language is linked, whatever the keys", () => {
+    const full = { translations: LANGS.map((language, n) => ({ _key: `k${n}`, language })) };
+    expect(missingTranslationEntries(full)).toEqual([]);
+    expect(missingTranslationEntries(null)).toHaveLength(5);
   });
 });
 
@@ -175,6 +215,9 @@ describe("planNavigationChange", () => {
         label: [
           { language: "nb", value: "Om nettstedet" },
           { language: "en", value: "About this website" },
+          { language: "es", value: "Sobre este sitio web" },
+          { language: "de", value: "Über diese Website" },
+          { language: "pl", value: "O tej stronie" },
         ],
         links: [
           {
@@ -184,6 +227,9 @@ describe("planNavigationChange", () => {
             label: [
               { language: "nb", value: "Tilgjengelighetserklæring" },
               { language: "en", value: "Accessibility statement" },
+              { language: "es", value: "Declaración de accesibilidad" },
+              { language: "de", value: "Erklärung zur Barrierefreiheit" },
+              { language: "pl", value: "Deklaracja dostępności" },
             ],
           },
         ],

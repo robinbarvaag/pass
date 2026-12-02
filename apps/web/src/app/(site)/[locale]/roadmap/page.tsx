@@ -1,3 +1,4 @@
+import { BASE_LANGUAGE } from "@autopass/cms/languages";
 import {
   Heading,
   PageHeader,
@@ -12,7 +13,6 @@ import {
   Tag,
 } from "@autopass/ui";
 import type { Metadata } from "next";
-import { fallbackLang } from "@/lib/i18n";
 import { type RoadmapSection, SECTIONS, STATUS_LABEL, type Status, UPDATED } from "@/roadmap/data";
 import "@/styles/roadmap.css";
 
@@ -90,7 +90,8 @@ export default async function RoadmapPage({ params }: PageProps<"/[locale]/roadm
   return (
     <PageLayout
       width="wide"
-      lang={fallbackLang(locale)}
+      // The roadmap is only written in bokmål (WCAG 3.1.2).
+      lang={locale === BASE_LANGUAGE ? undefined : BASE_LANGUAGE}
       header={
         <PageHeader
           eyebrow="Prototype"

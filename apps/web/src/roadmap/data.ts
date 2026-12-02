@@ -120,7 +120,7 @@ export const SECTIONS: RoadmapSection[] = [
         id: "T-17",
         what: "Oversettelse i Studio",
         status: "partial",
-        note: "Handlingen «Oversett» og ordliste finnes. Oversettelsessenteret gjenstår.",
+        note: "Handlingen «Oversett» og ordlisten (seedet som glossaryTerm, speilet i docs/oversettelse/ordliste.md) finnes. Oversettelsessenteret gjenstår.",
       },
       {
         id: "T-19",
@@ -181,8 +181,8 @@ export const SECTIONS: RoadmapSection[] = [
       {
         id: "K10",
         what: "Tilgjengelighetserklæring",
-        status: "partial",
-        note: "Finnes på norsk og engelsk. Spansk, tysk og polsk gjenstår.",
+        status: "done",
+        note: "Finnes på alle fem språk. Spansk, tysk og polsk er KI-oversatt, ikke kvalitetssikret.",
       },
       {
         id: "K19",
@@ -224,7 +224,7 @@ export const SECTIONS: RoadmapSection[] = [
         id: "K26 / K27",
         what: "Fem språk og skalerbar oversettelse",
         status: "partial",
-        note: "Ruting og grensesnitt på fem språk. Mye innhold er bare på norsk ennå.",
+        note: 'Grensesnitt, veivisere, oppgaver, meny, regler og svindelvarsel på fem språk, med egne adresser per språk (/en/invoice, /de/rechnung). Alt på en, es, de og pl er KI-oversatt, ikke kvalitetssikret. Seks referansesider finnes bare på norsk og engelsk; på es, de og pl vises de på bokmål, merket lang="nb".',
       },
       {
         id: "K31 / K32",
@@ -285,29 +285,41 @@ export const SECTIONS: RoadmapSection[] = [
       {
         id: "1",
         what: "Veiviserne på alle fem språk",
-        status: "todo",
-        note: "Oppgavene har bare norske adresser, så /en/faktura og lignende finnes ikke ennå.",
+        status: "done",
+        note: "Oppgavene har egne adresser per språk (/en/invoice, /de/rechnung, /pl/faktura), og språkvelgeren holder deg på samme oppgave. KI-oversatt, ikke kvalitetssikret.",
       },
       {
         id: "2",
+        what: "Kvalitetssikre oversettelsene",
+        status: "todo",
+        note: "Grensesnitt og innhold på engelsk, spansk, tysk og polsk er KI-oversatt, ikke kvalitetssikret. En fagperson per språk går gjennom ordlisten først, så tekstene.",
+      },
+      {
+        id: "3",
+        what: "Resten av referansesidene på spansk, tysk og polsk",
+        status: "todo",
+        note: "Betaling, eierskifte, kontakt et utstederselskap, obligatorisk brikke, rabatt med brikke og takster og rabatter.",
+      },
+      {
+        id: "4",
         what: "Assistenten med ekte svar",
         status: "todo",
         note: "Legg ANTHROPIC_API_KEY i .env.local, kjør testsettet og se på svarene.",
       },
       {
-        id: "3",
+        id: "5",
         what: "Svindelvarselet på mobil",
         status: "todo",
         note: "Tar rundt 220 px øverst på hver side. Skal det bli én linje, eller bare stå på forsiden og fakturasidene?",
       },
       {
-        id: "4",
+        id: "6",
         what: "Statuskode 404 for ukjente sider",
-        status: "todo",
-        note: "Teksten vises riktig, men statusen er 200 på grunn av hvordan Next 16 strømmer siden.",
+        status: "done",
+        note: "Proxy sjekker adressen mot de publiserte sidene og viser en forhåndsrendret 404-side på riktig språk, med status 404 og noindex.",
       },
       {
-        id: "5",
+        id: "7",
         what: "Dypere lenker til selskapene",
         status: "todo",
         note: "Faktura og klage hos selskapene lenker til forsiden deres fordi kildene ikke har dypere lenker.",

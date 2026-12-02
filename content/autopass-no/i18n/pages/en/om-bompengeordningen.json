@@ -1,0 +1,36 @@
+{
+  "slug": "about-the-toll-system",
+  "title": "About the toll system in Norway",
+  "lead": null,
+  "sections": [
+    {
+      "heading": null,
+      "body": "AutoPASS is the collective name for all the technical solutions for collecting road tolls on public roads in Norway. The system consists of several parts owned by different organisations, that is, the partners who work with the toll system in Norway.\n\nThe Ministry of Transport has given Statens vegvesen (the Norwegian Public Roads Administration) the task of managing the AutoPASS system, supervising the organisations that work within it, and settling disputes between them. This also includes coordination in AutoPASS Samvirke, and the operation and management of the central technical system that registers passages and collects road tolls.\n\nThe relationship between the toll companies and Statens vegvesen is governed by the toll agreement and by guidelines from the Ministry of Transport. The toll service providers are regulated by law (the issuer regulations), and they must sign an issuer agreement with every toll company in Norway to operate."
+    },
+    {
+      "heading": "The main purpose",
+      "body": "The main purpose of toll financing is to pay for the planning and building of public roads, so that road infrastructure can be built faster. Under certain conditions, road tolls can also be used for investments in fixed infrastructure for public transport by rail, including trams and metro. As part of a plan for a complete and coordinated transport system in an urban area, road tolls can be used to run public transport and to help build footpaths and cycle paths.\n\nIn some urban areas, the rates can also be set so that they help meet particular needs. This can mean that rates vary with the vehicle's weight and/or environmental properties, are set to influence how people choose to travel, or vary with the time of day. See the National Transport Plan (NTP) 2018–2029 and section 27 of the Roads Act for more information."
+    },
+    {
+      "heading": "How the toll system works",
+      "body": "### 1. Decision on toll financing\n\n- First, the municipalities concerned must make a local political decision.\n- The toll case, that is, a draft bill to the Storting (the Norwegian parliament), is prepared by the client responsible for building the road, such as Statens vegvesen or Nye Veier AS for national roads, and the county for county roads.\n- The bill is quality-assured by Statens vegvesen through Vegdirektoratet (the Norwegian Directorate of Public Roads) before it is considered by the Ministry of Transport and put before the Storting by the government.\n- The Storting adopts the bill.\n\n### 2. Toll collection\n\n- There are five county-owned toll companies in Norway.\n- The toll companies are responsible for financing toll-funded road projects, for building and running toll stations, and for collecting road tolls from customers without a user agreement.\n- The toll companies stop collecting when the loans have been paid off or when the approved collection period ends.\n- The toll service providers are commercial companies that collect payment from users of the AutoPASS system on behalf of the toll companies.\n- The toll service providers are responsible for setting up user agreements, sending toll tags to users, and following up and invoicing their agreement customers.\n\n### 3. The collection system\n\n- Toll passages are registered when the vehicle is identified by its toll tag, or by a photo of the registration number for those without a user agreement.\n- The passages are sent to a toll service provider, which invoices users with an agreement. The toll companies invoice users without an agreement."
+    },
+    {
+      "heading": "Facts",
+      "body": "- All toll stations in Norway are automatic.\n- There are several categories of toll projects:\n  - on stretches of road\n  - projects that replace ferries\n  - as part of urban transport packages\n\n- Toll stations in cities are limited, but they are widely used on roads outside and between cities.\n- Road tolls can be collected after, during or before a toll project is built (retrospective, parallel and advance collection).\n- Toll tags from approved toll service providers can be used at all automatic toll stations and to pay for ferry tickets on some ferry routes in Norway. See [autopassferje.no](https://autopassferje.no/) for which ferry routes this applies to.\n  There are two types of AutoPASS payment on ferries, either with an AutoPASS toll tag or with an AutoPASS ferry card, depending on the ferry route.\n\nFor more information about the results of the toll system, see the page [Annual reports (in Norwegian)](https://www.autopass.no/no/bompengebransjen/arsrapporter/)."
+    }
+  ],
+  "contacts": [
+    {
+      "role": "Has been given the task by the Ministry of Transport of managing the AutoPASS system, supervising the organisations in it and settling disputes between them. This includes coordination in AutoPASS Samvirke and running the central technical system."
+    },
+    {
+      "name": "The toll companies",
+      "role": "There are five county-owned toll companies in Norway. They are responsible for financing toll-funded road projects, for building and running toll stations, and for collecting road tolls from customers without a user agreement. They invoice users without an agreement."
+    },
+    {
+      "name": "The toll service providers",
+      "role": "Commercial companies that collect payment from users of the AutoPASS system on behalf of the toll companies. They are responsible for setting up user agreements, sending toll tags to users, and following up and invoicing their agreement customers."
+    }
+  ]
+}

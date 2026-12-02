@@ -1,0 +1,431 @@
+{
+  "about": "Felt-i18n (en, es, de, pl) for forside, meny, innstillinger, svindelvarsel, selskap, fritakstyper og regler. nb står i build-seed.ts og i kildefilene. KI-oversatt, ikke kvalitetssikret.",
+  "home": {
+    "heading": {
+      "en": "What do you need to do?",
+      "es": "¿Qué necesita hacer?",
+      "de": "Was möchten Sie tun?",
+      "pl": "Co chcesz zrobić?"
+    },
+    "intro": {
+      "en": "Choose what fits best. We will find the right toll company or toll service provider for you.",
+      "es": "Elija la opción que mejor se ajuste. Le indicaremos la empresa de peaje o el proveedor de servicios de peaje adecuado.",
+      "de": "Wählen Sie, was am besten passt. Wir finden die richtige Mautgesellschaft oder den richtigen Mautdienstanbieter für Sie.",
+      "pl": "Wybierz to, co najlepiej pasuje. Znajdziemy dla ciebie właściwego operatora opłat drogowych lub dostawcę usług."
+    }
+  },
+  "navGroups": {
+    "faktura-og-betaling": {
+      "en": "Invoices and payment",
+      "es": "Facturas y pagos",
+      "de": "Rechnung und Zahlung",
+      "pl": "Faktury i płatności"
+    },
+    "brikke-og-avtale": {
+      "en": "Toll tag and agreement",
+      "es": "Dispositivo de peaje y contrato",
+      "de": "Mautbox und Vertrag",
+      "pl": "Transponder i umowa"
+    },
+    "fritak-og-rabatter": {
+      "en": "Exemptions and discounts",
+      "es": "Exenciones y descuentos",
+      "de": "Befreiungen und Rabatte",
+      "pl": "Zwolnienia i zniżki"
+    },
+    "klage": {
+      "en": "Complaints",
+      "es": "Reclamaciones",
+      "de": "Beschwerden",
+      "pl": "Reklamacje"
+    },
+    "utenlandsk-bilist": {
+      "en": "Foreign drivers",
+      "es": "Conductores extranjeros",
+      "de": "Fahrer aus dem Ausland",
+      "pl": "Kierowcy z zagranicy"
+    },
+    "om": {
+      "en": "About the toll system",
+      "es": "Sobre el sistema de peajes",
+      "de": "Über das Mautsystem",
+      "pl": "O systemie opłat drogowych"
+    }
+  },
+  "calculator": {
+    "label": {
+      "en": "Toll calculator",
+      "es": "Calculadora de peajes",
+      "de": "Mautrechner",
+      "pl": "Kalkulator opłat drogowych"
+    },
+    "description": {
+      "en": "See what a trip costs, with and without a toll tag and agreement.",
+      "es": "Vea cuánto cuesta un viaje, con y sin dispositivo de peaje y contrato.",
+      "de": "Sehen Sie, was eine Fahrt kostet, mit und ohne Mautbox und Vertrag.",
+      "pl": "Sprawdź, ile kosztuje przejazd z transponderem i umową oraz bez nich."
+    }
+  },
+  "regionMap": {
+    "label": {
+      "en": "Toll companies on a map",
+      "es": "Empresas de peaje en el mapa",
+      "de": "Mautgesellschaften auf der Karte",
+      "pl": "Operatorzy opłat drogowych na mapie"
+    },
+    "description": {
+      "en": "See which toll company covers each municipality.",
+      "es": "Vea qué empresa de peaje corresponde a cada municipio.",
+      "de": "Sehen Sie, welche Mautgesellschaft für welche Gemeinde zuständig ist.",
+      "pl": "Sprawdź, który operator opłat drogowych obsługuje daną gminę."
+    }
+  },
+  "settings": {
+    "officialLine": {
+      "en": "Official information about road tolls from the regional toll companies",
+      "es": "Información oficial sobre peajes de las empresas de peaje regionales",
+      "de": "Offizielle Informationen zur Maut von den regionalen Mautgesellschaften",
+      "pl": "Oficjalne informacje o opłatach drogowych od regionalnych operatorów"
+    },
+    "fraudLinkLabel": {
+      "en": "How to recognise fraud",
+      "es": "Cómo reconocer un fraude",
+      "de": "So erkennen Sie Betrug",
+      "pl": "Jak rozpoznać oszustwo"
+    },
+    "privacyLine": {
+      "en": "We do not use cookies and we do not track you.",
+      "es": "No usamos cookies ni hacemos seguimiento de su actividad.",
+      "de": "Wir verwenden keine Cookies und verfolgen Sie nicht.",
+      "pl": "Nie używamy plików cookie i nie śledzimy cię."
+    }
+  },
+  "notice": {
+    "title": {
+      "en": "Fraud warning",
+      "es": "Aviso de fraude",
+      "de": "Betrugswarnung",
+      "pl": "Ostrzeżenie przed oszustwem"
+    },
+    "body": {
+      "en": "**Please note: AutoPASS does not send text messages or emails demanding payment. Any demand for money from the sender AutoPASS is fraud.\n[Fraud by text message and email | Statens vegvesen (in Norwegian)](https://www.vegvesen.no/om-oss/kontakt-oss/nettsvindel/)**",
+      "es": "**Atención: AutoPASS no envía SMS ni correos electrónicos con solicitudes de pago. Cualquier reclamación de dinero con AutoPASS como remitente es un fraude.\n[Fraude por SMS y correo electrónico | Statens vegvesen (en noruego)](https://www.vegvesen.no/om-oss/kontakt-oss/nettsvindel/)**",
+      "de": "**Achtung: AutoPASS verschickt keine SMS oder E-Mails mit Zahlungsaufforderungen. Jede Geldforderung mit dem Absender AutoPASS ist Betrug.\n[Betrug per SMS und E-Mail | Statens vegvesen (auf Norwegisch)](https://www.vegvesen.no/om-oss/kontakt-oss/nettsvindel/)**",
+      "pl": "**Uwaga: AutoPASS nie wysyła SMS-ów ani e-maili z wezwaniem do zapłaty. Każde żądanie zapłaty od nadawcy AutoPASS to oszustwo.\n[Oszustwa przez SMS i e-mail | Statens vegvesen (po norwesku)](https://www.vegvesen.no/om-oss/kontakt-oss/nettsvindel/)**"
+    }
+  },
+  "actorNotes": {
+    "brobizz": {
+      "en": "Issues toll tags to business customers only.",
+      "es": "Solo emite dispositivos de peaje para clientes empresariales.",
+      "de": "Gibt Mautboxen nur an Geschäftskunden aus.",
+      "pl": "Wydaje transpondery wyłącznie klientom biznesowym."
+    },
+    "ayvens": {
+      "en": "Also issues tags on behalf of NF Fleet Norge AS. Only for cars with a leasing and/or administration agreement.",
+      "es": "También emite dispositivos en nombre de NF Fleet Norge AS. Solo para coches con contrato de leasing y/o de administración.",
+      "de": "Gibt Mautboxen auch im Auftrag von NF Fleet Norge AS aus. Nur für Autos mit Leasing- und/oder Verwaltungsvertrag.",
+      "pl": "Wydaje transpondery także w imieniu NF Fleet Norge AS. Dotyczy tylko samochodów z umową leasingu i/lub umową administracyjną."
+    }
+  },
+  "needs": {
+    "agreement": {
+      "en": "A user agreement with a toll service provider for using a toll tag",
+      "es": "Un contrato de usuario con un proveedor de servicios de peaje para usar un dispositivo de peaje",
+      "de": "Ein Nutzervertrag mit einem Mautdienstanbieter über die Nutzung einer Mautbox",
+      "pl": "Umowa użytkownika z dostawcą usług opłat drogowych na korzystanie z transpondera"
+    },
+    "parkingPermit": {
+      "en": "A valid disabled parking permit from the municipality, valid for at least two years",
+      "es": "Una tarjeta de estacionamiento para personas con movilidad reducida emitida por el municipio, válida durante al menos dos años",
+      "de": "Ein gültiger Parkausweis für Menschen mit Behinderung von der Gemeinde, mindestens zwei Jahre gültig",
+      "pl": "Ważna karta parkingowa dla osób niepełnosprawnych wydana przez gminę, ważna co najmniej dwa lata"
+    },
+    "sameName": {
+      "en": "The permit and the agreement must be in the same name",
+      "es": "La tarjeta y el contrato deben estar a nombre de la misma persona",
+      "de": "Ausweis und Vertrag müssen auf denselben Namen lauten",
+      "pl": "Karta parkingowa i umowa muszą być wystawione na tę samą osobę"
+    }
+  },
+  "fritak": {
+    "utrykning": {
+      "title": {
+        "en": "Emergency vehicles on duty",
+        "es": "Vehículos de emergencia en servicio",
+        "de": "Einsatzfahrzeuge im Dienst",
+        "pl": "Pojazdy uprzywilejowane w trakcie działań"
+      }
+    },
+    "buss": {
+      "title": {
+        "en": "Scheduled public transport",
+        "es": "Transporte público regular",
+        "de": "Öffentlicher Linienverkehr",
+        "pl": "Regularny transport publiczny"
+      }
+    },
+    "nato-ovelse": {
+      "title": {
+        "en": "NATO vehicles on exercise",
+        "es": "Vehículos de la OTAN en maniobras",
+        "de": "NATO-Fahrzeuge im Manöver",
+        "pl": "Pojazdy NATO podczas ćwiczeń"
+      }
+    },
+    "nato-jwc": {
+      "title": {
+        "en": "Vehicles owned by NATO JWC at Jåttå",
+        "es": "Vehículos propiedad del JWC de la OTAN en Jåttå",
+        "de": "Fahrzeuge des NATO JWC in Jåttå",
+        "pl": "Pojazdy należące do NATO JWC w Jåttå"
+      }
+    },
+    "diplomat": {
+      "title": {
+        "en": "Diplomatic vehicles in Oslopakke 3",
+        "es": "Vehículos diplomáticos en Oslopakke 3",
+        "de": "Diplomatenfahrzeuge in Oslopakke 3",
+        "pl": "Pojazdy dyplomatyczne w Oslopakke 3"
+      }
+    },
+    "forflytningshemmet": {
+      "title": {
+        "en": "People with impaired mobility",
+        "es": "Personas con movilidad reducida",
+        "de": "Menschen mit eingeschränkter Mobilität",
+        "pl": "Osoby z niepełnosprawnością ruchową"
+      },
+      "eligibility": [
+        {
+          "en": "To apply for an exemption from a toll company, you must be able to show a valid parking permit and a user agreement with a toll service provider for using a toll tag. The parking permit must be valid for at least two years.",
+          "es": "Para solicitar una exención a una empresa de peaje, debe presentar una tarjeta de estacionamiento válida y un contrato de usuario con un proveedor de servicios de peaje para usar un dispositivo de peaje. La tarjeta debe ser válida durante al menos dos años.",
+          "de": "Um bei einer Mautgesellschaft eine Befreiung zu beantragen, müssen Sie einen gültigen Parkausweis und einen Nutzervertrag mit einem Mautdienstanbieter über die Nutzung einer Mautbox vorlegen. Der Parkausweis muss mindestens zwei Jahre gültig sein.",
+          "pl": "Aby złożyć wniosek o zwolnienie u operatora opłat drogowych, musisz przedstawić ważną kartę parkingową i umowę użytkownika z dostawcą usług opłat drogowych na korzystanie z transpondera. Karta parkingowa musi być ważna co najmniej dwa lata."
+        },
+        {
+          "en": "The parking permit and the agreement with the toll service provider must be in the same name. The exception is that a parent or guardian can sign the user agreement when the parking permit is issued to a child under 18.",
+          "es": "La tarjeta de estacionamiento y el contrato con el proveedor deben estar a nombre de la misma persona. La excepción es que el padre, la madre o el tutor puede firmar el contrato de usuario cuando la tarjeta se ha concedido a un menor de 18 años.",
+          "de": "Parkausweis und Vertrag mit dem Mautdienstanbieter müssen auf denselben Namen lauten. Ausnahme: Erziehungsberechtigte können den Nutzervertrag abschließen, wenn der Parkausweis für ein Kind unter 18 Jahren ausgestellt ist.",
+          "pl": "Karta parkingowa i umowa z dostawcą muszą być wystawione na tę samą osobę. Wyjątek: rodzic lub opiekun może zawrzeć umowę użytkownika, jeśli karta parkingowa została wydana dziecku poniżej 18 lat."
+        },
+        {
+          "en": "The toll tag is linked to one car and cannot be moved between cars without changing the agreement.",
+          "es": "El dispositivo de peaje está vinculado a un solo coche y no puede pasarse a otro sin modificar el contrato.",
+          "de": "Die Mautbox ist an ein Auto gebunden und kann nicht ohne Vertragsänderung in ein anderes Auto umgesetzt werden.",
+          "pl": "Transponder jest przypisany do jednego samochodu i nie można go przenosić między samochodami bez zmiany umowy."
+        },
+        {
+          "en": "The exemption does not apply to institutions.",
+          "es": "La exención no se aplica a instituciones.",
+          "de": "Die Befreiung gilt nicht für Einrichtungen.",
+          "pl": "Zwolnienie nie dotyczy instytucji."
+        }
+      ]
+    },
+    "landbruk": {
+      "title": {
+        "en": "Agricultural vehicles",
+        "es": "Vehículos agrícolas",
+        "de": "Landwirtschaftliche Fahrzeuge",
+        "pl": "Pojazdy rolnicze"
+      }
+    }
+  },
+  "rules": {
+    "brikkerabatt-20": {
+      "title": {
+        "en": "20 percent toll tag discount",
+        "es": "20 % de descuento con dispositivo de peaje",
+        "de": "20 Prozent Rabatt mit Mautbox",
+        "pl": "20 procent zniżki z transponderem"
+      },
+      "text": {
+        "en": "All discounts require a valid user agreement and toll tag. Everyone with a valid user agreement and toll tag in rate group 1 gets a 20 percent discount on toll passages.",
+        "es": "Todos los descuentos requieren un contrato de usuario y un dispositivo de peaje válidos. Todos los que tienen un contrato de usuario y un dispositivo de peaje válidos en el grupo de tarifa 1 obtienen un 20 % de descuento en cada paso.",
+        "de": "Alle Rabatte setzen einen gültigen Nutzervertrag und eine Mautbox voraus. Wer in Tarifgruppe 1 einen gültigen Nutzervertrag und eine Mautbox hat, erhält 20 Prozent Rabatt auf jede Durchfahrt.",
+        "pl": "Wszystkie zniżki wymagają ważnej umowy użytkownika i transpondera. Każdy, kto ma ważną umowę użytkownika i transponder w grupie taryfowej 1, otrzymuje 20 procent zniżki na przejazdy."
+      }
+    },
+    "nullutslipp-rabatt": {
+      "title": {
+        "en": "Discount for zero-emission vehicles",
+        "es": "Descuento para vehículos de cero emisiones",
+        "de": "Rabatt für emissionsfreie Fahrzeuge",
+        "pl": "Zniżka dla pojazdów zeroemisyjnych"
+      },
+      "text": {
+        "en": "With a valid user agreement and toll tag from a toll service provider, zero-emission vehicles get a discount of between 30 and 100 percent. The size of the discount can vary between toll projects.",
+        "es": "Con un contrato de usuario y un dispositivo de peaje válidos de un proveedor de servicios de peaje, los vehículos de cero emisiones obtienen un descuento de entre el 30 y el 100 %. El descuento puede variar de un proyecto de peaje a otro.",
+        "de": "Mit einem gültigen Nutzervertrag und einer Mautbox eines Mautdienstanbieters erhalten emissionsfreie Fahrzeuge einen Rabatt zwischen 30 und 100 Prozent. Die Höhe des Rabatts kann je nach Mautprojekt unterschiedlich sein.",
+        "pl": "Z ważną umową użytkownika i transponderem od dostawcy usług pojazdy zeroemisyjne otrzymują zniżkę od 30 do 100 procent. Wysokość zniżki może się różnić w zależności od projektu."
+      }
+    },
+    "miljodifferensierte-takster": {
+      "title": {
+        "en": "Environmentally differentiated rates",
+        "es": "Tarifas diferenciadas por criterios ambientales",
+        "de": "Umweltabhängige Tarife",
+        "pl": "Stawki zróżnicowane ze względu na emisje"
+      },
+      "text": {
+        "en": "As of January 2022, there are environmentally differentiated rates in Oslo, Bergen and Kristiansand (rate group 2).",
+        "es": "Desde enero de 2022 hay tarifas diferenciadas por criterios ambientales en Oslo, Bergen y Kristiansand (grupo de tarifa 2).",
+        "de": "Seit Januar 2022 gibt es umweltabhängige Tarife in Oslo, Bergen und Kristiansand (Tarifgruppe 2).",
+        "pl": "Od stycznia 2022 roku stawki zróżnicowane ze względu na emisje obowiązują w Oslo, Bergen i Kristiansand (grupa taryfowa 2)."
+      }
+    },
+    "utenlandsk-hoyeste-takst": {
+      "title": {
+        "en": "Foreign vehicles without a registered Euro class",
+        "es": "Vehículos extranjeros sin clase Euro registrada",
+        "de": "Ausländische Fahrzeuge ohne registrierte Euro-Klasse",
+        "pl": "Pojazdy zagraniczne bez zarejestrowanej klasy Euro"
+      },
+      "text": {
+        "en": "Foreign vehicles must pay the highest rate if the vehicle's Euro emission class or fuel type is not registered.",
+        "es": "Los vehículos extranjeros pagan la tarifa más alta si no está registrada su clase de emisiones Euro o su tipo de combustible.",
+        "de": "Ausländische Fahrzeuge zahlen den höchsten Tarif, wenn ihre Euro-Schadstoffklasse oder Kraftstoffart nicht registriert ist.",
+        "pl": "Pojazdy zagraniczne płacą najwyższą stawkę, jeśli ich klasa emisji Euro lub rodzaj paliwa nie są zarejestrowane."
+      }
+    },
+    "takstgruppe-1": {
+      "title": {
+        "en": "Rate group 1",
+        "es": "Grupo de tarifa 1",
+        "de": "Tarifgruppe 1",
+        "pl": "Grupa taryfowa 1"
+      },
+      "text": {
+        "en": "Vehicles with a permitted total weight of up to 3,500 kg, and all cars in vehicle category M1 regardless of weight. For vehicles over 3,500 kg in vehicle category M1 to be in rate group 1, they must have a valid user agreement and a toll tag in the vehicle.",
+        "es": "Vehículos con un peso máximo autorizado de hasta 3500 kg y todos los coches de la categoría M1, sea cual sea su peso. Para que un vehículo de más de 3500 kg de la categoría M1 pertenezca al grupo de tarifa 1, debe tener un contrato de usuario válido y un dispositivo de peaje en el vehículo.",
+        "de": "Fahrzeuge mit einem zulässigen Gesamtgewicht bis 3.500 kg sowie alle Autos der Fahrzeugklasse M1 unabhängig vom Gewicht. Damit Fahrzeuge der Klasse M1 über 3.500 kg in Tarifgruppe 1 fallen, brauchen sie einen gültigen Nutzervertrag und eine Mautbox im Fahrzeug.",
+        "pl": "Pojazdy o dopuszczalnej masie całkowitej do 3500 kg oraz wszystkie samochody kategorii M1 niezależnie od masy. Aby pojazd kategorii M1 powyżej 3500 kg należał do grupy taryfowej 1, musi mieć ważną umowę użytkownika i transponder w pojeździe."
+      }
+    },
+    "takstgruppe-2": {
+      "title": {
+        "en": "Rate group 2",
+        "es": "Grupo de tarifa 2",
+        "de": "Tarifgruppe 2",
+        "pl": "Grupa taryfowa 2"
+      },
+      "text": {
+        "en": "Vehicles with a permitted total weight over 3,500 kg, except cars registered in vehicle category M1 with a valid user agreement and toll tag.",
+        "es": "Vehículos con un peso máximo autorizado de más de 3500 kg, excepto los coches de la categoría M1 con contrato de usuario y dispositivo de peaje válidos.",
+        "de": "Fahrzeuge mit einem zulässigen Gesamtgewicht über 3.500 kg, außer Autos der Fahrzeugklasse M1 mit gültigem Nutzervertrag und Mautbox.",
+        "pl": "Pojazdy o dopuszczalnej masie całkowitej powyżej 3500 kg, z wyjątkiem samochodów kategorii M1 z ważną umową użytkownika i transponderem."
+      }
+    },
+    "oppsigelse-registrering": {
+      "title": {
+        "en": "Cancelling takes one to five working days",
+        "es": "La cancelación tarda de uno a cinco días hábiles",
+        "de": "Eine Kündigung dauert ein bis fünf Werktage",
+        "pl": "Wypowiedzenie trwa od jednego do pięciu dni roboczych"
+      },
+      "text": {
+        "en": "From the day you cancel your user agreement, it normally takes one to five working days before the cancellation is registered in AutoPASS Samvirke and you stop being charged for toll passages.",
+        "es": "Desde que cancela su contrato de usuario, suelen pasar de uno a cinco días hábiles hasta que la cancelación queda registrada en AutoPASS Samvirke y deja de pagar por los pasos por peaje.",
+        "de": "Nach der Kündigung Ihres Nutzervertrags dauert es normalerweise ein bis fünf Werktage, bis die Kündigung bei AutoPASS Samvirke registriert ist und Ihnen keine Durchfahrten mehr berechnet werden.",
+        "pl": "Od wypowiedzenia umowy użytkownika zwykle mija od jednego do pięciu dni roboczych, zanim wypowiedzenie zostanie zarejestrowane w AutoPASS Samvirke i przestaniesz płacić za przejazdy."
+      }
+    },
+    "eierskifte-ansvar": {
+      "title": {
+        "en": "The seller is responsible until the change of ownership is registered",
+        "es": "El vendedor es responsable hasta que se registra el cambio de titularidad",
+        "de": "Der Verkäufer haftet, bis der Halterwechsel registriert ist",
+        "pl": "Sprzedający odpowiada do czasu rejestracji zmiany właściciela"
+      },
+      "text": {
+        "en": "A change of ownership is registered in the Norwegian Vehicle Register when all parties have signed the notice of sale. This means the seller is responsible until it is registered, and the buyer is responsible once the buyer is registered as the owner.",
+        "es": "El cambio de titularidad se registra en el Registro Noruego de Vehículos cuando todas las partes han firmado la notificación de venta. Esto significa que el vendedor es responsable hasta ese registro y el comprador lo es desde que figura como propietario.",
+        "de": "Ein Halterwechsel wird im norwegischen Fahrzeugregister eingetragen, wenn alle Beteiligten die Verkaufsmeldung unterschrieben haben. Bis dahin haftet der Verkäufer, danach der Käufer, sobald er als Eigentümer eingetragen ist.",
+        "pl": "Zmiana właściciela jest rejestrowana w norweskim rejestrze pojazdów, gdy wszystkie strony podpiszą zgłoszenie sprzedaży. Oznacza to, że sprzedający odpowiada do chwili rejestracji, a kupujący od momentu, gdy zostanie zarejestrowany jako właściciel."
+      }
+    },
+    "obligatorisk-brikke": {
+      "title": {
+        "en": "Mandatory toll tag over 3,500 kg in commercial use",
+        "es": "Dispositivo obligatorio para más de 3500 kg en uso comercial",
+        "de": "Mautbox-Pflicht über 3.500 kg bei gewerblicher Nutzung",
+        "pl": "Obowiązkowy transponder powyżej 3500 kg w działalności gospodarczej"
+      },
+      "text": {
+        "en": "All Norwegian and foreign motor vehicles with a permitted total weight over 3,500 kg that are registered to a company, the state, a county or a municipality, or are otherwise used commercially, must have a valid toll tag linked to a valid user agreement whenever they drive on public roads in Norway.",
+        "es": "Todos los vehículos de motor noruegos y extranjeros con un peso máximo autorizado de más de 3500 kg registrados a nombre de una empresa, del Estado, de una provincia o de un municipio, o utilizados de otro modo en una actividad comercial, deben llevar un dispositivo de peaje válido vinculado a un contrato de usuario válido siempre que circulen por vías públicas en Noruega.",
+        "de": "Alle norwegischen und ausländischen Kraftfahrzeuge mit einem zulässigen Gesamtgewicht über 3.500 kg, die auf ein Unternehmen, den Staat, eine Provinz oder eine Gemeinde zugelassen sind oder anderweitig gewerblich genutzt werden, müssen auf öffentlichen Straßen in Norwegen stets eine gültige Mautbox mit gültigem Nutzervertrag haben.",
+        "pl": "Wszystkie norweskie i zagraniczne pojazdy silnikowe o dopuszczalnej masie całkowitej powyżej 3500 kg, zarejestrowane na firmę, państwo, okręg lub gminę albo w inny sposób używane w działalności gospodarczej, muszą podczas każdej jazdy po drogach publicznych w Norwegii mieć ważny transponder powiązany z ważną umową użytkownika."
+      }
+    },
+    "obligatorisk-brikke-unntak": {
+      "title": {
+        "en": "Exceptions to the toll tag requirement",
+        "es": "Excepciones a la obligación de llevar dispositivo",
+        "de": "Ausnahmen von der Mautbox-Pflicht",
+        "pl": "Wyjątki od obowiązku posiadania transpondera"
+      },
+      "text": {
+        "en": "A toll tag is not mandatory for motorhomes and other vehicles registered to private individuals and used only for private purposes. The requirement does not apply to tractors and motorised equipment.",
+        "es": "El dispositivo de peaje no es obligatorio para autocaravanas ni otros vehículos registrados a nombre de particulares y utilizados solo para fines privados. La obligación no se aplica a tractores ni a maquinaria autopropulsada.",
+        "de": "Für Wohnmobile und andere Fahrzeuge, die auf Privatpersonen zugelassen sind und nur privat genutzt werden, ist eine Mautbox nicht Pflicht. Die Pflicht gilt nicht für Traktoren und selbstfahrende Arbeitsmaschinen.",
+        "pl": "Transponder nie jest obowiązkowy dla kamperów i innych pojazdów zarejestrowanych na osoby prywatne i używanych wyłącznie do celów prywatnych. Obowiązek nie dotyczy ciągników ani maszyn samobieżnych."
+      }
+    },
+    "obligatorisk-brikke-gebyr": {
+      "title": {
+        "en": "Fine for a wrong toll tag or invalid agreement",
+        "es": "Sanción por dispositivo incorrecto o contrato no válido",
+        "de": "Gebühr bei falscher Mautbox oder ungültigem Vertrag",
+        "pl": "Opłata karna za niewłaściwy transponder lub nieważną umowę"
+      },
+      "text": {
+        "en": "You will be fined at an inspection if the tag number is linked to a different registration number or if the user agreement is not valid.",
+        "es": "En un control se impone una sanción si el número del dispositivo está vinculado a otra matrícula o si el contrato de usuario no es válido.",
+        "de": "Bei einer Kontrolle wird eine Gebühr erhoben, wenn die Mautbox-Nummer mit einem anderen Kennzeichen verknüpft ist oder der Nutzervertrag nicht gültig ist.",
+        "pl": "Podczas kontroli nakładana jest opłata karna, jeśli numer transpondera jest powiązany z innym numerem rejestracyjnym lub umowa użytkownika jest nieważna."
+      }
+    },
+    "ikke-belastet-gaende-syklende": {
+      "title": {
+        "en": "Pedestrians, cyclists and passengers do not pay",
+        "es": "Peatones, ciclistas y pasajeros no pagan",
+        "de": "Fußgänger, Radfahrer und Mitfahrende zahlen nicht",
+        "pl": "Piesi, rowerzyści i pasażerowie nie płacą"
+      },
+      "text": {
+        "en": "As a general rule, cyclists, pedestrians and passengers in all types of vehicles are not charged road tolls.",
+        "es": "Por regla general, los ciclistas, los peatones y los pasajeros de cualquier tipo de vehículo no pagan peajes.",
+        "de": "Radfahrer, Fußgänger und Mitfahrende in allen Fahrzeugarten zahlen grundsätzlich keine Maut.",
+        "pl": "Co do zasady rowerzyści, piesi i pasażerowie wszystkich rodzajów pojazdów nie płacą opłat drogowych."
+      }
+    },
+    "mc-moped-ikke-belastet": {
+      "title": {
+        "en": "Motorcycles and mopeds do not pay",
+        "es": "Las motocicletas y los ciclomotores no pagan",
+        "de": "Motorräder und Mopeds zahlen nicht",
+        "pl": "Motocykle i motorowery nie płacą"
+      },
+      "text": {
+        "en": "Motorcycles and mopeds are not charged road tolls when passing automatic toll stations.",
+        "es": "Las motocicletas y los ciclomotores no pagan peaje al pasar por puntos de peaje automáticos.",
+        "de": "Motorräder und Mopeds zahlen an automatischen Mautstationen keine Maut.",
+        "pl": "Motocykle i motorowery nie płacą opłat drogowych na automatycznych punktach poboru opłat."
+      }
+    },
+    "oppslagsgebyr": {
+      "title": {
+        "es": "Tasa de consulta para vehículos extranjeros",
+        "de": "Halterabfragegebühr für ausländische Fahrzeuge",
+        "pl": "Opłata za ustalenie właściciela pojazdu zagranicznego"
+      },
+      "text": {
+        "es": "Austria: 14,00 EUR\nAlemania: 5,10 EUR\nPolonia: 47,40 PLN\nEspaña: 8,67 EUR",
+        "de": "Österreich: 14,00 EUR\nDeutschland: 5,10 EUR\nPolen: 47,40 PLN\nSpanien: 8,67 EUR",
+        "pl": "Austria: 14,00 EUR\nNiemcy: 5,10 EUR\nPolska: 47,40 PLN\nHiszpania: 8,67 EUR"
+      }
+    }
+  }
+}

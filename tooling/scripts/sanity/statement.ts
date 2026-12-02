@@ -1,14 +1,20 @@
 // The accessibility statement (K10): one page document per language, linked as translations, and
 // a footer link in the navigation singleton. Pure: no network, no env. apply-statement.ts writes it.
 //
-// Only nb and en are written here. es, de and pl are made with the Studio «Oversett» action, which
-// finds the translation.metadata document below and adds the new language to it.
-import { i18n, type SeedDoc } from "./build-seed";
+// All five languages are written here. es, de and pl are machine translated and not yet reviewed
+// («KI-oversatt, ikke kvalitetssikret»); the statement says so under known issues.
+import { i18nAll, type SeedDoc } from "./build-seed";
+import { ALL_LOCALES } from "./i18n-content";
 import { type ClassifyLink, type Section, sectionsToBlocks } from "./markdown";
+
+type StatementLang = (typeof ALL_LOCALES)[number];
 
 export const STATEMENT_IDS = {
   nb: "page-nb-tilgjengelighetserklaering",
   en: "page-en-tilgjengelighetserklaering",
+  es: "page-es-tilgjengelighetserklaering",
+  de: "page-de-tilgjengelighetserklaering",
+  pl: "page-pl-tilgjengelighetserklaering",
   // Same id scheme as the «Oversett» action's translationId(): page-<lang>-<rest>.
   metadata: "translation-metadata-tilgjengelighetserklaering",
 } as const;
@@ -27,7 +33,7 @@ export const classifyStatementLink: ClassifyLink = (href) =>
   href.startsWith("ref:") ? { _type: "internalLink", reference: ref(href.slice(4)) } : null;
 
 type StatementCopy = {
-  language: "nb" | "en";
+  language: StatementLang;
   title: string;
   slug: string;
   lead: string;
@@ -63,7 +69,7 @@ const NB: StatementCopy = {
         "- Noe tekst mangler oversettelse. Da viser vi den norske teksten på de andre språkene i stedet.",
         "- Oversettelsene til spansk, tysk og polsk er ikke kvalitetssikret ennå. De kan inneholde feil eller uklare formuleringer.",
         "- Lange sammensatte ord kan bli delt midt i ordet på smale skjermer (320 piksler). Teksten er der, men den er tyngre å lese.",
-        "- Erklæringen finnes foreløpig bare på bokmål og engelsk.",
+        "- Noen lenker går til sider som bare finnes på norsk, for eksempel hos Statens vegvesen og Lovdata.",
       ].join("\n"),
     },
     {
@@ -97,7 +103,7 @@ const EN: StatementCopy = {
     {
       heading: "Who this statement applies to",
       body: [
-        "This statement applies to the website autopass.no. The website is run by the regional toll road companies Fjellinjen, Vegfinans, Ferde, Vegamot and Bompengeselskap Nord.",
+        "This statement applies to the website autopass.no. The website is run by the regional toll companies Fjellinjen, Vegfinans, Ferde, Vegamot and Bompengeselskap Nord. Read more [about the toll system](ref:page-nb-om-bompengeordningen).",
         "This version of the website is a prototype.",
       ].join("\n\n"),
     },
@@ -115,7 +121,7 @@ const EN: StatementCopy = {
         "- Some text has not been translated yet. Where that is the case, we show the Norwegian text instead.",
         "- The Spanish, German and Polish translations have not been quality-checked yet. They may contain errors or unclear wording.",
         "- Long Norwegian compound words can break in the middle of the word on narrow screens (320 pixels). The text is all there, but it is harder to read.",
-        "- This statement is only available in Norwegian and English so far.",
+        "- Some links go to pages that are only available in Norwegian, for example at Statens vegvesen and Lovdata.",
       ].join("\n"),
     },
     {
@@ -131,7 +137,7 @@ const EN: StatementCopy = {
     },
     {
       heading: "Tell us if something does not work",
-      body: "If you cannot use something on the website, or need the content in a different format, tell your toll road company. [Who should I contact?](ref:task-kontakt) finds the right company and shows how to reach them.",
+      body: "If you cannot use something on the website, or need the content in a different format, tell your toll company. [Who should I contact?](ref:task-kontakt) finds the right company and shows how to reach them.",
     },
     {
       heading: "Complaints to the supervisory authority",
@@ -140,7 +146,164 @@ const EN: StatementCopy = {
   ],
 };
 
-export const STATEMENT_COPY = { nb: NB, en: EN } as const;
+// es, de and pl: machine translated from nb («KI-oversatt, ikke kvalitetssikret»).
+const ES: StatementCopy = {
+  language: "es",
+  title: "Declaración de accesibilidad",
+  slug: "declaracion-de-accesibilidad",
+  lead: "Le explicamos en qué medida autopass.no cumple los requisitos de diseño universal, qué no funciona todavía lo bastante bien y cómo puede comunicárnoslo.",
+  sections: [
+    {
+      heading: "A quién se aplica esta declaración",
+      body: [
+        "Esta declaración se aplica al sitio web autopass.no. El sitio web lo gestionan las empresas de peaje regionales Fjellinjen, Vegfinans, Ferde, Vegamot y Bompengeselskap Nord. Más información [sobre el sistema de peajes](ref:page-nb-om-bompengeordningen).",
+        "Esta versión del sitio web es un prototipo.",
+      ].join("\n\n"),
+    },
+    {
+      heading: "Requisitos legales",
+      body: "El sitio web debe cumplir los requisitos de la Ley noruega de igualdad y contra la discriminación y del Reglamento sobre diseño universal de soluciones de tecnologías de la información y la comunicación (TIC). El reglamento remite a las pautas WCAG 2.1, niveles A y AA. Hemos fijado WCAG 2.1 nivel AA como requisito para todo el sitio web.",
+    },
+    {
+      heading: "Estado: cumplimiento parcial",
+      body: "El sitio web **cumple parcialmente** los requisitos. Esto significa que casi todo funciona, pero conocemos algunas deficiencias. Las enumeramos a continuación y las corregiremos antes de publicar el sitio web.",
+    },
+    {
+      heading: "Lo que todavía no funciona lo bastante bien",
+      body: [
+        "- Algunos textos aún no están traducidos. En ese caso mostramos el texto en noruego.",
+        "- Las traducciones al español, alemán y polaco se han hecho con IA y todavía no se han revisado. Pueden contener errores o frases poco claras.",
+        "- Las palabras compuestas noruegas largas pueden partirse por la mitad en pantallas estrechas (320 píxeles). El texto está completo, pero cuesta más leerlo.",
+        "- Algunos enlaces llevan a páginas que solo están en noruego, por ejemplo de Statens vegvesen y Lovdata.",
+      ].join("\n"),
+    },
+    {
+      heading: "Cómo lo hemos comprobado",
+      body: [
+        "- Pruebas automáticas con la herramienta axe, tanto de los componentes como de las páginas.",
+        "- Pruebas manuales usando solo el teclado.",
+        "- Visualización con 320 píxeles de ancho, que equivale a un zoom del 400 %.",
+        "- Pruebas sin JavaScript. Las páginas y los asistentes paso a paso funcionan sin él.",
+        "",
+        "Las pruebas las han hecho las personas que han creado el sitio web. Ninguna entidad independiente ha revisado todavía el sitio web.",
+      ].join("\n"),
+    },
+    {
+      heading: "Avísenos si algo no funciona",
+      body: "Si no puede usar alguna parte del sitio web o necesita el contenido en otro formato, comuníqueselo a su empresa de peaje. En [¿A quién debo contactar?](ref:task-kontakt) encontrará la empresa adecuada y cómo ponerse en contacto con ella.",
+    },
+    {
+      heading: "Reclamación ante la autoridad de supervisión",
+      body: `Si no recibe respuesta o no está satisfecho con ella, puede comunicarlo a la Autoridad Noruega de Diseño Universal de las TIC (Tilsynet for universell utforming av ikt) en [uustatus.no](${UUSTATUS}).`,
+    },
+  ],
+};
+
+const DE: StatementCopy = {
+  language: "de",
+  title: "Erklärung zur Barrierefreiheit",
+  slug: "erklaerung-zur-barrierefreiheit",
+  lead: "Hier erfahren Sie, wie gut autopass.no die Anforderungen an barrierefreies Design erfüllt, was noch nicht gut genug funktioniert und wie Sie uns Bescheid geben.",
+  sections: [
+    {
+      heading: "Für wen diese Erklärung gilt",
+      body: [
+        "Diese Erklärung gilt für die Website autopass.no. Die Website wird von den regionalen Mautgesellschaften Fjellinjen, Vegfinans, Ferde, Vegamot und Bompengeselskap Nord betrieben. Mehr [über das Mautsystem](ref:page-nb-om-bompengeordningen).",
+        "Diese Version der Website ist ein Prototyp.",
+      ].join("\n\n"),
+    },
+    {
+      heading: "Gesetzliche Anforderungen",
+      body: "Die Website muss die Anforderungen des norwegischen Gleichstellungs- und Antidiskriminierungsgesetzes und der Verordnung über die barrierefreie Gestaltung von Informations- und Kommunikationstechnologie (IKT) erfüllen. Die Verordnung verweist auf die Richtlinien WCAG 2.1, Stufen A und AA. Wir haben WCAG 2.1 Stufe AA als Anforderung für die gesamte Website festgelegt.",
+    },
+    {
+      heading: "Status: teilweise konform",
+      body: "Die Website ist **teilweise konform** mit den Anforderungen. Das heißt: Das meiste funktioniert, aber wir kennen einige Mängel. Sie stehen in der Liste unten, und wir beheben sie, bevor die Website online geht.",
+    },
+    {
+      heading: "Was noch nicht gut genug funktioniert",
+      body: [
+        "- Einige Texte sind noch nicht übersetzt. Dann zeigen wir stattdessen den norwegischen Text.",
+        "- Die Übersetzungen ins Spanische, Deutsche und Polnische wurden mit KI erstellt und noch nicht geprüft. Sie können Fehler oder unklare Formulierungen enthalten.",
+        "- Lange norwegische zusammengesetzte Wörter können auf schmalen Bildschirmen (320 Pixel) mitten im Wort umbrechen. Der Text ist vollständig, aber schwerer zu lesen.",
+        "- Einige Links führen zu Seiten, die es nur auf Norwegisch gibt, zum Beispiel bei Statens vegvesen und Lovdata.",
+      ].join("\n"),
+    },
+    {
+      heading: "So haben wir getestet",
+      body: [
+        "- Automatische Tests mit dem Werkzeug axe, sowohl der Komponenten als auch der Seiten.",
+        "- Manuelle Tests nur mit der Tastatur.",
+        "- Anzeige mit 320 Pixel Breite, das entspricht 400 Prozent Vergrößerung.",
+        "- Tests ohne JavaScript. Die Seiten und die Schritt-für-Schritt-Anleitungen funktionieren ohne.",
+        "",
+        "Getestet haben die Personen, die die Website gebaut haben. Eine unabhängige Stelle hat die Website noch nicht geprüft.",
+      ].join("\n"),
+    },
+    {
+      heading: "Sagen Sie uns, wenn etwas nicht funktioniert",
+      body: "Wenn Sie etwas auf der Website nicht nutzen können oder den Inhalt in einer anderen Form brauchen, wenden Sie sich an Ihre Mautgesellschaft. Unter [An wen wende ich mich?](ref:task-kontakt) finden Sie die richtige Gesellschaft und wie Sie sie erreichen.",
+    },
+    {
+      heading: "Beschwerde bei der Aufsichtsbehörde",
+      body: `Wenn Sie keine Antwort bekommen oder mit der Antwort nicht zufrieden sind, können Sie sich an die norwegische Aufsichtsbehörde für barrierefreie IKT (Tilsynet for universell utforming av ikt) unter [uustatus.no](${UUSTATUS}) wenden.`,
+    },
+  ],
+};
+
+const PL: StatementCopy = {
+  language: "pl",
+  title: "Deklaracja dostępności",
+  slug: "deklaracja-dostepnosci",
+  lead: "Wyjaśniamy, w jakim stopniu autopass.no spełnia wymagania projektowania uniwersalnego, co jeszcze nie działa wystarczająco dobrze i jak to zgłosić.",
+  sections: [
+    {
+      heading: "Kogo dotyczy deklaracja",
+      body: [
+        "Deklaracja dotyczy strony internetowej autopass.no. Stronę prowadzą regionalni operatorzy opłat drogowych Fjellinjen, Vegfinans, Ferde, Vegamot i Bompengeselskap Nord. Przeczytaj więcej [o systemie opłat drogowych](ref:page-nb-om-bompengeordningen).",
+        "Ta wersja strony jest prototypem.",
+      ].join("\n\n"),
+    },
+    {
+      heading: "Wymagania prawne",
+      body: "Strona musi spełniać wymagania norweskiej ustawy o równości i przeciwdziałaniu dyskryminacji oraz rozporządzenia o projektowaniu uniwersalnym rozwiązań technologii informacyjno-komunikacyjnych (ICT). Rozporządzenie odwołuje się do wytycznych WCAG 2.1, poziom A i AA. Przyjęliśmy WCAG 2.1 na poziomie AA jako wymaganie dla całej strony.",
+    },
+    {
+      heading: "Status: częściowo zgodna",
+      body: "Strona jest **częściowo zgodna** z wymaganiami. Oznacza to, że prawie wszystko działa, ale znamy kilka niedociągnięć. Wymieniamy je poniżej i naprawimy je przed uruchomieniem strony.",
+    },
+    {
+      heading: "Co jeszcze nie działa wystarczająco dobrze",
+      body: [
+        "- Część tekstów nie jest jeszcze przetłumaczona. W takim przypadku pokazujemy tekst po norwesku.",
+        "- Tłumaczenia na hiszpański, niemiecki i polski zostały przygotowane przez SI i nie zostały jeszcze sprawdzone. Mogą zawierać błędy lub niejasne sformułowania.",
+        "- Długie norweskie wyrazy złożone mogą być dzielone w środku wyrazu na wąskich ekranach (320 pikseli). Tekst jest kompletny, ale trudniej go czytać.",
+        "- Niektóre linki prowadzą do stron dostępnych tylko po norwesku, na przykład Statens vegvesen i Lovdata.",
+      ].join("\n"),
+    },
+    {
+      heading: "Jak testowaliśmy",
+      body: [
+        "- Testy automatyczne narzędziem axe, zarówno komponentów, jak i stron.",
+        "- Testy ręczne wyłącznie z użyciem klawiatury.",
+        "- Wyświetlanie przy szerokości 320 pikseli, co odpowiada powiększeniu 400 procent.",
+        "- Testy bez JavaScriptu. Strony i przewodniki krok po kroku działają bez niego.",
+        "",
+        "Testy przeprowadziły osoby, które zbudowały stronę. Strona nie została jeszcze sprawdzona przez niezależny podmiot.",
+      ].join("\n"),
+    },
+    {
+      heading: "Zgłoś, jeśli coś nie działa",
+      body: "Jeśli nie możesz skorzystać z jakiejś części strony albo potrzebujesz treści w innej formie, zgłoś to swojemu operatorowi opłat drogowych. W sekcji [Z kim się skontaktować?](ref:task-kontakt) znajdziesz właściwą firmę i sposób kontaktu.",
+    },
+    {
+      heading: "Skarga do organu nadzoru",
+      body: `Jeśli nie otrzymasz odpowiedzi lub odpowiedź cię nie satysfakcjonuje, możesz zgłosić to do norweskiego Urzędu ds. Projektowania Uniwersalnego ICT (Tilsynet for universell utforming av ikt) na stronie [uustatus.no](${UUSTATUS}).`,
+    },
+  ],
+};
+
+export const STATEMENT_COPY = { nb: NB, en: EN, es: ES, de: DE, pl: PL } as const;
 
 function pageDoc(copy: StatementCopy): SeedDoc {
   return {
@@ -156,26 +319,31 @@ function pageDoc(copy: StatementCopy): SeedDoc {
   };
 }
 
-/** The nb and en statement pages. */
+/** The statement pages, one per language (nb first). */
 export function buildStatementPages(): SeedDoc[] {
-  return [pageDoc(NB), pageDoc(EN)];
+  return ALL_LOCALES.map((lang) => pageDoc(STATEMENT_COPY[lang]));
+}
+
+/** One entry in translation.metadata.translations (key = language, for a stable re-run). */
+export function translationEntry(language: StatementLang) {
+  return {
+    _key: language,
+    _type: "internationalizedArrayReferenceValue",
+    language,
+    value: ref(STATEMENT_IDS[language]),
+  };
 }
 
 /**
  * Links the pages as translations, in the shape @sanity/document-internationalization writes once
- * both documents are published (strong references; keys are the language for a stable re-run).
+ * the documents are published (strong references; keys are the language for a stable re-run).
  */
 export function buildTranslationMetadata(): SeedDoc {
   return {
     _id: STATEMENT_IDS.metadata,
     _type: "translation.metadata",
     schemaTypes: ["page"],
-    translations: (["nb", "en"] as const).map((language) => ({
-      _key: language,
-      _type: "internationalizedArrayReferenceValue",
-      language,
-      value: ref(STATEMENT_IDS[language]),
-    })),
+    translations: ALL_LOCALES.map(translationEntry),
   };
 }
 
@@ -184,22 +352,28 @@ export function buildStatementDocs(): SeedDoc[] {
   return [...buildStatementPages(), buildTranslationMetadata()];
 }
 
+type MetadataState = { translations?: { _key?: string; language?: string }[] | null } | null;
+
+/**
+ * The language entries an existing translation.metadata lacks (an older run wrote nb and en only).
+ * apply-statement.ts appends them; a language already linked, under any key, is left alone.
+ */
+export function missingTranslationEntries(metadata: MetadataState) {
+  const linked = new Set((metadata?.translations ?? []).map((t) => t.language));
+  return ALL_LOCALES.filter((lang) => !linked.has(lang)).map(translationEntry);
+}
+
 // --- footer link ---------------------------------------------------------------------------
 
 export const FOOTER_GROUP_KEY = "om-nettstedet";
 export const FOOTER_LINK_KEY = "tilgjengelighetserklaering";
-
-const bilingual = (kind: "string", nb: string, en: string) => [
-  ...i18n(kind, nb),
-  ...i18n(kind, en, "en"),
-];
 
 export function footerLink() {
   return {
     _key: FOOTER_LINK_KEY,
     _type: "navLink",
     target: ref(STATEMENT_IDS.nb),
-    label: bilingual("string", "Tilgjengelighetserklæring", "Accessibility statement"),
+    label: i18nAll("string", NB.title, { en: EN.title, es: ES.title, de: DE.title, pl: PL.title }),
   };
 }
 
@@ -208,7 +382,12 @@ export function footerGroup() {
     _key: FOOTER_GROUP_KEY,
     _type: "navGroup",
     groupId: FOOTER_GROUP_KEY,
-    label: bilingual("string", "Om nettstedet", "About this website"),
+    label: i18nAll("string", "Om nettstedet", {
+      en: "About this website",
+      es: "Sobre este sitio web",
+      de: "Über diese Website",
+      pl: "O tej stronie",
+    }),
     links: [footerLink()],
   };
 }

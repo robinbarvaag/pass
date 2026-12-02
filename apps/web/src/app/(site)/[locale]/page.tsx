@@ -67,17 +67,17 @@ const TEASER_TRIPS: [string, string][] = [
   ["oslo-sentrum", "oslo-lufthavn"],
 ];
 
-/** Pages and tasks that only exist in nb so far; the link keeps working from every locale. */
+/** Fallback when a linked page or task is missing from Sanity; the nb URL works from every locale. */
 const nbHref = (slug: string) => hrefFor({ slug, language: "nb" }) ?? "/";
 
 async function Home({ locale, ...opts }: { locale: string } & DynamicFetchOptions) {
   const s = t(locale);
   const h = s.homePage;
-  // The calculator's own strings: nb and en, nb elsewhere like the rest of the home chrome.
+  // The calculator's own strings, in the visitor's language like the rest of the home chrome.
   const calc = calculatorStrings(locale).s;
   const calcBase = localePath(locale, "/bompengekalkulator");
   const { data } = await cachedSanity({ query: HOME_QUERY, params: { lang: locale }, ...opts });
-  // Interface strings fall back to nb for es/de/pl, and Sanity text to nb when untranslated.
+  // Interface strings exist in every locale; Sanity text falls back to nb when untranslated.
   // Mark each part whose language differs from what surrounds it (WCAG 3.1.2).
   const uiLang = fallbackLang(locale);
   const around = chromeLang(locale);
@@ -117,8 +117,11 @@ async function Home({ locale, ...opts }: { locale: string } & DynamicFetchOption
   // TODO(K12): audience pages do not exist yet, so each door opens the task that serves it best.
   const doorTargets = {
     privatperson: { href: contactHref, icon: "car" },
-    bedrift: { href: nbHref("tunge-kjoretoy"), icon: "truck" },
-    utenlandsk: { href: nbHref("utenlandsk-bilist"), icon: "globe" },
+    bedrift: { href: hrefFor(data?.fixedLinks?.tunge) ?? nbHref("tunge-kjoretoy"), icon: "truck" },
+    utenlandsk: {
+      href: hrefFor(data?.fixedLinks?.utenlandsk) ?? nbHref("utenlandsk-bilist"),
+      icon: "globe",
+    },
     fritak: { href: taskHref.get("fritak") ?? nbHref("fritak"), icon: "wheelchair" },
   } as const;
   const doors: AudienceDoor[] = Object.entries(doorTargets).map(([id, target]) => {
@@ -203,7 +206,10 @@ async function Home({ locale, ...opts }: { locale: string } & DynamicFetchOption
             eyebrow={h.passingEyebrow}
             fact={h.passingFact}
             illustration={<Illustration name="bomstasjon" />}
-            action={{ href: nbHref("om-bompengeordningen"), label: h.passingAction }}
+            action={{
+              href: hrefFor(data?.fixedLinks?.about) ?? nbHref("om-bompengeordningen"),
+              label: h.passingAction,
+            }}
           >
             {h.passingText}
           </FactCard>

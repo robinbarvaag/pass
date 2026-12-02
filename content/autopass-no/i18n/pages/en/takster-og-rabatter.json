@@ -1,0 +1,52 @@
+{
+  "slug": "rates-and-discounts",
+  "title": "Rates and discounts",
+  "lead": null,
+  "sections": [
+    {
+      "heading": "Rates",
+      "body": "[Contact a toll company](https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/) for information about rates."
+    },
+    {
+      "heading": "Rate groups",
+      "body": "These rate groups apply when you pass toll stations in Norway:\n\n### Rate group 1\n\n- Vehicles with a permitted total weight of up to 3,500 kg, and all cars in vehicle category M1 regardless of weight.\n- For vehicles over 3,500 kg in vehicle category M1 to be in rate group 1, they must have a valid user agreement and a toll tag in the vehicle.\n\n### Rate group 2\n\n- Vehicles with a permitted total weight over 3,500 kg, except cars registered in vehicle category M1 with a valid user agreement and toll tag.\n- Mandatory toll tag: vehicles over 3,500 kg that are registered to a company or used commercially must have a valid user agreement and toll tag. [Read more about the mandatory toll tag for heavy vehicles](https://www.autopass.no/no/kunde/obligatoriskbrikke/)"
+    },
+    {
+      "heading": "Rate groups with environmental differentiation",
+      "body": "- Toll stations with environmentally differentiated rates can have up to four different rates for rate group 1 and for rate group 2.\n- Rate group 1 is divided into zero-emission, plug-in hybrid, diesel and other (petrol, gas, ethanol etc.).\n- Rate group 2 is divided into zero-emission, plug-in hybrid, Euro VI and pre-Euro VI.\n- As of January 2022, there are environmentally differentiated rates in Oslo, Bergen and Kristiansand (rate group 2).\n\nForeign vehicles must pay the highest rate if the vehicle's Euro emission class or fuel type is not registered. You can register it with:\n\n- Your toll service provider, if you have a toll tag agreement.\n- www.autopass.no/ed, if you do not have a toll tag agreement.\n\n[Read more about exceptions and exemptions](https://www.autopass.no/no/kunde/fritak/)"
+    },
+    {
+      "heading": "Vehicle category M1",
+      "body": "Vehicle category M1 covers cars for carrying passengers with no more than eight seats in addition to the driver's seat. Most motorhomes, camper vans and some other larger passenger cars are in this vehicle category.\n\nCars in vehicle category M1 weighing 3,501 kg or more must have a valid user agreement and toll tag to be in rate group 1.\n\nThis applies at all toll stations, except road tolls on ferries. [See Ferries/AutoPASS (in Norwegian)](https://www.autopass.no/no/kunde/ferjer/)"
+    },
+    {
+      "heading": "Norwegian cars",
+      "body": "Norwegian cars in vehicle category M1 with a valid user agreement and toll tag are automatically in rate group 1, as long as the vehicle is correctly registered in Autosys."
+    },
+    {
+      "heading": "Foreign-registered cars with an AutoPASS toll tag",
+      "body": "Owners of foreign-registered cars in vehicle category M1 with a valid user agreement and toll tag must contact their toll service provider to make sure they are charged in rate group 1."
+    },
+    {
+      "heading": "Discounts",
+      "body": "All discounts require a valid user agreement and toll tag. Everyone with a valid user agreement and toll tag in rate group 1 gets a 20 percent discount on toll passages.\n\n[Contact a toll company](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/) for information about rates."
+    },
+    {
+      "heading": "Zero-emission vehicles",
+      "body": "With a valid user agreement and toll tag from a toll service provider, zero-emission vehicles get a discount of between 30 and 100 percent. The size of the discount can vary between toll projects. For more information about this discount in a specific project, go to [the toll companies' websites](https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/) and look up the project.\n\nIn urban transport packages with environmentally differentiated rates, that is, separate rate classes based on the vehicle's fuel and/or engine properties, the set rate for zero-emission vehicles applies whether or not you have a valid user agreement and toll tag. You still get the 20 percent toll tag discount for vehicles in rate group 1 with a valid user agreement and toll tag. A valid user agreement and toll tag can also allow vehicles in the zero-emission rate class to apply for an exemption.\n\nLocal variations are shown on the toll companies' websites.\n\n[Sign an agreement with a toll service provider.](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/)"
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Toll company",
+      "role": "Information about rates. The toll companies' websites show the size of the zero-emission discount in a specific project and local variations."
+    },
+    {
+      "name": "Toll service provider",
+      "role": "Registers the Euro emission class or fuel type for foreign vehicles if you have a toll tag agreement. Owners of foreign-registered M1 cars with a toll tag must contact their toll service provider to make sure they are in rate group 1."
+    },
+    {
+      "role": "Registers the Euro emission class or fuel type for foreign vehicles if you do not have a toll tag agreement."
+    }
+  ]
+}

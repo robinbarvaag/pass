@@ -1,0 +1,29 @@
+{
+  "slug": "beschwerderecht",
+  "title": "Beschwerden",
+  "lead": null,
+  "sections": [
+    {
+      "heading": "Beschwerden für leichte Fahrzeuge",
+      "body": "Eine Beschwerde über einen Fehler in einer Rechnung schicken Sie schriftlich an den Absender der Rechnung. Das ist entweder ein Mautdienstanbieter oder eine Mautgesellschaft. Wenn Sie einen Vertrag mit einem Mautdienstanbieter haben, regelt dieser Vertrag das Verhältnis zwischen Ihnen und dem Unternehmen.\n\nEinzelne Durchfahrten von Fahrzeugen ohne Vertrag stellt die Mautgesellschaft in Rechnung, der die passierte Mautstation gehört. Hier regelt die Verordnung über die Zahlung von Maut das Verhältnis zwischen Ihnen und der Gesellschaft. Rechtsstreitigkeiten zwischen einem Mautdienstanbieter oder einer Mautgesellschaft und einem Kunden über eine Rechnung folgen den Regeln über Schlichtung und Zivilverfahren im norwegischen Streitgesetz (tvisteloven).\n\nEinen Antrag auf Befreiung schicken Sie an eine Mautgesellschaft, die entscheidet, ob die Befreiung gewährt wird. Gegen diese Entscheidung können Sie bei Vegdirektoratet (dem Norwegischen Straßendirektorat) Beschwerde einlegen."
+    },
+    {
+      "heading": "Beschwerde gegen eine Gebühr für schwere Fahrzeuge",
+      "body": "Informationen über [Kontrollen, Gebühren und Beschwerden zur Mautbox-Pflicht finden Sie auf der Website von Statens vegvesen (auf Norwegisch).](https://www.vegvesen.no/kjoretoy/yrkestransport/bombrikke/)"
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Mautdienstanbieter oder Mautgesellschaft (wer Ihnen die Rechnung geschickt hat)",
+      "role": "Nimmt schriftliche Beschwerden über Fehler in einer Rechnung entgegen."
+    },
+    {
+      "name": "Die Mautgesellschaft, der die Mautstation gehört",
+      "role": "Stellt einzelne Durchfahrten von Fahrzeugen ohne Vertrag in Rechnung. Entscheidet über Anträge auf Befreiung."
+    },
+    { "role": "Beschwerdeinstanz für Entscheidungen der Mautgesellschaft über Befreiungen." },
+    {
+      "role": "Informationen über Kontrollen, Gebühren und Beschwerden zur Mautbox-Pflicht (schwere Fahrzeuge)."
+    }
+  ]
+}

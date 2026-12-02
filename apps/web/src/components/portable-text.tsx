@@ -1,3 +1,4 @@
+import { BASE_LANGUAGE, isLocale, type Locale } from "@autopass/cms/languages";
 import type { PAGE_QUERY_RESULT } from "@autopass/cms/types";
 import {
   Alert,
@@ -55,22 +56,39 @@ function hostOf(url: string): string {
   }
 }
 
-// Card labels for actor lists. es, de and pl fall back to nb and say so with lang (WCAG 3.1.2).
-const ACTOR_LIST = {
+type ActorListStrings = { bps: string; issuer: string; leaving: (destination: string) => string };
+
+// Card labels for actor lists, in every site language.
+const ACTOR_LIST: Record<Locale, ActorListStrings> = {
   nb: {
     bps: "Bompengeselskap",
     issuer: "Godkjent AutoPASS-utsteder",
-    leaving: (destination: string) => `Du forlater autopass.no og går til ${destination}.`,
+    leaving: (destination) => `Du forlater autopass.no og går til ${destination}.`,
   },
   en: {
-    bps: "Toll road company",
+    bps: "Toll company",
     issuer: "Approved AutoPASS issuer",
-    leaving: (destination: string) => `You are leaving autopass.no for ${destination}.`,
+    leaving: (destination) => `You are leaving autopass.no for ${destination}.`,
+  },
+  es: {
+    bps: "Empresa de peaje",
+    issuer: "Proveedor AutoPASS autorizado",
+    leaving: (destination) => `Sale de autopass.no y va a ${destination}.`,
+  },
+  de: {
+    bps: "Mautgesellschaft",
+    issuer: "Zugelassener AutoPASS-Anbieter",
+    leaving: (destination) => `Sie verlassen autopass.no und gehen zu ${destination}.`,
+  },
+  pl: {
+    bps: "Operator opłat drogowych",
+    issuer: "Autoryzowany dostawca AutoPASS",
+    leaving: (destination) => `Opuszczasz autopass.no i przechodzisz do ${destination}.`,
   },
 };
 
-function actorListStrings(locale: string) {
-  return locale === "en" ? ACTOR_LIST.en : ACTOR_LIST.nb;
+function actorListStrings(locale: string): ActorListStrings {
+  return ACTOR_LIST[isLocale(locale) ? locale : BASE_LANGUAGE];
 }
 
 function actorIssuers(items: ActorItem[], locale: string): Issuer[] {

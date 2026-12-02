@@ -33,6 +33,13 @@ const { docs } = buildSeed(path.resolve(import.meta.dirname, "../../../content/a
 const fieldDocs = docs.filter((d) => FIELD_TYPES.has(d._type));
 const nbDocs = docs.filter((d) => DOC_TYPES.has(d._type) && d.language === "nb");
 
+/** A copy of the document with every i18n item in one language removed. */
+function withoutLanguage<T>(doc: T, language: string): T {
+  return JSON.parse(JSON.stringify(doc), (_k, v) =>
+    Array.isArray(v) ? v.filter((i) => !(i && i.language === language)) : v,
+  );
+}
+
 const identity = (units: Unit[]) => new Map(units.map((u) => [u.id, u.text]));
 
 /** Uppercase everything except tags and protected text: a translation that changes all words. */
@@ -64,8 +71,9 @@ describe("seed data", () => {
 });
 
 describe("field-level round trip", () => {
-  it.each(fieldDocs.map((d) => [d._id, d] as const))("%s", (_id, doc) => {
-    // pl: the seed has no Polish yet, so every pl item is ours.
+  it.each(fieldDocs.map((d) => [d._id, d] as const))("%s", (_id, seeded) => {
+    // The seed carries Polish now; start from the document without it, so every pl item is ours.
+    const doc = withoutLanguage(seeded, "pl");
     const units = extractFieldUnits(doc, { target: "pl" });
     expect(
       validateBatch(
@@ -85,10 +93,7 @@ describe("field-level round trip", () => {
       expect(pl?.value).toBe(unit.kind === "slug" ? nb : String(nb).trim());
     }
     // Nothing but the i18n arrays changed: removing the pl items gives the original back.
-    const stripped = JSON.parse(JSON.stringify(translated), (_k, v) =>
-      Array.isArray(v) ? v.filter((i) => !(i && i.language === "pl")) : v,
-    );
-    expect(stripped).toEqual(doc);
+    expect(withoutLanguage(translated, "pl")).toEqual(doc);
   });
 
   it("never extracts url values, references or ids", () => {

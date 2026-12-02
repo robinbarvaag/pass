@@ -1,0 +1,36 @@
+{
+  "slug": "sobre-el-sistema-de-peajes",
+  "title": "Sobre el sistema de peajes en Noruega",
+  "lead": null,
+  "sections": [
+    {
+      "heading": null,
+      "body": "AutoPASS es el nombre común de todas las soluciones técnicas para el cobro de peajes en las carreteras públicas de Noruega. El sistema está formado por varias partes que pertenecen a distintas organizaciones, es decir, a los socios que trabajan con el sistema de peajes del país.\n\nEl Ministerio de Transportes ha encargado a Statens vegvesen (la Administración Noruega de Carreteras) que gestione el sistema AutoPASS, supervise a las organizaciones que trabajan en él y resuelva los conflictos entre ellas. Esto incluye también tareas de coordinación en AutoPASS Samvirke y el funcionamiento y la gestión del sistema técnico central que registra los pasos y cobra los peajes.\n\nLa relación entre las empresas de peaje y Statens vegvesen se rige por el acuerdo de peajes y por las directrices del Ministerio de Transportes. La actividad de los proveedores de servicios de peaje está regulada por un reglamento, y deben firmar un acuerdo con todas las empresas de peaje de Noruega para poder operar."
+    },
+    {
+      "heading": "El objetivo principal",
+      "body": "El objetivo principal de la financiación mediante peajes es pagar la planificación y la construcción de carreteras públicas para poder ampliar la red vial más rápido. En determinadas condiciones, los peajes también pueden destinarse a inversiones en infraestructuras fijas de transporte público por ferrocarril, incluidos el tranvía y el metro. Como parte de un plan para un sistema de transporte completo y coordinado en una zona urbana, los peajes pueden usarse para financiar el funcionamiento del transporte público y contribuir a la construcción de caminos peatonales y carriles bici.\n\nEn algunas zonas urbanas, las tarifas también pueden fijarse de forma que ayuden a cubrir necesidades concretas. Esto puede significar que las tarifas varíen según el peso o las características ambientales del vehículo, que se fijen para influir en la elección del medio de transporte o que cambien según la hora del día. Encontrará más información en el Plan Nacional de Transporte (NTP) 2018-2029 y en el artículo 27 de la Ley de Carreteras."
+    },
+    {
+      "heading": "Cómo funciona el sistema de peajes",
+      "body": "### 1. Decisión sobre la financiación mediante peajes\n\n- Primero, los municipios afectados deben adoptar una decisión política local.\n- El expediente de peaje, es decir, el proyecto de ley que se presenta al Storting (el Parlamento noruego), lo prepara la entidad responsable de construir el tramo de carretera, como Statens vegvesen o Nye Veier AS para las carreteras nacionales y la provincia para las carreteras provinciales.\n- Statens vegvesen, a través de Vegdirektoratet (la Dirección Noruega de Carreteras), revisa la calidad del proyecto antes de que lo trate el Ministerio de Transportes y el Gobierno lo presente al Storting.\n- El Storting aprueba el proyecto.\n\n### 2. El cobro de peajes\n\n- En Noruega hay cinco empresas de peaje propiedad de las provincias.\n- Las empresas de peaje se encargan de financiar los proyectos de carreteras con peajes, de construir y gestionar los puntos de peaje y de cobrar los peajes a los clientes sin contrato de usuario.\n- Las empresas de peaje dejan de cobrar cuando se han devuelto los préstamos o cuando termina el periodo de cobro autorizado.\n- Los proveedores de servicios de peaje son empresas comerciales que cobran a los usuarios del sistema AutoPASS en nombre de las empresas de peaje.\n- Los proveedores de servicios de peaje se encargan de los contratos de usuario, del envío de dispositivos de peaje a los usuarios y del seguimiento y la facturación de sus clientes con contrato.\n\n### 3. El sistema de cobro\n\n- Los pasos por peaje se registran identificando el vehículo por su dispositivo de peaje o, si no tiene contrato de usuario, mediante una foto de la matrícula.\n- Los pasos se envían a un proveedor de servicios de peaje, que factura a los usuarios con contrato. Las empresas de peaje facturan a los usuarios sin contrato."
+    },
+    {
+      "heading": "Datos",
+      "body": "- Todos los puntos de peaje de Noruega son automáticos.\n- Hay varias categorías de proyectos de peaje:\n  - en tramos de carretera\n  - proyectos que sustituyen a un ferri\n  - como parte de paquetes de transporte urbano\n\n- En las ciudades hay pocos puntos de peaje, pero se usan mucho en carreteras fuera de las ciudades y entre ellas.\n- Los peajes pueden cobrarse después, durante o antes de construir un proyecto de peaje (cobro posterior, paralelo y anticipado).\n- Los dispositivos de peaje de proveedores autorizados pueden usarse en todos los puntos de peaje automáticos y para pagar billetes de ferri en algunas rutas de Noruega. Consulte en [autopassferje.no](https://autopassferje.no/) a qué rutas de ferri se aplica.\n  Hay dos formas de pagar con AutoPASS en el ferri: con un dispositivo de peaje AutoPASS o con una tarjeta de ferri AutoPASS, según la ruta.\n\nPara más información sobre los resultados del sistema, consulte la página [Informes anuales (en noruego)](https://www.autopass.no/no/bompengebransjen/arsrapporter/)."
+    }
+  ],
+  "contacts": [
+    {
+      "role": "Encargada por el Ministerio de Transportes de gestionar el sistema AutoPASS, supervisar a las organizaciones que trabajan en él y resolver los conflictos entre ellas. Incluye la coordinación en AutoPASS Samvirke y el funcionamiento del sistema técnico central."
+    },
+    {
+      "name": "Las empresas de peaje",
+      "role": "En Noruega hay cinco empresas de peaje propiedad de las provincias. Se encargan de financiar los proyectos de carreteras con peajes, de construir y gestionar los puntos de peaje y de cobrar los peajes a los clientes sin contrato de usuario. Facturan a los usuarios sin contrato."
+    },
+    {
+      "name": "Los proveedores de servicios de peaje",
+      "role": "Empresas comerciales que cobran a los usuarios del sistema AutoPASS en nombre de las empresas de peaje. Se encargan de los contratos de usuario, del envío de dispositivos de peaje y del seguimiento y la facturación de sus clientes con contrato."
+    }
+  ]
+}

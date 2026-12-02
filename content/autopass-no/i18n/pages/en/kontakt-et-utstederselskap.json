@@ -1,0 +1,57 @@
+{
+  "slug": "contact-a-toll-service-provider",
+  "title": "Contact a toll service provider",
+  "lead": null,
+  "sections": [
+    {
+      "heading": null,
+      "body": "Only toll service providers are licensed to sign user agreements and issue toll tags for use in AutoPASS Samvirke.\n\nContact one of the following toll service providers to sign an agreement with an AutoPASS toll service provider and get a toll tag, or if you have questions about your agreement."
+    },
+    {
+      "heading": "Approved toll service providers",
+      "body": "- [Flyt](https://flytpass.no/)\n- [AutoSync](https://autosync.no/)\n- [SkyttelPASS](https://skyttelpass.no/)\n- [Tolltickets](https://www.tolltickets.com/en/)\n- [ØresundPay](https://oresundpay.com/no)\n- [BroBizz](https://brobizz.com/) Issues toll tags to business customers only\n- [Ayvens Norge AS](https://www.ayvens.com/nb-no/min-bil/ayvens-bombrikke/) Also issues tags on behalf of NF Fleet Norge AS. Only for cars with a leasing and/or administration agreement.\n\nAll the companies are approved EETS providers and offer user agreements and toll tags that can also be used elsewhere in Europe where tolls are collected electronically on public roads. See each company's website for where the toll tag can be used."
+    },
+    {
+      "heading": "If you do not have an agreement with an AutoPASS toll service provider, or have questions about exemptions, contact a toll company:",
+      "body": "- [Bompengeselskap Nord](https://bpsnord.no/)\n- [Ferde](https://ferde.no/)\n- [Fjellinjen](https://www.fjellinjen.no/)\n- [Vegfinans](https://www.vegfinans.no/)\n- [Vegamot](https://www.vegamot.no/Forside.aspx)"
+    }
+  ],
+  "contacts": [
+    {
+      "role": "Approved toll service provider: sign an agreement with an AutoPASS toll service provider and get a toll tag, or ask about your agreement."
+    },
+    {
+      "role": "Approved toll service provider: sign an agreement with an AutoPASS toll service provider and get a toll tag, or ask about your agreement."
+    },
+    {
+      "role": "Approved toll service provider: sign an agreement with an AutoPASS toll service provider and get a toll tag, or ask about your agreement."
+    },
+    {
+      "role": "Approved toll service provider: sign an agreement with an AutoPASS toll service provider and get a toll tag, or ask about your agreement."
+    },
+    {
+      "role": "Approved toll service provider: sign an agreement with an AutoPASS toll service provider and get a toll tag, or ask about your agreement."
+    },
+    {
+      "role": "Approved toll service provider: sign an agreement with an AutoPASS toll service provider and get a toll tag, or ask about your agreement. Issues toll tags to business customers only."
+    },
+    {
+      "role": "Approved toll service provider: sign an agreement with an AutoPASS toll service provider and get a toll tag, or ask about your agreement. Also issues tags on behalf of NF Fleet Norge AS. Only for cars with a leasing and/or administration agreement."
+    },
+    {
+      "role": "Toll company: contact them if you do not have an agreement with an AutoPASS toll service provider, or have questions about exemptions."
+    },
+    {
+      "role": "Toll company: contact them if you do not have an agreement with an AutoPASS toll service provider, or have questions about exemptions."
+    },
+    {
+      "role": "Toll company: contact them if you do not have an agreement with an AutoPASS toll service provider, or have questions about exemptions."
+    },
+    {
+      "role": "Toll company: contact them if you do not have an agreement with an AutoPASS toll service provider, or have questions about exemptions."
+    },
+    {
+      "role": "Toll company: contact them if you do not have an agreement with an AutoPASS toll service provider, or have questions about exemptions."
+    }
+  ]
+}

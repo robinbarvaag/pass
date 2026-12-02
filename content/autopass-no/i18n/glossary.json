@@ -1,0 +1,222 @@
+{
+  "about": "Ordliste for oversettelse nb → en/es/de/pl. Seedes som glossaryTerm-dokumenter (Studio: Oversettelse → Ordliste) og speiles i docs/oversettelse/ordliste.md. KI-oversatt, ikke kvalitetssikret.",
+  "terms": [
+    {
+      "nb": "bompengeselskap",
+      "en": "toll company",
+      "es": "empresa de peaje",
+      "de": "Mautgesellschaft",
+      "pl": "operator opłat drogowych",
+      "note": "One of the five regional, county-owned toll companies that own the toll stations and invoice drivers without an agreement. Not the issuer."
+    },
+    {
+      "nb": "utsteder",
+      "en": "toll service provider",
+      "es": "proveedor de servicios de peaje",
+      "de": "Mautdienstanbieter",
+      "pl": "dostawca usług opłat drogowych",
+      "note": "The commercial company (utstederselskap, brikkeutsteder) that signs the user agreement, sends the tag and invoices agreement customers. autopass.no's own English uses «toll service provider». Short form after the first mention: provider / proveedor / Anbieter / dostawca."
+    },
+    {
+      "nb": "brikke",
+      "en": "toll tag",
+      "es": "dispositivo de peaje",
+      "de": "Mautbox",
+      "pl": "transponder",
+      "note": "The AutoPASS tag (OBU) on the windscreen. Never «chip»."
+    },
+    {
+      "nb": "brukeravtale",
+      "en": "user agreement",
+      "es": "contrato de usuario",
+      "de": "Nutzervertrag",
+      "pl": "umowa użytkownika",
+      "note": "The agreement with a toll service provider that comes with the tag."
+    },
+    {
+      "nb": "bomstasjon",
+      "en": "toll station",
+      "es": "punto de peaje",
+      "de": "Mautstation",
+      "pl": "punkt poboru opłat"
+    },
+    {
+      "nb": "bompenger",
+      "en": "road tolls",
+      "es": "peajes",
+      "de": "Maut",
+      "pl": "opłaty drogowe"
+    },
+    {
+      "nb": "passering",
+      "en": "toll passage",
+      "es": "paso por peaje",
+      "de": "Durchfahrt",
+      "pl": "przejazd",
+      "note": "One drive through a toll station."
+    },
+    {
+      "nb": "faktura",
+      "en": "invoice",
+      "es": "factura",
+      "de": "Rechnung",
+      "pl": "faktura"
+    },
+    {
+      "nb": "klage",
+      "en": "complaint",
+      "es": "reclamación",
+      "de": "Beschwerde",
+      "pl": "reklamacja"
+    },
+    {
+      "nb": "fritak",
+      "en": "exemption",
+      "es": "exención",
+      "de": "Befreiung",
+      "pl": "zwolnienie z opłat"
+    },
+    {
+      "nb": "rabatt",
+      "en": "discount",
+      "es": "descuento",
+      "de": "Rabatt",
+      "pl": "zniżka"
+    },
+    {
+      "nb": "takst",
+      "en": "rate",
+      "es": "tarifa",
+      "de": "Tarif",
+      "pl": "stawka"
+    },
+    {
+      "nb": "takstgruppe",
+      "en": "rate group",
+      "es": "grupo de tarifa",
+      "de": "Tarifgruppe",
+      "pl": "grupa taryfowa"
+    },
+    {
+      "nb": "miljødifferensierte takster",
+      "en": "environmentally differentiated rates",
+      "es": "tarifas diferenciadas por criterios ambientales",
+      "de": "umweltabhängige Tarife",
+      "pl": "stawki zróżnicowane ze względu na emisje"
+    },
+    {
+      "nb": "nullutslippskjøretøy",
+      "en": "zero-emission vehicle",
+      "es": "vehículo de cero emisiones",
+      "de": "emissionsfreies Fahrzeug",
+      "pl": "pojazd zeroemisyjny"
+    },
+    {
+      "nb": "tunge kjøretøy",
+      "en": "heavy vehicles",
+      "es": "vehículos pesados",
+      "de": "schwere Fahrzeuge",
+      "pl": "pojazdy ciężkie",
+      "note": "Permitted total weight over 3,500 kg."
+    },
+    {
+      "nb": "obligatorisk brikke",
+      "en": "mandatory toll tag",
+      "es": "dispositivo de peaje obligatorio",
+      "de": "Mautbox-Pflicht",
+      "pl": "obowiązkowy transponder"
+    },
+    {
+      "nb": "forflytningshemmede",
+      "en": "people with impaired mobility",
+      "es": "personas con movilidad reducida",
+      "de": "Menschen mit eingeschränkter Mobilität",
+      "pl": "osoby z niepełnosprawnością ruchową"
+    },
+    {
+      "nb": "parkeringstillatelse for forflytningshemmede",
+      "en": "disabled parking permit",
+      "es": "tarjeta de estacionamiento para personas con movilidad reducida",
+      "de": "Parkausweis für Menschen mit Behinderung",
+      "pl": "karta parkingowa dla osób niepełnosprawnych"
+    },
+    {
+      "nb": "utrykningskjøretøy",
+      "en": "emergency vehicle",
+      "es": "vehículo de emergencia",
+      "de": "Einsatzfahrzeug",
+      "pl": "pojazd uprzywilejowany"
+    },
+    {
+      "nb": "oppslagsgebyr",
+      "en": "lookup fee",
+      "es": "tasa de consulta",
+      "de": "Halterabfragegebühr",
+      "pl": "opłata za ustalenie właściciela",
+      "note": "Fee for looking up the vehicle owner in the vehicle register of the owner's country."
+    },
+    {
+      "nb": "eierskifte",
+      "en": "change of ownership",
+      "es": "cambio de titularidad",
+      "de": "Halterwechsel",
+      "pl": "zmiana właściciela"
+    },
+    {
+      "nb": "bompengeprosjekt",
+      "en": "toll project",
+      "es": "proyecto de peaje",
+      "de": "Mautprojekt",
+      "pl": "projekt drogowy finansowany z opłat"
+    },
+    {
+      "nb": "bypakke",
+      "en": "urban transport package",
+      "es": "paquete de transporte urbano",
+      "de": "städtisches Verkehrspaket",
+      "pl": "miejski pakiet transportowy",
+      "note": "Keep the proper name (Bypakke Bergen, Oslopakke 3) as it is; translate only the common noun."
+    },
+    {
+      "nb": "Statens vegvesen",
+      "en": "Norwegian Public Roads Administration",
+      "es": "Administración Noruega de Carreteras",
+      "de": "Norwegische Straßenverwaltung",
+      "pl": "Norweska Administracja Dróg Publicznych",
+      "note": "Write the Norwegian name first and the explanation in brackets the first time on a page."
+    },
+    {
+      "nb": "Vegdirektoratet",
+      "en": "Norwegian Directorate of Public Roads",
+      "es": "Dirección Noruega de Carreteras",
+      "de": "Norwegisches Straßendirektorat",
+      "pl": "Norweska Dyrekcja Dróg Publicznych",
+      "note": "Write the Norwegian name first and the explanation in brackets the first time on a page."
+    },
+    {
+      "nb": "Kjøretøyregisteret",
+      "en": "Norwegian Vehicle Register",
+      "es": "Registro Noruego de Vehículos",
+      "de": "norwegisches Fahrzeugregister",
+      "pl": "norweski rejestr pojazdów"
+    },
+    {
+      "nb": "kjøretøygruppe M1",
+      "en": "vehicle category M1",
+      "es": "categoría de vehículo M1",
+      "de": "Fahrzeugklasse M1",
+      "pl": "kategoria pojazdu M1"
+    },
+    {
+      "nb": "euroklasse",
+      "en": "Euro emission class",
+      "es": "clase de emisiones Euro",
+      "de": "Euro-Schadstoffklasse",
+      "pl": "klasa emisji Euro"
+    },
+    { "nb": "Epass24", "keep": true },
+    { "nb": "EETS", "keep": true },
+    { "nb": "Autosys", "keep": true },
+    { "nb": "Oslopakke 3", "keep": true }
+  ]
+}

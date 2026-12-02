@@ -119,17 +119,18 @@ describe("lang helpers", () => {
     expect(langOf(7)).toBeUndefined();
   });
 
-  it("gives the chrome's own language: the locale, or nb where strings fall back", () => {
-    expect(chromeLang("nb")).toBe("nb");
-    expect(chromeLang("en")).toBe("en");
-    expect(chromeLang("de")).toBe("nb");
+  it("gives the chrome's own language: the locale, or nb for a non-locale", () => {
+    for (const locale of ["nb", "en", "es", "de", "pl"]) expect(chromeLang(locale)).toBe(locale);
+    expect(chromeLang("xx")).toBe("nb");
   });
 
   it("marks only texts whose language differs from the text around them", () => {
     expect(langMark("nb", chromeLang("en"))).toBe("nb");
     expect(langMark("en", chromeLang("en"))).toBeUndefined();
-    expect(langMark("nb", chromeLang("de"))).toBeUndefined();
-    expect(langMark("de", chromeLang("de"))).toBe("de");
+    // Sanity text that has not been translated yet still names its language in a de chrome.
+    expect(langMark("nb", chromeLang("de"))).toBe("nb");
+    expect(langMark("de", chromeLang("de"))).toBeUndefined();
+    expect(langMark("nb", chromeLang("pl"))).toBe("nb");
     expect(langMark(undefined, "en")).toBeUndefined();
   });
 });

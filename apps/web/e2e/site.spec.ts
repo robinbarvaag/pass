@@ -28,12 +28,8 @@ test("the English statement is linked from the English footer", async ({ page })
   await audit(page);
 });
 
-// Known gap: the not-found text, the way home and noindex are in the server HTML (also without
-// JavaScript), but with cacheComponents the prerendered shell has already been sent with 200.
-// Only the status code is missing; a real 404 needs a slug check in the proxy.
-const SOFT_404 =
-  "Next 16 cacheComponents: the not-found page answers 200 (soft 404). Needs a known-slug " +
-  "check in proxy.ts that rewrites with status 404.";
+// Unknown pages: proxy.ts checks the slug against the published list and serves the prerendered
+// /<locale>/404 instead, so the status is a real 404 and the localised text is server HTML.
 
 test("an unknown page shows the not-found text with a way home", async ({ page }) => {
   await page.goto("/finnes-ikke");
@@ -42,15 +38,68 @@ test("an unknown page shows the not-found text with a way home", async ({ page }
   await audit(page);
 });
 
-test("an unknown page answers with status 404", async ({ page }) => {
-  test.fixme(true, SOFT_404);
-  const response = await page.goto("/en/finnes-ikke");
-  expect(response?.status()).toBe(404);
+const UNKNOWN_PAGES = [
+  { path: "/finnes-ikke", lang: "nb", title: "Vi fant ikke siden", home: "/" },
+  { path: "/en/finnes-ikke", lang: "en", title: "We could not find the page", home: "/en" },
+  {
+    path: "/de/gibt-es-nicht",
+    lang: "de",
+    title: "Wir haben die Seite nicht gefunden",
+    home: "/de",
+  },
+  { path: "/es/no-existe", lang: "es", title: "No encontramos la página", home: "/es" },
+  { path: "/pl/nie-istnieje", lang: "pl", title: "Nie znaleźliśmy strony", home: "/pl" },
+  { path: "/en/finnes/ikke", lang: "en", title: "We could not find the page", home: "/en" },
+  // A nb slug under another locale is not that locale's page (the English slug is /en/invoice).
+  { path: "/en/faktura", lang: "en", title: "We could not find the page", home: "/en" },
+];
+
+for (const unknown of UNKNOWN_PAGES) {
+  test(`an unknown page answers with status 404: ${unknown.path}`, async ({ page }) => {
+    const response = await page.goto(unknown.path);
+    expect(response?.status()).toBe(404);
+    // The address bar keeps the URL that was asked for.
+    expect(new URL(page.url()).pathname).toBe(unknown.path);
+    await expect(page.locator("html")).toHaveAttribute("lang", unknown.lang);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(unknown.title);
+    // In the server HTML; with JavaScript the not-found boundary adds its own as well.
+    await expect(page.locator('meta[name="robots"][content="noindex"]').first()).toBeAttached();
+    const home = page.getByRole("main").getByRole("link").first();
+    await expect(home).toHaveAttribute("href", unknown.home);
+  });
+}
+
+test("the 404 text is in the server HTML", async ({ request }) => {
+  const response = await request.get("/en/finnes-ikke");
+  expect(response.status()).toBe(404);
+  const html = await response.text();
+  expect(html).toContain('<html lang="en"');
+  expect(html).toContain("We could not find the page");
+  expect(html).toContain('<meta name="robots" content="noindex"/>');
+});
+
+test("known pages still answer 200", async ({ request }) => {
+  const known = [
+    "/",
+    "/en",
+    STATEMENT,
+    "/en/accessibility-statement",
+    "/sok",
+    "/faktura",
+    "/en/invoice",
+    "/es/factura",
+    "/de/rechnung",
+    "/pl/faktura",
+  ];
+  for (const path of known) {
+    expect((await request.get(path)).status(), path).toBe(200);
+  }
 });
 
 test.describe("language switcher", () => {
+  // Named in the page language plus «Language» («Språk / Language», «Język / Language», …).
   const languages = (page: import("@playwright/test").Page) =>
-    page.getByRole("contentinfo").getByRole("navigation", { name: "Språk / Language" });
+    page.getByRole("contentinfo").getByRole("navigation", { name: /Language$/ });
 
   test("English keeps the page when it is translated", async ({ page }) => {
     await page.goto(STATEMENT);
@@ -91,10 +140,15 @@ test.describe("language switcher", () => {
   });
 
   test("an untranslated page falls back to the language's home page", async ({ page }) => {
-    await page.goto("/faktura");
+    // «Betaling» exists in nb and en only.
+    await page.goto("/betaling");
     await expect(languages(page).getByRole("link", { name: "English" })).toHaveAttribute(
       "href",
-      "/en",
+      "/en/payment",
+    );
+    await expect(languages(page).getByRole("link", { name: "Polski" })).toHaveAttribute(
+      "href",
+      "/pl",
     );
   });
 });

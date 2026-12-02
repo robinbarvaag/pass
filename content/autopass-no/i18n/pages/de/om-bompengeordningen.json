@@ -1,0 +1,36 @@
+{
+  "slug": "ueber-das-mautsystem",
+  "title": "Über das Mautsystem in Norwegen",
+  "lead": null,
+  "sections": [
+    {
+      "heading": null,
+      "body": "AutoPASS ist der Sammelbegriff für alle technischen Lösungen zur Mauterhebung auf öffentlichen Straßen in Norwegen. Das System besteht aus mehreren Teilen, die verschiedenen Beteiligten gehören, also den Partnern, die im Land mit dem Mautsystem arbeiten.\n\nDas Verkehrsministerium hat Statens vegvesen (die Norwegische Straßenverwaltung) beauftragt, das AutoPASS-System zu verwalten, die Beteiligten zu beaufsichtigen und Streitigkeiten zwischen ihnen zu klären. Dazu gehören auch Koordinierungsaufgaben in AutoPASS Samvirke sowie Betrieb und Verwaltung des zentralen technischen Systems, das Durchfahrten registriert und die Maut erhebt.\n\nDas Verhältnis zwischen den Mautgesellschaften und Statens vegvesen ist im Mautvertrag und in Vorgaben des Verkehrsministeriums geregelt. Die Tätigkeit der Mautdienstanbieter ist in einer Verordnung geregelt, und sie müssen mit allen Mautgesellschaften in Norwegen einen Vertrag schließen, um tätig sein zu können."
+    },
+    {
+      "heading": "Der Hauptzweck",
+      "body": "Hauptzweck der Mautfinanzierung ist es, Planung und Bau öffentlicher Straßen zu finanzieren, damit die Straßeninfrastruktur schneller ausgebaut werden kann. Unter bestimmten Bedingungen kann die Maut auch für Investitionen in feste Anlagen für den öffentlichen Schienenverkehr verwendet werden, einschließlich Straßenbahn und U-Bahn. Als Teil eines Plans für ein umfassendes und abgestimmtes Verkehrssystem in einem Stadtgebiet kann die Maut auch für den Betrieb des öffentlichen Verkehrs und den Bau von Fuß- und Radwegen verwendet werden.\n\nIn einigen Stadtgebieten können die Tarife außerdem so festgelegt werden, dass sie bestimmten Zielen dienen. Die Tarife können dann nach Gewicht und/oder Umwelteigenschaften des Fahrzeugs unterschiedlich sein, die Wahl des Verkehrsmittels beeinflussen oder je nach Tageszeit variieren. Mehr dazu im Nationalen Verkehrsplan (NTP) 2018–2029 und in § 27 des Straßengesetzes."
+    },
+    {
+      "heading": "So funktioniert das Mautsystem",
+      "body": "### 1. Beschluss über die Mautfinanzierung\n\n- Zuerst müssen die betroffenen Gemeinden einen kommunalpolitischen Beschluss fassen.\n- Die Mautvorlage, also der Entwurf einer Gesetzesvorlage an das Storting (das norwegische Parlament), wird vom zuständigen Bauherrn vorbereitet, zum Beispiel Statens vegvesen oder Nye Veier AS für Reichsstraßen und die Provinz für Provinzstraßen.\n- Statens vegvesen prüft die Vorlage über Vegdirektoratet (das Norwegische Straßendirektorat), bevor sie im Verkehrsministerium behandelt und von der Regierung dem Storting vorgelegt wird.\n- Das Storting beschließt die Vorlage.\n\n### 2. Die Mauterhebung\n\n- In Norwegen gibt es fünf Mautgesellschaften im Besitz der Provinzen.\n- Die Mautgesellschaften sind für die Finanzierung mautfinanzierter Straßenprojekte, für Bau und Betrieb der Mautstationen und für die Mauterhebung bei Kunden ohne Nutzervertrag verantwortlich.\n- Die Mautgesellschaften beenden die Erhebung, wenn die Darlehen zurückgezahlt sind oder der genehmigte Erhebungszeitraum endet.\n- Die Mautdienstanbieter sind private Unternehmen, die im Auftrag der Mautgesellschaften Zahlungen von Nutzern des AutoPASS-Systems einziehen.\n- Die Mautdienstanbieter sind für Nutzerverträge, den Versand von Mautboxen an die Nutzer sowie für Betreuung und Rechnungsstellung ihrer Vertragskunden verantwortlich.\n\n### 3. Das Erhebungssystem\n\n- Durchfahrten werden registriert, indem das Fahrzeug über seine Mautbox erkannt wird, oder bei Fahrzeugen ohne Nutzervertrag über ein Foto des Kennzeichens.\n- Die Durchfahrten werden an einen Mautdienstanbieter übermittelt, der Nutzern mit Vertrag eine Rechnung stellt. Die Mautgesellschaften stellen Nutzern ohne Vertrag eine Rechnung."
+    },
+    {
+      "heading": "Fakten",
+      "body": "- Alle Mautstationen in Norwegen sind automatisch.\n- Es gibt mehrere Arten von Mautprojekten:\n  - auf Straßenabschnitten\n  - Projekte, die eine Fähre ersetzen\n  - als Teil städtischer Verkehrspakete\n\n- In Städten gibt es nur wenige Mautstationen, auf Straßen außerhalb und zwischen Städten werden sie aber häufig eingesetzt.\n- Die Maut kann nach, während oder vor dem Bau eines Mautprojekts erhoben werden (nachträgliche, parallele und vorgezogene Erhebung).\n- Mautboxen von zugelassenen Mautdienstanbietern können an allen automatischen Mautstationen und auf einigen Fährstrecken in Norwegen zum Bezahlen des Fährtickets verwendet werden. Auf [autopassferje.no](https://autopassferje.no/) sehen Sie, für welche Fährstrecken das gilt.\n  Auf Fähren gibt es zwei Arten der AutoPASS-Zahlung, entweder mit einer AutoPASS-Mautbox oder mit einer AutoPASS-Fährkarte, je nach Fährverbindung.\n\nMehr über die Ergebnisse des Systems finden Sie auf der Seite [Jahresberichte (auf Norwegisch)](https://www.autopass.no/no/bompengebransjen/arsrapporter/)."
+    }
+  ],
+  "contacts": [
+    {
+      "role": "Vom Verkehrsministerium beauftragt, das AutoPASS-System zu verwalten, die Beteiligten zu beaufsichtigen und Streitigkeiten zwischen ihnen zu klären. Dazu gehören die Koordinierung in AutoPASS Samvirke und der Betrieb des zentralen technischen Systems."
+    },
+    {
+      "name": "Die Mautgesellschaften",
+      "role": "In Norwegen gibt es fünf Mautgesellschaften im Besitz der Provinzen. Sie sind für die Finanzierung mautfinanzierter Straßenprojekte, für Bau und Betrieb der Mautstationen und für die Mauterhebung bei Kunden ohne Nutzervertrag verantwortlich. Sie stellen Nutzern ohne Vertrag eine Rechnung."
+    },
+    {
+      "name": "Die Mautdienstanbieter",
+      "role": "Private Unternehmen, die im Auftrag der Mautgesellschaften Zahlungen von Nutzern des AutoPASS-Systems einziehen. Sie sind für Nutzerverträge, den Versand von Mautboxen sowie für Betreuung und Rechnungsstellung ihrer Vertragskunden verantwortlich."
+    }
+  ]
+}

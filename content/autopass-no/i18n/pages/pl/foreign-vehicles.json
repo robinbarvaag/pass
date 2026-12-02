@@ -1,0 +1,32 @@
+{
+  "slug": "pojazdy-zagraniczne",
+  "title": "Pojazdy zagraniczne",
+  "lead": null,
+  "sections": [
+    {
+      "heading": "Jeździsz po Norwegii pojazdem zarejestrowanym za granicą?",
+      "body": "Wszystkie pojazdy muszą płacić opłaty drogowe w Norwegii. Pamiętaj, że dla pojazdów cięższych niż 3500 kg obowiązują szczególne przepisy. Więcej informacji znajdziesz w sekcji [obowiązkowy transponder dla wszystkich ciężkich pojazdów użytkowych](https://www.autopass.no/en/user/compulsory-tag/)."
+    },
+    {
+      "heading": "Opłata za ustalenie właściciela",
+      "body": "Jako kierowca możesz zostać obciążony opłatą za sprawdzenie danych właściciela pojazdu w publicznym rejestrze pojazdów twojego kraju. Opłata pokrywa tylko rzeczywisty koszt sprawdzenia i jest wyszczególniona na fakturze.\n\nObecnie obowiązują następujące opłaty za ustalenie właściciela (stan na 1 maja 2025 r.):\n\n- Austria: 14,00 EUR\n- Niemcy: 5,10 EUR\n- Polska: 47,40 PLN\n- Hiszpania: 8,67 EUR\n\nMożesz uniknąć tej opłaty, jeśli założysz konto w [Epass24](https://www.epass24.com/customer-support) albo [zawrzesz umowę AutoPASS](https://www.autopass.no/en/user/contact-a-toll-service-provider/). Umowa AutoPASS daje zniżki na przejazdy i może być wygodniejsza, jeśli często jeździsz po Norwegii."
+    },
+    {
+      "heading": "Opcja 1: umowa użytkownika",
+      "body": "Zawrzyj umowę użytkownika z [dostawcą usług opłat drogowych](https://www.autopass.no/en/user/contact-a-toll-service-provider/) i odbierz transponder pocztą.\n\nTransponder należy zamontować od wewnątrz na przedniej szybie pojazdu. Otrzymasz 20 % zniżki na każdy przejazd i [inne zniżki](https://www.autopass.no/en/user/rates-and-discounts/). Zapłacisz właściwą stawkę zależną od danych ekologicznych pojazdu (diesel, benzyna, pojazd zeroemisyjny itd.).\n\nJeśli wybierzesz tę opcję, wybierz jednego z dostawców usług z tej listy: [https://www.autopass.no/en/user/contact-a-toll-service-provider/](https://www.autopass.no/en/user/contact-a-toll-service-provider/). Przy zawieraniu umowy użytkownika dostawca zarejestruje też dane ekologiczne twojego samochodu.\n\nUwaga:\nNa granicy norweskiej nie można otrzymać transpondera dla pojazdów lekkich do 3500 kg. Zamów go z odpowiednim wyprzedzeniem przed wyjazdem do Norwegii."
+    },
+    {
+      "heading": "Opcja 2: rejestracja w Epass24",
+      "body": "Zarejestruj pojazd w Epass24 i jeźdź bez transpondera.\n\nNie dostaniesz zniżek, ale w miastach z opłatami ekologicznymi zapłacisz właściwą stawkę zależną od danych ekologicznych pojazdu.\n\n[Rejestr ekologiczny – Epass24](https://www.epass24.com/da/faq/environmental-register/)\n\n### Kontakt z Epass24\n\nJeśli potrzebujesz pomocy, skontaktuj się z [https://www.epass24.com/customer-support](https://www.epass24.com/customer-support)\n– obsługa klienta w większości języków europejskich.\n\nTelefon: +46 8 44 68 00 00\ne-mail: [en@epass24.com](mailto:en@epass24.com)\n\nJeśli uważasz, że opłata drogowa jest nieprawidłowa, złóż odwołanie tutaj: [https://www.epass24.com/appeal/](https://www.epass24.com/appeal/)\n\nInformacje w innych językach:\n\n- [Francuski](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---fransk.pdf)\n- [Polski](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---polsk.pdf)\n- [Rumuński](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---rumensk.pdf)\n- [Hiszpański](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---spansk.pdf)\n- [Niemiecki](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---tysk.pdf)\n- [Ukraiński](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---ukrainsk.pdf)"
+    }
+  ],
+  "contacts": [
+    {
+      "role": "Zarejestruj pojazd w Epass24 i jeźdź bez transpondera (bez zniżek; właściwa stawka ekologiczna w miastach z opłatami ekologicznymi). Rejestracja pozwala uniknąć opłaty za ustalenie właściciela. Obsługa klienta w większości języków europejskich. Odwołania, jeśli uważasz, że opłata jest nieprawidłowa."
+    },
+    {
+      "name": "Dostawca usług opłat drogowych",
+      "role": "Zawrzyj umowę użytkownika i odbierz transponder pocztą. 20 % zniżki na każdy przejazd; dostawca rejestruje dane ekologiczne samochodu."
+    }
+  ]
+}

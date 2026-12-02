@@ -1,0 +1,25 @@
+{
+  "slug": "payment",
+  "title": "Payment",
+  "lead": null,
+  "sections": [
+    {
+      "heading": null,
+      "body": "The public road network in Norway is partly financed by road tolls. The rate you are charged when you pass a toll point (toll station) depends on the type of vehicle, the time of day and more. Choose a category for more information.\n\n[Foreign vehicles](https://www.autopass.no/en/user/foreign-vehicles-2/)\n\n[Heavy vehicles (over 3.5 tonnes)](https://www.autopass.no/no/kunde/obligatoriskbrikke/)"
+    },
+    {
+      "heading": "Payment for Norwegian vehicles",
+      "body": "### With a toll tag\n\nAn agreement with an AutoPASS toll service provider gives you access to discount schemes and monthly caps on the number of paid passages. With a user agreement and toll tag, you get the invoice from the toll service provider you signed the agreement with. Your toll passages are registered on your agreement automatically.\n\nIf you have questions about your agreement, your invoice or anything else about your customer relationship, contact the [toll service provider](https://www.autopass.no/no/kunde/kontakt-et-utstederselskap/) you have an agreement with.\n\n### Without a toll tag\n\nPayment for toll passages is governed by law through the payment regulations. If you drive without a toll tag agreement, a photo is taken of the car's registration number. You get an invoice by post for the ordinary toll charge, with no fee, from [the toll company that owns the toll station you passed.](https://www.autopass.no/no/kunde/kontakt-et-bompengeselskap/)"
+    }
+  ],
+  "contacts": [
+    {
+      "name": "The toll service provider you have an agreement with",
+      "role": "Sends the invoice to you if you have a user agreement and toll tag. Contact them about your agreement, your invoice or your customer relationship."
+    },
+    {
+      "name": "The toll company that owns the toll station you passed",
+      "role": "Sends an invoice by post for the ordinary toll charge, with no fee, when you drive without a toll tag agreement."
+    }
+  ]
+}

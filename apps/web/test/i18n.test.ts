@@ -2,18 +2,23 @@ import { describe, expect, it } from "vitest";
 import { fallbackLang, localePath, notFoundText, noticeToneLabels, t } from "@/lib/i18n";
 
 describe("fallbackLang", () => {
-  it("is undefined where the interface strings are translated", () => {
-    expect(fallbackLang("nb")).toBeUndefined();
-    expect(fallbackLang("en")).toBeUndefined();
+  it("is undefined for every site language: each has its own interface strings", () => {
+    for (const locale of ["nb", "en", "es", "de", "pl"]) {
+      expect(fallbackLang(locale)).toBeUndefined();
+    }
   });
 
-  it("is nb where they fall back, and for anything that is not a locale", () => {
-    for (const locale of ["es", "de", "pl", "xx", ""]) expect(fallbackLang(locale)).toBe("nb");
+  it("is nb for anything that is not a locale", () => {
+    for (const locale of ["xx", "", "nn", "EN"]) expect(fallbackLang(locale)).toBe("nb");
   });
 
-  it("agrees with t(): a fallback locale gets the bokmål strings", () => {
-    expect(t("de").menu).toBe(t("nb").menu);
-    expect(t("en").menu).not.toBe(t("nb").menu);
+  it("agrees with t(): every locale gets its own strings, a non-locale gets bokmål", () => {
+    expect(t("nb").menu).toBe("Meny");
+    expect(t("en").menu).toBe("Menu");
+    expect(t("es").menu).toBe("Menú");
+    expect(t("de").menu).toBe("Menü");
+    expect(t("pl").skip).toBe("Przejdź do treści głównej");
+    expect(t("xx")).toBe(t("nb"));
   });
 });
 

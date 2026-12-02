@@ -1,0 +1,31 @@
+{
+  "slug": "derecho-de-reclamacion",
+  "title": "Reclamaciones",
+  "lead": null,
+  "sections": [
+    {
+      "heading": "Reclamaciones para vehículos ligeros",
+      "body": "Una reclamación por un error en una factura debe enviarse por escrito a quien le envió la factura. Puede ser un proveedor de servicios de peaje o una empresa de peaje. Si tiene contrato con un proveedor de servicios de peaje, ese contrato regula la relación entre usted y la empresa.\n\nLos pasos sueltos de vehículos sin contrato los factura la empresa de peaje propietaria del punto de peaje por el que ha pasado. En ese caso, la relación entre usted y la empresa se rige por el reglamento sobre el pago de peajes. Los litigios entre un proveedor o una empresa de peaje y un cliente sobre una factura siguen las normas de mediación y procedimiento civil de la Ley de Litigios noruega (tvisteloven).\n\nLas solicitudes de exención deben enviarse a una empresa de peaje, que decide si se concede la exención. Puede recurrir esa decisión ante Vegdirektoratet (la Dirección Noruega de Carreteras)."
+    },
+    {
+      "heading": "Reclamaciones por sanciones a vehículos pesados",
+      "body": "Encontrará información sobre [controles, sanciones y reclamaciones relacionadas con el dispositivo de peaje obligatorio en la web de Statens vegvesen (en noruego).](https://www.vegvesen.no/kjoretoy/yrkestransport/bombrikke/)"
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Proveedor de servicios de peaje o empresa de peaje (quien le envió la factura)",
+      "role": "Recibe las reclamaciones por escrito sobre errores en una factura."
+    },
+    {
+      "name": "La empresa de peaje propietaria del punto de peaje",
+      "role": "Factura los pasos sueltos de vehículos sin contrato. Decide sobre las solicitudes de exención."
+    },
+    {
+      "role": "Instancia de recurso contra la decisión de la empresa de peaje sobre una exención."
+    },
+    {
+      "role": "Información sobre controles, sanciones y reclamaciones relacionadas con el dispositivo de peaje obligatorio (vehículos pesados)."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "prawo-do-reklamacji",
+  "title": "Reklamacje",
+  "lead": null,
+  "sections": [
+    {
+      "heading": "Reklamacje dotyczące pojazdów lekkich",
+      "body": "Reklamację dotyczącą błędu w fakturze wyślij na piśmie do tego, kto wystawił ci fakturę. Jest to dostawca usług opłat drogowych albo operator opłat drogowych. Jeśli masz umowę z dostawcą usług, to ta umowa reguluje relację między tobą a firmą.\n\nPojedyncze przejazdy pojazdów bez umowy fakturuje operator opłat drogowych, do którego należy punkt poboru opłat na trasie przejazdu. W takim przypadku relację między tobą a firmą reguluje rozporządzenie o płatnościach za opłaty drogowe. Spory prawne między dostawcą usług lub operatorem a klientem dotyczące faktury podlegają przepisom norweskiej ustawy o sporach (tvisteloven) o mediacji i postępowaniu cywilnym.\n\nWniosek o zwolnienie wyślij do operatora opłat drogowych, który decyduje, czy zwolnienie można przyznać. Od takiej decyzji możesz się odwołać do Vegdirektoratet (Norweskiej Dyrekcji Dróg Publicznych)."
+    },
+    {
+      "heading": "Odwołanie od opłaty karnej dla pojazdów ciężkich",
+      "body": "Informacje o [kontrolach, opłatach karnych i odwołaniach dotyczących obowiązkowego transpondera znajdziesz na stronie Statens vegvesen (po norwesku).](https://www.vegvesen.no/kjoretoy/yrkestransport/bombrikke/)"
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Dostawca usług lub operator opłat drogowych (ten, kto wystawił ci fakturę)",
+      "role": "Przyjmuje pisemne reklamacje dotyczące błędów w fakturze."
+    },
+    {
+      "name": "Operator opłat drogowych, do którego należy punkt poboru opłat",
+      "role": "Fakturuje pojedyncze przejazdy pojazdów bez umowy. Rozpatruje wnioski o zwolnienie."
+    },
+    { "role": "Organ odwoławczy od decyzji operatora opłat drogowych w sprawie zwolnienia." },
+    {
+      "role": "Informacje o kontrolach, opłatach karnych i odwołaniach dotyczących obowiązkowego transpondera (pojazdy ciężkie)."
+    }
+  ]
+}

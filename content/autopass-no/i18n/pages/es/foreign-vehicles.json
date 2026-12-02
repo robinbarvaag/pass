@@ -1,0 +1,32 @@
+{
+  "slug": "vehiculos-extranjeros",
+  "title": "Vehículos extranjeros",
+  "lead": null,
+  "sections": [
+    {
+      "heading": "¿Conduce en Noruega un vehículo matriculado en el extranjero?",
+      "body": "Todos los vehículos deben pagar peajes en Noruega. Tenga en cuenta que hay normas especiales para los vehículos de más de 3500 kg. Encontrará más información en [dispositivo de peaje obligatorio para todos los vehículos comerciales pesados](https://www.autopass.no/en/user/compulsory-tag/)."
+    },
+    {
+      "heading": "Tasa de consulta",
+      "body": "Como conductor, se le puede cobrar una tasa por consultar los datos del propietario del vehículo en el registro público de vehículos de su país. La tasa solo cubre el coste real de la consulta y aparece detallada en la factura.\n\nActualmente se cobran las siguientes tasas de consulta (vigentes desde el 1 de mayo de 2025):\n\n- Austria: 14,00 EUR\n- Alemania: 5,10 EUR\n- Polonia: 47,40 PLN\n- España: 8,67 EUR\n\nPuede evitar la tasa de consulta si se registra en [Epass24](https://www.epass24.com/customer-support) o [firma un contrato AutoPASS](https://www.autopass.no/en/user/contact-a-toll-service-provider/). Un contrato AutoPASS le da descuentos en los peajes y puede resultarle más práctico si conduce a menudo por Noruega."
+    },
+    {
+      "heading": "Opción 1: contrato de usuario",
+      "body": "Firme un contrato de usuario con un [proveedor de servicios de peaje](https://www.autopass.no/en/user/contact-a-toll-service-provider/) y reciba un dispositivo de peaje por correo.\n\nEl dispositivo de peaje debe colocarse en el interior del parabrisas del vehículo. Obtendrá un 20 % de descuento en cada paso y [otros descuentos](https://www.autopass.no/en/user/rates-and-discounts/). Se le cobrará la tarifa correcta según los datos ambientales de su vehículo (diésel, gasolina, cero emisiones, etc.).\n\nSi elige esta opción, seleccione uno de los proveedores de servicios de peaje de esta lista: [https://www.autopass.no/en/user/contact-a-toll-service-provider/](https://www.autopass.no/en/user/contact-a-toll-service-provider/). El proveedor también registrará los datos ambientales de su coche cuando firme el contrato de usuario.\n\nTenga en cuenta:\nNo es posible conseguir un dispositivo de peaje para vehículos ligeros de hasta 3500 kg en la frontera noruega. Debe pedirlo con suficiente antelación antes de viajar a Noruega."
+    },
+    {
+      "heading": "Opción 2: registro en Epass24",
+      "body": "Registre su vehículo en Epass24 y conduzca sin dispositivo de peaje.\n\nNo tendrá descuentos, pero en las ciudades con peajes ambientales se le cobrará la tarifa correcta según los datos ambientales de su vehículo.\n\n[Registro ambiental – Epass24](https://www.epass24.com/da/faq/environmental-register/)\n\n### Contactar con Epass24\n\nSi necesita ayuda, contacte con [https://www.epass24.com/customer-support](https://www.epass24.com/customer-support)\nque ofrece atención al cliente en la mayoría de los idiomas europeos.\n\nTeléfono: +46 8 44 68 00 00\ncorreo electrónico: [en@epass24.com](mailto:en@epass24.com)\n\nSi cree que el cobro del peaje es incorrecto, presente un recurso aquí: [https://www.epass24.com/appeal/](https://www.epass24.com/appeal/)\n\nInformación en otros idiomas:\n\n- [Francés](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---fransk.pdf)\n- [Polaco](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---polsk.pdf)\n- [Rumano](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---rumensk.pdf)\n- [Español](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---spansk.pdf)\n- [Alemán](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---tysk.pdf)\n- [Ucraniano](https://www.autopass.no/siteassets/filer-og-vedlegg/14.-oppslagsgebyr/oppslagsgebyr---ukrainsk.pdf)"
+    }
+  ],
+  "contacts": [
+    {
+      "role": "Registre su vehículo en Epass24 y conduzca sin dispositivo de peaje (sin descuentos; tarifa ambiental correcta en ciudades con peajes ambientales). El registro evita la tasa de consulta. Atención al cliente en la mayoría de los idiomas europeos. Recursos si cree que el cobro del peaje es incorrecto."
+    },
+    {
+      "name": "Proveedor de servicios de peaje",
+      "role": "Firme un contrato de usuario y reciba un dispositivo de peaje por correo. 20 % de descuento en cada paso; registra los datos ambientales del coche."
+    }
+  ]
+}

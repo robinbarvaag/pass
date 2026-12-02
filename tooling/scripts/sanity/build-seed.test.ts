@@ -11,9 +11,14 @@ describe("buildSeed", () => {
     const count = (type: string) => docs.filter((d) => d._type === type).length;
     expect(count("actor")).toBe(15);
     expect(count("task")).toBe(10);
-    expect(count("page")).toBe(10);
+    // 10 source pages, 9 in English, 4 each in es, de and pl.
+    expect(count("page")).toBe(31);
     expect(count("fritakType")).toBe(7);
     expect(count("rule")).toBe(14);
+    expect(count("notice")).toBe(5);
+    // One per translated page (10) and the fraud notice.
+    expect(count("translation.metadata")).toBe(11);
+    expect(count("glossaryTerm")).toBeGreaterThan(20);
     expect(
       ["home", "navigation", "settings", "notice-svindel-nb"].every((id) => byId.has(id)),
     ).toBe(true);
@@ -72,9 +77,9 @@ describe("buildSeed", () => {
       const calc = prices?.links.find((l) => l.route === "bompengekalkulator");
       expect(calc).toMatchObject({ _key: "bompengekalkulator", _type: "navLink" });
       expect(calc).not.toHaveProperty("target");
-      expect(calc?.label?.map((l) => l.language)).toEqual(["nb", "en"]);
+      expect(calc?.label?.map((l) => l.language)).toEqual(["nb", "en", "es", "de", "pl"]);
       expect(calc?.label?.[0]?.value).toBe("Bompengekalkulator");
-      expect(calc?.description).toHaveLength(2);
+      expect(calc?.description).toHaveLength(5);
     });
 
     it("links the calculator and the region map from the footer too", () => {

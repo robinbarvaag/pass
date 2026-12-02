@@ -1,0 +1,21 @@
+{
+  "slug": "change-of-ownership",
+  "title": "Change of car ownership: update your user agreement",
+  "lead": null,
+  "sections": [
+    {
+      "heading": "With a user agreement (toll tag)",
+      "body": "### For the seller\n\nWhen you sell a vehicle that has a toll tag and a user agreement with a toll service provider, remember to:\n\n- Cancel the user agreement\n- Remove the toll tag from the car you are selling\n\nIf you do not, you will be charged for the new owner's toll passages until the cancellation is registered. From the day you cancel your user agreement, it normally takes one to five working days before the cancellation is registered in AutoPASS Samvirke and you stop being charged for toll passages.\n\n### For the buyer\n\nWhen you buy a vehicle, you should make sure the seller has cancelled their user agreement before you take over the vehicle. If they have not, the seller can see the time, place and other information about toll passages in the user agreement until the cancellation is registered. You cannot set up a new user agreement with the same toll service provider as the seller until the seller has cancelled their agreement."
+    },
+    {
+      "heading": "Without a user agreement (no toll tag)",
+      "body": "A change of car ownership is registered in the Norwegian Vehicle Register when all parties have signed the notice of sale. This means the seller is responsible until it is registered, and the buyer is responsible once the buyer is registered as the owner. The buyer therefore pays for all toll passages from the time the buyer is registered as the owner."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Toll service provider",
+      "role": "The seller must cancel the user agreement. The buyer cannot set up a new user agreement with the same toll service provider as the seller until the seller has cancelled their agreement."
+    }
+  ]
+}
