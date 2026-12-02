@@ -43,6 +43,7 @@
         "@autopass/cms": "workspace:*",
         "@autopass/core": "workspace:*",
         "@autopass/tokens": "workspace:*",
+        "@autopass/toll-engine": "workspace:*",
         "@autopass/translate": "workspace:*",
         "@autopass/ui": "workspace:*",
         "next": "16.4.6",
@@ -130,6 +131,15 @@
         "vitest": "catalog:",
       },
     },
+    "packages/toll-engine": {
+      "name": "@autopass/toll-engine",
+      "version": "0.0.0",
+      "devDependencies": {
+        "@autopass/config": "workspace:*",
+        "typescript": "catalog:",
+        "vitest": "catalog:",
+      },
+    },
     "packages/translate": {
       "name": "@autopass/translate",
       "version": "0.0.0",
@@ -181,6 +191,7 @@
       "version": "0.0.0",
       "dependencies": {
         "@autopass/core": "workspace:*",
+        "@autopass/toll-engine": "workspace:*",
         "@sanity/client": "8.17.0",
         "lexorank": "1.0.5",
       },
@@ -237,6 +248,8 @@
     "@autopass/scripts": ["@autopass/scripts@workspace:tooling/scripts"],
 
     "@autopass/tokens": ["@autopass/tokens@workspace:packages/tokens"],
+
+    "@autopass/toll-engine": ["@autopass/toll-engine@workspace:packages/toll-engine"],
 
     "@autopass/translate": ["@autopass/translate@workspace:packages/translate"],
 

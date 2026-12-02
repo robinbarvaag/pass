@@ -5,7 +5,15 @@ import { LOCALES } from "../languages";
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /** First path segments the app or proxy owns. A page with one of these would never be reached. */
-export const RESERVED_SLUGS = new Set<string>([...LOCALES, "studio", "api", "_next", "_vercel"]);
+export const RESERVED_SLUGS = new Set<string>([
+  ...LOCALES,
+  "studio",
+  "api",
+  "_next",
+  "_vercel",
+  // Routes the app serves itself.
+  "bompengekalkulator",
+]);
 
 // Tasks and reference pages share one URL namespace per language: /<slug> (nb) and /<lang>/<slug>.
 // Every variant of the edited document (published, draft, release versions) is excluded.

@@ -1,0 +1,28 @@
+/* /bompengekalkulator. Only --ds-* tokens (ADR 0004). Same layer as site.css; the calculator's
+   own patterns live in @autopass/ui (calculator.css). */
+@layer pass-site {
+  .site-calc {
+    padding-block: var(--ds-size-8) var(--ds-size-15);
+  }
+
+  .site-calc__sketch {
+    margin: 0;
+  }
+
+  .site-calc__passages {
+    display: grid;
+    gap: var(--ds-size-4);
+
+    & > h2 {
+      margin: 0;
+      color: var(--ds-color-accent-text-default);
+    }
+  }
+
+  .site-calc__routes {
+    display: grid;
+    gap: var(--ds-size-2);
+    margin: 0;
+    padding-inline-start: var(--ds-size-5);
+  }
+}
