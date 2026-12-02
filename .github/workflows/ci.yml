@@ -1,0 +1,82 @@
+# CI gates (PLAN §3.12, K39): Biome, typecheck, Vitest, build (web + Storybook), Playwright + axe.
+# Secrets: SANITY_PROJECT_ID, SANITY_DATASET, SANITY_API_READ_TOKEN (see AGENTS.md, «CI»).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SANITY_PROJECT_ID: ${{ secrets.SANITY_PROJECT_ID }}
+  SANITY_DATASET: ${{ secrets.SANITY_DATASET }}
+  SANITY_API_READ_TOKEN: ${{ secrets.SANITY_API_READ_TOKEN }}
+  NEXT_TELEMETRY_DISABLED: "1"
+  TURBO_TELEMETRY_DISABLED: "1"
+
+jobs:
+  check:
+    name: Check, build and e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          # The "packageManager" field (bun@x.y.z) is the one source of the Bun version.
+          bun-version-file: package.json
+
+      # Playwright runs with Node, never Bun (PLAN §8.1). Matches "engines" in package.json.
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Biome, typecheck and tests
+        run: bun run check
+
+      # turbo build also builds the Storybook handbook (apps/handbook "build").
+      - name: Build (web and Storybook)
+        run: bun run build
+
+      - name: Install Chromium for Playwright
+        working-directory: apps/web
+        run: node ./node_modules/@playwright/test/cli.js install --with-deps chromium
+
+      - name: Start the production server
+        working-directory: apps/web
+        run: |
+          nohup bun run start -- --port 3100 > next-start.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf -o /dev/null http://localhost:3100/ && exit 0
+            sleep 2
+          done
+          cat next-start.log
+          exit 1
+
+      - name: E2E (Playwright + axe)
+        working-directory: apps/web
+        env:
+          E2E_BASE_URL: http://localhost:3100
+        run: node ./node_modules/@playwright/test/cli.js test
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: playwright-report
+          path: |
+            apps/web/playwright-report/
+            apps/web/test-results/
+            apps/web/next-start.log
+          retention-days: 14

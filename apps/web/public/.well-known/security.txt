@@ -1,0 +1,8 @@
+# security.txt for autopass.no (RFC 9116).
+#
+# PLASSHOLDER: Kunden setter riktig kontaktadresse for sikkerhetshenvendelser før
+# lansering. Adressen under er bevisst ugyldig (.invalid) og skal ikke brukes.
+# Når Contact settes, fornyes også Expires (høyst ett år fram).
+Contact: mailto:security@example.invalid
+Expires: 2027-12-01T23:00:00.000Z
+Preferred-Languages: no, en

@@ -24,6 +24,12 @@ Bun-workspaces, Turborepo, Biome, TypeScript 6, Vitest, Next.js 16 (cacheCompone
 - `bun run e2e`: Playwright + axe mot nettstedet (`apps/web/e2e`, 390/820/1440 og uten JS). Bruker serveren på :3000 (eller starter `bun run dev`), `E2E_BASE_URL` for en annen. Kjøres med Node, ikke Bun, og er ikke med i `check`. Første gang: `bunx playwright install chromium`. Start dev-serveren på nytt etter `bun install`.
 - Etter produksjonsdeploy: `bun run --cwd apps/web studio:register` (registrerer Studio og deployer skjemaet). Ikke `sanity deploy` uten `--external`.
 
+## CI
+- `.github/workflows/ci.yml` kjører på pull request og push til `main`: `bun install --frozen-lockfile`, `bun run check`, `bun run build` (Turbo, bygger også Storybook) og Playwright + axe mot `next start` på :3100. Rapporten lastes opp når noe feiler.
+- GitHub-secrets: `SANITY_PROJECT_ID`, `SANITY_DATASET` og `SANITY_API_READ_TOKEN`.
+- Slik kjører du det lokalt: `bun run check`, `bun run build`, så `bun run --cwd apps/web start -- --port 3100` og `E2E_BASE_URL=http://localhost:3100 bun run e2e`. Stopp serveren etterpå.
+- Sikkerhetsheaderne (CSP, HSTS, Permissions-Policy) ligger i `apps/web/next.config.ts` (ADR 0015). `/.well-known/security.txt` har en plassholderadresse som kunden må bytte ut.
+
 ## Struktur
 - `apps/web`: nettsted + Studio. UI bare fra `@autopass/ui`, Sanity bare via `@autopass/cms`.
 - `apps/handbook`: Storybook. `bunx storybook build -o storybook-static` må gå gjennom.

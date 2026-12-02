@@ -4,8 +4,9 @@ import { isAuthorized, unauthorizedResponse } from "./lib/site-gate";
 
 const PREFIXED = new Set(["en", "es", "de", "pl"]);
 
-// Signed by Sanity (SANITY_REVALIDATE_SECRET); the webhook cannot send a site password.
-const GATE_EXEMPT = new Set(["/api/revalidate", "/robots.txt"]);
+// The webhook is signed by Sanity (SANITY_REVALIDATE_SECRET) and cannot send a site password.
+// robots.txt and security.txt (RFC 9116) are public by nature.
+const GATE_EXEMPT = new Set(["/api/revalidate", "/robots.txt", "/.well-known/security.txt"]);
 
 function isUnderSegment(pathname: string, segment: string): boolean {
   return pathname === segment || pathname.startsWith(`${segment}/`);
