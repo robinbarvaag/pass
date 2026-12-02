@@ -18,8 +18,13 @@ import {
   SearchAskField,
   SiteFooter,
 } from "../src/frame";
+import {
+  ILLUSTRATION_NAMES,
+  Illustration,
+  type IllustrationName,
+} from "../src/illustrations/illustration";
 import { PrikkenIcon } from "../src/patterns/prikken-icon";
-import { TaskTile } from "../src/patterns/task-grid";
+import { TASK_ILLUSTRATIONS, TaskGrid, TaskTile } from "../src/patterns/task-grid";
 import { expectNoAxeViolations } from "./a11y";
 
 describe("TaskTile (egenart)", () => {
@@ -46,6 +51,43 @@ describe("TaskTile (egenart)", () => {
     );
     expect(container.querySelectorAll(".pass-task-tile__arcs path")).toHaveLength(3);
     await expectNoAxeViolations(container);
+  });
+
+  it("makes the first tasks top tasks with their illustration instead of the icon", async () => {
+    const task = (id: string, icon: "receipt" | "map-pin" | "tag", spot: IllustrationName) => ({
+      id,
+      href: `/${id}`,
+      title: id,
+      icon: <PrikkenIcon name={icon} />,
+      illustration: <Illustration name={spot} />,
+    });
+    const { container } = render(
+      <TaskGrid
+        featured={2}
+        tasks={[
+          task("faktura", "receipt", "faktura"),
+          task("postnummer", "map-pin", "postnummer"),
+          task("brikke", "tag", "brikke"),
+        ]}
+      />,
+    );
+    const items = [...container.querySelectorAll(".pass-task-grid > li")];
+    expect(items.map((li) => li.hasAttribute("data-featured"))).toEqual([true, true, false]);
+    // Top task: illustration, no icon and no corner arcs (the illustration lights its own signal).
+    expect(items[0]?.querySelector(".pass-task-tile__spot svg")).not.toBeNull();
+    expect(items[0]?.querySelector(".pass-task-tile__icon")).toBeNull();
+    expect(items[0]?.querySelector(".pass-task-tile__arcs")).toBeNull();
+    // Other tasks keep the icon and never show the illustration.
+    expect(items[2]?.querySelector(".pass-task-tile__icon")).not.toBeNull();
+    expect(items[2]?.querySelector(".pass-task-tile__spot")).toBeNull();
+    expect(screen.getAllByRole("link")).toHaveLength(3);
+    await expectNoAxeViolations(container);
+  });
+
+  it("maps every illustrated task icon to an existing illustration", () => {
+    for (const spot of Object.values(TASK_ILLUSTRATIONS)) {
+      expect(ILLUSTRATION_NAMES).toContain(spot);
+    }
   });
 
   it("marks a fallback-language tile with lang and hreflang (WCAG 3.1.2)", () => {

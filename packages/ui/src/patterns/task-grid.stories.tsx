@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Illustration } from "../illustrations/illustration";
 import { PrikkenIcon } from "./prikken-icon";
 import { type Task, TaskGrid, TaskTile } from "./task-grid";
 
@@ -10,6 +11,7 @@ const homeTasks: Task[] = [
     title: "Jeg har fått en faktura",
     description: "Hvem sendte den, og hvordan betaler du?",
     icon: <PrikkenIcon name="receipt" />,
+    illustration: <Illustration name="faktura" />,
   },
   {
     id: "finn-selskap",
@@ -17,6 +19,7 @@ const homeTasks: Task[] = [
     title: "Finn ditt bompengeselskap",
     description: "Skriv postnummeret ditt",
     icon: <PrikkenIcon name="map-pin" />,
+    illustration: <Illustration name="postnummer" />,
   },
   {
     id: "brikke",
@@ -80,6 +83,19 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const AlleOppgaver: Story = { name: "Alle åtte oppgaver" };
+
+/**
+ * De to vanligste oppgavene (`featured={2}`) får brede fliser med spot-illustrasjonen. På bred
+ * skjerm deler de første rad, og de seks andre står tre i bredden. Rekkefølgen bestemmer hvilke
+ * som er toppoppgaver: vanligste først (P2).
+ */
+export const Toppoppgaver: Story = { args: { featured: 2 } };
+
+export const ToppoppgaverMobil: Story = {
+  name: "Toppoppgaver mobil",
+  args: { featured: 2 },
+  globals: { viewport: { value: "mobil", isRotated: false } },
+};
 
 export const Mobil: Story = {
   globals: { viewport: { value: "mobil", isRotated: false } },

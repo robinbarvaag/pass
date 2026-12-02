@@ -66,6 +66,65 @@
     }
   }
 
+  /* Top tasks (TaskGrid featured): two top tasks share the first row. On a wide board (six
+     tracks) the rest go three across, so 2 + 6 tasks fill whole rows; on a medium board everything
+     goes two across; on a narrow one, one. The board, not the viewport, decides. */
+  .pass-task-board {
+    container-type: inline-size;
+  }
+
+  .pass-task-grid[data-featured] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @container (inline-size >= 40rem) {
+    .pass-task-grid[data-featured] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container (inline-size >= 60rem) {
+    .pass-task-grid[data-featured] {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+
+      & > li {
+        grid-column: span 2;
+      }
+
+      & > li[data-featured] {
+        grid-column: span 3;
+      }
+    }
+  }
+
+  /* A top task: text left, spot illustration right, on signal ice. The illustration's own
+     signal lights up on hover and focus (illustrations.css), so the tile has no corner arcs. */
+  .pass-task-tile.ds-card[data-featured] {
+    align-items: center;
+    gap: var(--ds-size-6);
+    padding: var(--ds-size-8);
+    background: var(--ds-color-signal-background-tinted);
+
+    &:hover {
+      background: var(--ds-color-signal-surface-tinted);
+    }
+
+    &:active {
+      background: var(--ds-color-signal-surface-hover);
+    }
+
+    & .pass-task-tile__text {
+      flex: 1;
+      gap: var(--ds-size-2);
+    }
+  }
+
+  .pass-task-tile__spot {
+    flex: none;
+    /* Grows with the tile (cqi: the li container), from phone to two-across desktop. */
+    inline-size: clamp(6rem, 32cqi, 11rem);
+  }
+
   .pass-task-tile.ds-card {
     position: relative;
     overflow: hidden;

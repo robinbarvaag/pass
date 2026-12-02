@@ -53,9 +53,13 @@ const PATHS = {
       <path d="M8 11h.01M10.5 11h.01M13 11h.01" />
     </>
   ),
+  // Frontal, like the car in the illustrations: windscreen, body, headlights and two tyres.
   car: (
     <>
-      <path d="M4 9h12l-3-3M18 15H6l3 3" />
+      <path d="M6.5 11l1.3-3.9A1.6 1.6 0 0 1 9.3 6h5.4a1.6 1.6 0 0 1 1.5 1.1L17.5 11" />
+      <rect x="4" y="11" width="16" height="6" rx="2" />
+      <path d="M7 14h1.5M15.5 14H17" />
+      <path d="M6.5 17v2.5M17.5 17v2.5" />
     </>
   ),
   truck: (
@@ -86,7 +90,7 @@ const TONES = {
   globe: <circle cx="11" cy="13" r="8" />,
   scale: <path d="M4 6h13v10H9l-5 4z" />,
   chat: <path d="M4 6h13v10H9l-5 4z" />,
-  car: <circle cx="11" cy="12" r="6.5" />,
+  car: <path d="M6.5 11l1.3-3.9A1.6 1.6 0 0 1 9.3 6h5.4a1.6 1.6 0 0 1 1.5 1.1L17.5 11z" />,
   truck: <path d="M3 7h10v9H3z" />,
   coins: <path d="M4 7v8c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V7c0-1.4-2.7-2.5-6-2.5S4 5.6 4 7z" />,
 } satisfies Record<keyof typeof PATHS, ReactNode>;
