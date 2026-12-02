@@ -47,6 +47,10 @@ test("5003 from the home page ends on Ferde's card", async ({ page }) => {
   await expect(field).toHaveAttribute("autocomplete", "postal-code");
   await expect(field).toHaveAttribute("maxlength", "4");
   await expect(field).not.toHaveAttribute("aria-invalid", "true");
+  // No postcode at hand: the map of the toll companies' regions (Postnr.dc.html).
+  await expect(
+    page.getByRole("main").getByRole("link", { name: /^Vet du ikke postnummeret\?/ }),
+  ).toHaveAttribute("href", "/bompengeselskap-kart");
   await audit(page);
 
   await enterPostcode(page, "5003");
@@ -56,8 +60,10 @@ test("5003 from the home page ends on Ferde's card", async ({ page }) => {
   await expect(page.getByRole("main").getByText(/Full signal/)).toBeVisible();
   expect(await stepSignal(page)).toEqual({ current: 2, total: 2 });
 
-  const card = page.getByRole("region", { name: "Ferde" });
-  await expect(card.getByRole("heading", { name: "Ferde", level: 2 })).toBeVisible();
+  // Ditt kort carries the page's h1 (Kort.dc.html); the logo names the company in the band.
+  const card = page.getByRole("region", { name: "Ferde kan hjelpe deg" });
+  await expect(card.getByRole("heading", { name: "Ferde kan hjelpe deg", level: 1 })).toBeVisible();
+  await expect(card.getByRole("img", { name: /Ferde/ })).toBeVisible();
   await expect(card.getByText(/Bergen kommune/)).toBeVisible();
 
   // The handoff: one external link in the same tab, announced by HandoffNotice (P8).
@@ -71,6 +77,14 @@ test("5003 from the home page ends on Ferde's card", async ({ page }) => {
   expect(targetAttr === null || targetAttr === "_self" || /noopener/.test(rel)).toBe(true);
   expect(targetAttr).not.toBe("_blank");
   await expect(card.getByText("Du forlater autopass.no og går til ferde.no.")).toBeVisible();
+
+  // «Dine svar» repeats the answer in words, with a way back to change it.
+  const answers = page.getByRole("region", { name: "Dine svar" });
+  await expect(answers.getByText("5003 Bergen")).toBeVisible();
+  await expect(answers.getByRole("link", { name: /^Endre\W+Postnummer$/ })).toHaveAttribute(
+    "href",
+    START,
+  );
 
   // «Feil selskap?» and the back link both lead back to the postcode step.
   await expect(card.getByRole("link", { name: "Feil selskap?" })).toHaveAttribute("href", START);

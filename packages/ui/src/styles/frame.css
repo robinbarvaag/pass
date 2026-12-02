@@ -1066,12 +1066,11 @@
     color: var(--ds-color-neutral-text-default);
   }
 
+  /* The inner element is also .pass-container (layout.css), so the footer shares the page edge. */
   .pass-footer__inner {
     display: grid;
     gap: var(--ds-size-8);
-    max-inline-size: 77.5rem;
-    margin-inline: auto;
-    padding: var(--ds-size-10) var(--ds-size-6);
+    padding-block: var(--ds-size-10);
   }
 
   .pass-footer__main {

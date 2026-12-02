@@ -69,6 +69,14 @@ const nb = {
     heading: "Prisen kommer her",
     text: "Velg fra og til, og trykk «Regn ut bompenger». Eller prøv en av disse turene:",
   },
+  /** The door from the home page (PLAN §6.2, item 5). */
+  teaser: {
+    eyebrow: "Bompengekalkulator",
+    heading: "Hva koster turen?",
+    text: "Velg hvor du kjører fra og til, og se prisen med og uten brikke, bomstasjon for bomstasjon.",
+    action: "Regn ut turen",
+    examples: "Prøv for eksempel:",
+  },
   arrow: "til",
   routeName: (from: string, to: string) => `${from} – ${to}`,
   withAgreement: "med brikke og avtale",
@@ -83,7 +91,9 @@ const nb = {
   departs: (when: string) => `Avreise ${when}`,
   noStations: {
     label: "Ingen bomstasjoner på denne strekningen",
-    text: "Ruten vi har regnet ut passerer ingen bomstasjoner som tar betalt i denne retningen. Andre veier kan ha bomstasjoner.",
+    eyebrow: "Godt å vite",
+    fact: "En annen vei kan koste",
+    text: "Ruten vi har regnet ut, passerer ingen bomstasjoner som tar betalt i denne retningen. Kjører du en annen vei eller motsatt vei, kan du passere bomstasjoner.",
   },
   savings: {
     eyebrow: "Spar med avtale",
@@ -196,6 +206,13 @@ const en: CalculatorStrings = {
     heading: "The price will appear here",
     text: "Choose from and to, then press «Calculate tolls». Or try one of these trips:",
   },
+  teaser: {
+    eyebrow: "Toll calculator",
+    heading: "What does the trip cost?",
+    text: "Choose where you drive from and to, and see the price with and without a tag, toll station by toll station.",
+    action: "Calculate your trip",
+    examples: "Try for example:",
+  },
   arrow: "to",
   withAgreement: "with tag and agreement",
   withoutAgreement: "without agreement",
@@ -207,7 +224,9 @@ const en: CalculatorStrings = {
   departs: (when) => `Departure ${when}`,
   noStations: {
     label: "No toll stations on this route",
-    text: "The route we calculated passes no toll stations that charge in this direction. Other roads may have toll stations.",
+    eyebrow: "Good to know",
+    fact: "Another road may cost",
+    text: "The route we calculated passes no toll stations that charge in this direction. Another road, or the opposite direction, may pass toll stations.",
   },
   savings: {
     eyebrow: "Save with an agreement",

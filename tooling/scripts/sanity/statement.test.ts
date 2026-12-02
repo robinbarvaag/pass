@@ -152,12 +152,20 @@ describe("buildTranslationMetadata", () => {
 });
 
 describe("planNavigationChange", () => {
-  const seedNav = seed.find((d) => d._id === "navigation") as Parameters<
-    typeof planNavigationChange
-  >[0];
+  type Nav = NonNullable<Parameters<typeof planNavigationChange>[0]>;
+  const seedNav = seed.find((d) => d._id === "navigation") as Nav;
+
+  it("has nothing to add to the seeded navigation, so seed --apply keeps the link", () => {
+    expect(planNavigationChange(seedNav)).toBeNull();
+  });
 
   it("adds a new «Om nettstedet» group after the existing footer groups", () => {
-    const change = planNavigationChange(seedNav);
+    // A navigation written before the seed carried the statement link.
+    const older = {
+      ...seedNav,
+      footer: (seedNav.footer ?? []).filter((g) => g._key !== FOOTER_GROUP_KEY),
+    };
+    const change = planNavigationChange(older);
     expect(change).toMatchObject({
       kind: "add-group",
       group: {

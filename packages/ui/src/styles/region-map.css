@@ -1,0 +1,469 @@
+/* Region map and kommune list (DSA-003, PLAN T-14, K31). Only --ds-* tokens. The map sits on
+   signal-is, derived as in signal.css. BPS colours appear only as region fills, legend swatches
+   and the list stripes, always next to the company's name (KONSEPT §4, WCAG 1.4.1).
+   Hover and focus are CSS only: the page works without JavaScript. */
+@layer pass-ext {
+  /* ---------- Layout: list first, map beside (wide) or below and smaller (narrow) ---------- */
+
+  .pass-region-map-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "list" "map";
+    gap: var(--ds-size-10);
+  }
+
+  .pass-region-map-layout__head {
+    grid-area: head;
+    display: grid;
+    /* minmax(0, 1fr): a long title at 320 px wraps instead of widening the column. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-size-3);
+    max-inline-size: 44rem;
+
+    & > * {
+      margin: 0;
+    }
+  }
+
+  .pass-region-map-layout__list {
+    grid-area: list;
+  }
+
+  .pass-region-map-layout__map {
+    grid-area: map;
+  }
+
+  .pass-region-map-layout__list,
+  .pass-region-map-layout__map {
+    min-inline-size: 0;
+  }
+
+  .pass-region-map-layout__map {
+    justify-self: center;
+    inline-size: 100%;
+    max-inline-size: 22rem;
+  }
+
+  @media (min-width: 56rem) {
+    .pass-region-map-layout {
+      grid-template-columns: minmax(0, 1fr) minmax(18rem, 27rem);
+      grid-template-areas: "head head" "list map";
+      column-gap: var(--ds-size-12);
+      align-items: start;
+    }
+
+    .pass-region-map-layout__map {
+      position: sticky;
+      inset-block-start: var(--ds-size-6);
+      max-inline-size: none;
+    }
+  }
+
+  /* ---------- The page (/bompengeselskap-kart) ---------- */
+
+  .pass-region-map-page {
+    padding-block: var(--ds-size-8) var(--ds-size-15);
+
+    & h1 {
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+  }
+
+  /* At 320 px «bompengeselskap» does not fit at lg and would break mid-word (no nb hyphenation
+     dictionary in most browsers), so the title steps down one size. */
+  @media (max-width: 23.99rem) {
+    .pass-region-map-page h1 {
+      font-size: var(--ds-heading-md-font-size);
+    }
+  }
+
+  .pass-region-map-page__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-size-5);
+
+    & > :is(h2, p) {
+      margin: 0;
+    }
+
+    & > h2 {
+      scroll-margin-block-start: var(--ds-size-6);
+    }
+  }
+
+  /* ---------- The map ---------- */
+
+  .pass-region-map {
+    display: grid;
+    gap: var(--ds-size-5);
+    margin: 0;
+  }
+
+  /* Zoomed in, the rest of the country runs on under the padding and is clipped at the card. */
+  .pass-region-map__canvas {
+    overflow: clip;
+    padding: var(--ds-size-5);
+    border-radius: var(--ds-border-radius-xl);
+    background: color-mix(
+      in srgb,
+      var(--ds-color-signal-background-tinted) 70%,
+      var(--ds-color-signal-surface-tinted)
+    );
+  }
+
+  .pass-region-map__stage {
+    position: relative;
+    aspect-ratio: var(--pass-map-ratio, 4 / 5);
+  }
+
+  .pass-region-map__svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+
+  .pass-region-map__kommune {
+    fill: var(--ds-color-base-default);
+    stroke: var(--ds-color-neutral-background-default);
+    stroke-width: 0.6px;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .pass-region-map__unknown .pass-region-map__kommune {
+    fill: var(--ds-color-neutral-border-subtle);
+  }
+
+  /* Each region gets a white edge around all its kommuner at once (drop-shadows on the group),
+     so neighbouring companies with near-identical brand colours (Vegfinans and Vegamot) are
+     still parted by a clear line, while borders inside a region stay hairlines. The chosen or
+     focused region adds a second, dark ring outside the white one. */
+  .pass-region-map__region {
+    --pass-map-edge: var(--ds-color-neutral-background-default);
+    --pass-map-ring: transparent;
+    cursor: pointer;
+    outline: none;
+    filter: drop-shadow(1px 0 0 var(--pass-map-edge)) drop-shadow(-1px 0 0 var(--pass-map-edge))
+      drop-shadow(0 1px 0 var(--pass-map-edge)) drop-shadow(0 -1px 0 var(--pass-map-edge));
+    transition: opacity 160ms ease;
+
+    &[data-dimmed] {
+      opacity: 0.32;
+    }
+
+    &:hover .pass-region-map__kommune {
+      fill: var(--ds-color-base-hover);
+    }
+
+    & .pass-region-map__kommune[data-selected] {
+      fill: var(--ds-color-base-active);
+    }
+
+    &:is(:focus-visible, [aria-current]) {
+      filter: drop-shadow(1px 0 0 var(--pass-map-edge)) drop-shadow(-1px 0 0 var(--pass-map-edge))
+        drop-shadow(0 1px 0 var(--pass-map-edge)) drop-shadow(0 -1px 0 var(--pass-map-edge))
+        drop-shadow(2px 0 0 var(--pass-map-ring)) drop-shadow(-2px 0 0 var(--pass-map-ring))
+        drop-shadow(0 2px 0 var(--pass-map-ring)) drop-shadow(0 -2px 0 var(--pass-map-ring));
+    }
+
+    &[aria-current] {
+      --pass-map-ring: var(--ds-color-accent-base-default);
+    }
+
+    &:focus-visible {
+      --pass-map-edge: var(--ds-color-focus-inner);
+      --pass-map-ring: var(--ds-color-focus-outer);
+      opacity: 1;
+    }
+  }
+
+  /* Pointing at or tabbing to one region quiets the others. */
+  .pass-region-map__svg:has(.pass-region-map__region:is(:hover, :focus-visible))
+    .pass-region-map__region:not(:hover, :focus-visible) {
+    opacity: 0.32;
+  }
+
+  /* ---------- The AutoPASS dot over the selected kommune ---------- */
+
+  .pass-region-map__dot {
+    pointer-events: none;
+  }
+
+  .pass-region-map__arc,
+  .pass-region-map__arc-halo {
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  .pass-region-map__arc-halo {
+    stroke: var(--ds-color-neutral-background-default);
+    stroke-width: calc(var(--u) * 1.9px);
+  }
+
+  .pass-region-map__arc {
+    stroke: var(--ds-color-accent-base-default);
+    stroke-width: calc(var(--u) * 0.8px);
+  }
+
+  .pass-region-map__dot-halo {
+    fill: var(--ds-color-neutral-background-default);
+  }
+
+  .pass-region-map__dot-core {
+    fill: var(--ds-color-accent-base-default);
+  }
+
+  .pass-region-map__pin {
+    position: absolute;
+    inset-block-start: var(--y);
+    inset-inline-start: calc(var(--x) + 4%);
+    translate: 0 -50%;
+    padding: var(--ds-size-1) var(--ds-size-3);
+    border-radius: var(--ds-border-radius-full);
+    background: var(--ds-color-accent-base-default);
+    color: var(--ds-color-accent-base-contrast-default);
+    font-size: var(--ds-body-sm-font-size);
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: 1.4;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: var(--ds-shadow-sm);
+
+    &[data-side="start"] {
+      inset-inline-start: auto;
+      inset-inline-end: calc(100% - var(--x) + 4%);
+    }
+  }
+
+  /* Company names on the map: colour is never the only cue (WCAG 1.4.1). */
+  .pass-region-map__label {
+    position: absolute;
+    inset-block-start: var(--y);
+    inset-inline-start: var(--x);
+    translate: -50% -50%;
+    padding: 0 var(--ds-size-2);
+    white-space: nowrap;
+    border-radius: var(--ds-border-radius-full);
+    background: color-mix(in srgb, var(--ds-color-neutral-background-default) 92%, transparent);
+    color: var(--ds-color-accent-text-default);
+    font-size: var(--ds-body-xs-font-size);
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: 1.5;
+    text-align: center;
+    pointer-events: none;
+    box-shadow: var(--ds-shadow-xs);
+
+    /* A one-kommune region (Fjellinjen is Oslo) is a speck: the name sits beside it. */
+    &[data-small] {
+      translate: var(--ds-size-3) -50%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pass-region-map__dot :is(.pass-region-map__arc, .pass-region-map__arc-halo) {
+      animation: pass-region-map-arc-in 420ms ease-out both;
+    }
+
+    .pass-region-map__dot
+      :is(.pass-region-map__arc, .pass-region-map__arc-halo):nth-of-type(3n + 2) {
+      animation-delay: 140ms;
+    }
+
+    .pass-region-map__dot :is(.pass-region-map__arc, .pass-region-map__arc-halo):nth-of-type(3n) {
+      animation-delay: 280ms;
+    }
+  }
+
+  @keyframes pass-region-map-arc-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* ---------- Legend and attribution ---------- */
+
+  .pass-region-map__caption {
+    display: grid;
+    gap: var(--ds-size-3);
+  }
+
+  .pass-region-map__legend-title {
+    margin: 0;
+    color: var(--ds-color-accent-text-subtle);
+    font-size: var(--ds-body-xs-font-size);
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .pass-region-map__legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr));
+    gap: var(--ds-size-2) var(--ds-size-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & li {
+      display: grid;
+      grid-template-columns: var(--ds-size-3) minmax(0, 1fr);
+      align-items: center;
+      gap: 0 var(--ds-size-2);
+      padding: var(--ds-size-1) var(--ds-size-2);
+      border-radius: var(--ds-border-radius-md);
+    }
+
+    & li[data-active] {
+      background: var(--ds-color-accent-surface-tinted);
+    }
+  }
+
+  .pass-region-map__swatch {
+    inline-size: var(--ds-size-3);
+    block-size: var(--ds-size-3);
+    border-radius: var(--ds-border-radius-full);
+    background: var(--ds-color-base-default);
+
+    &[data-unknown] {
+      background: var(--ds-color-neutral-border-subtle);
+    }
+  }
+
+  .pass-region-map__legend-name {
+    color: var(--ds-color-accent-text-default);
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  .pass-region-map__legend-count {
+    grid-column: 2;
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+  }
+
+  .pass-region-map__note {
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+
+    & > * {
+      margin: 0;
+    }
+
+    & > * + * {
+      margin-block-start: var(--ds-size-1);
+    }
+  }
+
+  /* ---------- Filter ---------- */
+
+  .pass-kommune-filter {
+    display: grid;
+    gap: var(--ds-size-3);
+
+    & form {
+      margin: 0;
+    }
+  }
+
+  .pass-kommune-filter__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-size-2);
+
+    & .ds-input {
+      flex: 1 1 12rem;
+      min-inline-size: 0;
+    }
+  }
+
+  .pass-kommune-filter__clear {
+    margin: 0;
+  }
+
+  /* ---------- Kommune list ---------- */
+
+  .pass-kommune-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: var(--ds-border-radius-lg);
+    overflow: clip;
+    box-shadow: 0 0 0 var(--ds-border-width-default) var(--ds-color-neutral-border-subtle);
+  }
+
+  .pass-kommune-list__summary {
+    padding-inline-start: calc(var(--ds-size-4) + var(--ds-size-2));
+  }
+
+  .pass-kommune-list__stripe {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: var(--ds-size-2);
+    background: var(--ds-color-base-default);
+  }
+
+  /* The name takes the slack and wraps, so the count never runs out of the row at 320 px. */
+  .pass-kommune-list__name {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+    color: var(--ds-color-accent-text-default);
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  .pass-kommune-list__count {
+    margin-inline-start: auto;
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+    white-space: nowrap;
+  }
+
+  .pass-kommune-list__items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(10.5rem, 100%), 1fr));
+    gap: var(--ds-size-1) var(--ds-size-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & li {
+      min-inline-size: 0;
+    }
+
+    /* At least 24 px tall targets (WCAG 2.5.8), dense enough to scan 120 names. */
+    & .ds-link {
+      display: inline-flex;
+      flex-direction: column;
+      padding-block: var(--ds-size-1);
+      min-block-size: var(--ds-size-8);
+      justify-content: center;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .pass-kommune-list__official {
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+  }
+
+  @media (forced-colors: active) {
+    .pass-region-map__kommune {
+      stroke: Canvas;
+    }
+
+    .pass-region-map__region:focus-visible .pass-region-map__kommune,
+    .pass-region-map__region[aria-current] .pass-region-map__kommune {
+      fill: Highlight;
+    }
+
+    .pass-region-map__swatch,
+    .pass-kommune-list__stripe {
+      forced-color-adjust: none;
+    }
+
+    .pass-region-map__pin {
+      border: 1px solid CanvasText;
+    }
+  }
+}

@@ -28,6 +28,7 @@ import {
 } from "@/calculator/params";
 import { CalculatorResult, placeName, ROUTES, STATIONS } from "@/calculator/result";
 import { calculatorStrings } from "@/calculator/strings";
+import { errorTitle } from "@/flows/strings";
 import { localePath } from "@/lib/i18n";
 
 // The answer must arrive as plain HTML so the GET form works without JavaScript (P5), like the
@@ -40,10 +41,19 @@ const FORM_ID = "kalkulator";
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: PageProps<"/[locale]/bompengekalkulator">): Promise<Metadata> {
-  const { locale } = await params;
+  const [{ locale }, raw] = await Promise.all([params, searchParams]);
   const { s } = calculatorStrings(locale);
-  return { title: s.title, description: s.metaDescription };
+  // «Feil: » first when the form came back with an error, as in the wizards (WCAG 3.3.1). The
+  // date fallback only has to be valid here; the page itself uses today's date.
+  const input = readCalcParams(raw, { date: "2000-01-01", time: "07:30" });
+  const known = (id: string) => Boolean(findPlace(ROUTES, id));
+  const failed = input.submitted && Object.keys(validateCalc(input.values, known)).length > 0;
+  return {
+    title: failed ? errorTitle(s.title, locale) : s.title,
+    description: s.metaDescription,
+  };
 }
 
 /** J5 «Skaff brikke og avtale»: the task's own URL from Sanity, or the nb page. */
@@ -165,7 +175,7 @@ export default async function CalculatorPage({
   }
 
   return (
-    <div className="site-container site-calc" lang={lang}>
+    <div className="pass-container site-calc" lang={lang}>
       <TollCalculatorLayout
         head={
           <>

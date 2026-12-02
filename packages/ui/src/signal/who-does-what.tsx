@@ -23,6 +23,11 @@ export type WhoDoesWhatRole = {
   mark?: ReactNode;
   /** The navy card: the answer most people are looking for. */
   emphasis?: boolean;
+  /**
+   * «list» only: the scheme over every road (AutoPASS), not a place you turn off to. Drawn as a
+   * sign the road passes under, so put it first.
+   */
+  frame?: boolean;
 };
 
 export type WhoDoesWhatLabels = {
@@ -44,7 +49,8 @@ export type WhoDoesWhatProps = {
   action?: { href: string; label: string };
   roles: WhoDoesWhatRole[];
   /**
-   * «list»: the roles as full cards stacked along a vertical road.
+   * «list»: the roles as full cards along a vertical road that turns off into each of them.
+   * A `frame` role (AutoPASS) is a sign the road passes under, not a turn.
    * «fork»: the road from «Du» splits in a Y, one branch and one short card per condition,
    * usually two («Med avtale», «Uten avtale»). In narrow space the branches turn off a lane.
    * «diagonal» (S1, canvas HjemDesktop2): one road falls diagonally from «Du» in the top corner
@@ -98,14 +104,20 @@ export function WhoDoesWhat({
         {layout === "fork" || layout === "diagonal" ? (
           <ForkRoad roles={roles} start={t.start} diagonal={layout === "diagonal"} />
         ) : (
-          <div className="pass-wdw__road">
+          <div className="pass-wdw__road" data-layout="list">
             <p className="pass-wdw__start">{t.start}</p>
             <ul className="pass-wdw__roles">
               {roles.map((role) => (
-                <li key={role.id} className="pass-wdw__item">
+                <li
+                  key={role.id}
+                  className="pass-wdw__item"
+                  data-frame={role.frame ? "" : undefined}
+                >
+                  {role.frame ? null : <Exit />}
                   <Card
                     className={role.emphasis ? "pass-wdw__role pass-on-navy" : "pass-wdw__role"}
                     data-emphasis={role.emphasis ? "" : undefined}
+                    data-frame={role.frame ? "" : undefined}
                   >
                     <div className="pass-wdw__role-head">
                       {role.mark ? <span className="pass-wdw__mark">{role.mark}</span> : null}
@@ -129,7 +141,6 @@ export function WhoDoesWhat({
                 </li>
               ))}
             </ul>
-            <span className="pass-wdw__dot" aria-hidden="true" />
           </div>
         )}
       </div>
@@ -187,16 +198,7 @@ function ForkRoad({
                   : undefined
               }
             >
-              <svg
-                className="pass-wdw__exit"
-                viewBox="0 0 12 12"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path className="pass-wdw__fork-band" d={EXIT} />
-                <path className="pass-wdw__fork-dash" d={EXIT} />
-              </svg>
-              <span className="pass-wdw__arrive" aria-hidden="true" />
+              <Exit />
               <div
                 className={role.emphasis ? "pass-wdw__stop pass-on-navy" : "pass-wdw__stop"}
                 data-emphasis={role.emphasis ? "" : undefined}
@@ -220,8 +222,21 @@ function ForkRoad({
   );
 }
 
+/** Where the road turns off the lane into a card, and the dot it arrives at. Decoration. */
+function Exit() {
+  return (
+    <>
+      <svg className="pass-wdw__exit" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+        <path className="pass-wdw__fork-band" d={EXIT} />
+        <path className="pass-wdw__fork-dash" d={EXIT} />
+      </svg>
+      <span className="pass-wdw__arrive" aria-hidden="true" />
+    </>
+  );
+}
+
 /**
- * The exit in the narrow layout, in units of `--ds-size-1`: the lane is 8 wide with its centre
+ * The exit in the lane layouts, in units of `--ds-size-1`: the lane is 8 wide with its centre
  * at 4, the gap to the card 4, so the curve leaves the lane centre and meets the card edge.
  */
 const EXIT = "M4 0 C4 6, 6 10, 12 10";

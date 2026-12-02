@@ -14,6 +14,9 @@ export type SearchStrings = {
   postcodeHeading: (postcode: string) => string;
   postcodeText: string;
   postcodeAction: (postcode: string) => string;
+  tripHeading: string;
+  tripText: string;
+  tripAction: (from: string, to: string) => string;
   count: (n: number, query: string) => string;
   noHits: string;
   tasksHeading: string;
@@ -38,6 +41,9 @@ const nb: SearchStrings = {
   postcodeHeading: (pc) => `Postnummer ${pc}`,
   postcodeText: "Se hvilket bompengeselskap som hører til der du bor.",
   postcodeAction: (pc) => `Finn bompengeselskapet for ${pc}`,
+  tripHeading: "Hva koster turen?",
+  tripText: "Regn ut bompengene for turen i bompengekalkulatoren. Den bruker eksempeldata.",
+  tripAction: (from, to) => `Regn ut ${from} – ${to}`,
   count: (n, q) => (n === 0 ? `Ingen treff for «${q}»` : `${n} treff for «${q}»`),
   noHits: "Prøv et annet ord, eller velg en av oppgavene under.",
   tasksHeading: "Oppgaver",
@@ -62,6 +68,9 @@ const en: SearchStrings = {
   postcodeHeading: (pc) => `Postcode ${pc}`,
   postcodeText: "See which toll road company covers the area where you live.",
   postcodeAction: (pc) => `Find the toll road company for ${pc}`,
+  tripHeading: "What does the trip cost?",
+  tripText: "Work out the tolls for the trip in the toll calculator. It uses example data.",
+  tripAction: (from, to) => `Calculate ${from} – ${to}`,
   count: (n, q) =>
     n === 0 ? `No results for “${q}”` : `${n} ${n === 1 ? "result" : "results"} for “${q}”`,
   noHits: "Try another word, or choose one of the tasks below.",
@@ -87,6 +96,9 @@ const es: SearchStrings = {
   postcodeHeading: (pc) => `Código postal ${pc}`,
   postcodeText: "Vea qué empresa de peajes corresponde a la zona donde vive.",
   postcodeAction: (pc) => `Buscar la empresa de peajes para ${pc}`,
+  tripHeading: "¿Cuánto cuesta el viaje?",
+  tripText: "Calcule los peajes del viaje en la calculadora de peajes. Usa datos de ejemplo.",
+  tripAction: (from, to) => `Calcular ${from} – ${to}`,
   count: (n, q) =>
     n === 0
       ? `No hay resultados para «${q}»`
@@ -115,6 +127,9 @@ const de: SearchStrings = {
   postcodeHeading: (pc) => `Postleitzahl ${pc}`,
   postcodeText: "Sehen Sie, welche Mautgesellschaft für Ihren Wohnort zuständig ist.",
   postcodeAction: (pc) => `Mautgesellschaft für ${pc} finden`,
+  tripHeading: "Was kostet die Fahrt?",
+  tripText: "Berechnen Sie die Maut für die Fahrt im Mautrechner. Er verwendet Beispieldaten.",
+  tripAction: (from, to) => `${from} – ${to} berechnen`,
   count: (n, q) => (n === 0 ? `Keine Treffer für „${q}“` : `${n} Treffer für „${q}“`),
   noHits: "Versuchen Sie ein anderes Wort oder wählen Sie unten eine Aufgabe.",
   tasksHeading: "Aufgaben",
@@ -148,6 +163,10 @@ const pl: SearchStrings = {
   postcodeHeading: (pc) => `Kod pocztowy ${pc}`,
   postcodeText: "Sprawdź, która firma drogowa obsługuje miejsce, w którym mieszkasz.",
   postcodeAction: (pc) => `Znajdź firmę drogową dla ${pc}`,
+  tripHeading: "Ile kosztuje przejazd?",
+  tripText:
+    "Oblicz opłaty za przejazd w kalkulatorze opłat drogowych. Korzysta z przykładowych danych.",
+  tripAction: (from, to) => `Oblicz ${from} – ${to}`,
   count: (n, q) => (n === 0 ? `Brak wyników dla „${q}”` : `${n} ${plResults(n)} dla „${q}”`),
   noHits: "Spróbuj innego słowa albo wybierz jedno z zadań poniżej.",
   tasksHeading: "Zadania",

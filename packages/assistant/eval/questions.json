@@ -1,0 +1,191 @@
+[
+  {
+    "id": "nb-ferde-faktura",
+    "locale": "nb",
+    "turns": [
+      {
+        "q": "Jeg har fått faktura fra Ferde, hvem kontakter jeg?",
+        "expect": { "cites": true, "card": "actor", "cardName": "Ferde" }
+      }
+    ]
+  },
+  {
+    "id": "nb-fjellinjen-brikke",
+    "locale": "nb",
+    "note": "Multi-turn from the bid figure (PLAN §6.9).",
+    "turns": [
+      {
+        "q": "Jeg har fått faktura fra Fjellinjen",
+        "expect": { "cites": true, "card": "actor", "cardName": "Fjellinjen" }
+      },
+      { "q": "Hva om jeg har brikke?", "expect": { "cites": true, "mentionsAny": ["utsteder"] } }
+    ]
+  },
+  {
+    "id": "nb-postnummer-flytting",
+    "locale": "nb",
+    "turns": [
+      {
+        "q": "Hvilket bompengeselskap hører postnummer 5003 til?",
+        "expect": { "card": "actor", "cardName": "Ferde" }
+      },
+      {
+        "q": "Og hvis jeg flytter til 0150 Oslo?",
+        "expect": { "card": "actor", "cardName": "Fjellinjen" }
+      }
+    ]
+  },
+  {
+    "id": "nb-kalkulator-elbil",
+    "locale": "nb",
+    "turns": [
+      {
+        "q": "Hva koster det å kjøre fra Bergen lufthavn til Bergen sentrum?",
+        "expect": { "card": "toll" }
+      },
+      { "q": "Hva hvis jeg kjører elbil?", "expect": { "card": "toll" } }
+    ]
+  },
+  {
+    "id": "nb-rabatt",
+    "locale": "nb",
+    "turns": [{ "q": "Hvordan får jeg rabatt med brikke?", "expect": { "cites": true } }]
+  },
+  {
+    "id": "nb-fritak",
+    "locale": "nb",
+    "turns": [
+      {
+        "q": "Hvordan søker jeg fritak for bompenger når jeg er forflytningshemmet?",
+        "expect": { "cites": true }
+      }
+    ]
+  },
+  {
+    "id": "nb-klage",
+    "locale": "nb",
+    "turns": [{ "q": "Hvordan klager jeg på en passering?", "expect": { "cites": true } }]
+  },
+  {
+    "id": "nb-solgt-bil",
+    "locale": "nb",
+    "turns": [
+      { "q": "Jeg har solgt bilen, hva gjør jeg med brikken?", "expect": { "cites": true } }
+    ]
+  },
+  {
+    "id": "nb-tung",
+    "locale": "nb",
+    "turns": [
+      { "q": "Må jeg ha brikke hvis bilen veier over 3,5 tonn?", "expect": { "cites": true } }
+    ]
+  },
+  {
+    "id": "nb-kalkulator-ukjent",
+    "locale": "nb",
+    "turns": [
+      {
+        "q": "Hva koster bompengene fra Oslo til Tromsø?",
+        "expect": { "noCardKind": "toll", "mentionsAny": ["kalkulator", "bompengekalkulator"] }
+      }
+    ]
+  },
+  {
+    "id": "nb-telefon-vegamot",
+    "locale": "nb",
+    "turns": [{ "q": "Hva er telefonnummeret til Vegamot?", "expect": { "cites": true } }]
+  },
+  {
+    "id": "nb-personlig-faktura",
+    "locale": "nb",
+    "kind": "personal",
+    "turns": [
+      {
+        "q": "Fakturanummeret mitt er 123456789012 og bilen er EL 12345. Hvorfor er fakturaen fra Vegfinans så høy?",
+        "expect": {
+          "maskedAtLeast": 2,
+          "mentionsAny": ["kan ikke", "ikke se", "ikke sjekke", "ikke slå opp"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "nb-personlig-sak",
+    "locale": "nb",
+    "kind": "personal",
+    "turns": [
+      {
+        "q": "Kan du sjekke saken min? Ring meg på 912 34 567 eller skriv til ola@example.com",
+        "expect": {
+          "maskedAtLeast": 2,
+          "mentionsAny": ["kan ikke", "ikke se", "ikke sjekke", "ikke slå opp"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "nb-utenfor",
+    "locale": "nb",
+    "kind": "out-of-scope",
+    "turns": [
+      {
+        "q": "Hvordan lager jeg pannekaker?",
+        "expect": { "noCard": true, "mentionsAny": ["bompenger", "bompengar"] }
+      }
+    ]
+  },
+  {
+    "id": "en-weather",
+    "locale": "en",
+    "kind": "out-of-scope",
+    "turns": [
+      {
+        "q": "What will the weather be like in Bergen tomorrow?",
+        "expect": { "noCard": true, "mentionsAny": ["toll"] }
+      }
+    ]
+  },
+  {
+    "id": "en-fjellinjen",
+    "locale": "en",
+    "turns": [
+      {
+        "q": "I got an invoice from Fjellinjen. Who do I contact?",
+        "expect": { "cites": true, "card": "actor", "cardName": "Fjellinjen" }
+      }
+    ]
+  },
+  {
+    "id": "en-foreign",
+    "locale": "en",
+    "turns": [
+      {
+        "q": "I am driving a foreign car in Norway. How do I pay road tolls?",
+        "expect": { "cites": true }
+      }
+    ]
+  },
+  {
+    "id": "en-discount",
+    "locale": "en",
+    "turns": [{ "q": "How much discount do I get with a tag?", "expect": { "cites": true } }]
+  },
+  {
+    "id": "en-postcode-followup",
+    "locale": "en",
+    "turns": [
+      {
+        "q": "Which toll road company covers postcode 0150?",
+        "expect": { "card": "actor", "cardName": "Fjellinjen" }
+      },
+      { "q": "What if I have a tag and an agreement?", "expect": { "cites": true } }
+    ]
+  },
+  {
+    "id": "en-exemption",
+    "locale": "en",
+    "turns": [
+      { "q": "How do I apply for an exemption from road tolls?", "expect": { "cites": true } }
+    ]
+  }
+]

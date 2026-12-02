@@ -18,28 +18,40 @@ import type { FlowStrings } from "./strings";
 
 export type FormTarget = { action: string; carry: Record<string, string> };
 
+/** S2 (Postnr.dc.html): a large postcode field, the button under it, and a way on without one. */
 export function PostcodeStep({
   s,
   target,
   error,
   defaultValue,
+  mapHref,
 }: {
   s: FlowStrings;
   target: FormTarget;
   error?: string | undefined;
   defaultValue?: string | undefined;
+  /** «Vet du ikke postnummeret?»: the map of the toll companies' regions. */
+  mapHref?: string;
 }) {
   return (
-    <PostcodeField
-      action={target.action}
-      carry={target.carry}
-      name="postnummer"
-      label={s.postcodeLabel}
-      description={s.postcodeDescription}
-      submitLabel={s.postcodeSubmit}
-      {...(error ? { error } : {})}
-      {...(defaultValue ? { defaultValue } : {})}
-    />
+    <div className="site-flow__postcode">
+      <PostcodeField
+        variant="stacked"
+        action={target.action}
+        carry={target.carry}
+        name="postnummer"
+        label={s.postcodeLabel}
+        description={s.postcodeDescription}
+        submitLabel={s.postcodeSubmit}
+        {...(error ? { error } : {})}
+        {...(defaultValue ? { defaultValue } : {})}
+      />
+      {mapHref ? (
+        <Paragraph className="site-flow__alt">
+          <InternalLink href={mapHref}>{s.postcodeUnknown}</InternalLink>
+        </Paragraph>
+      ) : null}
+    </div>
   );
 }
 
@@ -74,44 +86,6 @@ export function RadioStep({
         {...(error ? { error } : {})}
       />
     </div>
-  );
-}
-
-export type IssuerChoice = {
-  id: string;
-  name: string;
-  note?: string | null;
-  href?: string | null;
-};
-
-/** {kind:"choose"}: the user picks among issuers; each goes straight to the issuer's site. */
-export function ChooseList({ s, items }: { s: FlowStrings; items: IssuerChoice[] }) {
-  return (
-    <ul className="site-flow__choices">
-      {items.map((item) => {
-        const href = item.href ?? null;
-        return (
-          <li key={item.id}>
-            <Card data-color="neutral">
-              <CardBlock className="site-flow__choice">
-                <Heading level={2} data-size="xs">
-                  {item.name}
-                </Heading>
-                {item.note ? <Paragraph data-size="sm">{item.note}</Paragraph> : null}
-                {href ? (
-                  <>
-                    <Paragraph data-size="sm">
-                      <Link href={href}>{s.choose.go(item.name)}</Link>
-                    </Paragraph>
-                    <HandoffNotice destination={hostOf(href)} />
-                  </>
-                ) : null}
-              </CardBlock>
-            </Card>
-          </li>
-        );
-      })}
-    </ul>
   );
 }
 

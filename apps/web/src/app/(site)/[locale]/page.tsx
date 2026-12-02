@@ -15,11 +15,15 @@ import {
   PrikkenIcon,
   SearchAskField,
   TaskGrid,
+  TollCalculatorTeaser,
   WhoDoesWhat,
 } from "@autopass/ui";
 import { draftMode } from "next/headers";
 import { stegaClean } from "next-sanity";
 import { Suspense } from "react";
+import { calcHref } from "@/calculator/params";
+import { placeName } from "@/calculator/places";
+import { calculatorStrings } from "@/calculator/strings";
 import { Notices } from "@/components/notices";
 import { fallbackLang, localePath, t } from "@/lib/i18n";
 import { chromeLang, langMark } from "@/lib/lang";
@@ -56,12 +60,21 @@ function ForeignGreeting() {
   );
 }
 
+/** Trips in the calculator teaser; each opens the calculator with the answer (PLAN §6.2, item 5). */
+const TEASER_TRIPS: [string, string][] = [
+  ["bergen-lufthavn", "bergen-sentrum"],
+  ["oslo-sentrum", "oslo-lufthavn"],
+];
+
 /** Pages and tasks that only exist in nb so far; the link keeps working from every locale. */
 const nbHref = (slug: string) => hrefFor({ slug, language: "nb" }) ?? "/";
 
 async function Home({ locale, ...opts }: { locale: string } & DynamicFetchOptions) {
   const s = t(locale);
   const h = s.homePage;
+  // The calculator's own strings: nb and en, nb elsewhere like the rest of the home chrome.
+  const calc = calculatorStrings(locale).s;
+  const calcBase = localePath(locale, "/bompengekalkulator");
   const { data } = await cachedSanity({ query: HOME_QUERY, params: { lang: locale }, ...opts });
   // Interface strings fall back to nb for es/de/pl, and Sanity text to nb when untranslated.
   // Mark each part whose language differs from what surrounds it (WCAG 3.1.2).
@@ -121,7 +134,7 @@ async function Home({ locale, ...opts }: { locale: string } & DynamicFetchOption
 
   return (
     <div className="site-home" lang={uiLang}>
-      <div className="site-container">
+      <div className="pass-container">
         <Hero
           eyebrow={h.eyebrow}
           heading={inLang(data?.heading ?? "Hva skal du gjøre?", headingLang)}
@@ -150,7 +163,7 @@ async function Home({ locale, ...opts }: { locale: string } & DynamicFetchOption
 
       <Notices locale={locale} where={{ placement: "home" }} {...opts} />
 
-      <div className="site-container site-home__sections">
+      <div className="pass-container site-home__sections">
         <section aria-labelledby="home-tasks">
           <h2 id="home-tasks" className="ds-sr-only">
             {s.tasksHeading}
@@ -202,6 +215,20 @@ async function Home({ locale, ...opts }: { locale: string } & DynamicFetchOption
         </div>
 
         <AudienceDoors heading={h.doorsHeading} doors={doors} />
+
+        <TollCalculatorTeaser
+          eyebrow={calc.teaser.eyebrow}
+          heading={calc.teaser.heading}
+          action={{ href: calcBase, label: calc.teaser.action }}
+          examplesLabel={calc.teaser.examples}
+          examples={TEASER_TRIPS.map(([from, to]) => ({
+            href: calcHref(calcBase, { from, to }),
+            label: calc.routeName(placeName(from), placeName(to)),
+          }))}
+          illustration={<Illustration name="bomstasjon" surface="sand" />}
+        >
+          {calc.teaser.text}
+        </TollCalculatorTeaser>
       </div>
     </div>
   );

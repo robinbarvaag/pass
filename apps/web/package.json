@@ -14,6 +14,7 @@
     "studio:register": "sanity deploy --external --url https://REPLACE_HOST/studio --schema-required --yes"
   },
   "dependencies": {
+    "@autopass/assistant": "workspace:*",
     "@autopass/cms": "workspace:*",
     "@autopass/core": "workspace:*",
     "@autopass/tokens": "workspace:*",

@@ -4,6 +4,9 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { LexoRank } from "lexorank";
 import { type Block, type ClassifyLink, hrefsIn, type Section, sectionsToBlocks } from "./markdown";
+// statement.ts imports i18n from this file; both only call each other inside functions, so the
+// import cycle is safe.
+import { footerGroup } from "./statement";
 
 export type SeedDoc = { _id: string; _type: string; [field: string]: unknown };
 
@@ -17,6 +20,8 @@ type ActorJson = {
   phone: SourceValue;
   email: SourceValue;
   helpsWith: { text: string; source: string }[];
+  /** Set by loadContent from the file's fetchedAt. */
+  reviewedAt?: string;
 };
 type Contact = {
   name: string;
@@ -157,8 +162,9 @@ export function loadContent(dir: string) {
     .filter((f) => f.endsWith(".json") && f !== "index.json" && f !== "actors.json")
     .sort()
     .map((f) => read<PageJson>(f));
-  const { actors } = read<{ actors: ActorJson[] }>("actors.json");
-  return { pages, actors };
+  const { actors, fetchedAt } = read<{ actors: ActorJson[]; fetchedAt?: string }>("actors.json");
+  // «Sist kontrollert» on Ditt kort: the day the actor facts were checked against autopass.no.
+  return { pages, actors: actors.map((a) => (fetchedAt ? { ...a, reviewedAt: fetchedAt } : a)) };
 }
 
 // --- builders ------------------------------------------------------------------------------
@@ -179,21 +185,57 @@ const ISSUER_NOTES: Record<string, string> = {
     "Utsteder også på vegne av NF Fleet Norge AS. Gjelder kun biler som har leasingavtale og/eller administrasjonsavtale.",
 };
 
+/**
+ * «Tilbyr avtale til» (audience tags on the issuer cards). Every issuer offers agreements
+ * («Ta kontakt med ett av følgende utstederselskap for å tegne avtale»), so private and business
+ * is the default. Exceptions only where the source says so: BroBizz serves business customers
+ * only (kontakt-et-utstederselskap), and foreign drivers sign with SkyttelPASS for the mandatory
+ * tag at the border (obligatorisk-brikke).
+ */
+const ISSUER_AUDIENCES: Record<string, string[]> = {
+  brobizz: ["bedrift"],
+  skyttelpass: ["privatperson", "bedrift", "utenlandsk"],
+};
+
 const EPASS24_HANDOFFS = [
   { purpose: "registrering", url: "https://www.epass24.com/customer-support" },
   { purpose: "klage", url: "https://www.epass24.com/appeal/" },
 ];
 
+/**
+ * «Dette trenger du» on Ditt kort, from fritak.json (autopass.no/no/kunde/fritak, nynorsk source
+ * in bokmål). Every exemption needs an agreement; the residence-based one also needs the permit.
+ */
+const FRITAK_NEEDS = ["Brukeravtale med en utsteder om bruk av brikke"];
+const FORFLYTNINGSHEMMET_NEEDS = [
+  "Gyldig parkeringstillatelse fra kommunen, gyldig i minst to år",
+  "Brukeravtale med en utsteder om bruk av brikke",
+  "Tillatelsen og avtalen må stå i samme navn",
+];
+
+type HandoffSeed = { purpose: string; url: string; fritakId?: string; needs?: string[] };
+
+/** BPS: contact, and the exemption application (the BPS where you live handles it). */
+function bpsHandoffs(url: string): HandoffSeed[] {
+  return [
+    { purpose: "kontakt", url },
+    { purpose: "fritak", url, fritakId: "forflytningshemmet", needs: FORFLYTNINGSHEMMET_NEEDS },
+    { purpose: "fritak", url, needs: FRITAK_NEEDS },
+  ];
+}
+
 function buildActors(actors: ActorJson[], langBySource: Map<string, string>): SeedDoc[] {
   return actors.map((a) => {
     const actorId = actorIdOf(a.id);
     const url = a.url?.value;
-    const handoffs =
+    const handoffs: HandoffSeed[] =
       a.kind === "epass24"
         ? EPASS24_HANDOFFS
-        : url && a.kind !== "authority"
-          ? [{ purpose: a.kind === "bps" ? "kontakt" : "avtale", url }]
-          : [];
+        : url && a.kind === "bps"
+          ? bpsHandoffs(url)
+          : url && a.kind !== "authority"
+            ? [{ purpose: "avtale", url }]
+            : [];
     return {
       _id: `actor-${actorId}`,
       _type: "actor",
@@ -204,7 +246,7 @@ function buildActors(actors: ActorJson[], langBySource: Map<string, string>): Se
       ...(ISSUER_NOTES[actorId] ? { note: i18n("text", ISSUER_NOTES[actorId]) } : {}),
       ...(a.kind === "issuer"
         ? {
-            customerTypes: actorId === "brobizz" ? ["bedrift"] : ["privatperson", "bedrift"],
+            customerTypes: ISSUER_AUDIENCES[actorId] ?? ["privatperson", "bedrift"],
             // Only SkyttelPASS is stated in the source. Unknown stays unset, not false.
             ...(actorId === "skyttelpass" ? { supportsHeavyVehicles: true } : {}),
           }
@@ -212,11 +254,14 @@ function buildActors(actors: ActorJson[], langBySource: Map<string, string>): Se
       ...(url ? { url, urlSource: a.url?.source } : {}),
       ...(a.phone ? { phone: a.phone.value } : {}),
       ...(a.email ? { email: a.email.value } : {}),
+      ...(a.reviewedAt ? { reviewedAt: a.reviewedAt } : {}),
       handoffs: handoffs.map((h, n) => ({
         _key: `h${n}`,
         _type: "handoff",
         purpose: h.purpose,
+        ...(h.fritakId ? { fritakType: ref(`fritaktype-${h.fritakId}`) } : {}),
         url: i18n("url", h.url),
+        ...(h.needs ? { whatYouNeed: listItems(h.needs, "n") } : {}),
       })),
       evidence: a.helpsWith.map((h, n) => ({
         _key: `evidence${n}`,
@@ -684,17 +729,75 @@ function buildNotice(pages: PageJson[]): { doc: SeedDoc; consistent: boolean } {
   };
 }
 
-const link = (key: string, target: string) => ({
+type NavLinkSeed = { _key: string; _type: "navLink"; [field: string]: unknown };
+
+const link = (key: string, target: string): NavLinkSeed => ({
   _key: key,
   _type: "navLink",
   target: ref(target),
 });
-const group = (key: string, groupId: string, label: string, targets: string[]) => ({
+
+const bilingual = (kind: "string" | "text", nb: string, en: string) => [
+  ...i18n(kind, nb),
+  ...i18n(kind, en, "en"),
+];
+
+/** The calculator is an app page, not a document: navLink.route, with its own label (K40). */
+export const CALCULATOR_NAV_KEY = "bompengekalkulator";
+const calculatorLink = (key: string, withDescription: boolean): NavLinkSeed => ({
+  _key: key,
+  _type: "navLink",
+  route: "bompengekalkulator",
+  label: bilingual("string", "Bompengekalkulator", "Toll calculator"),
+  ...(withDescription
+    ? {
+        description: bilingual(
+          "text",
+          "Se hva turen koster, med og uten brikke og avtale.",
+          "See what a trip costs, with and without a tag and agreement.",
+        ),
+      }
+    : {}),
+});
+
+/** The region map (K31) is an app page too: «Finn bompengeselskap på kart». */
+export const REGION_MAP_NAV_KEY = "bompengeselskap-kart";
+const regionMapLink = (key: string, withDescription: boolean): NavLinkSeed => ({
+  _key: key,
+  _type: "navLink",
+  route: "bompengeselskap-kart",
+  label: bilingual("string", "Bompengeselskap på kart", "Toll companies on a map"),
+  ...(withDescription
+    ? {
+        description: bilingual(
+          "text",
+          "Se hvilket bompengeselskap som hører til hver kommune.",
+          "See which toll road company covers each municipality.",
+        ),
+      }
+    : {}),
+});
+
+/**
+ * The accessibility statement's footer group, as apply-statement.ts patched it in (same _keys,
+ * so a seed --apply keeps it). The pages come from that script, not the seed, so the reference is
+ * weak: the seed still applies to a dataset where the statement is not written yet.
+ */
+const statementFooterGroup = () => {
+  const groupFromScript = footerGroup();
+  return {
+    ...groupFromScript,
+    links: groupFromScript.links.map((l) => ({ ...l, target: { ...l.target, _weak: true } })),
+  };
+};
+
+/** A menu group; a string is a document id, an object a ready navLink with its own _key. */
+const group = (key: string, groupId: string, label: string, targets: (string | NavLinkSeed)[]) => ({
   _key: key,
   _type: "navGroup",
   groupId,
   label: i18n("string", label),
-  links: targets.map((t, n) => link(`${key}l${n}`, t)),
+  links: targets.map((t, n) => (typeof t === "string" ? link(`${key}l${n}`, t) : t)),
 });
 
 function buildSingletons(): SeedDoc[] {
@@ -727,8 +830,11 @@ function buildSingletons(): SeedDoc[] {
         group("g2", "fritak-og-rabatter", "Fritak og rabatter", [
           "task-fritak",
           "task-finn-bps",
+          regionMapLink(REGION_MAP_NAV_KEY, true),
           "page-nb-fritak",
           "page-nb-takster-og-rabatter",
+          // «Hva koster turen?» next to the prices (PLAN §6.2), with a line on what it gives.
+          calculatorLink(CALCULATOR_NAV_KEY, true),
         ]),
         group("g3", "klage", "Klage", ["task-klage", "page-nb-klage"]),
         group("g4", "utenlandsk-bilist", "Utenlandsk bilist", [
@@ -737,7 +843,15 @@ function buildSingletons(): SeedDoc[] {
         ]),
       ],
       toolbar: [link("tb0", "task-kontakt")],
-      footer: [group("f0", "om", "Om ordningen", ["page-nb-om-bompengeordningen"])],
+      footer: [
+        // PLAN §6.2 puts the prices under «Om ordningen»; the calculator is their tool.
+        group("f0", "om", "Om ordningen", [
+          "page-nb-om-bompengeordningen",
+          calculatorLink(`f0-${CALCULATOR_NAV_KEY}`, false),
+          regionMapLink(`f0-${REGION_MAP_NAV_KEY}`, false),
+        ]),
+        statementFooterGroup(),
+      ],
     },
     {
       _id: "settings",
@@ -803,7 +917,14 @@ export function danglingRefs(docs: SeedDoc[]): string[] {
       for (const [i, v] of value.entries()) walk(v, `${where}[${i}]`);
     } else if (value && typeof value === "object") {
       const obj = value as Record<string, unknown>;
-      if (obj._type === "reference" && typeof obj._ref === "string" && !ids.has(obj._ref)) {
+      // A weak reference may point outside the seed (the statement pages from apply-statement.ts).
+      const strong = obj._weak !== true;
+      if (
+        obj._type === "reference" &&
+        strong &&
+        typeof obj._ref === "string" &&
+        !ids.has(obj._ref)
+      ) {
         out.push(`${where} → ${obj._ref}`);
       }
       for (const [k, v] of Object.entries(obj)) walk(v, `${where}.${k}`);

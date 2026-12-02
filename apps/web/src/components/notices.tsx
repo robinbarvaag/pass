@@ -37,7 +37,7 @@ export async function Notices({
   const lang = fallbackLang(locale) ? locale : undefined;
   return notices.map((notice) => (
     <div key={notice._id} className="site-notice" lang={lang}>
-      <div className="site-container">
+      <div className="pass-container">
         <NoticeBanner
           tone={TONE[stegaClean(notice.tone) ?? "info"] ?? "info"}
           labels={noticeToneLabels(locale)}

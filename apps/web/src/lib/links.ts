@@ -39,8 +39,19 @@ export function withAnchor(href: string | null, anchor: string | null | undefine
   return id ? `${href}#${id}` : href;
 }
 
+/** An app page from navLink.route («bompengekalkulator»), in the visitor's language. */
+function routeHref(route: unknown, lang: unknown): string | null {
+  const path = stegaClean(route);
+  if (typeof path !== "string" || !/^[a-z0-9-]+(\/[a-z0-9-]+)*$/.test(path)) return null;
+  const locale = stegaClean(lang);
+  return localePath(typeof locale === "string" ? locale : "nb", path);
+}
+
 type RawLink = {
   externalUrl?: string | null;
+  route?: string | null;
+  /** The visitor's language for a route link (null otherwise); typed unknown like target.language. */
+  routeLang?: unknown;
   label?: string | null;
   labelLang?: unknown;
   description?: string | null;
@@ -58,7 +69,10 @@ export type ResolvedLink = {
 };
 
 export function resolveLink(link: RawLink): ResolvedLink | null {
-  const href = stegaClean(link.externalUrl) ?? hrefFor(link.target);
+  const href =
+    stegaClean(link.externalUrl) ??
+    (link.route ? routeHref(link.route, link.routeLang) : null) ??
+    hrefFor(link.target);
   // An own label wins; otherwise the target's title, in the target's language.
   const label = link.label ?? link.target?.title;
   if (!href || !label) return null;

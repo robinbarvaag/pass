@@ -798,6 +798,27 @@
           },
           "optional": true
         },
+        "route": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "bompengekalkulator"
+              },
+              {
+                "type": "string",
+                "value": "bompengeselskap-kart"
+              },
+              {
+                "type": "string",
+                "value": "sok"
+              }
+            ]
+          },
+          "optional": true
+        },
         "externalUrl": {
           "type": "objectAttribute",
           "value": {

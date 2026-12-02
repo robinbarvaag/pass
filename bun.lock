@@ -40,6 +40,7 @@
       "name": "@autopass/web",
       "version": "0.0.0",
       "dependencies": {
+        "@autopass/assistant": "workspace:*",
         "@autopass/cms": "workspace:*",
         "@autopass/core": "workspace:*",
         "@autopass/tokens": "workspace:*",
@@ -62,6 +63,22 @@
         "@types/node": "26.6.11",
         "@types/react": "19.3.3",
         "@types/react-dom": "19.3.0",
+        "typescript": "catalog:",
+        "vitest": "catalog:",
+      },
+    },
+    "packages/assistant": {
+      "name": "@autopass/assistant",
+      "version": "0.0.0",
+      "dependencies": {
+        "@anthropic-ai/sdk": "1.16.0",
+        "@autopass/core": "workspace:*",
+        "@autopass/toll-engine": "workspace:*",
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@autopass/config": "workspace:*",
+        "@types/node": "26.6.11",
         "typescript": "catalog:",
         "vitest": "catalog:",
       },
@@ -239,6 +256,8 @@
     "@asamuzakjp/generational-cache": ["@asamuzakjp/generational-cache@1.0.1", "", {}, "sha512-wajfB8KqzMCN2KGNFdLkReeHncd0AslUSrvHVvvYWuU8ghncRJoA50kT3zP9MVL0+9g4/67H+cdvBskj9THPzg=="],
 
     "@asamuzakjp/nwsapi": ["@asamuzakjp/nwsapi@2.3.9", "", {}, "sha512-n8GuYSrI9bF7FFZ/SjhwevlHc8xaVlb/7HmHelnc/PZXBD2ZR49NnN9sMMuDdEGPeeRQ5d0hqlSlEpgCX3Wl0Q=="],
+
+    "@autopass/assistant": ["@autopass/assistant@workspace:packages/assistant"],
 
     "@autopass/cms": ["@autopass/cms@workspace:packages/cms"],
 

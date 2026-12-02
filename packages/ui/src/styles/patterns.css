@@ -3,23 +3,6 @@
 @layer pass-ext {
   /* ---------- Patterns ---------- */
 
-  .pass-official-bar {
-    background: var(--ds-color-base-default);
-    color: var(--ds-color-base-contrast-default);
-    padding-block: var(--ds-size-2);
-    padding-inline: var(--ds-size-4);
-    font-size: var(--ds-body-sm-font-size);
-
-    & p {
-      margin: 0;
-    }
-
-    & a,
-    & a:visited {
-      color: inherit;
-    }
-  }
-
   .pass-handoff {
     display: flex;
     gap: var(--ds-size-2);
@@ -479,180 +462,298 @@
     }
   }
 
+  /* ---------- Page grid: one container for the top and the content ---------- */
+
+  /* The official bar's text, the header row, global notices and the page content all sit in
+     .pass-container, defined once in layout.css (max 80rem, gutter --pass-container-gutter:
+     16 px on phones, 24 px from tablet width), so they start at the same left edge. */
+
+  /* ---------- BrandMark: «AutoPASS i hjørnet» ---------- */
+
+  .pass-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ds-size-3);
+    border-radius: var(--ds-border-radius-md);
+    color: var(--ds-color-accent-text-default);
+    text-decoration: none;
+
+    &:focus-visible {
+      outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
+      outline-offset: var(--ds-size-1);
+    }
+
+    &:hover .pass-brand__name {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  .pass-brand__logo {
+    flex: none;
+    block-size: var(--ds-size-12);
+    inline-size: auto;
+    aspect-ratio: 48 / 77;
+  }
+
+  .pass-brand__plate {
+    fill: var(--ds-color-accent-base-default);
+  }
+
+  .pass-brand__ink {
+    fill: var(--ds-color-accent-base-contrast-default);
+  }
+
+  /* Logo only on phones and tablets; the lockup from desktop width (Profil: header). The text is
+     hidden visually, not removed, because it names the link. */
+  .pass-brand__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-size-1);
+  }
+
+  @media (max-width: 63.99rem) {
+    .pass-brand__text {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  .pass-brand__name {
+    font-size: var(--ds-heading-2xs-font-size);
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .pass-brand__tagline {
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-xs-font-size);
+    line-height: 1.2;
+  }
+
+  /* ---------- Header ---------- */
+
+  .pass-header {
+    background: var(--ds-color-neutral-background-default);
+    border-block-end: var(--ds-border-width-default) solid var(--ds-color-accent-border-subtle);
+  }
+
+  /* The header row (canvas Hjem, HjemDesktop2). The app puts this class, with .pass-container, on
+     the element that holds BrandMark and SiteNavigation; SiteNavigation's parts then take their
+     places in this grid.
+     Phones: logo, language and «Meny» on row one; «Søk» and the contact pill on row two.
+     Tablets: one row, the groups behind «Meny».
+     Desktop: logo and the tools on row one, the five groups on their own row below, left-aligned
+     with the logo, so long group names in any language never crowd the tools.
+     The tools follow the DOM (and tab) order: «Søk», contact, language (canvas HjemDesktop2). */
+  .pass-header-bar {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "brand lang menu"
+      "tools tools tools";
+    align-items: center;
+    gap: var(--ds-size-2);
+    padding-block: var(--ds-size-3);
+
+    & > .pass-brand {
+      grid-area: brand;
+      justify-self: start;
+    }
+
+    & .pass-nav {
+      display: contents;
+    }
+
+    & .pass-nav__groups {
+      grid-area: groups;
+      display: none;
+    }
+
+    & .pass-nav__tools {
+      grid-area: tools;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--ds-size-2) var(--ds-size-1);
+      min-inline-size: 0;
+    }
+
+    & .pass-nav__search-slot {
+      grid-area: search;
+      /* «Søk» text lines up with the logo's edge; its hover pill reaches into the gutter. */
+      margin-inline-start: calc(-1 * var(--ds-size-3));
+    }
+
+    & .pass-nav__language {
+      grid-area: lang;
+    }
+
+    & .pass-nav__actions {
+      grid-area: actions;
+      min-inline-size: 0;
+    }
+
+    & .pass-nav__menu {
+      grid-area: menu;
+    }
+  }
+
+  /* On the narrowest phones the language pill drops its chevron, so row one fits at 320 px. */
+  @media (max-width: 23.99rem) {
+    .pass-header-bar .pass-nav__pill .pass-nav__chevron {
+      display: none;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .pass-header-bar {
+      grid-template-columns: auto minmax(0, 1fr) auto auto auto auto;
+      grid-template-areas: "brand . search actions lang menu";
+      column-gap: var(--ds-size-3);
+      min-block-size: var(--ds-size-18);
+      padding-block: var(--ds-size-2);
+
+      & .pass-nav__tools {
+        display: contents;
+      }
+
+      & .pass-nav__search-slot {
+        margin-inline-start: 0;
+      }
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .pass-header-bar {
+      grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+      grid-template-areas:
+        "brand . search actions lang"
+        "groups groups groups groups groups";
+      row-gap: 0;
+      padding-block: var(--ds-size-3) 0;
+
+      & .pass-nav__groups {
+        display: block;
+        /* The first trigger's text lines up with the logo's edge. */
+        margin-inline-start: calc(-1 * var(--ds-size-3));
+        padding-block: var(--ds-size-2);
+      }
+
+      & .pass-nav__menu {
+        display: none;
+      }
+    }
+  }
+
+  /* ---------- Official bar ---------- */
+
+  .pass-official-bar {
+    background: var(--ds-color-base-default);
+    color: var(--ds-color-base-contrast-default);
+    font-size: var(--ds-body-sm-font-size);
+    line-height: var(--ds-body-sm-line-height);
+
+    & a,
+    & a:visited {
+      color: inherit;
+    }
+  }
+
+  .pass-official-bar__inner {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ds-size-3);
+    margin-block: 0;
+    padding-block: var(--ds-size-2);
+  }
+
+  /* The logo's signal dot: decoration in signal cyan, which is only ever used on navy. Centred on
+     the first line of text. */
+  .pass-official-bar__dot {
+    flex: none;
+    inline-size: var(--ds-size-2);
+    block-size: var(--ds-size-2);
+    margin-block-start: calc((1lh - var(--ds-size-2)) / 2);
+    border-radius: var(--ds-border-radius-full);
+    background: var(--ds-color-signal-base-default);
+  }
+
+  @media (max-width: 47.99rem) {
+    .pass-official-bar {
+      font-size: var(--ds-body-xs-font-size);
+      line-height: var(--ds-body-xs-line-height);
+    }
+  }
+
+  .pass-official-bar__text {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
   /* ---------- DSA-001 SiteNavigation (ui-sdk) ---------- */
 
   .pass-nav {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--ds-size-4);
+    gap: var(--ds-size-3);
   }
 
-  .pass-nav__desktop {
-    position: relative;
-
-    & [data-slot="navigation-menu-list"] {
-      display: flex;
-      gap: var(--ds-size-1);
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
+  .pass-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-size-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .pass-nav [data-slot="navigation-menu-trigger"],
+  .pass-nav__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ds-size-2);
+  }
+
+  /* Every control in the bar is one height (44 px, as the contact pill), so the row reads as one
+     calm line. */
+  .pass-nav__trigger,
+  .pass-nav__pill,
   .pass-nav__menu-button,
+  .pass-nav__search,
   .pass-nav__close {
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     gap: var(--ds-size-1);
     min-block-size: var(--ds-size-11);
     padding-inline: var(--ds-size-3);
     border: 0;
-    border-radius: var(--ds-border-radius-md);
+    border-radius: var(--ds-border-radius-full);
     background: transparent;
-    color: var(--ds-color-neutral-text-default);
+    color: var(--ds-color-accent-text-default);
     font: inherit;
-    font-weight: var(--ds-font-weight-medium);
+    font-size: var(--ds-body-sm-font-size);
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: 1.2;
+    text-decoration: none;
     white-space: nowrap;
+    list-style: none;
     cursor: pointer;
 
-    &:hover {
-      background: var(--ds-color-neutral-surface-hover);
+    &::-webkit-details-marker {
+      display: none;
     }
-
-    &:focus-visible {
-      outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
-      box-shadow: inset 0 0 0 var(--ds-border-width-focus) var(--ds-color-focus-inner);
-    }
-
-    & svg {
-      font-size: 1.25em;
-    }
-  }
-
-  /* «Meny» is an outlined pill, like the canvas header (Hjem, Kort, Faktura). */
-  .pass-nav__menu-button {
-    gap: var(--ds-size-2);
-    padding-inline: var(--ds-size-4);
-    border: var(--ds-border-width-focus) solid var(--ds-color-accent-base-default);
-    border-radius: var(--ds-border-radius-full);
-    color: var(--ds-color-accent-text-default);
-    font-weight: var(--ds-font-weight-semibold);
 
     &:hover {
-      background: var(--ds-color-accent-surface-hover);
-    }
-  }
-
-  .pass-nav [data-slot="navigation-menu-trigger"] {
-    /* Tighter than the theme's body size, so five groups, «Søk» and the contact pill fit on one
-       row beside the logo at 1440 (canvas HjemDesktop2: 15–16 px nav links). */
-    padding-inline: var(--ds-size-2);
-    font-size: var(--ds-body-sm-font-size);
-
-    & svg {
-      transition: rotate 150ms;
-    }
-
-    &[data-open] {
       background: var(--ds-color-accent-surface-tinted);
-      color: var(--ds-color-accent-text-default);
-
-      & svg {
-        rotate: 180deg;
-      }
-    }
-  }
-
-  .pass-nav [data-slot="navigation-menu-viewport"] {
-    width: var(--viewport-width);
-    height: var(--viewport-height);
-    overflow: hidden;
-    border: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
-    border-radius: var(--ds-border-radius-lg);
-    background: var(--ds-color-neutral-background-default);
-    box-shadow: var(--ds-shadow-md);
-    transition:
-      width 200ms,
-      height 200ms,
-      left 200ms,
-      opacity 150ms;
-
-    &[data-starting-style],
-    &[data-ending-style] {
-      opacity: 0;
-    }
-
-    & > [data-slot="navigation-menu-content"] {
-      position: absolute;
-      top: 0;
-      inset-inline-start: 0;
-      inline-size: 32rem;
-      max-block-size: var(--available-height);
-      overflow-y: auto;
-    }
-  }
-
-  .pass-nav__panel {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--ds-size-1);
-    margin: 0;
-    padding: var(--ds-size-3);
-    list-style: none;
-  }
-
-  .pass-nav [data-slot="navigation-menu-link"] {
-    display: grid;
-    gap: var(--ds-size-1);
-    padding: var(--ds-size-3);
-    border-radius: var(--ds-border-radius-md);
-    color: var(--ds-color-neutral-text-default);
-    text-decoration: none;
-
-    &:hover {
-      background: var(--ds-color-accent-surface-hover);
-    }
-
-    &:focus-visible {
-      outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
-      box-shadow: inset 0 0 0 var(--ds-border-width-focus) var(--ds-color-focus-inner);
-    }
-
-    &[data-current] .pass-nav__link-label {
-      color: var(--ds-color-accent-text-default);
-    }
-  }
-
-  .pass-nav__link-label {
-    font-weight: var(--ds-font-weight-medium);
-  }
-
-  .pass-nav__link-hint {
-    color: var(--ds-color-neutral-text-subtle);
-    font-size: var(--ds-body-sm-font-size);
-  }
-
-  .pass-nav__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--ds-size-2) var(--ds-size-4);
-    align-items: center;
-  }
-
-  /* «Søk» with a magnifier: a quiet text link in the bar, underlined on hover. */
-  .pass-nav__search {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--ds-size-1);
-    min-block-size: var(--ds-size-10);
-    border-radius: var(--ds-border-radius-full);
-    color: var(--ds-color-accent-text-default);
-    font-weight: var(--ds-font-weight-medium);
-    text-decoration: none;
-
-    &:hover {
-      text-decoration: underline;
     }
 
     &:focus-visible {
@@ -661,60 +762,328 @@
     }
 
     & svg {
-      font-size: 1.3em;
+      flex: none;
+      font-size: 1.4em;
     }
   }
 
-  /* From tablet width a toolbar link like «Hvem skal jeg kontakte?» stays on one line. */
+  .pass-nav__actions :is(.ds-button, a) {
+    min-block-size: var(--ds-size-11);
+  }
+
+  /* From tablet width a toolbar link like «Hvem skal jeg kontakte?» stays on one line; on a
+     narrow phone it may wrap inside its pill rather than push the page sideways (WCAG 1.4.10). */
   @media (min-width: 48rem) {
-    .pass-nav__actions {
-      flex-wrap: nowrap;
+    .pass-nav__actions :is(.ds-button, a) {
       white-space: nowrap;
     }
   }
 
-  /* The header bar (canvas Hjem, HjemDesktop2): logo at the start, menu and actions at the end,
-     on one row. On phones the actions get their own row under the logo and «Meny», so a long
-     action like «Hvem skal jeg kontakte?» never wraps word by word beside the logo. The app puts
-     this class on the element that holds the logo and SiteNavigation. */
-  .pass-header-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--ds-size-2) var(--ds-size-4);
-    padding-block: var(--ds-size-2);
+  /* Outlined pills: the language («Norsk») and «Meny» (canvas Hjem, HjemDesktop2). */
+  .pass-nav__pill,
+  .pass-nav__menu-button {
+    padding-inline: var(--ds-size-3) var(--ds-size-4);
+    border: var(--ds-border-width-focus) solid var(--ds-color-accent-border-subtle);
   }
 
-  @media (max-width: 47.99rem) {
-    .pass-header-bar {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+  .pass-nav__menu-button {
+    gap: var(--ds-size-2);
+    border-color: var(--ds-color-accent-base-default);
+  }
 
-      & .pass-nav {
-        display: contents;
-      }
+  .pass-nav__pill .pass-nav__chevron {
+    font-size: 1.1em;
+  }
 
-      & .pass-nav__menu-button {
-        grid-area: 1 / 2;
-      }
+  .pass-nav__chevron {
+    transition: rotate 150ms;
+  }
 
-      & .pass-nav__actions {
-        grid-column: 1 / -1;
-        grid-row: 2;
-      }
+  .pass-nav__trigger[data-open],
+  .pass-nav__pill[data-open],
+  .pass-nav__static[open] > :is(.pass-nav__trigger, .pass-nav__pill, .pass-nav__menu-button) {
+    background: var(--ds-color-accent-surface-tinted);
+
+    & .pass-nav__chevron {
+      rotate: 180deg;
     }
   }
 
+  .pass-nav__trigger {
+    padding-inline: var(--ds-size-3) var(--ds-size-2);
+  }
+
+  /* ---------- Desktop: one panel at a time in the ui-sdk viewport ---------- */
+
+  .pass-nav__viewport {
+    --pass-panel-height: var(--available-height);
+    z-index: 30;
+    width: var(--viewport-width);
+    height: var(--viewport-height);
+    overflow: hidden;
+    border: var(--ds-border-width-default) solid var(--ds-color-accent-border-subtle);
+    border-radius: var(--ds-border-radius-xl);
+    background: var(--ds-color-neutral-background-default);
+    box-shadow: var(--ds-shadow-lg);
+    transition:
+      width 200ms,
+      height 200ms,
+      left 200ms,
+      opacity 150ms,
+      translate 150ms;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      translate: 0 calc(-1 * var(--ds-size-1));
+    }
+
+    & > .pass-nav__content {
+      position: absolute;
+      top: 0;
+      inset-inline-start: 0;
+      inline-size: max-content;
+      max-inline-size: min(48rem, 100vw - 2 * var(--pass-container-gutter));
+      max-block-size: var(--available-height, var(--pass-panel-height));
+      overflow-y: auto;
+    }
+  }
+
+  .pass-nav__panel {
+    display: grid;
+    /* The panel is as wide as its links need, up to 48rem: a short group gets a short panel. */
+    grid-template-columns: 17rem fit-content(26rem);
+    gap: var(--ds-size-4);
+    padding: var(--ds-size-4);
+
+    &[data-single] {
+      grid-template-columns: 17rem;
+    }
+  }
+
+  /* The group's own corner: signal-is surface, Prikken icon, name and the «Snarvei». */
+  .pass-nav__panel-intro {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--ds-size-3);
+    padding: var(--ds-size-5);
+    border-radius: var(--ds-border-radius-lg);
+    background: color-mix(
+      in srgb,
+      var(--ds-color-signal-background-tinted) 70%,
+      var(--ds-color-signal-surface-tinted)
+    );
+    color: var(--ds-color-accent-text-default);
+  }
+
+  .pass-nav__panel-icon {
+    display: grid;
+    place-items: center;
+    inline-size: var(--ds-size-12);
+    block-size: var(--ds-size-12);
+    border-radius: var(--ds-border-radius-lg);
+    background: var(--ds-color-neutral-background-default);
+    color: var(--ds-color-accent-base-default);
+  }
+
+  .pass-nav__panel-title {
+    margin: 0;
+    font-size: var(--ds-heading-2xs-font-size);
+    font-weight: 700;
+    line-height: var(--ds-heading-2xs-line-height);
+  }
+
+  /* «Snarvei»: the navy card that starts the group's task. */
+  .pass-nav__shortcut {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--ds-size-3);
+    justify-self: stretch;
+    padding: var(--ds-size-3) var(--ds-size-4);
+    border-radius: var(--ds-border-radius-lg);
+    background: var(--ds-color-accent-base-default);
+    color: var(--ds-color-accent-base-contrast-default);
+    text-decoration: none;
+
+    &:visited {
+      color: var(--ds-color-accent-base-contrast-default);
+    }
+
+    &:hover {
+      background: var(--ds-color-accent-base-hover);
+
+      & .pass-nav__shortcut-arrow {
+        translate: var(--ds-size-1) 0;
+      }
+    }
+
+    &:focus-visible {
+      outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
+      outline-offset: var(--ds-border-width-focus);
+    }
+  }
+
+  .pass-nav__shortcut-eyebrow {
+    grid-column: 1;
+    font-size: var(--ds-body-xs-font-size);
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .pass-nav__shortcut-label {
+    grid-column: 1;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .pass-nav__shortcut-arrow {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    font-size: 1.5em;
+    transition: translate 150ms;
+  }
+
+  .pass-nav__links {
+    display: grid;
+    align-content: start;
+    min-inline-size: 14rem;
+    gap: var(--ds-size-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pass-nav__link {
+    display: grid;
+    gap: var(--ds-size-1);
+    padding: var(--ds-size-3) var(--ds-size-4);
+    border-radius: var(--ds-border-radius-md);
+    color: var(--ds-color-accent-text-default);
+    text-decoration: none;
+
+    &:hover {
+      background: var(--ds-color-accent-background-tinted);
+
+      & .pass-nav__link-label {
+        text-decoration: underline;
+      }
+    }
+
+    &:focus-visible {
+      outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
+      outline-offset: calc(-1 * var(--ds-border-width-focus));
+    }
+
+    &[aria-current="page"] .pass-nav__link-label {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+    }
+  }
+
+  .pass-nav__link-label {
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  .pass-nav__link-hint {
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+    line-height: var(--ds-body-sm-line-height);
+  }
+
+  /* ---------- Search and language ---------- */
+
+  .pass-nav__search {
+    gap: var(--ds-size-2);
+  }
+
+  .pass-nav__lang-panel {
+    z-index: 30;
+    box-sizing: border-box;
+    min-inline-size: 14rem;
+    padding: var(--ds-size-4);
+    border: var(--ds-border-width-default) solid var(--ds-color-accent-border-subtle);
+    border-radius: var(--ds-border-radius-lg);
+    background: var(--ds-color-neutral-background-default);
+    box-shadow: var(--ds-shadow-lg);
+    transition:
+      opacity 150ms,
+      translate 150ms;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      translate: 0 calc(-1 * var(--ds-size-1));
+    }
+
+    /* LanguageSwitcher stacked: one language per line in the list. */
+    & .pass-lang__list {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  .pass-nav__lang-title {
+    margin: 0 0 var(--ds-size-2);
+    color: var(--ds-color-accent-text-default);
+    font-size: var(--ds-body-xs-font-size);
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Without JavaScript: <details> ---------- */
+
+  .pass-nav__static-panel,
+  .pass-nav__static > .pass-nav__lang-panel,
+  .pass-nav__sheet {
+    position: absolute;
+    z-index: 30;
+    inset-block-start: 100%;
+  }
+
+  /* Panels open under the header row, from the container's content edge (the header row is a
+     .pass-container, whose padding is the gutter). */
+  .pass-nav__static-panel {
+    inset-inline-start: var(--pass-container-gutter);
+    inline-size: max-content;
+    max-inline-size: calc(100% - 2 * var(--pass-container-gutter));
+    border: var(--ds-border-width-default) solid var(--ds-color-accent-border-subtle);
+    border-radius: var(--ds-border-radius-xl);
+    background: var(--ds-color-neutral-background-default);
+    box-shadow: var(--ds-shadow-lg);
+  }
+
+  .pass-nav__static > .pass-nav__lang-panel {
+    inset-inline-end: var(--pass-container-gutter);
+  }
+
+  .pass-nav__sheet {
+    inset-inline: 0;
+    max-block-size: 75dvh;
+    overflow-y: auto;
+    padding: var(--ds-size-2) var(--pass-container-gutter) var(--ds-size-6);
+    border-block: var(--ds-border-width-default) solid var(--ds-color-accent-border-subtle);
+    background: var(--ds-color-neutral-background-default);
+    box-shadow: var(--ds-shadow-lg);
+  }
+
+  /* ---------- Mobile: ui-sdk Drawer ---------- */
+
   .pass-nav__backdrop {
-    background: color-mix(in srgb, var(--ds-color-neutral-base-default) 50%, transparent);
+    position: fixed;
+    inset: 0;
+    background: color-mix(in srgb, var(--ds-color-accent-base-default) 45%, transparent);
   }
 
   .pass-nav__drawer {
-    inline-size: min(24rem, 90vw);
+    box-sizing: border-box;
+    inline-size: min(26rem, 100vw - var(--ds-size-8));
     block-size: 100%;
     overflow-y: auto;
-    padding: var(--ds-size-4);
+    padding: var(--ds-size-4) var(--ds-size-5) var(--ds-size-10);
     background: var(--ds-color-neutral-background-default);
     box-shadow: var(--ds-shadow-xl);
   }
@@ -723,21 +1092,44 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-block-end: var(--ds-size-4);
+    padding-block-end: var(--ds-size-3);
+    border-block-end: var(--ds-border-width-default) solid var(--ds-color-accent-border-subtle);
   }
 
   .pass-nav__drawer-title {
     margin: 0;
+    color: var(--ds-color-accent-text-default);
     font-size: var(--ds-heading-sm-font-size);
+    font-weight: 800;
+  }
+
+  .pass-nav__close {
+    justify-content: center;
+    inline-size: var(--ds-size-11);
+    min-block-size: var(--ds-size-11);
+    padding: 0;
+  }
+
+  .pass-nav__section {
+    display: grid;
+    gap: var(--ds-size-3);
+    padding-block: var(--ds-size-5);
+    border-block-end: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
+
+    &:last-child {
+      border-block-end: 0;
+    }
   }
 
   .pass-nav__group-title {
-    margin: var(--ds-size-5) 0 var(--ds-size-2);
-    color: var(--ds-color-neutral-text-subtle);
-    font-size: var(--ds-body-sm-font-size);
-    font-weight: var(--ds-font-weight-semibold);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    display: flex;
+    align-items: center;
+    gap: var(--ds-size-2);
+    margin: 0;
+    color: var(--ds-color-accent-text-default);
+    font-size: var(--ds-heading-2xs-font-size);
+    font-weight: 700;
+    line-height: var(--ds-heading-2xs-line-height);
   }
 
   .pass-nav__drawer-list {
@@ -746,35 +1138,39 @@
     list-style: none;
 
     & a {
-      display: block;
-      padding-block: var(--ds-size-3);
-      border-block-end: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
+      display: flex;
+      align-items: center;
+      min-block-size: var(--ds-size-11);
+      padding-block: var(--ds-size-2);
+      box-sizing: border-box;
+      line-height: 1.35;
       color: var(--ds-color-accent-text-default);
       font-weight: var(--ds-font-weight-medium);
+      text-decoration: underline;
+      text-decoration-color: var(--ds-color-accent-border-subtle);
+      text-underline-offset: 0.2em;
+
+      &:hover {
+        text-decoration-color: currentcolor;
+      }
+
+      &:focus-visible {
+        outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
+        outline-offset: var(--ds-border-width-focus);
+      }
     }
 
     & a[aria-current="page"] {
+      text-decoration-color: currentcolor;
       text-decoration-thickness: 3px;
     }
   }
 
-  /* The five groups, «Søk» and the contact pill need about 1200 px beside the logo; below that
-     the groups live in the drawer, so the bar never wraps or scrolls sideways. */
-  @media (min-width: 80rem) {
-    .pass-nav__menu-button {
-      display: none;
-    }
-  }
-
-  @media (max-width: 79.99rem) {
-    .pass-nav__desktop {
-      display: none;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .pass-nav [data-slot="navigation-menu-viewport"],
-    .pass-nav [data-slot="navigation-menu-trigger"] svg {
+    .pass-nav__viewport,
+    .pass-nav__lang-panel,
+    .pass-nav__chevron,
+    .pass-nav__shortcut-arrow {
       transition: none;
     }
   }

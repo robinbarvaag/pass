@@ -130,11 +130,14 @@ export function TollCalculatorErrors({
   heading = nb.errorSummary,
   id,
 }: TollCalculatorErrorsProps) {
+  const headingId = useId();
   const listed = (Object.keys(errors) as TollCalculatorField[]).filter((f) => errors[f]);
   if (!listed.length) return null;
+  // Role and name in the server HTML: Designsystemet's element only adds them once its script
+  // runs, and the GET form must read the same without JavaScript (P5).
   return (
-    <ErrorSummary id={id} tabIndex={id ? -1 : undefined}>
-      <ErrorSummaryHeading>{heading}</ErrorSummaryHeading>
+    <ErrorSummary id={id} tabIndex={id ? -1 : undefined} role="group" aria-labelledby={headingId}>
+      <ErrorSummaryHeading id={headingId}>{heading}</ErrorSummaryHeading>
       <ErrorSummaryList>
         {listed.map((field) => (
           <ErrorSummaryItem key={field}>
@@ -277,17 +280,20 @@ export function TollCalculatorForm({
 
       <Fieldset className="pass-calc-form__group">
         <FieldsetLegend>{t.vehicle}</FieldsetLegend>
-        {vehicles.map((o) => (
-          <ChoiceRadio
-            key={o.value}
-            id={`${id}-vehicle-${o.value}`}
-            name={n.vehicle}
-            value={o.value}
-            label={o.label}
-            description={o.description}
-            defaultChecked={o.value === values.vehicle}
-          />
-        ))}
+        {/* Same wrapper as the fuels, so both legends sit the same distance from their choices. */}
+        <div className="pass-calc-form__options" data-layout="stack">
+          {vehicles.map((o) => (
+            <ChoiceRadio
+              key={o.value}
+              id={`${id}-vehicle-${o.value}`}
+              name={n.vehicle}
+              value={o.value}
+              label={o.label}
+              description={o.description}
+              defaultChecked={o.value === values.vehicle}
+            />
+          ))}
+        </div>
       </Fieldset>
 
       <Fieldset className="pass-calc-form__group">

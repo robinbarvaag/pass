@@ -122,6 +122,130 @@
     font-weight: var(--ds-font-weight-semibold);
   }
 
+  /* ---------- Ditt kort: ActorCard as in Kort.dc.html ----------
+     The card's base rules live in patterns.css; these are the S3 details on top of them. */
+
+  .pass-actor-card {
+    border-radius: var(--ds-border-radius-xl);
+  }
+
+  .pass-actor-card__body > .pass-actor-card__title {
+    color: var(--ds-color-accent-text-default);
+    text-wrap: balance;
+  }
+
+  /* «Dette trenger du»: navy dots, like the signal's own dot. */
+  .pass-actor-card__prepare ul {
+    display: grid;
+    gap: var(--ds-size-2);
+    padding: 0;
+    list-style: none;
+
+    & > li {
+      position: relative;
+      margin: 0;
+      padding-inline-start: var(--ds-size-5);
+    }
+
+    & > li::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block-start: calc(0.5lh - var(--ds-size-1));
+      inline-size: var(--ds-size-2);
+      block-size: var(--ds-size-2);
+      border-radius: var(--ds-border-radius-full);
+      background: var(--ds-color-accent-base-default);
+    }
+  }
+
+  /* One way onward: a full-width pill with the notice centred under it. */
+  .pass-actor-card__action {
+    justify-items: stretch;
+    gap: var(--ds-size-2);
+
+    & > .ds-button {
+      inline-size: 100%;
+      justify-content: center;
+      min-block-size: var(--ds-size-12);
+      font-size: var(--ds-body-lg-font-size);
+    }
+
+    & > .pass-handoff {
+      justify-content: center;
+      text-align: center;
+    }
+  }
+
+  .pass-actor-card__footer {
+    align-items: center;
+    border-block-start-color: var(--ds-color-accent-border-subtle);
+
+    & .ds-paragraph {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--ds-size-1);
+    }
+
+    & a {
+      font-weight: var(--ds-font-weight-semibold);
+    }
+
+    & .pass-actor-card__phone {
+      font-size: var(--ds-heading-xs-font-size);
+      font-weight: var(--ds-font-weight-regular);
+      text-decoration: none;
+    }
+  }
+
+  .pass-actor-card__reviewed {
+    font-size: var(--ds-body-xs-font-size);
+  }
+
+  /* ---------- PostcodeField «stacked» (Postnr.dc.html) ---------- */
+
+  .pass-postcode[data-variant="stacked"] {
+    display: grid;
+    gap: var(--ds-size-5);
+    justify-items: start;
+
+    & > .ds-field {
+      max-inline-size: none;
+    }
+
+    & .ds-label {
+      font-size: var(--ds-body-lg-font-size);
+    }
+
+    /* Four thin, wide digits, like the numbers in «PASS». */
+    & input[name] {
+      box-sizing: border-box;
+      inline-size: 11rem;
+      max-inline-size: 100%;
+      min-block-size: var(--ds-size-14);
+      padding-inline: var(--ds-size-4);
+      border-radius: var(--ds-border-radius-lg);
+      font-size: var(--ds-heading-lg-font-size);
+      font-weight: var(--ds-font-weight-regular);
+      letter-spacing: 0.22em;
+      color: var(--ds-color-accent-text-default);
+    }
+
+    & > .ds-button {
+      min-block-size: var(--ds-size-12);
+      padding-inline: var(--ds-size-6);
+      font-size: var(--ds-body-lg-font-size);
+    }
+  }
+
+  @media (max-width: 39.99rem) {
+    .pass-postcode[data-variant="stacked"] > .ds-button {
+      justify-self: stretch;
+      justify-content: center;
+    }
+  }
+
   /* ---------- InvoiceSenderPicker ---------- */
 
   .pass-sender-picker {
@@ -238,6 +362,56 @@
     border-style: dashed;
   }
 
+  /* ---------- QuestionStep options as tiles (Faktura.dc.html) ----------
+     One answer per row, the whole tile clickable; the checked tile turns signal-is. */
+
+  .pass-question .pass-choice {
+    position: relative;
+    box-sizing: border-box;
+    inline-size: 100%;
+    padding: var(--ds-size-4);
+    border: calc(var(--ds-border-width-default) * 2) solid var(--ds-color-neutral-border-subtle);
+    border-radius: var(--ds-border-radius-lg);
+    background: var(--ds-color-neutral-background-default);
+    transition:
+      border-color 150ms,
+      background-color 150ms;
+
+    & label {
+      font-weight: var(--ds-font-weight-medium);
+    }
+
+    & label::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    &:hover {
+      border-color: var(--ds-color-accent-border-default);
+    }
+
+    &:has(input:checked) {
+      border-color: var(--ds-color-accent-base-default);
+      background: var(--ds-color-accent-surface-tinted);
+    }
+
+    &:has(input:focus-visible) {
+      outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
+      outline-offset: var(--ds-border-width-focus);
+    }
+  }
+
+  .pass-question .ds-fieldset > .pass-choice + .pass-choice {
+    margin-block-start: var(--ds-size-2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pass-question .pass-choice {
+      transition: none;
+    }
+  }
+
   /* ---------- EligibilityChecklist ---------- */
 
   .pass-eligibility {
@@ -324,6 +498,8 @@
     display: grid;
     gap: var(--ds-size-2);
     max-inline-size: 40rem;
+    /* Rows lay out by the space they get, so the summary also fits a narrow side column. */
+    container-type: inline-size;
 
     & h2,
     & h3 {
@@ -362,7 +538,7 @@
     margin: 0;
   }
 
-  @media (min-width: 40rem) {
+  @container (min-width: 32rem) {
     .pass-answers__row {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
       align-items: baseline;

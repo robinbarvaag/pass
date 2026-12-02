@@ -55,6 +55,68 @@ describe("buildSeed", () => {
     expect(hc.projects.every((p) => p.actor._ref !== "actor-unknown")).toBe(true);
   });
 
+  describe("navigation", () => {
+    type Link = {
+      _key: string;
+      route?: string;
+      target?: { _ref: string; _weak?: boolean };
+      label?: { language: string; value: string }[];
+      description?: unknown[];
+    };
+    type Group = { _key: string; groupId: string; links: Link[] };
+    const nav = byId.get("navigation") as unknown as { primary: Group[]; footer: Group[] };
+    const allLinks = [...nav.primary, ...nav.footer].flatMap((g) => g.links);
+
+    it("puts the calculator next to the prices, as an app route with a label and a description", () => {
+      const prices = nav.primary.find((g) => g.groupId === "fritak-og-rabatter");
+      const calc = prices?.links.find((l) => l.route === "bompengekalkulator");
+      expect(calc).toMatchObject({ _key: "bompengekalkulator", _type: "navLink" });
+      expect(calc).not.toHaveProperty("target");
+      expect(calc?.label?.map((l) => l.language)).toEqual(["nb", "en"]);
+      expect(calc?.label?.[0]?.value).toBe("Bompengekalkulator");
+      expect(calc?.description).toHaveLength(2);
+    });
+
+    it("links the calculator and the region map from the footer too", () => {
+      const om = nav.footer.find((g) => g.groupId === "om");
+      expect(om?.links.map((l) => l.route ?? l.target?._ref)).toEqual([
+        "page-nb-om-bompengeordningen",
+        "bompengekalkulator",
+        "bompengeselskap-kart",
+      ]);
+    });
+
+    it("puts the region map next to «Finn bompengeselskap» in the menu", () => {
+      const g = nav.primary.find((x) => x.groupId === "fritak-og-rabatter");
+      const refs = g?.links.map((l) => l.route ?? l.target?._ref) ?? [];
+      expect(refs.indexOf("bompengeselskap-kart")).toBe(refs.indexOf("task-finn-bps") + 1);
+    });
+
+    it("keeps the accessibility statement link apply-statement.ts patched in (weak ref, same keys)", () => {
+      const site = nav.footer.find((g) => g._key === "om-nettstedet");
+      expect(site?.links).toEqual([
+        expect.objectContaining({
+          _key: "tilgjengelighetserklaering",
+          target: {
+            _type: "reference",
+            _ref: "page-nb-tilgjengelighetserklaering",
+            _weak: true,
+          },
+        }),
+      ]);
+    });
+
+    it("gives every link exactly one destination and unique keys per array", () => {
+      for (const l of allLinks) {
+        expect([l.target, l.route].filter(Boolean)).toHaveLength(1);
+      }
+      for (const g of [...nav.primary, ...nav.footer]) {
+        const keys = g.links.map((l) => l._key);
+        expect(new Set(keys).size).toBe(keys.length);
+      }
+    });
+  });
+
   it("is deterministic", () => {
     expect(buildSeed(CONTENT).docs).toEqual(docs);
   });

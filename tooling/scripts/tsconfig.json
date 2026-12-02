@@ -3,5 +3,11 @@
   "compilerOptions": {
     "types": ["node"]
   },
-  "include": ["sanity", "seed-sanity.ts", "apply-statement.ts", "toll-data.ts"]
+  "include": [
+    "sanity",
+    "seed-sanity.ts",
+    "apply-statement.ts",
+    "toll-data.ts",
+    "region-map-data.ts"
+  ]
 }

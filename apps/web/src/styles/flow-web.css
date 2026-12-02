@@ -1,10 +1,10 @@
-/* Wizards S2–S4 (apps/web/src/flows). Only --ds-* tokens (ADR 0004). Same layer as site.css. */
+/* Wizards S2–S4 and Ditt kort (apps/web/src/flows). Only --ds-* tokens (ADR 0004). Same layer
+   as site.css. Layout: Postnr, Faktura and Kort.dc.html inside the shared page container. */
 @layer pass-site {
-  .site-flow {
-    display: grid;
-    gap: var(--ds-size-6);
-    max-inline-size: 40rem;
-    padding-block: var(--ds-size-6) var(--ds-size-12);
+  /* The page sits in .pass-container (layout.css), so the back link and the question start on
+     the logo's left edge. */
+  .site-flow-page {
+    padding-block: var(--ds-size-4) var(--ds-size-15);
 
     & h1,
     & h2,
@@ -13,12 +13,87 @@
     }
   }
 
+  @media (min-width: 48rem) {
+    .site-flow-page {
+      padding-block-start: var(--ds-size-6);
+    }
+  }
+
   .site-flow__back {
-    justify-self: start;
     display: inline-flex;
     align-items: center;
     gap: var(--ds-size-1);
-    font-weight: 500;
+    min-block-size: var(--ds-size-11);
+    margin-block-end: var(--ds-size-4);
+    margin-inline-start: calc(var(--ds-size-1) * -1);
+    font-weight: var(--ds-font-weight-semibold);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  /* Phones: one column, the question first. Desktop: question 7/12, side column 4/12. */
+  .site-flow {
+    display: grid;
+    gap: var(--ds-size-10);
+  }
+
+  .site-flow__main {
+    display: grid;
+    align-content: start;
+    gap: var(--ds-size-6);
+    min-inline-size: 0;
+  }
+
+  .site-flow__aside {
+    display: grid;
+    align-content: start;
+    gap: var(--ds-size-4);
+    min-inline-size: 0;
+  }
+
+  @media (min-width: 64rem) {
+    .site-flow {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--ds-size-6);
+    }
+
+    .site-flow__main {
+      grid-column: 1 / span 7;
+    }
+
+    .site-flow__aside {
+      grid-column: 9 / span 4;
+      /* Level with the question, below the road; stays in view on long steps. */
+      position: sticky;
+      inset-block-start: var(--ds-size-6);
+      align-self: start;
+      padding-block-start: var(--ds-size-2);
+    }
+  }
+
+  /* Rett vei-linjen gets the whole question column. */
+  .site-flow__signal {
+    min-inline-size: 0;
+  }
+
+  /* Phones: a shorter road and a smaller mark, so «Steg 2 av 2 · Full signal» stays on a line. */
+  @media (max-width: 30rem) {
+    .site-flow__signal .pass-signal-steps[data-variant="road"] {
+      --pass-steps-mark: var(--ds-size-12);
+      gap: var(--ds-size-2);
+    }
+
+    .site-flow__signal .pass-signal-steps__road {
+      min-inline-size: calc(var(--pass-steps-mark) + var(--ds-size-4));
+    }
+  }
+
+  .site-flow__signal.pass-outcome__signal {
+    padding: var(--ds-size-4) var(--ds-size-5);
+    border-radius: var(--ds-border-radius-xl);
   }
 
   .site-flow__intro {
@@ -39,7 +114,55 @@
     border: 0;
   }
 
-  .site-flow__choices,
+  /* ---------- Postcode step (Postnr.dc.html) ---------- */
+
+  .site-flow__postcode {
+    display: grid;
+    gap: var(--ds-size-5);
+  }
+
+  .site-flow__alt {
+    padding-block-start: var(--ds-size-4);
+    border-block-start: var(--ds-border-width-default) dashed var(--ds-color-neutral-border-subtle);
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  /* ---------- Side column ---------- */
+
+  .site-flow__panel {
+    padding: var(--ds-size-4) var(--ds-size-5);
+    border: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
+    border-radius: var(--ds-border-radius-lg);
+    background: var(--ds-color-neutral-background-default);
+  }
+
+  .site-flow__why {
+    display: grid;
+    gap: var(--ds-size-1);
+    padding-inline-start: var(--ds-size-4);
+    border-inline-start: calc(var(--ds-border-width-default) * 3) solid
+      var(--ds-color-accent-border-subtle);
+    color: var(--ds-color-neutral-text-subtle);
+
+    & h2 {
+      color: var(--ds-color-accent-text-default);
+    }
+  }
+
+  .site-flow__aside .pass-privacy-note {
+    margin: 0;
+    padding: var(--ds-size-3) var(--ds-size-4);
+    border-radius: var(--ds-border-radius-lg);
+    background: var(--ds-color-neutral-surface-tinted);
+  }
+
+  /* The side boxes are narrow: the fact reads as a heading, not a poster. */
+  .site-flow__aside .pass-fact .pass-fact__fact {
+    font-size: var(--ds-heading-sm-font-size);
+  }
+
+  /* ---------- Choose and dead ends ---------- */
+
   .site-flow__companies ul {
     display: grid;
     gap: var(--ds-size-3);
@@ -48,36 +171,97 @@
     list-style: none;
   }
 
-  .site-flow__choice {
-    display: grid;
-    gap: var(--ds-size-2);
-  }
-
   .site-flow__companies {
     display: grid;
     gap: var(--ds-size-3);
   }
 
-  .site-flow__aside {
+  /* ---------- Ditt kort (Kort.dc.html) ---------- */
+
+  .site-flow__card-actions {
     display: grid;
+    gap: var(--ds-size-2);
+  }
+
+  .site-flow__card-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--ds-size-3);
+
+    & > .ds-button {
+      inline-size: 100%;
+      justify-content: center;
+    }
+  }
+
+  .site-flow__card-status {
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  /* «Har du ikke avtale ennå?» under the card. */
+  .site-flow__note {
+    display: grid;
+    gap: var(--ds-size-2);
     padding: var(--ds-size-5);
     border-radius: var(--ds-border-radius-lg);
-    background: var(--ds-color-accent-surface-tinted);
+    background: var(--ds-color-neutral-surface-tinted);
+
+    & a {
+      font-weight: var(--ds-font-weight-semibold);
+    }
   }
 
-  .site-flow__privacy {
-    padding-block-start: var(--ds-size-4);
-    border-block-start: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
-    color: var(--ds-color-neutral-text-subtle);
-  }
-
-  /* 390 px: buttons and the card action fill the width so they are easy to hit. */
+  /* Phones: buttons fill the width so they are easy to hit. */
   @media (max-width: 30rem) {
-    .site-flow .pass-question__actions,
-    .site-flow .pass-postcode {
-      & > button {
-        inline-size: 100%;
+    .site-flow .pass-question__actions > button {
+      inline-size: 100%;
+    }
+  }
+
+  /* 320 px: the two card buttons stack. */
+  @media (max-width: 22rem) {
+    .site-flow__card-buttons {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ---------- Print: «Skriv ut» gives the card on its own ---------- */
+
+  @media print {
+    body:has(.site-flow[data-outcome]) {
+      & .site-banner,
+      & .pass-header,
+      & .pass-official-bar,
+      & .site-notice,
+      & .site-skip,
+      & .pass-footer,
+      & .site-flow__back,
+      & .site-flow__aside,
+      & .site-flow__signal,
+      & .site-flow__card-actions,
+      & .pass-actor-card__footer:not(:has(a[href^="tel:"])),
+      & .pass-actor-card__footer .ds-paragraph:has(a[href^="/"]) {
+        display: none;
+      }
+
+      & .site-flow {
+        display: block;
+      }
+
+      & .pass-actor-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      /* On paper the button cannot be clicked: print where it goes. */
+      & .pass-actor-card__action .ds-button::after {
+        content: " " attr(href);
+        font-weight: var(--ds-font-weight-regular);
       }
     }
   }

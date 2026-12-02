@@ -1,0 +1,509 @@
+/* Opsjon 2: the assistant (PLAN §6.9, K42/K43). Only --ds-* tokens (ADR 0004).
+   Profil «Signal»: the panel is a signal-is surface, the conversation runs along a dashed
+   Rett vei-linje with a dot (Prikken) per question, the question is bold and the label above it
+   thin spaced capitals (ordbilde), and tool results are cards: the company card keeps the company
+   colour on its edge only (KONSEPT §4), the toll estimate is navy like TollTotal. */
+@layer pass-ext {
+  .pass-assistant {
+    --pass-assistant-pad: var(--ds-size-5);
+    --pass-assistant-road: var(--ds-color-accent-border-default);
+    display: grid;
+    gap: var(--ds-size-5);
+    max-inline-size: 52rem;
+    padding: var(--pass-assistant-pad);
+    border-radius: var(--ds-border-radius-xl);
+    background: color-mix(
+      in srgb,
+      var(--ds-color-signal-background-tinted) 70%,
+      var(--ds-color-signal-surface-tinted)
+    );
+    color: var(--ds-color-accent-text-default);
+    overflow-wrap: anywhere;
+
+    & :is(h2, h3, h4, p, ol, ul) {
+      margin: 0;
+    }
+
+    @media (min-width: 48rem) {
+      --pass-assistant-pad: var(--ds-size-8);
+    }
+  }
+
+  .pass-assistant__sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ---------- Header: the signal, the heading and the KI mark ---------- */
+
+  .pass-assistant__header {
+    display: flex;
+    gap: var(--ds-size-3);
+    align-items: flex-start;
+  }
+
+  .pass-assistant__mark {
+    flex: none;
+    margin-block-start: var(--ds-size-1);
+  }
+
+  .pass-assistant__titles {
+    display: grid;
+    gap: var(--ds-size-2);
+  }
+
+  .pass-assistant__ai {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-size-2);
+    align-items: center;
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+  }
+
+  /* «KI» in words and an icon, not colour alone. */
+  .pass-assistant__tag {
+    display: inline-flex;
+    gap: var(--ds-size-1);
+    align-items: center;
+    padding: 0 var(--ds-size-2);
+    border: var(--ds-border-width-default) solid var(--ds-color-accent-border-default);
+    border-radius: var(--ds-border-radius-full);
+    background: var(--ds-color-neutral-background-default);
+    color: var(--ds-color-accent-text-default);
+    font-size: var(--ds-body-xs-font-size);
+    font-weight: var(--ds-font-weight-semibold);
+    letter-spacing: 0.12em;
+    line-height: 1.6;
+  }
+
+  .pass-assistant__nojs {
+    padding: var(--ds-size-3) var(--ds-size-4);
+    border-radius: var(--ds-border-radius-md);
+    background: var(--ds-color-neutral-background-default);
+  }
+
+  /* ---------- The conversation along the Rett vei-linje ---------- */
+
+  .pass-assistant__log {
+    --pass-assistant-lane: var(--ds-size-6);
+    --pass-assistant-dot: var(--ds-size-4);
+    display: grid;
+    gap: var(--ds-size-8);
+    padding: 0 0 0 var(--pass-assistant-lane);
+    border-inline-start: var(--ds-border-width-focus) dashed var(--pass-assistant-road);
+    list-style: none;
+  }
+
+  .pass-assistant__turn {
+    display: grid;
+    gap: var(--ds-size-4);
+    min-inline-size: 0;
+  }
+
+  .pass-assistant__question {
+    position: relative;
+    display: grid;
+    gap: var(--ds-size-1);
+
+    /* Prikken: the person's dot on the road. Lit cyan when the answer is in. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 0.15em;
+      /* Centred on the dashed line: back across the lane, half the line, half the dot. */
+      inset-inline-start: calc(
+        -1 *
+        var(--pass-assistant-lane) -
+        var(--ds-border-width-focus) /
+        2 -
+        var(--pass-assistant-dot) /
+        2
+      );
+      inline-size: var(--pass-assistant-dot);
+      block-size: var(--pass-assistant-dot);
+      border: var(--ds-border-width-focus) solid var(--ds-color-accent-base-default);
+      border-radius: 50%;
+      background: var(--ds-color-neutral-background-default);
+    }
+  }
+
+  .pass-assistant__turn[data-status="done"] .pass-assistant__question::before {
+    border-color: var(--ds-color-accent-base-default);
+    background: var(--ds-color-signal-base-default);
+  }
+
+  .pass-assistant__asked {
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-xs-font-size);
+    font-weight: var(--ds-font-weight-regular);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .pass-assistant__question-text {
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  .pass-assistant__answer {
+    color: var(--ds-color-neutral-text-default);
+    font-size: var(--ds-body-md-font-size);
+    line-height: var(--ds-body-md-line-height);
+  }
+
+  .pass-assistant__waiting {
+    display: flex;
+    gap: var(--ds-size-2);
+    align-items: center;
+    color: var(--ds-color-neutral-text-subtle);
+  }
+
+  .pass-assistant__note {
+    display: flex;
+    gap: var(--ds-size-2);
+    align-items: flex-start;
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+
+    & svg {
+      flex: none;
+      margin-block-start: 0.2em;
+      color: var(--ds-color-accent-base-default);
+    }
+  }
+
+  /* ---------- Answer text ---------- */
+
+  .pass-answer {
+    display: grid;
+    gap: var(--ds-size-3);
+
+    & :is(p, ul, ol) {
+      margin: 0;
+    }
+
+    & :is(ul, ol) {
+      display: grid;
+      gap: var(--ds-size-1);
+      padding-inline-start: var(--ds-size-6);
+    }
+  }
+
+  .pass-answer__cites {
+    display: inline-flex;
+    gap: var(--ds-size-1);
+    margin-inline-start: var(--ds-size-1);
+    vertical-align: 0.15em;
+  }
+
+  /* A numbered dot linking to the source: big enough to hit (24 px), the number is the text. */
+  .pass-answer__cite {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: var(--ds-size-6);
+    block-size: var(--ds-size-6);
+    padding-inline: var(--ds-size-1);
+    border-radius: var(--ds-border-radius-full);
+    background: var(--ds-color-accent-surface-tinted);
+    color: var(--ds-color-accent-text-default);
+    font-size: var(--ds-body-xs-font-size);
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: 1;
+    text-decoration: none;
+
+    &:hover {
+      background: var(--ds-color-accent-base-default);
+      color: var(--ds-color-accent-base-contrast-default);
+    }
+
+    &:focus-visible {
+      outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
+      outline-offset: var(--ds-border-width-default);
+      box-shadow: 0 0 0 var(--ds-border-width-focus) var(--ds-color-focus-inner);
+    }
+  }
+
+  .pass-answer__cite-pending {
+    color: var(--ds-color-neutral-text-subtle);
+  }
+
+  /* ---------- Sources ---------- */
+
+  .pass-assistant__sources {
+    display: grid;
+    gap: var(--ds-size-2);
+    padding-block-start: var(--ds-size-3);
+    border-block-start: var(--ds-border-width-default) solid var(--ds-color-accent-border-subtle);
+    font-size: var(--ds-body-sm-font-size);
+
+    & h4 {
+      color: var(--ds-color-neutral-text-subtle);
+      font-size: var(--ds-body-xs-font-size);
+      font-weight: var(--ds-font-weight-regular);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    & ol {
+      display: grid;
+      gap: var(--ds-size-1);
+      padding-inline-start: var(--ds-size-6);
+    }
+
+    & a {
+      color: var(--ds-color-accent-text-default);
+      text-underline-offset: 0.2em;
+    }
+
+    & a:focus-visible {
+      outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
+      outline-offset: var(--ds-border-width-default);
+    }
+  }
+
+  .pass-assistant__lang {
+    color: var(--ds-color-neutral-text-subtle);
+  }
+
+  /* ---------- Action cards (Handlingskort i dialog) ---------- */
+
+  .pass-assistant__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: var(--ds-size-3);
+    padding: 0;
+    list-style: none;
+
+    & > li {
+      display: grid;
+      min-inline-size: 0;
+    }
+  }
+
+  .pass-assistant-card {
+    display: grid;
+    align-content: start;
+    overflow: hidden;
+    border: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
+    border-radius: var(--ds-border-radius-lg);
+    background: var(--ds-color-neutral-background-default);
+    box-shadow: var(--ds-shadow-xs);
+    color: var(--ds-color-neutral-text-default);
+
+    & :is(h3, h4, p, ul) {
+      margin: 0;
+    }
+  }
+
+  /* The company colour is the edge and the top band only; the body is navy for everyone. */
+  .pass-assistant-card[data-kind="actor"] {
+    border-inline-start: var(--ds-size-2) solid var(--ds-color-base-default);
+  }
+
+  .pass-assistant-card__top {
+    display: flex;
+    gap: var(--ds-size-3);
+    align-items: center;
+    padding: var(--ds-size-3) var(--ds-size-4);
+    background: var(--ds-color-surface-tinted);
+  }
+
+  /* With a logo, the eyebrow takes its own line under it, so narrow cards never squeeze it. */
+  .pass-assistant-card__top:has(.pass-assistant-card__logo) {
+    flex-wrap: wrap;
+    row-gap: var(--ds-size-2);
+
+    & .pass-assistant-card__eyebrow {
+      flex-basis: 100%;
+      order: 3;
+    }
+  }
+
+  .pass-assistant-card__logo {
+    flex: none;
+    max-inline-size: 7rem;
+    block-size: var(--ds-size-7);
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .pass-assistant-card__mark {
+    flex: none;
+    margin-inline-start: auto;
+  }
+
+  .pass-assistant-card__body {
+    display: grid;
+    align-content: start;
+    gap: var(--ds-size-3);
+    padding: var(--ds-size-4);
+  }
+
+  .pass-assistant-card__eyebrow {
+    display: flex;
+    gap: var(--ds-size-2);
+    align-items: center;
+    color: var(--ds-color-text-subtle);
+    font-size: var(--ds-body-xs-font-size);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .pass-assistant-card__label {
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  .pass-assistant-card__action {
+    display: grid;
+    gap: var(--ds-size-2);
+    justify-items: start;
+  }
+
+  .pass-assistant-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-size-2) var(--ds-size-5);
+    align-items: center;
+    padding-block-start: var(--ds-size-3);
+    border-block-start: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
+    font-size: var(--ds-body-sm-font-size);
+
+    & svg {
+      vertical-align: -0.15em;
+    }
+  }
+
+  .pass-assistant-card__prefilled {
+    display: grid;
+    gap: var(--ds-size-2);
+    font-size: var(--ds-body-sm-font-size);
+
+    & ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ds-size-2);
+      padding: 0;
+      list-style: none;
+    }
+
+    & li {
+      padding: var(--ds-size-1) var(--ds-size-3);
+      border-radius: var(--ds-border-radius-full);
+      background: var(--ds-color-accent-surface-tinted);
+      color: var(--ds-color-accent-text-default);
+    }
+  }
+
+  /* The toll estimate: the navy card of the calculator, in small. */
+  .pass-assistant-card[data-kind="toll"] {
+    border: 0;
+    background: var(--ds-color-accent-base-default);
+    color: var(--ds-color-accent-base-contrast-default);
+
+    & a {
+      color: inherit;
+    }
+  }
+
+  .pass-assistant-card__route {
+    color: inherit;
+    font-size: var(--ds-heading-2xs-font-size);
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: var(--ds-heading-2xs-line-height);
+  }
+
+  .pass-assistant-card__trip,
+  .pass-assistant-card[data-kind="toll"] .pass-assistant-card__eyebrow {
+    color: var(--ds-color-accent-base-contrast-subtle);
+    font-size: var(--ds-body-sm-font-size);
+  }
+
+  .pass-assistant-card__amount {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--ds-size-2);
+    color: var(--ds-color-accent-base-contrast-subtle);
+  }
+
+  .pass-assistant-card__number {
+    color: var(--ds-color-accent-base-contrast-default);
+    font-size: var(--ds-heading-lg-font-size);
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  .pass-assistant-card__other {
+    font-weight: var(--ds-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pass-assistant-card__link a {
+    display: inline-flex;
+    gap: var(--ds-size-1);
+    align-items: center;
+  }
+
+  /* ---------- Composer ---------- */
+
+  .pass-assistant__composer {
+    display: grid;
+    gap: var(--ds-size-3);
+    justify-items: start;
+
+    & > .ds-field {
+      inline-size: 100%;
+    }
+  }
+
+  .pass-assistant__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-size-2);
+
+    & > input {
+      flex: 1 1 14rem;
+      min-inline-size: 0;
+      background: var(--ds-color-neutral-background-default);
+    }
+
+    & > button {
+      flex: 0 0 auto;
+    }
+  }
+
+  .pass-assistant__reset {
+    margin-inline-start: calc(-1 * var(--ds-size-3));
+  }
+
+  @media (max-width: 30rem) {
+    .pass-assistant__row > button {
+      inline-size: 100%;
+    }
+
+    .pass-assistant {
+      --pass-assistant-pad: var(--ds-size-4);
+    }
+
+    .pass-assistant__log {
+      --pass-assistant-lane: var(--ds-size-4);
+    }
+  }
+
+  /* Windows high contrast: the dot and the cards keep their outline. */
+  @media (forced-colors: active) {
+    .pass-assistant__question::before,
+    .pass-answer__cite {
+      border: 1px solid CanvasText;
+    }
+  }
+}

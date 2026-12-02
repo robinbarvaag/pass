@@ -17,6 +17,7 @@ export {
   type SearchMatch,
   type SnippetOptions,
 } from "./rank";
+export { foldPlaceText, matchRouteQuery, type RouteMatch, type RoutePlace } from "./route-query";
 export {
   buildSynonymIndex,
   DEFAULT_SYNONYM_INDEX,

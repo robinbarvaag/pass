@@ -4,6 +4,7 @@ export * from "./how-we-calculated";
 export * from "./route-sketch";
 export * from "./toll-calculator-form";
 export * from "./toll-calculator-layout";
+export * from "./toll-calculator-teaser";
 export * from "./toll-estimate-note";
 export * from "./toll-passages";
 export * from "./toll-total";

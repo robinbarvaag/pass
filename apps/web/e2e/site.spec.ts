@@ -1,4 +1,4 @@
-import { audit, expect, expectOneH1, scriptsDisabled, test } from "./support";
+import { audit, expect, expectOneH1, test } from "./support";
 
 // Site-wide: the accessibility statement (K10) and the language switcher (§6.12).
 
@@ -28,15 +28,14 @@ test("the English statement is linked from the English footer", async ({ page })
   await audit(page);
 });
 
-// Known gap (integration report): notFound() in the partly prerendered [slug] route sends an
-// empty <html id="__next_error__"> shell. The text only appears once JavaScript runs, and the
-// production build can answer with 200 (soft 404) because the shell has already been sent.
+// Known gap: the not-found text, the way home and noindex are in the server HTML (also without
+// JavaScript), but with cacheComponents the prerendered shell has already been sent with 200.
+// Only the status code is missing; a real 404 needs a slug check in the proxy.
 const SOFT_404 =
-  "Next 16 notFound() in the PPR [slug] route: empty __next_error__ shell without JavaScript " +
-  "and status 200 in production. Needs a fix at framework level or a slug check before render.";
+  "Next 16 cacheComponents: the not-found page answers 200 (soft 404). Needs a known-slug " +
+  "check in proxy.ts that rewrites with status 404.";
 
 test("an unknown page shows the not-found text with a way home", async ({ page }) => {
-  test.fixme(scriptsDisabled(), SOFT_404);
   await page.goto("/finnes-ikke");
   await expectOneH1(page);
   await expect(page.getByRole("main").getByRole("link").first()).toBeVisible();

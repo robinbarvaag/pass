@@ -99,6 +99,12 @@
     display: grid;
     gap: var(--ds-size-2) var(--ds-size-4);
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+
+    /* Choices with a description (the vehicles) read as one column. */
+    &[data-layout="stack"] {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--ds-size-3);
+    }
   }
 
   .pass-calc-form__agreement {
@@ -228,6 +234,14 @@
 
     & > :has(> .pass-route-sketch) > .pass-route-sketch {
       block-size: 100%;
+    }
+
+    /* One column on phones: a north–south route must not become a screen-tall poster. The
+       drawing keeps its proportions and centres in the shorter box. */
+    @media (max-width: 40rem) {
+      & .pass-route-sketch {
+        max-block-size: 18rem;
+      }
     }
 
     /* Keep the Offset-strek motif a spot illustration here, not a hero. */
@@ -412,6 +426,129 @@
     }
   }
 
+  /* ---------- The door on the home page (TollCalculatorTeaser) ---------- */
+
+  .pass-calc-teaser__layout {
+    display: grid;
+    gap: var(--ds-size-6);
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .pass-calc-teaser__body {
+    display: grid;
+    justify-items: start;
+    gap: var(--ds-size-3);
+    min-inline-size: 0;
+
+    & > * {
+      margin: 0;
+    }
+
+    & .ds-heading {
+      font-weight: 800;
+      line-height: 1.1;
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+  }
+
+  .pass-calc-teaser__eyebrow {
+    font-size: var(--ds-body-sm-font-size);
+    font-weight: 300;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ds-color-accent-text-subtle);
+  }
+
+  .pass-calc-teaser__text {
+    max-inline-size: 36rem;
+  }
+
+  .pass-calc-teaser__action {
+    margin-block-start: var(--ds-size-2);
+  }
+
+  .pass-calc-teaser__examples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--ds-size-2) var(--ds-size-3);
+    margin-block-start: var(--ds-size-2);
+    font-size: var(--ds-body-sm-font-size);
+
+    & ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ds-size-2);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    /* Quiet pills on paper: secondary to the navy pill above. */
+    & a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--ds-size-9);
+      padding-inline: var(--ds-size-3);
+      border: var(--ds-border-width-default) solid var(--ds-color-accent-border-subtle);
+      border-radius: var(--ds-border-radius-full);
+      background: var(--ds-color-neutral-background-default);
+      color: var(--ds-color-accent-text-default);
+      text-decoration: none;
+
+      &:hover {
+        border-color: var(--ds-color-accent-border-strong);
+        text-decoration: underline;
+      }
+
+      &:focus-visible {
+        outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
+        outline-offset: var(--ds-border-width-focus);
+      }
+    }
+  }
+
+  .pass-calc-teaser__examples-label {
+    margin: 0;
+    color: var(--ds-color-neutral-text-subtle);
+  }
+
+  /* Phones: a spot illustration above the question, like the FactCards. */
+  .pass-calc-teaser__art {
+    grid-row: 1;
+    justify-self: start;
+    inline-size: min(8rem, 45%);
+
+    & .pass-illu {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .pass-calc-teaser__layout {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: var(--ds-size-10);
+    }
+
+    .pass-calc-teaser__art {
+      grid-column: 2;
+      justify-self: center;
+      inline-size: clamp(11rem, 20vw, 15rem);
+    }
+  }
+
+  /* A trip name that wraps would make a lumpy pill; on narrow screens the chips are cards. */
+  @media (max-width: 30rem) {
+    .pass-calc-teaser__examples a {
+      padding-block: var(--ds-size-1);
+      border-radius: var(--ds-border-radius-lg);
+    }
+  }
+
   /* ---------- Motion and forced colours ---------- */
 
   @media (prefers-reduced-motion: no-preference) {
@@ -437,6 +574,7 @@
   @media (forced-colors: active) {
     .pass-toll-total,
     .pass-calc-form,
+    .pass-calc-teaser,
     .pass-route-sketch {
       border: 1px solid CanvasText;
     }

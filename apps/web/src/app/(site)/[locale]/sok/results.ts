@@ -14,7 +14,7 @@ export async function loadSearchData(locale: string, opts: DynamicFetchOptions) 
   return data;
 }
 
-type SEARCH_QUERY_RESULT = NonNullable<Awaited<ReturnType<typeof loadSearchData>>>;
+export type SEARCH_QUERY_RESULT = NonNullable<Awaited<ReturnType<typeof loadSearchData>>>;
 
 /** A task tile in the results. Text as it came from Sanity (stega intact for visual editing). */
 export type TaskResult = {
@@ -91,7 +91,7 @@ function toTaskResult(task: SEARCH_QUERY_RESULT["tasks"][number]): TaskResult | 
  * Pages for $locale: a nb page is dropped when it has a $locale translation, so each page shows
  * once, in the visitor's language when it exists.
  */
-function visiblePages(data: SEARCH_QUERY_RESULT, locale: string) {
+export function visiblePages(data: SEARCH_QUERY_RESULT, locale: string) {
   if (locale === "nb") return data.pages.filter((p) => stegaClean(p.language) === "nb");
   const own = data.pages.filter((p) => stegaClean(p.language) === locale);
   const translated = new Set(own.flatMap((p) => cleanAll(p.translations)));

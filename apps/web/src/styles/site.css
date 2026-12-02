@@ -23,11 +23,8 @@
     flex: 1;
   }
 
-  .site-container {
-    /* Same column as the canvas (1240 px) and the ui patterns (Surface, SiteFooter). */
-    inline-size: min(100% - 2 * var(--ds-size-4), 77.5rem);
-    margin-inline: auto;
-  }
+  /* The page container is .pass-container (@autopass/ui layout.css): one definition for the
+     header, notices, pages, flows, search, calculator, map and footer. */
 
   .site-skip {
     position: absolute;
@@ -40,36 +37,6 @@
 
     &:focus {
       inset-block-start: var(--ds-size-2);
-    }
-  }
-
-  .site-header {
-    border-block-end: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
-    background: var(--ds-color-neutral-background-default);
-
-    /* The row itself is the .pass-header-bar pattern (@autopass/ui): logo and menu on one row,
-       the actions on their own row on phones. */
-    & .site-container {
-      min-block-size: var(--ds-size-16);
-    }
-  }
-
-  .site-logo {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.05em;
-    color: var(--ds-color-accent-text-default);
-    text-decoration: none;
-    font-size: var(--ds-heading-sm-font-size);
-    line-height: 1;
-
-    & b {
-      font-weight: 800;
-    }
-
-    & span {
-      font-weight: 300;
-      letter-spacing: 0.08em;
     }
   }
 
@@ -99,48 +66,61 @@
     gap: var(--ds-size-6);
   }
 
-  .site-article {
+  /* ---------- Reference and task pages ([slug]/page.tsx) ----------
+     The grid, header, prose and cards are PageLayout/IssuerGrid (@autopass/ui layout.css). */
+  .site-section {
     display: grid;
-    /* minmax(0, …): a long compound word («Tilgjengelighetserklæring») must not widen the column
-       past the viewport at 320 px (WCAG 1.4.10). */
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--ds-size-6);
-    max-inline-size: 44rem;
-    padding-block: var(--ds-size-10);
+    gap: var(--ds-size-5);
 
-    & h1 {
+    & > h2 {
       margin: 0;
-    }
-
-    & h1,
-    & h2 {
-      overflow-wrap: break-word;
-      hyphens: auto;
     }
   }
 
-  .site-prose {
+  /* «Oppgaver» in the aside: Prikken icon + task title. */
+  .site-related {
+    & a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--ds-size-3);
+      padding-block: var(--ds-size-1);
+      font-weight: 500;
+    }
+
+    & .pass-prikken {
+      flex: none;
+    }
+  }
+
+  /* «Regler og fakta»: one signal-is card per rule, 3 / 2 / 1 columns. */
+  .site-rules {
     display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
     gap: var(--ds-size-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
 
-    & h2,
-    & h3,
-    & p,
-    & ul,
-    & ol {
-      margin: 0;
+    & > li {
+      display: grid;
     }
 
-    & h2 {
-      margin-block-start: var(--ds-size-6);
+    & .pass-callout {
+      block-size: 100%;
+      box-sizing: border-box;
+    }
+
+    & .pass-callout__body {
+      align-content: start;
+      block-size: 100%;
+    }
+
+    & .pass-callout__body > :last-child:has(a) {
+      margin-block-start: auto;
     }
   }
 
-  .site-meta {
-    color: var(--ds-color-neutral-text-subtle);
-    font-size: var(--ds-body-sm-font-size);
-  }
-
+  /* Many contacts in the reading column: 2 / 1 columns of ContactBlock cards. */
   .site-contacts {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
@@ -148,6 +128,30 @@
     margin: 0;
     padding: 0;
     list-style: none;
+
+    & > li {
+      display: grid;
+    }
+
+    /* Cards in a row share a height; keep each card's content at the top. */
+    & .pass-contact.ds-card {
+      align-content: start;
+      max-inline-size: none;
+    }
+  }
+
+  .site-source {
+    color: var(--ds-color-neutral-text-subtle);
+  }
+
+  .site-faq {
+    display: grid;
+    gap: var(--ds-size-4);
+    max-inline-size: 44rem;
+
+    & > h2 {
+      margin: 0;
+    }
   }
 
   /* The footer is the SiteFooter pattern (@autopass/ui); only its distance from the page here. */

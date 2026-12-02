@@ -210,3 +210,23 @@ export const SomUnderseksjon: Story = {
 export const Mobil: Story = {
   globals: { viewport: { value: "mobil" } },
 };
+
+export const DittKort: Story = {
+  name: "Ditt kort (h1 i kortet)",
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "S3 «Ditt kort» (Kort.dc.html): kortet bærer sidens h1, «Ferde kan hjelpe deg», og «Hvorfor» og «Dette trenger du» blir h2. Knappen fyller bredden med ekstern-lenke-ikonet, og beskjeden om at du forlater autopass.no står sentrert under den uten et ikon til.",
+      },
+    },
+  },
+  args: {
+    ...bps.ferde,
+    title: "Ferde kan hjelpe deg",
+    headingLevel: 1,
+    endorsement: autopassMark,
+    wrongCompanyHref: "/finn-bompengeselskap",
+    reviewed: "Sist kontrollert 1. desember 2026",
+  },
+};

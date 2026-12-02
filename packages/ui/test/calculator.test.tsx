@@ -7,6 +7,7 @@ import {
   TollCalculatorErrors,
   TollCalculatorForm,
   TollCalculatorLayout,
+  TollCalculatorTeaser,
   type TollCalculatorValues,
   TollEstimateNote,
   TollPassages,
@@ -95,6 +96,60 @@ describe("TollCalculatorForm", () => {
     expect(select.getAttribute("aria-invalid")).toBe("true");
     expect(select.getAttribute("aria-describedby")).toContain("k-to-error");
     await expectNoAxeViolations(container);
+  });
+
+  it("names the error summary in the server HTML, before any script runs", () => {
+    const doc = parse(
+      renderToString(<TollCalculatorErrors idPrefix="k" errors={{ to: "Velg hvor du skal." }} />),
+    );
+    const summary = doc.querySelector(".ds-error-summary");
+    expect(summary?.getAttribute("role")).toBe("group");
+    const headingId = summary?.getAttribute("aria-labelledby") ?? "";
+    expect(doc.getElementById(headingId)?.textContent).toBe(
+      "Før vi kan regne ut prisen, må du rette dette:",
+    );
+  });
+});
+
+describe("TollCalculatorTeaser", () => {
+  it("is a named region with the question, one pill into the tool and example trips", async () => {
+    const { container } = render(
+      <TollCalculatorTeaser
+        eyebrow="Bompengekalkulator"
+        heading="Hva koster turen?"
+        action={{ href: "/bompengekalkulator", label: "Regn ut turen" }}
+        examplesLabel="Prøv for eksempel:"
+        examples={[
+          { href: "/bompengekalkulator?fra=a&til=b", label: "Flesland – Bergen sentrum" },
+          { href: "/bompengekalkulator?fra=c&til=d", label: "Oslo – Gardermoen" },
+        ]}
+        illustration={<svg aria-hidden="true" />}
+      >
+        Se prisen med og uten brikke.
+      </TollCalculatorTeaser>,
+    );
+    const region = screen.getByRole("region", { name: "Hva koster turen?" });
+    expect(within(region).getByRole("heading", { level: 2 }).textContent).toBe("Hva koster turen?");
+    expect(within(region).getByRole("link", { name: "Regn ut turen" }).getAttribute("href")).toBe(
+      "/bompengekalkulator",
+    );
+    const trips = within(region).getByRole("list", { name: "Prøv for eksempel:" });
+    expect(
+      within(trips)
+        .getAllByRole("link")
+        .map((a) => a.textContent),
+    ).toEqual(["Flesland – Bergen sentrum", "Oslo – Gardermoen"]);
+    await expectNoAxeViolations(container);
+  });
+
+  it("leaves the examples out when there are none", () => {
+    render(
+      <TollCalculatorTeaser
+        heading="Hva koster turen?"
+        action={{ href: "/k", label: "Regn ut" }}
+      />,
+    );
+    expect(screen.queryByRole("list")).toBeNull();
   });
 });
 

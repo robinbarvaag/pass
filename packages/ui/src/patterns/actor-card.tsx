@@ -9,7 +9,7 @@ import {
   Paragraph,
 } from "@digdir/designsystemet-react";
 import type { Color } from "@digdir/designsystemet-react/colors";
-import { ArrowRightIcon, PhoneIcon } from "@navikt/aksel-icons";
+import { ExternalLinkIcon, PhoneIcon } from "@navikt/aksel-icons";
 import { type ReactNode, useId } from "react";
 import { HandoffNotice } from "./handoff-notice";
 
@@ -29,14 +29,20 @@ const nb: ActorCardLabels = {
 
 export type ActorCardProps = {
   name: string;
+  /**
+   * The card's heading. Defaults to the name. On «Ditt kort» it is the page's h1, «Ferde kan
+   * hjelpe deg» (Kort.dc.html), so the answer and the company sit in one place.
+   */
+  title?: string;
   color: Color;
   logo?: ReactNode;
   reason: ReactNode;
   prepare?: string[];
-  action: { href: string; label: string; destination: string };
+  /** `notice` replaces «Du forlater autopass.no og går til <destination>.» (other languages). */
+  action: { href: string; label: string; destination: string; notice?: string };
   contact?: { phone?: string; hours?: string };
   wrongCompanyHref?: string;
-  headingLevel?: 2 | 3;
+  headingLevel?: 1 | 2 | 3;
   labels?: Partial<ActorCardLabels>;
   /** The AutoPASS mark in the top-right corner: the sender acts within the AutoPASS scheme. */
   endorsement?: ReactNode;
@@ -47,6 +53,7 @@ export type ActorCardProps = {
 // Colour marks the sender, never alone: logo and name always carry the identity (WCAG 1.4.1).
 export function ActorCard({
   name,
+  title,
   color,
   logo,
   reason,
@@ -61,6 +68,7 @@ export function ActorCard({
 }: ActorCardProps) {
   const t = { ...nb, ...labels };
   const headingId = useId();
+  const labelLevel = (headingLevel + 1) as 2 | 3 | 4;
 
   return (
     <Card data-color={color} className="pass-actor-card" asChild>
@@ -78,16 +86,17 @@ export function ActorCard({
         {/* Profil «Signal»: the company colour marks the band and the edge only (KONSEPT §4).
             The body stays navy, so the next step looks the same for every company. */}
         <CardBlock className="pass-actor-card__body" data-color="accent">
-          <Heading level={headingLevel} data-size="md" id={headingId}>
-            {name}
+          <Heading
+            level={headingLevel}
+            data-size={headingLevel === 1 ? "lg" : "md"}
+            id={headingId}
+            className="pass-actor-card__title"
+          >
+            {title ?? name}
           </Heading>
 
           <div className="pass-actor-card__why">
-            <Heading
-              level={(headingLevel + 1) as 3 | 4}
-              data-size="2xs"
-              className="pass-actor-card__label"
-            >
+            <Heading level={labelLevel} data-size="2xs" className="pass-actor-card__label">
               {t.why}
             </Heading>
             <Paragraph>{reason}</Paragraph>
@@ -95,11 +104,7 @@ export function ActorCard({
 
           {prepare?.length ? (
             <div className="pass-actor-card__prepare">
-              <Heading
-                level={(headingLevel + 1) as 3 | 4}
-                data-size="2xs"
-                className="pass-actor-card__label"
-              >
+              <Heading level={labelLevel} data-size="2xs" className="pass-actor-card__label">
                 {t.prepare}
               </Heading>
               <ListUnordered>
@@ -114,10 +119,13 @@ export function ActorCard({
             <Button asChild>
               <a href={action.href}>
                 {action.label}
-                <ArrowRightIcon aria-hidden />
+                <ExternalLinkIcon aria-hidden />
               </a>
             </Button>
-            <HandoffNotice destination={action.destination} />
+            {/* The button already shows the way out; the notice under it says where to. */}
+            <HandoffNotice destination={action.destination} icon={false}>
+              {action.notice}
+            </HandoffNotice>
           </div>
 
           {contact?.phone || wrongCompanyHref ? (

@@ -44,3 +44,8 @@ export const EgenTekst: Story = {
     children: "Du forlater autopass.no og går til kundeservice hos Epass24.",
   },
 };
+
+export const UtenIkon: Story = {
+  name: "Uten ikon (under en knapp med ikon)",
+  args: { destination: "ferde.no", icon: false },
+};

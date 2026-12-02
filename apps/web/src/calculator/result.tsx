@@ -50,9 +50,7 @@ const CHIP_TONE: Partial<Record<RuleCode, TollChipTone>> = {
   TARIFF_MISSING: "warning",
 };
 
-export function placeName(id: string): string {
-  return ROUTES.places.find((p) => p.id === id)?.name ?? id;
-}
+export { placeName } from "./places";
 
 /** «Ferde · Bomringen Bergen»: the company, then the project without the company prefix. */
 function operatorOf(p: PassageQuote): string | undefined {
@@ -123,7 +121,8 @@ export function CalculatorResult({
   const heavy = quote.takstgruppe === 2;
 
   const meta = [
-    s.stations(n),
+    // With none, the amount label already says so.
+    ...(n ? [s.stations(n)] : []),
     s.km(km),
     s.minutes(quote.durationMin),
     `${vehicleLabel} · ${fuelLabel(s, quote.fuel)}`,
@@ -168,10 +167,11 @@ export function CalculatorResult({
           </figure>
         ) : null}
         {n === 0 ? (
+          // The total already says «no toll stations»; the card says what that does not cover.
           <FactCard
             tone="sand"
-            eyebrow={s.eyebrow}
-            fact={s.noStations.label}
+            eyebrow={s.noStations.eyebrow}
+            fact={s.noStations.fact}
             illustration={<Illustration name="bomstasjon" surface="sand" />}
           >
             {s.noStations.text}

@@ -50,12 +50,28 @@ const TARGET = `{
   )
 }`;
 
+// "route" is an app page (navLink.route, e.g. the calculator); "routeLang" is the visitor's
+// language, so the link opens the page in it.
 const LINK = `{
-  _key, externalUrl,
+  _key, externalUrl, route,
+  "routeLang": select(defined(route) => $lang),
   "label": coalesce(label[language == $lang][0].value, label[language == "nb"][0].value),
   "labelLang": select(defined(label[language == $lang][0].value) => $lang, "nb"),
-  "description": coalesce(description[language == $lang][0].value, description[language == "nb"][0].value),
-  "descriptionLang": select(defined(description[language == $lang][0].value) => $lang, "nb"),
+  // A link without its own hint borrows its task's tile text, so menu panels always have hints.
+  "description": coalesce(
+    description[language == $lang][0].value,
+    description[language == "nb"][0].value,
+    select(target->_type == "task" => coalesce(
+      target->description[language == $lang][0].value,
+      target->description[language == "nb"][0].value
+    ))
+  ),
+  "descriptionLang": select(
+    defined(description[language == $lang][0].value) => $lang,
+    defined(description[language == "nb"][0].value) => "nb",
+    target->_type == "task" && defined(target->description[language == $lang][0].value) => $lang,
+    "nb"
+  ),
   "target": target->${TARGET}
 }`;
 
@@ -188,7 +204,7 @@ export const ACTORS_QUERY = defineQuery(`*[_type == "actor"] | order(name asc)${
 /** Everything a wizard step needs besides the engine result: actor names, fritak types, task URLs. */
 export const FLOW_QUERY = defineQuery(`{
   "actors": *[_type == "actor" && defined(actorId)] | order(name asc){
-    actorId, name, kind, colorKey, url,
+    actorId, name, kind, colorKey, url, customerTypes, supportsHeavyVehicles,
     "note": coalesce(note[language == $lang][0].value, note[language == "nb"][0].value),
     "logo": logo{ alt, "url": asset->url },
     "agreementUrl": coalesce(

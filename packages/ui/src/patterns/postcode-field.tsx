@@ -6,7 +6,7 @@ import {
   Label,
   ValidationMessage,
 } from "@digdir/designsystemet-react";
-import { MagnifyingGlassIcon } from "@navikt/aksel-icons";
+import { ArrowRightIcon, MagnifyingGlassIcon } from "@navikt/aksel-icons";
 import { useId } from "react";
 
 export type PostcodeFieldProps = {
@@ -18,6 +18,12 @@ export type PostcodeFieldProps = {
   error?: string;
   carry?: Record<string, string>;
   submitLabel?: string;
+  /**
+   * `inline`: field and button side by side (S1, small spaces).
+   * `stacked`: the postcode step itself (Postnr.dc.html): a large field with wide, thin digits
+   * and the button under it, pointing onward.
+   */
+  variant?: "inline" | "stacked";
 };
 
 // Textfield wires label and aria-describedby only once <ds-field> upgrades in the browser, so
@@ -31,6 +37,7 @@ export function PostcodeField({
   error,
   carry = {},
   submitLabel = "Finn selskap",
+  variant = "inline",
 }: PostcodeFieldProps) {
   const id = useId();
   const inputId = `${id}-input`;
@@ -38,7 +45,7 @@ export function PostcodeField({
   const errorId = `${id}-error`;
 
   return (
-    <form method="get" action={action} className="pass-postcode" noValidate>
+    <form method="get" action={action} className="pass-postcode" data-variant={variant} noValidate>
       {Object.entries(carry).map(([key, value]) => (
         <input key={key} type="hidden" name={key} value={value} />
       ))}
@@ -58,10 +65,17 @@ export function PostcodeField({
         />
         {error ? <ValidationMessage id={errorId}>{error}</ValidationMessage> : null}
       </Field>
-      <Button type="submit">
-        <MagnifyingGlassIcon aria-hidden />
-        {submitLabel}
-      </Button>
+      {variant === "stacked" ? (
+        <Button type="submit">
+          {submitLabel}
+          <ArrowRightIcon aria-hidden />
+        </Button>
+      ) : (
+        <Button type="submit">
+          <MagnifyingGlassIcon aria-hidden />
+          {submitLabel}
+        </Button>
+      )}
     </form>
   );
 }

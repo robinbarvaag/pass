@@ -13,6 +13,16 @@ import { i18nRules, i18nString, i18nText, i18nUrl } from "../fields";
 
 const PHONE = /^\+?[0-9 ]{5,}$/;
 
+/**
+ * Pages built in the app, not in Studio, that a menu or footer may link to. The value is the path
+ * under the locale prefix; the site puts the visitor's language in front (localePath).
+ */
+export const APP_ROUTES = [
+  { value: "bompengekalkulator", title: "Bompengekalkulator" },
+  { value: "bompengeselskap-kart", title: "Bompengeselskap på kart" },
+  { value: "sok", title: "Søk eller spør" },
+] as const;
+
 /** Where content was copied from. Read-only apart from the note (traceability for the prototype). */
 export const sourceInfo = defineType({
   name: "sourceInfo",
@@ -230,28 +240,37 @@ export const navLink = defineType({
       type: "reference",
       to: [{ type: "task" }, { type: "page" }],
     }),
+    defineField({
+      name: "route",
+      title: "Verktøy på nettstedet",
+      type: "string",
+      description: "Sider som er laget i koden, ikke i Studio. Åpnes på brukerens språk.",
+      options: { list: asList(APP_ROUTES) },
+    }),
     defineField({ name: "externalUrl", title: "Ekstern adresse", type: "url" }),
     i18nString("label", "Lenketekst (valgfri)", {
-      description: "Tom = tittelen på siden eller oppgaven.",
+      description:
+        "Tom = tittelen på siden eller oppgaven. Påkrevd for verktøy og eksterne lenker.",
     }),
     i18nText("description", "Kort forklaring"),
   ],
   validation: (rule) =>
-    rule.custom((value: { target?: unknown; externalUrl?: string } | undefined) =>
-      Boolean(value?.target) !== Boolean(value?.externalUrl)
+    rule.custom((value: { target?: unknown; route?: string; externalUrl?: string } | undefined) =>
+      [value?.target, value?.route, value?.externalUrl].filter(Boolean).length === 1
         ? true
-        : "Velg enten side/oppgave eller ekstern adresse",
+        : "Velg én av side/oppgave, verktøy eller ekstern adresse",
     ),
   preview: {
-    select: { label: "label", targetTitle: "target.title", url: "externalUrl" },
-    prepare: ({ label, targetTitle, url }) => ({
+    select: { label: "label", targetTitle: "target.title", url: "externalUrl", route: "route" },
+    prepare: ({ label, targetTitle, url, route }) => ({
       // Pages have a plain title; tasks have an i18n array.
       title:
         pickLang(label) ??
         (typeof targetTitle === "string" ? targetTitle : pickLang(targetTitle)) ??
+        titleOf(APP_ROUTES, route) ??
         url ??
         "Lenke",
-      subtitle: url ?? "",
+      subtitle: url ?? (route ? `/${route}` : ""),
       media: LinkIcon,
     }),
   },

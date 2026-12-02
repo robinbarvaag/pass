@@ -86,6 +86,25 @@ describe("resolveLink", () => {
     expect(resolveLink({ label: "Ingen mål" })).toBeNull();
     expect(resolveLink({ externalUrl: "https://example.org" })).toBeNull();
   });
+
+  it("links an app route (navLink.route) in the visitor's language", () => {
+    expect(
+      resolveLink({ route: "bompengekalkulator", routeLang: "nb", label: "Bompengekalkulator" }),
+    ).toMatchObject({ href: "/bompengekalkulator", label: "Bompengekalkulator" });
+    expect(
+      resolveLink({ route: "bompengekalkulator", routeLang: "en", label: "Toll calculator" }),
+    ).toMatchObject({ href: "/en/bompengekalkulator" });
+    // Preview stega on the value must not end up in the URL.
+    const stega = `sok${"​‌‍﻿".repeat(8)}`;
+    expect(resolveLink({ route: stega, routeLang: "de", label: "Suche" })).toMatchObject({
+      href: "/de/sok",
+    });
+  });
+
+  it("ignores a route that is not a plain path", () => {
+    expect(resolveLink({ route: "https://evil.example", routeLang: "nb", label: "X" })).toBeNull();
+    expect(resolveLink({ route: "//evil.example", routeLang: "nb", label: "X" })).toBeNull();
+  });
 });
 
 describe("lang helpers", () => {

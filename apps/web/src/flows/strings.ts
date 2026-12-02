@@ -2,6 +2,7 @@
 // nb and the wizard marks that text with lang="nb" (WCAG 3.1.2). Moves to uiString later.
 import { BASE_LANGUAGE, isLocale, type Locale } from "@autopass/cms/languages";
 import type { HandoffPurpose, NoneReason, Question } from "@autopass/core/routing";
+import type { IssuerGridProps, RoadStep } from "@autopass/ui";
 
 type QuestionText = { title: string; hint?: string };
 
@@ -44,6 +45,52 @@ const nb = {
       hint: "Fritak behandles av ulike selskap, avhengig av type.",
     },
     vehicleOrigin: { title: "Hvor er kjøretøyet registrert?" },
+  },
+
+  summary: {
+    title: "Dine svar",
+    change: "Endre",
+    labels: <Record<Question, string>>{
+      postcode: "Postnummer",
+      kommune: "Kommune",
+      invoiceSender: "Øverst på fakturaen",
+      hasAgreement: "Avtale med brikkeutsteder",
+      issuer: "Utsteder",
+      station: "Bompengeprosjekt",
+      fritakType: "Fritak",
+      vehicleOrigin: "Kjøretøyet er registrert",
+    },
+  },
+  whyAsk: {
+    title: "Hvorfor spør vi?",
+    questions: <Record<Question, string>>{
+      postcode:
+        "Bompengeselskapet der du bor, behandler fritak og spørsmål om bosted. Postnummeret viser hvilket selskap det er.",
+      kommune:
+        "Noen postnummer går over flere kommuner, og kommunene kan høre til ulike bompengeselskap.",
+      invoiceSender:
+        "Den som sender fakturaen, er den som kan svare på den. Med avtale er det utstederen din, uten avtale bompengeselskapet.",
+      hasAgreement:
+        "Med avtale går du til utstederen din. Uten avtale går du til bompengeselskapet som eier bomstasjonen.",
+      issuer: "Utstederen du har avtale med, sender fakturaen og svarer på spørsmål om den.",
+      station: "Selskapet som eier bomstasjonen, behandler saken.",
+      fritakType: "Ulike fritak behandles av ulike selskap.",
+      vehicleOrigin:
+        "Kjøretøy registrert i utlandet uten avtale får fakturaen fra Epass24, ikke fra et norsk bompengeselskap.",
+    },
+    outcome: "Vi spør bare om det som avgjør hvilket selskap som kan hjelpe deg.",
+  },
+  postcodeUnknown: "Vet du ikke postnummeret? Finn selskapet i kartet",
+  invoiceAside: {
+    saveEyebrow: "Spar med avtale",
+    saveFact: "Spar opptil 20 %",
+    saveText:
+      "Med brikke og avtale får personbiler 20 % rabatt. Nullutslippskjøretøy får 30–100 %, avhengig av bompengeprosjekt.",
+    saveAction: "Skaff brikke og avtale",
+    fraudTitle: "Ser fakturaen rar ut?",
+    fraudText:
+      "AutoPASS sender ikke ut SMS eller e-post med betalingskrav. Alle pengekrav med avsender AutoPASS er svindel.",
+    fraudLink: "Svindel på SMS og e-post (Statens vegvesen)",
   },
 
   postcodeLead: {
@@ -110,6 +157,24 @@ const nb = {
     heavyFilter: "Tungt kjøretøy over 3,5 tonn? Vis bare utstedere for tunge kjøretøy",
     allIssuers: "Vis alle utstederne",
     go: (name: string) => `Gå til ${name}`,
+    how: "Slik velger du",
+    listHeading: "Godkjente utstedere",
+    steps: [
+      {
+        title: "Velg en utsteder",
+        body: "Alle er godkjente AutoPASS-utstedere, og brikka kan også brukes ellers i Europa.",
+      },
+      {
+        title: "Inngå avtale og få brikke",
+        body: "Brukeravtalen og brikka får du hos utstederen du velger.",
+      },
+      {
+        title: "Få rabatt og faktura samlet",
+        body: "Med avtale og brikke får personbiler 20 % rabatt. Fakturaen kommer fra utstederen.",
+      },
+    ] as RoadStep[],
+    // The nb defaults live in IssuerGrid.
+    issuerLabels: {} as NonNullable<IssuerGridProps["labels"]>,
   },
 
   card: {
@@ -120,6 +185,10 @@ const nb = {
     prepare: "Dette trenger du",
     wrongCompany: "Feil selskap?",
     reviewed: (date: string) => `Sist kontrollert ${date}`,
+    leaving: (host: string) => `Du forlater autopass.no og går til ${host}.`,
+    share: "Del kortet",
+    print: "Skriv ut",
+    copied: "Lenken til kortet er kopiert.",
     action: {
       fritak: (n: string) => `Søk fritak hos ${n}`,
       faktura: (n: string) => `Se fakturaen hos ${n}`,
@@ -190,6 +259,52 @@ const en: FlowStrings = {
     },
     vehicleOrigin: { title: "Where is the vehicle registered?" },
   },
+  summary: {
+    title: "Your answers",
+    change: "Change",
+    labels: {
+      postcode: "Postcode",
+      kommune: "Municipality",
+      invoiceSender: "Top of the invoice",
+      hasAgreement: "Agreement with a tag issuer",
+      issuer: "Issuer",
+      station: "Toll project",
+      fritakType: "Exemption",
+      vehicleOrigin: "Vehicle registered",
+    },
+  },
+  whyAsk: {
+    title: "Why do we ask?",
+    questions: {
+      postcode:
+        "The toll company where you live handles exemptions and questions about residence. The postcode tells us which company that is.",
+      kommune:
+        "Some postcodes cover more than one municipality, and the municipalities can belong to different toll companies.",
+      invoiceSender:
+        "The sender of the invoice is the one who can answer it. With an agreement that is your issuer, without one the toll company.",
+      hasAgreement:
+        "With an agreement you go to your issuer. Without one you go to the toll company that owns the toll station.",
+      issuer:
+        "The issuer you have an agreement with sends the invoice and answers questions about it.",
+      station: "The company that owns the toll station handles the case.",
+      fritakType: "Different companies handle different exemptions.",
+      vehicleOrigin:
+        "Vehicles registered abroad without an agreement get the invoice from Epass24, not from a Norwegian toll company.",
+    },
+    outcome: "We only ask what decides which company can help you.",
+  },
+  postcodeUnknown: "Don't know the postcode? Find the company on the map",
+  invoiceAside: {
+    saveEyebrow: "Save with an agreement",
+    saveFact: "Save up to 20 %",
+    saveText:
+      "Cars with a tag and an agreement get a 20 % discount. Zero-emission vehicles get 30–100 %, depending on the toll project.",
+    saveAction: "Get a tag and an agreement",
+    fraudTitle: "Does the invoice look odd?",
+    fraudText:
+      "AutoPASS does not send payment demands by text message or e-mail. Every payment demand with AutoPASS as the sender is fraud.",
+    fraudLink: "Fraud by text message and e-mail (Norwegian Public Roads Administration)",
+  },
   postcodeLead: {
     "finn-bps":
       "The toll company where you live helps you with exemptions and questions about residence.",
@@ -249,6 +364,34 @@ const en: FlowStrings = {
     heavyFilter: "Heavy vehicle over 3.5 tonnes? Show only issuers for heavy vehicles",
     allIssuers: "Show all issuers",
     go: (name) => `Go to ${name}`,
+    how: "How to choose",
+    listHeading: "Approved issuers",
+    steps: [
+      {
+        title: "Choose an issuer",
+        body: "All are approved AutoPASS issuers, and the tag also works elsewhere in Europe.",
+      },
+      {
+        title: "Sign an agreement and get a tag",
+        body: "You get the agreement and the tag from the issuer you choose.",
+      },
+      {
+        title: "Get a discount and one invoice",
+        body: "With an agreement and a tag, cars get a 20 % discount. The invoice comes from the issuer.",
+      },
+    ],
+    issuerLabels: {
+      eyebrow: "Approved AutoPASS issuer",
+      audiences: "Suitable for",
+      audience: {
+        privatperson: "Private",
+        bedrift: "Business",
+        utenlandsk: "Foreign",
+        tunge: "Heavy vehicles",
+      },
+      go: (n) => `Go to ${n}`,
+      leaving: (d) => `You are leaving autopass.no for ${d}.`,
+    },
   },
   card: {
     title: (name) => `${name} can help you`,
@@ -258,6 +401,10 @@ const en: FlowStrings = {
     prepare: "What you need",
     wrongCompany: "Wrong company?",
     reviewed: (date) => `Last checked ${date}`,
+    leaving: (host) => `You are leaving autopass.no and going to ${host}.`,
+    share: "Share the card",
+    print: "Print",
+    copied: "The link to the card has been copied.",
     action: {
       fritak: (n) => `Apply for an exemption with ${n}`,
       faktura: (n) => `See the invoice at ${n}`,

@@ -6,6 +6,7 @@ import { ActorCard, bpsCompanies, Heading, Paragraph } from "@autopass/ui";
 import { stegaClean } from "next-sanity";
 import { useId } from "react";
 import { formatDate } from "@/lib/i18n";
+import { CardActions } from "./card-actions";
 import { hostOf, InternalLink } from "./steps";
 import type { FlowStrings } from "./strings";
 
@@ -71,7 +72,10 @@ export function reasonText(
   }
 }
 
-/** S3 «Ditt kort» (Kort.dc.html). Returns null when the actor has no document or no address. */
+/**
+ * S3 «Ditt kort» (Kort.dc.html). The card carries the page's h1, «Ferde kan hjelpe deg», so the
+ * answer and the company are one thing. Returns null when the actor has no document or address.
+ */
 export function ActorOutcome({
   s,
   locale,
@@ -108,19 +112,24 @@ export function ActorOutcome({
   const isHome =
     actor.kind === "bps" && (result.reason === "bosted" || result.reason === "postcodeOverride");
 
+  const title = s.card.title(name);
+  const host = hostOf(stegaClean(href));
+
   return (
     <>
       <ActorCard
         name={name}
+        title={title}
+        headingLevel={1}
         color={colorKey ?? "accent"}
         reason={reasonText(s, result, name, data)}
         action={{
           href: stegaClean(href),
           label: handoff?.label ?? s.card.action[result.handoff](name),
-          destination: hostOf(stegaClean(href)),
+          destination: host,
+          notice: s.card.leaving(host),
         }}
         wrongCompanyHref={changeHref}
-        headingLevel={2}
         labels={{
           eyebrow: isHome ? s.card.eyebrowBps : s.card.eyebrow,
           why: s.card.why(name),
@@ -141,8 +150,12 @@ export function ActorOutcome({
           : {})}
         {...(checked ? { reviewed: s.card.reviewed(checked) } : {})}
       />
+      <CardActions
+        title={title}
+        labels={{ share: s.card.share, print: s.card.print, copied: s.card.copied }}
+      />
       {result.handoff === "fritak" && agreementTask ? (
-        <section aria-labelledby={asideId} className="site-flow__aside">
+        <section aria-labelledby={asideId} className="site-flow__note">
           <Heading level={2} data-size="sm" id={asideId}>
             {s.card.noAgreementTitle}
           </Heading>

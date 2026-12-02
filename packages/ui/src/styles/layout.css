@@ -1,0 +1,496 @@
+/* Page templates: container, 12-column grid, page header, aside, prose, callout, IssuerGrid
+   (frame/page-layout.tsx, frame/issuer-grid.tsx). Only --ds-* tokens (ADR 0004). */
+@layer pass-ext {
+  /* ---------- Container: the one page edge ----------
+     The single definition of the page column. The official bar's text, the header row, global
+     notices, page templates, flows, search, calculator, region map and footer all sit in
+     .pass-container, so everything starts on the logo's left edge. Full-bleed bands put it on an
+     element inside them. The gutter is a custom property so popups that span to the screen edge
+     (patterns.css: the menu panels and drawer) can use the same value. */
+  :root {
+    --pass-container-gutter: var(--ds-size-4);
+  }
+
+  @media (min-width: 48rem) {
+    :root {
+      --pass-container-gutter: var(--ds-size-6);
+    }
+  }
+
+  .pass-container {
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 80rem;
+    margin-inline: auto;
+    padding-inline: var(--pass-container-gutter);
+  }
+
+  /* ---------- Page: header + 12-column grid ---------- */
+  .pass-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-size-8);
+    padding-block: var(--ds-size-8) var(--ds-size-10);
+  }
+
+  .pass-page__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-size-10);
+    align-items: start;
+  }
+
+  .pass-page__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-size-10);
+    min-inline-size: 0;
+  }
+
+  .pass-page__aside {
+    align-content: start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-size-8);
+    min-inline-size: 0;
+  }
+
+  @media (min-width: 64rem) {
+    .pass-page {
+      gap: var(--ds-size-10);
+      padding-block-start: var(--ds-size-12);
+    }
+
+    /* Main spans both rows; the toc and the aside stack in the right-hand column. The second
+       row takes the slack, so the aside starts right under the toc. */
+    .pass-page__grid[data-aside] {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: auto 1fr;
+      column-gap: var(--ds-size-8);
+      row-gap: var(--ds-size-8);
+
+      & > .pass-page__main {
+        grid-column: 1 / span 8;
+        grid-row: 1 / span 2;
+      }
+
+      & > .pass-page__toc {
+        grid-column: 9 / span 4;
+        grid-row: 1;
+      }
+
+      & > .pass-page__aside {
+        grid-column: 9 / span 4;
+        grid-row: 2;
+      }
+
+      & > .pass-page__main:first-child + .pass-page__aside {
+        grid-row: 1 / span 2;
+      }
+    }
+  }
+
+  /* ---------- PageHeader ---------- */
+  .pass-page-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-size-6);
+    align-items: center;
+  }
+
+  .pass-page-header__text {
+    display: grid;
+    /* minmax(0, …): a long compound word («Tilgjengelighetserklæring») must wrap, not widen the
+       page past the viewport at 320 px (WCAG 1.4.10). */
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-size-4);
+    min-inline-size: 0;
+  }
+
+  .pass-page-header__eyebrow {
+    margin: 0;
+    font-size: var(--ds-body-sm-font-size);
+    font-weight: 300;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ds-color-accent-text-subtle);
+  }
+
+  .pass-page-header__title {
+    margin: 0;
+    max-inline-size: 28ch;
+    font-size: clamp(var(--ds-heading-lg-font-size), 4.5vw, var(--ds-heading-xl-font-size));
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  .pass-page-header__lead {
+    margin: 0;
+    max-inline-size: 40rem;
+  }
+
+  .pass-page-header__meta {
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+
+    & p {
+      margin: 0;
+    }
+  }
+
+  .pass-page-header__slot {
+    margin-block-start: var(--ds-size-2);
+  }
+
+  /* The illustration only from 40rem: on phones the title must come first and stay close. */
+  .pass-page-header__visual {
+    display: none;
+  }
+
+  .pass-page-header__road {
+    grid-column: 1 / -1;
+    --pass-road-dash: var(--ds-color-accent-border-default);
+    --pass-road-dot: var(--ds-size-5);
+    --pass-road-dash-width: 2px;
+    --pass-road-dash-length: var(--ds-size-2);
+  }
+
+  @media (min-width: 40rem) {
+    .pass-page-header[data-illustration] {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 11rem);
+      column-gap: var(--ds-size-8);
+
+      & .pass-page-header__visual {
+        display: block;
+      }
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .pass-page-header[data-illustration] {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+
+      & .pass-page-header__text {
+        grid-column: 1 / span 8;
+      }
+
+      & .pass-page-header__visual {
+        grid-column: 10 / span 3;
+      }
+    }
+
+    .pass-page-header__text {
+      gap: var(--ds-size-5);
+    }
+  }
+
+  .pass-page-header__visual .pass-illu {
+    max-inline-size: 16rem;
+    margin-inline-start: auto;
+  }
+
+  /* ---------- Aside sections and «På denne siden» ---------- */
+  .pass-aside-section,
+  .pass-toc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-size-3);
+    min-inline-size: 0;
+
+    & h2,
+    & h3,
+    & p {
+      margin: 0;
+    }
+  }
+
+  .pass-aside-section__title.ds-heading {
+    font-size: var(--ds-body-sm-font-size);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ds-color-accent-text-subtle);
+  }
+
+  .pass-aside-section > ul {
+    display: grid;
+    gap: var(--ds-size-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The headings as stops on a short dashed road, like RoadSteps. */
+  .pass-toc__list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-inline-start: 2px dashed var(--ds-color-accent-border-subtle);
+  }
+
+  .pass-toc__item {
+    position: relative;
+    padding-block: var(--ds-size-1);
+    padding-inline-start: var(--ds-size-5);
+    font-size: var(--ds-body-sm-font-size);
+    line-height: 1.4;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: calc(var(--ds-size-2) * -0.5 - 1px);
+      inset-block-start: calc(var(--ds-size-1) + 0.45em);
+      inline-size: var(--ds-size-2);
+      block-size: var(--ds-size-2);
+      border-radius: var(--ds-border-radius-full);
+      background: var(--ds-color-accent-base-default);
+    }
+
+    & a {
+      display: inline-block;
+      padding-block: var(--ds-size-1);
+    }
+  }
+
+  /* ---------- Prose: running text ---------- */
+  .pass-prose {
+    max-inline-size: 44rem;
+    min-inline-size: 0;
+
+    & > * {
+      margin-block: 0;
+    }
+
+    & > * + * {
+      margin-block-start: var(--ds-size-4);
+    }
+
+    & p,
+    & li {
+      line-height: 1.65;
+    }
+
+    & > h2 {
+      margin-block-start: var(--ds-size-12);
+      scroll-margin-block-start: var(--ds-size-6);
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+
+    & > h3 {
+      margin-block-start: var(--ds-size-8);
+    }
+
+    & > :is(h2, h3) + * {
+      margin-block-start: var(--ds-size-3);
+    }
+
+    & > :first-child {
+      margin-block-start: 0;
+    }
+
+    & :is(ul, ol):not([class]) {
+      display: grid;
+      gap: var(--ds-size-2);
+      padding-inline-start: var(--ds-size-6);
+
+      & li::marker {
+        color: var(--ds-color-accent-text-subtle);
+      }
+
+      & :is(ul, ol) {
+        margin-block-start: var(--ds-size-2);
+      }
+    }
+
+    & > :is(.pass-callout, .ds-alert, .pass-issuer-grid) {
+      margin-block: var(--ds-size-8);
+    }
+
+    & > :is(.pass-callout, .ds-alert, .pass-issuer-grid):last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  /* ---------- Callout (Surface signal-is, rounded) ---------- */
+  .pass-surface.pass-callout {
+    --pass-surface-gutter: var(--ds-size-6);
+    --pass-surface-pad: var(--ds-size-5);
+  }
+
+  .pass-callout__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-size-3);
+
+    & > * {
+      margin: 0;
+    }
+
+    & :is(ul, ol) {
+      display: grid;
+      gap: var(--ds-size-1);
+      padding-inline-start: var(--ds-size-6);
+    }
+  }
+
+  /* ---------- IssuerGrid ---------- */
+  .pass-issuer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-size-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & > li {
+      display: grid;
+      min-inline-size: 0;
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .pass-issuer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--ds-size-5);
+    }
+  }
+
+  /* Three columns only when the grid has the room (a wide page, not next to the aside). */
+  @media (min-width: 64rem) {
+    .pass-page__grid:not([data-aside]) .pass-issuer-grid[data-variant="full"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .pass-issuer.ds-card {
+    --dsc-card-padding: var(--ds-size-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-size-4);
+    block-size: 100%;
+    box-sizing: border-box;
+
+    & h2,
+    & h3,
+    & h4,
+    & p {
+      margin: 0;
+    }
+  }
+
+  .pass-issuer__head {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-size-4);
+    min-inline-size: 0;
+  }
+
+  .pass-issuer__logo {
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: var(--ds-size-14);
+    block-size: var(--ds-size-14);
+
+    & img {
+      display: block;
+      max-inline-size: 100%;
+      max-block-size: 100%;
+      object-fit: contain;
+    }
+  }
+
+  /* A calm tile with plain initials: no colour or shape that could pass for the real logo. */
+  .pass-issuer__monogram.ds-avatar {
+    --dsc-avatar-size: var(--ds-size-14);
+    --dsc-avatar-radius: var(--ds-border-radius-lg);
+    --dsc-avatar-background: var(--ds-color-neutral-surface-tinted);
+    --dsc-avatar-color: var(--ds-color-accent-text-default);
+    --dsc-avatar-font-size: var(--ds-body-md-font-size);
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    box-shadow: inset 0 0 0 var(--ds-border-width-default) var(--ds-color-neutral-border-subtle);
+  }
+
+  .pass-issuer__title {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-size-1);
+    min-inline-size: 0;
+
+    & .ds-heading {
+      overflow-wrap: break-word;
+    }
+  }
+
+  .pass-issuer__eyebrow {
+    font-size: var(--ds-body-xs-font-size);
+    font-weight: 300;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ds-color-accent-text-subtle);
+  }
+
+  .pass-issuer__description {
+    color: var(--ds-color-neutral-text-default);
+  }
+
+  .pass-issuer__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-size-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The button sits at the bottom, so the buttons in a row line up. */
+  .pass-issuer__action {
+    display: grid;
+    gap: var(--ds-size-2);
+    justify-items: start;
+    margin-block-start: auto;
+    padding-block-start: var(--ds-size-2);
+
+    & .ds-button {
+      max-inline-size: 100%;
+    }
+
+    & .pass-handoff {
+      font-size: var(--ds-body-xs-font-size);
+    }
+  }
+
+  @media (max-width: 39.99rem) {
+    .pass-issuer__action .ds-button {
+      inline-size: 100%;
+    }
+  }
+
+  /* Compact: inside running text, the name is the link. */
+  .pass-issuer-grid[data-variant="compact"] {
+    gap: var(--ds-size-3);
+
+    & .pass-issuer.ds-card {
+      --dsc-card-padding: var(--ds-size-4);
+      gap: var(--ds-size-2);
+    }
+
+    & .pass-issuer__logo,
+    & .pass-issuer__monogram.ds-avatar {
+      --dsc-avatar-size: var(--ds-size-10);
+      --dsc-avatar-font-size: var(--ds-body-sm-font-size);
+      inline-size: var(--ds-size-10);
+      block-size: var(--ds-size-10);
+    }
+
+    & .pass-issuer__head {
+      gap: var(--ds-size-3);
+    }
+  }
+}

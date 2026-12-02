@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
   cacheLife: { default: sanity },
   // 'use cache' in @autopass/cms must be compiled by Next.
   transpilePackages: [
+    "@autopass/assistant",
     "@autopass/cms",
     "@autopass/ui",
     "@autopass/core",

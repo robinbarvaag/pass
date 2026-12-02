@@ -6,8 +6,9 @@ import { audit, chooseRadio, expect, expectOneH1, stepSignal, submit, test } fro
 async function expectCard(page: Page, name: string) {
   await expectOneH1(page);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(`${name} kan hjelpe deg`);
-  const card = page.getByRole("region", { name });
-  await expect(card.getByRole("heading", { name, level: 2 })).toBeVisible();
+  // The card carries the page's h1 (Kort.dc.html).
+  const card = page.getByRole("region", { name: `${name} kan hjelpe deg` });
+  await expect(card.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(card.getByText(/^Du forlater autopass\.no og går til /)).toBeVisible();
   const signal = await stepSignal(page);
   expect(signal.current).toBe(signal.total);

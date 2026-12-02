@@ -1,5 +1,7 @@
+export * from "./assistant";
 export * from "./calculator";
 export * from "./core";
+export * from "./extensions/region-map";
 export * from "./extensions/site-navigation/site-navigation";
 export * from "./flow";
 export * from "./frame";

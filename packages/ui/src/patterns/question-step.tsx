@@ -65,6 +65,7 @@ export function QuestionStep({
             label={o.label}
             description={o.description}
             defaultChecked={o.value === defaultValue}
+            className="pass-choice"
             required
           />
         ))}

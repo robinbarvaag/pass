@@ -3,11 +3,16 @@
    Every file wraps its rules in @layer pass-ext, so the order below is the cascade order:
    base patterns first, then the Signal egenart, illustrations, Flyt/Utfall and finally the
    frame patterns (frame.css restyles TaskTile and must come last). profile.css holds the
-   zero-specificity profile defaults (pill buttons, navy headings) and goes first. */
+   zero-specificity profile defaults (pill buttons, navy headings) and goes first.
+   layout.css holds the one page container (.pass-container) and the page templates; the
+   feature sheets (calculator, assistant, region map) sit between Flyt and the templates. */
 @import "./profile.css";
 @import "./patterns.css";
 @import "./signal.css";
 @import "./illustrations.css";
 @import "./flow.css";
 @import "./calculator.css";
+@import "./assistant.css";
+@import "./region-map.css";
+@import "./layout.css";
 @import "./frame.css";

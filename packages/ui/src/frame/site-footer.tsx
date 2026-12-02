@@ -51,7 +51,7 @@ export function SiteFooter({
 
   return (
     <footer className="pass-footer">
-      <div className="pass-footer__inner">
+      <div className="pass-container pass-footer__inner">
         {companies?.length ? <BpsFooterStrip companies={companies} heading={t.companies} /> : null}
         <div className="pass-footer__main">
           <Paragraph className="pass-footer__about">{about}</Paragraph>

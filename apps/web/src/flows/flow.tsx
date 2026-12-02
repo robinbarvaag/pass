@@ -3,10 +3,20 @@ import { cachedSanity, type DynamicFetchOptions } from "@autopass/cms/live";
 import { FLOW_QUERY } from "@autopass/cms/queries";
 import type { Question, RoutingData, TaskId } from "@autopass/core/routing";
 import {
+  FactCard,
+  FraudCheck,
+  Heading,
   type InvoiceSender,
   InvoiceSenderPicker,
+  type Issuer,
+  IssuerGrid,
+  isIssuerAudience,
+  PageHeader,
+  PageLayout,
   Paragraph,
   type QuestionOption,
+  RoadSteps,
+  type SummaryAnswer,
   bpsCompanies as uiBpsCompanies,
 } from "@autopass/ui";
 import { stegaClean } from "next-sanity";
@@ -22,6 +32,7 @@ import {
   readParams,
   SUBMITTED_PARAM,
   stepNumbers,
+  type TrailStep,
   toParamValue,
   UNKNOWN,
   type Walk,
@@ -30,9 +41,9 @@ import {
 import { StepFrame, type StepSignal } from "./step-frame";
 import {
   bpsCompanies,
-  ChooseList,
   CompanyList,
   type FormTarget,
+  hostOf,
   InternalLink,
   PostcodeStep,
   RadioStep,
@@ -126,7 +137,6 @@ export async function TaskFlow({
   ) : null;
   if (!outcome) return <DeadEndPage env={env} w={w} reason="unknownActor" />;
 
-  const name = actor?.name ?? routing.actors[result.actor]?.name ?? result.actor;
   return (
     <StepFrame
       s={s}
@@ -134,11 +144,45 @@ export async function TaskFlow({
       taskTitle={taskTitle}
       signal={{ ...stepNumbers(w), done: true }}
       back={back(env, w)}
-      title={s.card.title(name)}
+      answers={answersOf(env, w)}
     >
       {outcome}
     </StepFrame>
   );
+}
+
+/** Where «Ser fakturaen rar ut?» sends you: the fraud guide named in the site notice. */
+const FRAUD_GUIDE = "https://www.vegvesen.no/om-oss/kontakt-oss/nettsvindel/";
+
+/** «Dine svar»: every answer in words, each with a link back to its own step. */
+function answersOf(env: Env, w: Walk): SummaryAnswer[] {
+  return w.steps.map((step, i) => ({
+    question: env.s.summary.labels[step.question],
+    answer: answerText(env, step),
+    changeHref: hrefWith(env.base, carryOf(w.steps.slice(0, i), w.heavy)),
+  }));
+}
+
+function answerText(env: Env, { question, value }: TrailStep): string {
+  const { s, data, content } = env;
+  if (value === UNKNOWN) return s.unknown;
+  switch (question) {
+    case "postcode":
+      return `${value} ${data.postcodes[value]?.place ?? ""}`.trim();
+    case "kommune":
+      return data.kommuner[value]?.name ?? value;
+    case "invoiceSender":
+    case "issuer":
+      return actorName(env, value);
+    case "hasAgreement":
+      return value === "ja" ? s.options.yes : s.options.no;
+    case "station":
+      return data.stations[value]?.name ?? value;
+    case "fritakType":
+      return content?.fritakTypes.find((f) => f.fritakId === value)?.title ?? value;
+    case "vehicleOrigin":
+      return value === "utenlandsk" ? s.options.utenlandsk : s.options.norsk;
+  }
 }
 
 function frameLang(env: Env): { lang?: string } {
@@ -199,6 +243,8 @@ function AskPage({
     taskTitle: env.taskTitle,
     signal,
     back: back(env, w),
+    answers: answersOf(env, w),
+    why: s.whyAsk.questions[question],
   };
   const result = w.result.kind === "ask" ? w.result : null;
   const options = result?.question === question ? result.options : [];
@@ -218,6 +264,7 @@ function AskPage({
           target={target(env, w)}
           error={error ?? (w.invalid === "postcode" ? s.postcodeErrors.invalidPostcode : undefined)}
           defaultValue={previous}
+          mapHref={localePath(env.locale, "bompengeselskap-kart")}
         />
       </StepFrame>
     );
@@ -246,8 +293,29 @@ function AskPage({
       ];
     });
     const { action, carry } = target(env, w);
+    const agreement = taskLink(env, "brikke");
+    const aside = (
+      <>
+        <FactCard
+          tone="sand"
+          eyebrow={s.invoiceAside.saveEyebrow}
+          fact={s.invoiceAside.saveFact}
+          {...(agreement
+            ? { action: { href: agreement.href, label: s.invoiceAside.saveAction } }
+            : {})}
+        >
+          {s.invoiceAside.saveText}
+        </FactCard>
+        <FraudCheck
+          heading={s.invoiceAside.fraudTitle}
+          link={{ href: FRAUD_GUIDE, label: s.invoiceAside.fraudLink }}
+        >
+          {s.invoiceAside.fraudText}
+        </FraudCheck>
+      </>
+    );
     return (
-      <StepFrame {...frame}>
+      <StepFrame {...frame} aside={aside}>
         <InvoiceSenderPicker
           senders={senders}
           action={action}
@@ -357,13 +425,21 @@ function ChoosePage({ env, w }: { env: Env; w: Walk }) {
   if (w.result.kind !== "choose") return null;
   const { reason, actors } = w.result;
   const copy = s.choose[reason];
-  const items = actors.map((id) => {
+  const issuers: Issuer[] = actors.map((id) => {
     const doc = env.content?.actors.find((a) => a.actorId === id);
+    const href = stegaClean(doc?.agreementUrl ?? doc?.url) ?? null;
+    const audiences = [
+      ...(stegaClean(doc?.customerTypes) ?? []).filter(isIssuerAudience),
+      ...(doc?.supportsHeavyVehicles ? (["tunge"] as const) : []),
+    ];
+    const logo = stegaClean(doc?.logo?.url);
     return {
       id,
       name: actorName(env, id),
-      note: doc?.note ?? null,
-      href: stegaClean(doc?.agreementUrl ?? doc?.url) ?? null,
+      ...(href ? { href, destination: hostOf(href) } : {}),
+      ...(doc?.note ? { description: doc.note } : {}),
+      ...(audiences.length ? { audiences } : {}),
+      ...(logo ? { logo: <img src={`${logo}?h=96`} alt="" /> } : {}),
     };
   });
   const heavy = reason === "heavyVehicleTagRequired";
@@ -371,6 +447,45 @@ function ChoosePage({ env, w }: { env: Env; w: Walk }) {
     href: hrefWith(env.base, carryOf(w.steps, heavy ? undefined : true)),
     label: heavy ? s.choose.allIssuers : s.choose.heavyFilter,
   };
+  const grid = (
+    <section aria-labelledby="issuers-heading" className="site-section">
+      <Heading level={2} data-size="md" id="issuers-heading">
+        {s.choose.listHeading}
+      </Heading>
+      <IssuerGrid issuers={issuers} headingLevel={3} labels={s.choose.issuerLabels} />
+      <Paragraph>
+        <InternalLink href={toggle.href}>{toggle.label}</InternalLink>
+      </Paragraph>
+    </section>
+  );
+
+  // No questions asked (brikke og avtale): a calm reference page with the issuers, not «Steg 1
+  // av 1». After questions the wizard frame stays, so «Dine svar» and the road are kept.
+  if (!w.steps.length) {
+    return (
+      <PageLayout
+        width="wide"
+        lang={env.lang}
+        header={
+          <PageHeader eyebrow={env.taskTitle} title={copy.title} lead={copy.lead} road={false}>
+            <section aria-labelledby="how-heading" className="pass-aside-section">
+              <Heading
+                level={2}
+                data-size="2xs"
+                id="how-heading"
+                className="pass-aside-section__title"
+              >
+                {s.choose.how}
+              </Heading>
+              <RoadSteps orientation="auto" headingLevel={3} steps={s.choose.steps} />
+            </section>
+          </PageHeader>
+        }
+      >
+        {grid}
+      </PageLayout>
+    );
+  }
 
   return (
     <StepFrame
@@ -381,11 +496,9 @@ function ChoosePage({ env, w }: { env: Env; w: Walk }) {
       back={back(env, w)}
       title={copy.title}
       lead={copy.lead}
+      answers={answersOf(env, w)}
     >
-      <ChooseList s={s} items={items} />
-      <Paragraph>
-        <InternalLink href={toggle.href}>{toggle.label}</InternalLink>
-      </Paragraph>
+      {grid}
     </StepFrame>
   );
 }
@@ -414,6 +527,7 @@ function DeadEndPage({
       back={back_}
       title={copy.title}
       lead={copy.body}
+      answers={answersOf(env, w)}
     >
       {reason === "svalbard" ? (
         <Paragraph>

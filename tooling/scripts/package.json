@@ -6,6 +6,7 @@
   "scripts": {
     "postcodes": "bun bring-postcodes.ts",
     "inspo": "bun inspo.ts",
+    "region-map": "bun region-map-data.ts",
     "seed:sanity": "bun seed-sanity.ts",
     "statement:apply": "bun --env-file=../../.env.local apply-statement.ts",
     "test": "vitest run",

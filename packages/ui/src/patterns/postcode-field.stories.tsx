@@ -56,3 +56,20 @@ export const KortLabel: Story = {
 export const Mobil: Story = {
   globals: { viewport: { value: "mobil" } },
 };
+
+export const Stablet: Story = {
+  name: "Stablet (postnummersteget)",
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Postnr.dc.html: selve postnummersteget. Et stort felt med tynne, sperrede sifre og knappen under, med pil videre. På mobil fyller knappen bredden.",
+      },
+    },
+  },
+  args: {
+    variant: "stacked",
+    label: "Postnummer",
+    submitLabel: "Vis hvem som hjelper deg",
+  },
+};
