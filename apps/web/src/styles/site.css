@@ -60,6 +60,15 @@
     gap: clamp(var(--ds-size-7), 5vw, var(--ds-size-18));
   }
 
+  /* Phones, home page only: the navy hero band carries «Søk eller spør» and «Hvem skal jeg
+     kontakte?», so the header's second row would say the same twice above the fold. The header
+     is then logo, language and «Meny», as in canvas Hjem. Other pages keep the row. */
+  @media (max-width: 47.99rem) {
+    body:has(.site-home .pass-hero__contact) .pass-header-bar .pass-nav__tools {
+      display: none;
+    }
+  }
+
   .site-home__facts {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));

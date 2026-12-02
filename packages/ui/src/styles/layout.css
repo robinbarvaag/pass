@@ -116,7 +116,11 @@
     color: var(--ds-color-accent-text-subtle);
   }
 
-  .pass-page-header__title {
+  /* One page title for every page type: PageHeader, the flow steps, search, the calculator and
+     the region map (36 px on phones, up to 48 px on desktop). Put .pass-page-title on an h1 that
+     is not in a PageHeader. */
+  .pass-page-header__title,
+  .ds-heading.pass-page-title {
     margin: 0;
     max-inline-size: 28ch;
     font-size: clamp(var(--ds-heading-lg-font-size), 4.5vw, var(--ds-heading-xl-font-size));

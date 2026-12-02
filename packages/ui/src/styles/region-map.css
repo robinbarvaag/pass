@@ -17,11 +17,18 @@
     display: grid;
     /* minmax(0, 1fr): a long title at 320 px wraps instead of widening the column. */
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--ds-size-3);
+    /* The PageHeader rhythm (layout.css): 16 px, 20 px from desktop width. */
+    gap: var(--ds-size-4);
     max-inline-size: 44rem;
 
     & > * {
       margin: 0;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .pass-region-map-layout__head {
+      gap: var(--ds-size-5);
     }
   }
 

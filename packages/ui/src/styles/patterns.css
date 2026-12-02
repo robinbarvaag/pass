@@ -530,6 +530,22 @@
     line-height: 1.1;
   }
 
+  /* Desktop lockup (Profil, HjemDesktop2): the logo stands as tall as the name and the tagline
+     together plus air, so the mark leads and the text follows. */
+  @media (min-width: 64rem) {
+    .pass-brand {
+      gap: var(--ds-size-4);
+    }
+
+    .pass-brand__logo {
+      block-size: var(--ds-size-14);
+    }
+
+    .pass-brand__name {
+      font-size: var(--ds-heading-xs-font-size);
+    }
+  }
+
   .pass-brand__tagline {
     color: var(--ds-color-neutral-text-subtle);
     font-size: var(--ds-body-xs-font-size);

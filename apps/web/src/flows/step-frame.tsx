@@ -86,7 +86,7 @@ export function StepFrame({
           )}
           {title ? (
             <div className="site-flow__intro">
-              <Heading level={1} data-size="xl">
+              <Heading level={1} data-size="xl" className="pass-page-title">
                 {title}
               </Heading>
               {lead ? <Paragraph data-size="lg">{lead}</Paragraph> : null}

@@ -180,7 +180,7 @@ export default async function CalculatorPage({
         head={
           <>
             <p className="pass-flow-eyebrow">{s.prototype}</p>
-            <Heading level={1} data-size="lg">
+            <Heading level={1} data-size="xl" className="pass-page-title">
               {s.title}
             </Heading>
             <Paragraph data-size="lg">{s.intro}</Paragraph>

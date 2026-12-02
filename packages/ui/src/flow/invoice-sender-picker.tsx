@@ -103,7 +103,12 @@ export function InvoiceSenderPicker({
       ))}
       <Fieldset aria-invalid={error ? true : undefined} aria-describedby={describedBy}>
         <FieldsetLegend className="pass-sender-picker__legend">
-          <Heading level={headingLevel} data-size="lg">
+          <Heading
+            level={headingLevel}
+            data-size="lg"
+            // As the page's h1 it takes the one page title size (layout.css).
+            className={headingLevel === 1 ? "pass-page-title" : undefined}
+          >
             {t.question}
           </Heading>
         </FieldsetLegend>

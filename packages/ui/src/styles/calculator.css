@@ -13,7 +13,8 @@
   .pass-calc__head {
     grid-area: head;
     display: grid;
-    gap: var(--ds-size-3);
+    /* The PageHeader rhythm (layout.css): 16 px, 20 px from desktop width. */
+    gap: var(--ds-size-4);
     min-inline-size: 0;
     max-inline-size: 48rem;
 
@@ -42,6 +43,10 @@
   }
 
   @media (min-width: 64rem) {
+    .pass-calc__head {
+      gap: var(--ds-size-5);
+    }
+
     .pass-calc {
       grid-template-columns: minmax(20rem, 26rem) minmax(0, 1fr);
       grid-template-areas: "head head" "form result";

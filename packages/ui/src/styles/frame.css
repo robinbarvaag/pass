@@ -125,6 +125,22 @@
     inline-size: clamp(6rem, 32cqi, 11rem);
   }
 
+  /* Phones: the spot goes above the text, so «bompengeselskap» gets the whole width instead of
+     breaking inside the word; the padding is the one used by every card on a phone. */
+  @container (inline-size < 26rem) {
+    .pass-task-tile.ds-card[data-featured] {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--ds-size-3);
+      padding: var(--ds-size-6);
+    }
+
+    .pass-task-tile__spot {
+      order: -1;
+      inline-size: var(--ds-size-22);
+    }
+  }
+
   .pass-task-tile.ds-card {
     position: relative;
     overflow: hidden;
@@ -397,7 +413,8 @@
       isolation: isolate;
       overflow: hidden;
       margin-block: var(--ds-size-3) var(--ds-size-8);
-      padding: var(--ds-size-8) var(--ds-size-5) var(--ds-size-6);
+      /* 24 px at the sides, like every card and flat below it, so the text shares one edge. */
+      padding: var(--ds-size-8) var(--ds-size-6) var(--ds-size-6);
       border-radius: var(--ds-border-radius-xl);
       background: var(--ds-color-accent-base-default);
       color: var(--ds-color-accent-base-contrast-default);
@@ -1011,9 +1028,14 @@
     flex-direction: column;
     align-items: flex-start;
     gap: var(--ds-size-3);
-    padding: var(--ds-size-8);
+    /* 24 px on phones like the other cards and flats on the home page, 32 px from tablet width. */
+    padding: var(--ds-size-6);
     border-radius: var(--ds-border-radius-xl);
     color: var(--ds-color-neutral-text-default);
+
+    @media (min-width: 48rem) {
+      padding: var(--ds-size-8);
+    }
 
     & > :not(.pass-fact__arcs) {
       position: relative;
@@ -1109,13 +1131,28 @@
     pointer-events: none;
   }
 
+  /* One size for the motif in every FactCard, so two cards side by side share a height and the
+     motif does not fill a phone screen. On its own flat (navy) it needs no tile of its own. */
   .pass-fact__illustration {
+    inline-size: min(100%, 13rem);
+
     & svg,
     & img {
       display: block;
       max-inline-size: 100%;
       block-size: auto;
     }
+
+    & .pass-illu[data-surface] {
+      padding: 0;
+      background: none;
+    }
+  }
+
+  /* When the card is stretched by its neighbour (a row of facts), the text takes the slack so the
+     buttons in the row line up at the bottom. */
+  .pass-fact > .pass-fact__text {
+    flex-grow: 1;
   }
 
   /* ---------- SiteFooter ---------- */

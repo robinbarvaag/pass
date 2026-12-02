@@ -259,8 +259,19 @@
     color: var(--ds-color-accent-text-default);
   }
 
+  /* As the page title, the hint under it keeps the PageHeader distance (layout.css). */
+  .pass-sender-picker__legend:has(.pass-page-title) {
+    margin-block-end: var(--ds-size-4);
+
+    @media (min-width: 64rem) {
+      margin-block-end: var(--ds-size-5);
+    }
+  }
+
+  /* More air above each group than inside it, so the thin label reads as the start of the next
+     group, not the end of the one above. */
   .pass-sender-picker__group {
-    margin-block-start: var(--ds-size-3);
+    margin-block-start: var(--ds-size-8);
   }
 
   .pass-sender-picker__options {

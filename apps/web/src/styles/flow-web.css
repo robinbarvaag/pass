@@ -89,6 +89,17 @@
     .site-flow__signal .pass-signal-steps__road {
       min-inline-size: calc(var(--pass-steps-mark) + var(--ds-size-4));
     }
+
+    /* Kort.dc.html: the thin label is set smaller on a phone than the title under it. */
+    .site-flow__signal .pass-signal-steps__label {
+      font-size: var(--ds-body-xs-font-size);
+      letter-spacing: 0.14em;
+    }
+
+    /* «Ferde kan hjelpe deg» on two short lines at most (Kort.dc.html: 30 px at 390). */
+    .site-flow .pass-actor-card__title {
+      font-size: var(--ds-heading-md-font-size);
+    }
   }
 
   .site-flow__signal.pass-outcome__signal {
@@ -96,9 +107,16 @@
     border-radius: var(--ds-border-radius-xl);
   }
 
+  /* Title and lead as in PageHeader (layout.css), so every page type has the same top. */
   .site-flow__intro {
     display: grid;
-    gap: var(--ds-size-3);
+    gap: var(--ds-size-4);
+  }
+
+  @media (min-width: 64rem) {
+    .site-flow__intro {
+      gap: var(--ds-size-5);
+    }
   }
 
   /* The h1 asks the question; the legend repeats it for screen readers only. */

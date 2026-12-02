@@ -18,12 +18,19 @@
       display: grid;
       gap: var(--ds-size-4);
     }
+
+    /* One reading column: the field, the hits, the tasks, the assistant and «Fant du ikke» share
+       the same right edge. */
+    & > * {
+      box-sizing: border-box;
+      inline-size: 100%;
+      max-inline-size: 48rem;
+    }
   }
 
   .site-search__header {
     display: grid;
     gap: var(--ds-size-5);
-    max-inline-size: 44rem;
   }
 
   /* Field and button on one line; the button drops below the field when there is no room. */
@@ -47,8 +54,6 @@
   }
 
   .site-search__postcode {
-    max-inline-size: 44rem;
-
     & .ds-card__block {
       display: grid;
       gap: var(--ds-size-3);
@@ -56,14 +61,9 @@
     }
   }
 
-  .site-search__count {
-    max-inline-size: 44rem;
-  }
-
   .site-search__list {
     display: grid;
     gap: var(--ds-size-5);
-    max-inline-size: 44rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -84,7 +84,6 @@
   }
 
   .site-search__contact {
-    max-inline-size: 44rem;
     padding: var(--ds-size-5);
     border-radius: var(--ds-border-radius-lg);
     background: var(--ds-color-accent-surface-tinted);

@@ -114,7 +114,7 @@ function CalculatorScreen({ empty = false }: CalculatorScreenProps) {
           head={
             <>
               <p className="pass-flow-eyebrow">Prototype med eksempeldata</p>
-              <Heading level={1} data-size="lg">
+              <Heading level={1} data-size="xl" className="pass-page-title">
                 Bompengekalkulator
               </Heading>
               <Paragraph data-size="lg">

@@ -112,7 +112,7 @@ export const VelgEnUtsteder: Story = {
     >
       <section aria-labelledby="utstedere" className="pass-aside-section">
         <Heading level={2} data-size="md" id="utstedere">
-          Godkjente utstedere
+          Godkjente AutoPASS-utstedere
         </Heading>
         <IssuerGrid {...args} headingLevel={3} />
       </section>

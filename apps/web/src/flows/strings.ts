@@ -158,7 +158,7 @@ const nb = {
     allIssuers: "Vis alle utstederne",
     go: (name: string) => `Gå til ${name}`,
     how: "Slik velger du",
-    listHeading: "Godkjente utstedere",
+    listHeading: "Godkjente AutoPASS-utstedere",
     steps: [
       {
         title: "Velg en utsteder",
@@ -365,7 +365,7 @@ const en: FlowStrings = {
     allIssuers: "Show all issuers",
     go: (name) => `Go to ${name}`,
     how: "How to choose",
-    listHeading: "Approved issuers",
+    listHeading: "Approved AutoPASS issuers",
     steps: [
       {
         title: "Choose an issuer",
@@ -381,7 +381,6 @@ const en: FlowStrings = {
       },
     ],
     issuerLabels: {
-      eyebrow: "Approved AutoPASS issuer",
       audiences: "Suitable for",
       audience: {
         privatperson: "Private",

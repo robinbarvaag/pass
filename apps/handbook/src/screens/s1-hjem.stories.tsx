@@ -6,6 +6,7 @@ import {
   NoticeBanner,
   SearchAskField,
   TaskGrid,
+  TollCalculatorTeaser,
   WhoDoesWhat,
 } from "@autopass/ui";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -70,6 +71,7 @@ function HomeScreen({ notice = false }: HomeScreenProps) {
             tone="navy"
             eyebrow="Spar med avtale"
             fact="20 prosent brikkerabatt"
+            illustration={<Illustration name="brikke" surface="navy" />}
             action={{ href: "/brikke-og-avtale", label: "Skaff brikke og avtale" }}
           >
             Personbiler med brikke og avtale får 20 % rabatt. Nullutslippskjøretøy får 30–100 %,
@@ -78,6 +80,27 @@ function HomeScreen({ notice = false }: HomeScreenProps) {
         </div>
 
         <AudienceDoors doors={audienceDoors} />
+
+        <TollCalculatorTeaser
+          eyebrow="Bompengekalkulator"
+          heading="Hva koster turen?"
+          action={{ href: "/bompengekalkulator", label: "Regn ut turen" }}
+          examplesLabel="Prøv for eksempel:"
+          examples={[
+            {
+              href: "/bompengekalkulator?fra=bergen-lufthavn&til=bergen-sentrum#resultat",
+              label: "Bergen lufthavn Flesland – Bergen sentrum",
+            },
+            {
+              href: "/bompengekalkulator?fra=oslo-sentrum&til=oslo-lufthavn#resultat",
+              label: "Oslo sentrum – Oslo lufthavn Gardermoen",
+            },
+          ]}
+          illustration={<Illustration name="bomstasjon" surface="sand" />}
+        >
+          Velg hvor du kjører fra og til, og se prisen med og uten brikke, bomstasjon for
+          bomstasjon.
+        </TollCalculatorTeaser>
       </div>
     </ScreenFrame>
   );

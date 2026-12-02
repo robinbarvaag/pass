@@ -38,7 +38,10 @@ export type Issuer = {
 };
 
 export type IssuerGridLabels = {
-  /** Thin capitals above the name. Empty string hides it. */
+  /**
+   * Thin capitals above the name. Empty by default: «Godkjent AutoPASS-utsteder» belongs in the
+   * section heading once, not on every card (it was noise when repeated seven times).
+   */
   eyebrow: string;
   /** Accessible name of the tag list. */
   audiences: string;
@@ -48,7 +51,7 @@ export type IssuerGridLabels = {
 };
 
 const nb: IssuerGridLabels = {
-  eyebrow: "Godkjent AutoPASS-utsteder",
+  eyebrow: "",
   audiences: "Passer for",
   audience: {
     privatperson: "Privat",

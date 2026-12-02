@@ -152,7 +152,7 @@ export default async function RegionMapPage({
         head={
           <>
             <p className="pass-flow-eyebrow">{s.eyebrow}</p>
-            <Heading level={1} data-size="lg">
+            <Heading level={1} data-size="xl" className="pass-page-title">
               {s.title}
             </Heading>
             <Paragraph data-size="lg">{s.intro}</Paragraph>

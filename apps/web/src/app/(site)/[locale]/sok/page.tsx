@@ -126,7 +126,7 @@ async function Search({
   return (
     <div className="pass-container site-search">
       <header className="site-search__header">
-        <Heading level={1} data-size="lg">
+        <Heading level={1} data-size="xl" className="pass-page-title">
           {s.title}
         </Heading>
         {query.kind === "personal" ? (

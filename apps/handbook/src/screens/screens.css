@@ -74,3 +74,183 @@
 .hb-screen__column {
   max-inline-size: 40rem;
 }
+
+/* ---------- S2–S4 as apps/web renders them (StepScreen, copied from flow-web.css) ---------- */
+
+.hb-flow-page {
+  padding-block: var(--ds-size-4) var(--ds-size-15);
+
+  & h1,
+  & h2,
+  & p {
+    margin: 0;
+  }
+}
+
+@media (min-width: 48rem) {
+  .hb-flow-page {
+    padding-block-start: var(--ds-size-6);
+  }
+}
+
+.hb-flow__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-size-1);
+  min-block-size: var(--ds-size-11);
+  margin-block-end: var(--ds-size-4);
+  margin-inline-start: calc(var(--ds-size-1) * -1);
+  font-weight: var(--ds-font-weight-semibold);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.hb-flow {
+  display: grid;
+  gap: var(--ds-size-10);
+}
+
+.hb-flow__main {
+  display: grid;
+  align-content: start;
+  gap: var(--ds-size-6);
+  min-inline-size: 0;
+}
+
+.hb-flow__aside {
+  display: grid;
+  align-content: start;
+  gap: var(--ds-size-4);
+  min-inline-size: 0;
+}
+
+@media (min-width: 64rem) {
+  .hb-flow {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--ds-size-6);
+  }
+
+  .hb-flow__main {
+    grid-column: 1 / span 7;
+  }
+
+  .hb-flow__aside {
+    grid-column: 9 / span 4;
+    align-self: start;
+    padding-block-start: var(--ds-size-2);
+  }
+}
+
+.hb-flow__signal {
+  min-inline-size: 0;
+}
+
+.hb-flow__signal--done {
+  padding: var(--ds-size-4) var(--ds-size-5);
+  border-radius: var(--ds-border-radius-xl);
+}
+
+@media (max-width: 30rem) {
+  .hb-flow__signal .pass-signal-steps[data-variant="road"] {
+    --pass-steps-mark: var(--ds-size-12);
+    gap: var(--ds-size-2);
+  }
+
+  .hb-flow__signal .pass-signal-steps__road {
+    min-inline-size: calc(var(--pass-steps-mark) + var(--ds-size-4));
+  }
+
+  .hb-flow__signal .pass-signal-steps__label {
+    font-size: var(--ds-body-xs-font-size);
+    letter-spacing: 0.14em;
+  }
+
+  .hb-flow .pass-actor-card__title {
+    font-size: var(--ds-heading-md-font-size);
+  }
+}
+
+.hb-flow__intro {
+  display: grid;
+  gap: var(--ds-size-4);
+}
+
+@media (min-width: 64rem) {
+  .hb-flow__intro {
+    gap: var(--ds-size-5);
+  }
+}
+
+.hb-flow__postcode {
+  display: grid;
+  gap: var(--ds-size-5);
+}
+
+.hb-flow__alt {
+  padding-block-start: var(--ds-size-4);
+  border-block-start: var(--ds-border-width-default) dashed var(--ds-color-neutral-border-subtle);
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.hb-flow__panel {
+  padding: var(--ds-size-4) var(--ds-size-5);
+  border: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
+  border-radius: var(--ds-border-radius-lg);
+  background: var(--ds-color-neutral-background-default);
+}
+
+.hb-flow__why {
+  display: grid;
+  gap: var(--ds-size-1);
+  padding-inline-start: var(--ds-size-4);
+  border-inline-start: calc(var(--ds-border-width-default) * 3) solid
+    var(--ds-color-accent-border-subtle);
+  color: var(--ds-color-neutral-text-subtle);
+
+  & h2 {
+    color: var(--ds-color-accent-text-default);
+  }
+}
+
+.hb-flow__aside .pass-privacy-note {
+  margin: 0;
+  padding: var(--ds-size-3) var(--ds-size-4);
+  border-radius: var(--ds-border-radius-lg);
+  background: var(--ds-color-neutral-surface-tinted);
+}
+
+.hb-flow__aside .pass-fact .pass-fact__fact {
+  font-size: var(--ds-heading-sm-font-size);
+}
+
+.hb-flow__card-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-size-3);
+
+  & > .ds-button {
+    inline-size: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 22rem) {
+  .hb-flow__card-buttons {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.hb-flow__note {
+  display: grid;
+  gap: var(--ds-size-2);
+  padding: var(--ds-size-5);
+  border-radius: var(--ds-border-radius-lg);
+  background: var(--ds-color-neutral-surface-tinted);
+
+  & a {
+    font-weight: var(--ds-font-weight-semibold);
+  }
+}

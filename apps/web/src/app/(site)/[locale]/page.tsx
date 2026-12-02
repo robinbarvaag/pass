@@ -212,6 +212,8 @@ async function Home({ locale, ...opts }: { locale: string } & DynamicFetchOption
             eyebrow={h.discountEyebrow}
             // The headline is the seeded rule (rule-brikkerabatt-20) when it is translated.
             fact={(locale === "nb" ? data?.discount?.title : null) ?? h.discountFact}
+            // The windscreen tag in white line on navy, so the pair shares one height.
+            illustration={<Illustration name="brikke" surface="navy" />}
             action={{ href: brikkeHref, label: h.discountAction }}
           >
             {h.discountText}
